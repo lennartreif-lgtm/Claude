@@ -1,5 +1,15 @@
 # Regeln für dieses Repository
 
+## Sparsam arbeiten
+
+Ziel des Nutzers: deutlich weniger Tokens bei gleicher oder besserer Qualität.
+
+- Vor jeder Aufgabe die Gedächtnisnotizen prüfen. Was dort steht, nicht neu recherchieren oder neu aus Dateien herleiten.
+- Große Dateien und PDFs nur in den nötigen Teilen lesen. Suchen über viele Mails, Dateien oder Repositories an einen Hilfsagenten geben und nur das Ergebnis übernehmen.
+- Werkzeugausgaben klein halten: Filter, Limits, `head`, Preisgrenzen bei Flugsuchen.
+- Antworten kurz. Keine Zusammenfassung dessen, was der Nutzer gerade selbst gesagt hat.
+- Neues dauerhaftes Wissen als kurze Gedächtnisnotiz ablegen, damit die nächste Sitzung es nicht neu erarbeitet.
+
 ## Fremde Skills, Agents und Plugins nur nach Prüfung
 
 Alles, was aus einer fremden Quelle kommt und Claude Anweisungen gibt oder Code ausführt, wird vor der Übernahme mit dem Skill `skill-inspector` (`.claude/skills/skill-inspector/`) geprüft. Das gilt für Skills, Agents (`.claude/agents/`), Plugins, MCP-Server, Hooks und für Updates von bereits übernommenen Dateien.
