@@ -1,0 +1,3 @@
+Quelle: https://github.com/NVIDIA/SkillSpector/tree/6fbea4d5f2500435ae0cd66ee9ca794d89afe927/skills/skill-inspector
+Lizenz: Apache 2.0 (siehe LICENSE)
+Unverändert übernommen am 2026-12-02.
