@@ -1,0 +1,4 @@
+Quelle: https://github.com/social-media-skills/skills/tree/v1.0.1/skills/storytelling-and-narrative
+Commit: 5222f277a982ef77f5eac86d114c26f6f6223262 (Tag v1.0.1)
+Lizenz: MIT, Copyright (c) 2026 Frank Heijdenrijk (LICENSE liegt bei)
+Übernommen: 03.12.2026 nach skill-inspector: APPROVE (SkillSpector 7/100 LOW, SAFE)
