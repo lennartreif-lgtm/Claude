@@ -3,13 +3,23 @@ import {C, F, Word} from '../theme';
 
 // Wort-für-Wort-Untertitel, synchron zu Zeitstempeln. Zeigt immer eine Gruppe von bis zu 4 Wörtern,
 // das gerade gesprochene Wort leuchtet auf.
-export const Captions: React.FC<{words: Word[]; perGroup?: number; bottom?: number}> = ({words, perGroup = 4, bottom = 430}) => {
+export const Captions: React.FC<{words: Word[]; perGroup?: number; bottom?: number; groups?: Word[][]; hold?: number}> = ({
+  words,
+  perGroup = 4,
+  bottom = 430,
+  groups: given,
+  hold = 0.25,
+}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = f / fps;
-  const groups: Word[][] = [];
-  for (let i = 0; i < words.length; i += perGroup) groups.push(words.slice(i, i + perGroup));
-  const g = groups.find((gr) => t >= gr[0].start - 0.05 && t < gr[gr.length - 1].end + 0.25);
+  const groups: Word[][] = given ?? [];
+  if (!given) for (let i = 0; i < words.length; i += perGroup) groups.push(words.slice(i, i + perGroup));
+  const g = groups.find((gr, gi) => {
+    const next = groups[gi + 1];
+    const until = Math.min(gr[gr.length - 1].end + hold, next ? next[0].start - 0.02 : Infinity);
+    return t >= gr[0].start - 0.05 && t < until;
+  });
   if (!g) return null;
   const gStart = Math.round(g[0].start * fps);
   const pop = spring({frame: f - gStart, fps, config: {damping: 15, stiffness: 180}});
