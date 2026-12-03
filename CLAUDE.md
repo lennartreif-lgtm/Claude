@@ -4,7 +4,7 @@
 
 Ziel des Nutzers: deutlich weniger Tokens bei gleicher oder besserer Qualität.
 
-- Vor jeder Aufgabe die Gedächtnisnotizen prüfen. Was dort steht, nicht neu recherchieren oder neu aus Dateien herleiten.
+- Gedächtnisnotizen nur öffnen, wenn der Nutzer es verlangt, zum Beispiel mit „dein komplettes Wissen“. Dann gilt: Was dort steht, nicht neu recherchieren oder neu aus Dateien herleiten.
 - Große Dateien und PDFs nur in den nötigen Teilen lesen. Suchen über viele Mails, Dateien oder Repositories an einen Hilfsagenten geben und nur das Ergebnis übernehmen.
 - Werkzeugausgaben klein halten: Filter, Limits, `head`, Preisgrenzen bei Flugsuchen.
 - Antworten kurz. Keine Zusammenfassung dessen, was der Nutzer gerade selbst gesagt hat.
