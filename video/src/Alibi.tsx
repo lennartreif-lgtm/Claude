@@ -294,7 +294,7 @@ const S5: React.FC = () => {
             const k = ((t - E.laut) * 1.4 + i * 0.25) % 1;
             return <div key={i} style={{position: 'absolute', width: 300 + k * 1500, height: 300 + k * 1500, borderRadius: '50%', border: `${6 - k * 5}px solid ${C.gold}`, opacity: (1 - k) * 0.6}} />;
           })}
-          <div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 380, letterSpacing: -16, color: C.white, transform: `scale(${interpolate(lautP, [0, 1], [3, 1])})`,
+          <div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 300, letterSpacing: -12, color: C.white, transform: `scale(${interpolate(lautP, [0, 1], [3, 1])})`,
             textShadow: '0 0 80px rgba(245,242,234,0.4)'}}>LAUT.</div>
         </AbsoluteFill>
       )}
