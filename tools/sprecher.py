@@ -29,7 +29,7 @@ REGELN = {
     #          tempo (length-scale, >1 = langsamer), variation (noise-scale, kleiner = deutlicher),
     #          tonhöhe in Halbtönen, pause davor in s, lautstärke in dB
     "fakt":        dict(modell="klar", sprecher=None, tempo=1.06, variation=0.30, ton=-0.5, pause=0.30, laut=0),
-    "frage":       dict(modell="klar", sprecher=None, tempo=1.10, variation=0.38, ton=+0.5, pause=0.40, laut=0),
+    "frage":       dict(modell="klar", sprecher=None, tempo=1.10, variation=0.30, ton=+0.5, pause=0.40, laut=0),
     "ertappt":     dict(modell="klar", sprecher=None, tempo=1.15, variation=0.45, ton=-0.7, pause=0.75, laut=-1),
     "staunen":     dict(modell="emo", sprecher=6, tempo=1.10, variation=0.55, ton=+1.0, pause=0.65, laut=+1),
     "provokation": dict(modell="emo", sprecher=1, tempo=1.06, variation=0.50, ton=-1.0, pause=0.45, laut=+1),
