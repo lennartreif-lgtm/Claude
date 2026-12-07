@@ -1,14 +1,24 @@
 # Regeln für dieses Repository
 
+## Start jeder Sitzung
+
+Die Anleitung für die Zusammenarbeit liegt in Notion, nicht im Repository (das ist öffentlich):
+
+1. Notion-Seite "Claude Zentrale" lesen (ID `42f351a6b8f98145b1e7e25c5847f37c`). Sie sagt, wer der Nutzer ist, wie er arbeitet und welche Rolle zur Aufgabe passt.
+2. Nur die Seite der passenden Rolle lesen (Privat, Arbeit, TikTok).
+3. Aus der Datenbank Gedächtnis (`collection://42f351a6-b8f9-818b-8ba4-000b4d107aaf`) nur die Regeln mit Bereich "Alle" und dem Bereich der Rolle abfragen.
+4. Wiederkehrende Aufgaben: Datenbank Skills (`collection://42f351a6-b8f9-81bb-9ccd-000bff3a67ca`). Programme: Datenbank Skripte (`collection://42f351a6-b8f9-81cb-83a5-000b5b57afe6`).
+5. Jede Korrektur des Nutzers noch in derselben Sitzung als Regel ins Gedächtnis schreiben; neue Skills und Skripte dort eintragen.
+
 ## Sparsam arbeiten
 
 Ziel des Nutzers: deutlich weniger Tokens bei gleicher oder besserer Qualität.
 
-- Vor jeder Aufgabe die Gedächtnisnotizen prüfen. Was dort steht, nicht neu recherchieren oder neu aus Dateien herleiten.
+- Notion (Claude Zentrale) ist die führende Quelle. Die Gedächtnisnotizen von Claude Code nur öffnen, wenn Notion nicht reicht. Was dort oder in Notion steht, nicht neu recherchieren.
 - Große Dateien und PDFs nur in den nötigen Teilen lesen. Suchen über viele Mails, Dateien oder Repositories an einen Hilfsagenten geben und nur das Ergebnis übernehmen.
 - Werkzeugausgaben klein halten: Filter, Limits, `head`, Preisgrenzen bei Flugsuchen.
 - Antworten kurz. Keine Zusammenfassung dessen, was der Nutzer gerade selbst gesagt hat.
-- Neues dauerhaftes Wissen als kurze Gedächtnisnotiz ablegen, damit die nächste Sitzung es nicht neu erarbeitet.
+- Neues dauerhaftes Wissen in Notion ablegen: Regeln ins Gedächtnis, Fakten auf die Wissensseiten der Rolle.
 
 ## Fremde Skills, Agents und Plugins nur nach Prüfung
 
