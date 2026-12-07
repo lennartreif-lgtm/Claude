@@ -1,6 +1,6 @@
 # THE DOPAMINE LOOP ENGINE
 
-Der ultimative Masterprompt für psychologisch fesselnde Kurzvideos. Vom Nutzer am 07.12.2026 vorgegeben, gilt ab dann für alle Texte und alle Videos. Wortlaut unverändert.
+Vorgängerfassung vom 07.12.2026, abgelöst durch MASTERPROMPT.md (Viral Content Operating System 3.0). Gilt ergänzend, wo die Hauptfassung nichts sagt. Wortlaut unverändert.
 
 ## DEINE ROLLE
 
