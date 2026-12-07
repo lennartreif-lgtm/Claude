@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sprechtext -> MP3 mit Piper (Thorsten emotional), Ausdruck pro Zeile.
+"""Sprechtext -> MP3 mit Piper (Thorsten high + emotional), Ausdruck pro Zeile.
 
 Jede Zeile beginnt mit einer Satzart in eckigen Klammern, z. B.
     [fakt] Neunzehnhundertachtundsiebzig gaben zwei Forscher Studenten eine Wahl.
@@ -7,7 +7,8 @@ Jede Zeile beginnt mit einer Satzart in eckigen Klammern, z. B.
 Zeilen ohne Markierung gelten als [fakt].
 
 Aufruf:
-    python3 sprecher.py text.txt ausgabe.mp3 --voice /pfad/de_DE-thorsten_emotional-medium.onnx \
+    python3 sprecher.py text.txt ausgabe.mp3 --voice-klar /pfad/de_DE-thorsten-high.onnx \
+        --voice-emo /pfad/de_DE-thorsten_emotional-medium.onnx \
         --piper "/pfad/zum/venv/bin/python -I -m piper"
 
 Die Regeln unten folgen gängiger Sprechtechnik: eine Hauptbetonung pro Gedanke,
@@ -24,20 +25,24 @@ from pathlib import Path
 # Sprecher-IDs der Stimme thorsten_emotional:
 # amused 0, angry 1, disgusted 2, drunk 3, neutral 4, sleepy 5, surprised 6, whisper 7
 REGELN = {
-    # satzart: sprecher, tempo (length-scale, >1 = langsamer), variation (noise-scale),
+    # satzart: modell ("klar" = thorsten-high, "emo" = thorsten_emotional), sprecher (nur emo),
+    #          tempo (length-scale, >1 = langsamer), variation (noise-scale, kleiner = deutlicher),
     #          tonhöhe in Halbtönen, pause davor in s, lautstärke in dB
-    "fakt":       dict(sprecher=4, tempo=1.00, variation=0.45, ton=-0.5, pause=0.30, laut=0),
-    "staunen":    dict(sprecher=6, tempo=1.12, variation=0.80, ton=+1.0, pause=0.65, laut=+1),
-    "provokation": dict(sprecher=1, tempo=1.08, variation=0.70, ton=-1.0, pause=0.45, laut=+1),
-    "ertappt":    dict(sprecher=7, tempo=1.15, variation=0.60, ton=0.0, pause=0.75, laut=+2),
-    "spott":      dict(sprecher=0, tempo=1.05, variation=0.75, ton=+0.5, pause=0.35, laut=0),
-    "ekel":       dict(sprecher=2, tempo=1.08, variation=0.70, ton=-0.5, pause=0.40, laut=0),
-    "frage":      dict(sprecher=4, tempo=1.05, variation=0.70, ton=+0.5, pause=0.40, laut=0),
+    "fakt":        dict(modell="klar", sprecher=None, tempo=1.06, variation=0.30, ton=-0.5, pause=0.30, laut=0),
+    "frage":       dict(modell="klar", sprecher=None, tempo=1.10, variation=0.38, ton=+0.5, pause=0.40, laut=0),
+    "ertappt":     dict(modell="klar", sprecher=None, tempo=1.15, variation=0.45, ton=-0.7, pause=0.75, laut=-1),
+    "staunen":     dict(modell="emo", sprecher=6, tempo=1.10, variation=0.55, ton=+1.0, pause=0.65, laut=+1),
+    "provokation": dict(modell="emo", sprecher=1, tempo=1.06, variation=0.50, ton=-1.0, pause=0.45, laut=+1),
+    "spott":       dict(modell="emo", sprecher=0, tempo=1.05, variation=0.55, ton=+0.5, pause=0.35, laut=0),
+    "ekel":        dict(modell="emo", sprecher=2, tempo=1.08, variation=0.55, ton=-0.5, pause=0.40, laut=0),
 }
 
-KLANG = ("highpass=f=70,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3500:t=q:w=1.2:g=2.5,"
-         "acompressor=threshold=-20dB:ratio=3:attack=5:release=120,"
-         "aecho=0.8:0.85:28:0.12,loudnorm=I=-14:TP=-1.5:LRA=9")
+# Klarheit: Rauschen des Vocoders mindern, Präsenz und Verständlichkeit anheben,
+# Zischlaute zähmen, kein Hall (Hall macht Silben unscharf), Lautheit für TikTok.
+KLANG = ("highpass=f=80,afftdn=nr=10:nf=-40,equalizer=f=250:t=q:w=1:g=-2,"
+         "equalizer=f=2800:t=q:w=1.0:g=3.5,equalizer=f=5500:t=q:w=1.5:g=1.5,deesser=i=0.4,"
+         "acompressor=threshold=-22dB:ratio=3:attack=4:release=100,"
+         "loudnorm=I=-14:TP=-1.5:LRA=7")
 
 
 def zeilen(text):
@@ -60,7 +65,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("eingabe")
     ap.add_argument("ausgabe")
-    ap.add_argument("--voice", required=True)
+    ap.add_argument("--voice-klar", required=True, help="de_DE-thorsten-high.onnx")
+    ap.add_argument("--voice-emo", required=True, help="de_DE-thorsten_emotional-medium.onnx")
     ap.add_argument("--piper", required=True, help="Befehl, der Piper startet")
     a = ap.parse_args()
 
@@ -70,8 +76,9 @@ def main():
         for i, (art, satz) in enumerate(zeilen(Path(a.eingabe).read_text(encoding="utf-8"))):
             r = REGELN[art]
             roh = tmp / f"{i}_roh.wav"
-            run(shlex.split(a.piper) + [
-                "-m", a.voice, "-s", str(r["sprecher"]),
+            modell = a.voice_klar if r["modell"] == "klar" else a.voice_emo
+            sprecher = [] if r["sprecher"] is None else ["-s", str(r["sprecher"])]
+            run(shlex.split(a.piper) + ["-m", modell] + sprecher + [
                 "--length-scale", str(r["tempo"]), "--noise-scale", str(r["variation"]),
                 "--noise-w-scale", "0.9", "-f", str(roh)],
                 input=satz.encode("utf-8"), stderr=subprocess.DEVNULL)
@@ -79,7 +86,7 @@ def main():
             filt = (f"rubberband=pitch={2 ** (r['ton'] / 12):.4f},volume={r['laut']}dB,"
                     f"adelay={int(r['pause'] * 1000)}")
             run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(roh), "-af", filt,
-                 "-ar", "22050", "-ac", "1", str(fertig)])
+                 "-ar", "44100", "-ac", "1", str(fertig)])
             teile.append(fertig)
         liste = tmp / "liste.txt"
         liste.write_text("".join(f"file '{p}'\n" for p in teile))
