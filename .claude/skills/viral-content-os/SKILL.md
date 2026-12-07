@@ -9,15 +9,16 @@ Der Nutzer hat am 07.12.2026 zwei Masterprompts vorgegeben. Es gilt diese Rangfo
 
 1. [MASTERPROMPT.md](MASTERPROMPT.md): "The Viral Content Operating System 3.0". Das ist die gültige Hauptfassung ("nochmal besser zusammengefasst").
 2. [DOPAMINE_LOOP_ENGINE.md](DOPAMINE_LOOP_ENGINE.md): die Vorgängerfassung. Sie gilt nur dort, wo die Hauptfassung nichts sagt: sechs Phasen (Hook 0 bis 3 s, Wiedererkennung bis 10 s, Spannung bis 20 s, Erklärung bis 35 s, Wendung bis 50 s, Payoff bis 60 s), Länge 35 bis 60 Sekunden, Einordnung nach Belegstärke, Dopamin nie als Glückshormon.
-3. Die Projektregeln unten.
+3. [KANAL_FEEDBACK.md](KANAL_FEEDBACK.md): das Feedback aus der Kanalanalyse vom 08.12.2026 mit Pflichtprüfung vor jeder Ausgabe (schneller Einstieg, Kommentarfrage vor dem Loop-Satz, gesellschaftliche Reibung, Identität offen).
+4. Die Projektregeln unten.
 
-Lies vor jedem neuen Videothema beide Masterprompts und diese Datei.
+Lies vor jedem neuen Videothema beide Masterprompts, KANAL_FEEDBACK.md und diese Datei.
 
 ## Ablauf für jedes neue Thema
 
 1. Themen- und Trendrecherche (Websuche), Zielgruppe, Virality Score mit Begründung. Die schwächsten Ideen verwerfen.
 2. Wissenschaft prüfen: Primärstudie, Review oder Meta-Analyse lesen. Tatsache, Interpretation, Hypothese und Meinung getrennt halten.
-3. Alle 19 Punkte des Ausgabeformats (Abschnitt 23) erstellen.
+3. Alle 19 Punkte des Ausgabeformats (Abschnitt 23) erstellen und die Prüfung aus KANAL_FEEDBACK.md durchgehen.
 4. Sprechtext mit Satzart-Markierungen, Stimme, Ton, Video bauen, Einzelbilder prüfen.
 5. Nach der Veröffentlichung: Zahlen vom Nutzer holen (Screenshots oder Werte aus der TikTok-Analyse), in Notion eintragen, nach Abschnitt 17 und 18 auswerten.
 
