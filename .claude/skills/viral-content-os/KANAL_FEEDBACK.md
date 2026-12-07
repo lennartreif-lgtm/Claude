@@ -25,9 +25,13 @@ Stand 08.12.2026. Grundlage ist die Kanalanalyse einer Analyse-App, die der Nutz
    - Die Frage ist strittig genug, dass Leute widersprechen wollen. Parteien bleiben trotzdem tabu.
    - Die Frage steht auch als Text im Bild und als angepinnter Kommentar.
    - Wo es passt, kommt zusätzlich eine konkrete Handlung dazu: teilen an eine bestimmte Person, speichern, selbst ausprobieren.
-3. Identität. Als anonymer Kanal fehlt eine greifbare Figur, darum folgen wenige.
-   - Noch offen: Der Nutzer hat nicht entschieden. Vorschlag ist eine feste Beobachter-Figur in Goldstrich, die im ersten Bild jedes Videos steht, dazu die Folgennummer ("#20") und immer dieselbe Stimme.
-   - Bis zur Entscheidung nur anbieten, nicht einbauen. Sobald er entschieden hat, diesen Punkt hier umschreiben.
+3. Identität. Als anonymer Kanal fehlt eine greifbare Figur, darum folgen wenige. Seit 08.12.2026 läuft dazu ein Test mit festem Wiedererkennungsaufbau (Wunsch des Nutzers, Vorbild war ein Creator mit festem Satz nach dem Hook, nichts davon kopiert):
+   - Nach dem Hook kommt immer das Wort "Ertappt." (Satzart provokation, eigene Zeile). Der Hook muss deshalb den Zuschauer direkt ertappen.
+   - Dazu der Signaturton: Kameraklick und drei tiefe Klaviertöne abwärts, selbst erzeugt. Darunter in jedem Video dieselbe Kanalmusik: langsamer Klavierpuls mit leisem Uhrticken, selbst erzeugt, nur in der Stimmung leicht angepasst.
+   - Dazu das Bild: Blitz, das Bild friert als Beweisfoto mit Goldrahmen ein, unten "Akte" und die Paketnummer. Die Beobachter-Figur in Goldstrich hält die Kamera.
+   - Fester Ablauf: Hook, "Ertappt.", Geschichte, Rate mal, Auflösung, Kommentarfrage, "Dein Denkzettel:", Hook noch einmal als Loop.
+   - Signatur bleibt immer gleich wie ein Logo. Das Verbot, Tricks zu wiederholen, gilt nur für den Inhalt.
+   - Kanalname: Nach etwa fünf Videos mit Signatur prüfen, ob Kommentare "ertappt" aufgreifen. Wenn ja, Umbenennung vorschlagen.
 
 ## Prüfung vor jeder Ausgabe
 
