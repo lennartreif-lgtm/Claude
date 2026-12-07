@@ -1,0 +1,624 @@
+{
+ "duration": 35.44,
+ "words": [
+  {
+   "text": "Du",
+   "start": 0.04,
+   "end": 0.5,
+   "line": 0
+  },
+  {
+   "text": "hältst",
+   "start": 0.5,
+   "end": 0.9,
+   "line": 0
+  },
+  {
+   "text": "es",
+   "start": 0.9,
+   "end": 1.02,
+   "line": 0
+  },
+  {
+   "text": "keine",
+   "start": 1.02,
+   "end": 1.28,
+   "line": 0
+  },
+  {
+   "text": "fünfzehn",
+   "start": 1.385,
+   "end": 1.553,
+   "line": 0
+  },
+  {
+   "text": "Minuten",
+   "start": 1.7,
+   "end": 2.16,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 2.16,
+   "end": 2.44,
+   "line": 0
+  },
+  {
+   "text": "dir",
+   "start": 2.44,
+   "end": 2.58,
+   "line": 0
+  },
+  {
+   "text": "selbst",
+   "start": 2.58,
+   "end": 2.86,
+   "line": 0
+  },
+  {
+   "text": "aus.",
+   "start": 2.86,
+   "end": 3.16,
+   "line": 0
+  },
+  {
+   "text": "Deshalb",
+   "start": 3.82,
+   "end": 4.28,
+   "line": 1
+  },
+  {
+   "text": "greifst",
+   "start": 4.28,
+   "end": 4.88,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 4.88,
+   "end": 4.96,
+   "line": 1
+  },
+  {
+   "text": "sofort",
+   "start": 4.96,
+   "end": 5.3,
+   "line": 1
+  },
+  {
+   "text": "zum",
+   "start": 5.3,
+   "end": 5.6,
+   "line": 1
+  },
+  {
+   "text": "Handy,",
+   "start": 5.6,
+   "end": 5.9,
+   "line": 1
+  },
+  {
+   "text": "wenn",
+   "start": 6.1,
+   "end": 6.22,
+   "line": 1
+  },
+  {
+   "text": "es",
+   "start": 6.22,
+   "end": 6.36,
+   "line": 1
+  },
+  {
+   "text": "still",
+   "start": 6.36,
+   "end": 6.52,
+   "line": 1
+  },
+  {
+   "text": "wird.",
+   "start": 6.52,
+   "end": 7.16,
+   "line": 1
+  },
+  {
+   "text": "Forscher",
+   "start": 7.65,
+   "end": 8.21,
+   "line": 2
+  },
+  {
+   "text": "in",
+   "start": 8.21,
+   "end": 8.33,
+   "line": 2
+  },
+  {
+   "text": "Virginia",
+   "start": 8.33,
+   "end": 8.77,
+   "line": 2
+  },
+  {
+   "text": "ließen",
+   "start": 8.77,
+   "end": 9.31,
+   "line": 2
+  },
+  {
+   "text": "Menschen",
+   "start": 9.31,
+   "end": 9.59,
+   "line": 2
+  },
+  {
+   "text": "allein",
+   "start": 9.59,
+   "end": 10.03,
+   "line": 2
+  },
+  {
+   "text": "in",
+   "start": 10.03,
+   "end": 10.29,
+   "line": 2
+  },
+  {
+   "text": "einem",
+   "start": 10.29,
+   "end": 10.55,
+   "line": 2
+  },
+  {
+   "text": "leeren",
+   "start": 10.55,
+   "end": 10.85,
+   "line": 2
+  },
+  {
+   "text": "Raum",
+   "start": 10.85,
+   "end": 11.11,
+   "line": 2
+  },
+  {
+   "text": "sitzen,",
+   "start": 11.11,
+   "end": 11.39,
+   "line": 2
+  },
+  {
+   "text": "nur",
+   "start": 11.79,
+   "end": 11.97,
+   "line": 2
+  },
+  {
+   "text": "mit",
+   "start": 11.97,
+   "end": 12.13,
+   "line": 2
+  },
+  {
+   "text": "ihren",
+   "start": 12.13,
+   "end": 12.31,
+   "line": 2
+  },
+  {
+   "text": "Gedanken.",
+   "start": 12.31,
+   "end": 12.67,
+   "line": 2
+  },
+  {
+   "text": "Vor",
+   "start": 13.16,
+   "end": 13.54,
+   "line": 3
+  },
+  {
+   "text": "ihnen",
+   "start": 13.54,
+   "end": 13.82,
+   "line": 3
+  },
+  {
+   "text": "lag",
+   "start": 13.82,
+   "end": 14.26,
+   "line": 3
+  },
+  {
+   "text": "ein",
+   "start": 14.26,
+   "end": 14.52,
+   "line": 3
+  },
+  {
+   "text": "Knopf,",
+   "start": 14.52,
+   "end": 14.92,
+   "line": 3
+  },
+  {
+   "text": "der",
+   "start": 15.12,
+   "end": 15.28,
+   "line": 3
+  },
+  {
+   "text": "ihnen",
+   "start": 15.28,
+   "end": 15.52,
+   "line": 3
+  },
+  {
+   "text": "einen",
+   "start": 15.52,
+   "end": 15.84,
+   "line": 3
+  },
+  {
+   "text": "Stromschlag",
+   "start": 15.84,
+   "end": 16.44,
+   "line": 3
+  },
+  {
+   "text": "verpasst.",
+   "start": 16.44,
+   "end": 16.98,
+   "line": 3
+  },
+  {
+   "text": "Vorher",
+   "start": 17.47,
+   "end": 17.97,
+   "line": 4
+  },
+  {
+   "text": "hatten",
+   "start": 17.97,
+   "end": 18.19,
+   "line": 4
+  },
+  {
+   "text": "sie",
+   "start": 18.19,
+   "end": 18.37,
+   "line": 4
+  },
+  {
+   "text": "gesagt,",
+   "start": 18.37,
+   "end": 18.77,
+   "line": 4
+  },
+  {
+   "text": "sie",
+   "start": 19.25,
+   "end": 19.39,
+   "line": 4
+  },
+  {
+   "text": "würden",
+   "start": 19.39,
+   "end": 19.59,
+   "line": 4
+  },
+  {
+   "text": "sogar",
+   "start": 19.59,
+   "end": 19.83,
+   "line": 4
+  },
+  {
+   "text": "Geld",
+   "start": 19.83,
+   "end": 20.07,
+   "line": 4
+  },
+  {
+   "text": "zahlen,",
+   "start": 20.07,
+   "end": 20.45,
+   "line": 4
+  },
+  {
+   "text": "um",
+   "start": 20.75,
+   "end": 20.95,
+   "line": 4
+  },
+  {
+   "text": "ihn",
+   "start": 20.95,
+   "end": 21.09,
+   "line": 4
+  },
+  {
+   "text": "nie",
+   "start": 21.09,
+   "end": 21.31,
+   "line": 4
+  },
+  {
+   "text": "wieder",
+   "start": 21.31,
+   "end": 21.53,
+   "line": 4
+  },
+  {
+   "text": "zu",
+   "start": 21.53,
+   "end": 21.67,
+   "line": 4
+  },
+  {
+   "text": "spüren.",
+   "start": 21.67,
+   "end": 22.01,
+   "line": 4
+  },
+  {
+   "text": "Rate",
+   "start": 22.54,
+   "end": 23.66,
+   "line": 5
+  },
+  {
+   "text": "mal,",
+   "start": 23.66,
+   "end": 23.98,
+   "line": 5
+  },
+  {
+   "text": "wie",
+   "start": 24.3,
+   "end": 24.42,
+   "line": 5
+  },
+  {
+   "text": "viele",
+   "start": 24.42,
+   "end": 24.76,
+   "line": 5
+  },
+  {
+   "text": "Männer",
+   "start": 24.76,
+   "end": 24.98,
+   "line": 5
+  },
+  {
+   "text": "trotzdem",
+   "start": 24.98,
+   "end": 25.4,
+   "line": 5
+  },
+  {
+   "text": "gedrückt",
+   "start": 25.535,
+   "end": 25.751,
+   "line": 5
+  },
+  {
+   "text": "haben.",
+   "start": 25.94,
+   "end": 26.14,
+   "line": 5
+  },
+  {
+   "text": "Zwei",
+   "start": 26.85,
+   "end": 27.13,
+   "line": 6
+  },
+  {
+   "text": "von",
+   "start": 27.13,
+   "end": 27.41,
+   "line": 6
+  },
+  {
+   "text": "drei!",
+   "start": 27.41,
+   "end": 27.73,
+   "line": 6
+  },
+  {
+   "text": "Lieber",
+   "start": 28.39,
+   "end": 28.83,
+   "line": 7
+  },
+  {
+   "text": "Schmerz",
+   "start": 28.83,
+   "end": 29.27,
+   "line": 7
+  },
+  {
+   "text": "als",
+   "start": 29.27,
+   "end": 29.39,
+   "line": 7
+  },
+  {
+   "text": "Stille",
+   "start": 29.39,
+   "end": 29.73,
+   "line": 7
+  },
+  {
+   "text": "mit",
+   "start": 29.73,
+   "end": 30.01,
+   "line": 7
+  },
+  {
+   "text": "sich",
+   "start": 30.01,
+   "end": 30.19,
+   "line": 7
+  },
+  {
+   "text": "selbst.",
+   "start": 30.19,
+   "end": 30.43,
+   "line": 7
+  },
+  {
+   "text": "Leg",
+   "start": 30.96,
+   "end": 31.48,
+   "line": 8
+  },
+  {
+   "text": "das",
+   "start": 31.48,
+   "end": 31.72,
+   "line": 8
+  },
+  {
+   "text": "Handy",
+   "start": 31.72,
+   "end": 31.96,
+   "line": 8
+  },
+  {
+   "text": "weg",
+   "start": 31.96,
+   "end": 32.26,
+   "line": 8
+  },
+  {
+   "text": "und",
+   "start": 32.26,
+   "end": 32.56,
+   "line": 8
+  },
+  {
+   "text": "schau,",
+   "start": 32.56,
+   "end": 32.94,
+   "line": 8
+  },
+  {
+   "text": "wie",
+   "start": 33.12,
+   "end": 33.2,
+   "line": 8
+  },
+  {
+   "text": "lange",
+   "start": 33.2,
+   "end": 33.38,
+   "line": 8
+  },
+  {
+   "text": "du",
+   "start": 33.38,
+   "end": 33.52,
+   "line": 8
+  },
+  {
+   "text": "durchhältst.",
+   "start": 33.52,
+   "end": 34.1,
+   "line": 8
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Du hältst es keine fünfzehn Minuten mit dir selbst aus.",
+   "start": 0.04,
+   "end": 3.16
+  },
+  {
+   "art": "ertappt",
+   "text": "Deshalb greifst du sofort zum Handy, wenn es still wird.",
+   "start": 3.82,
+   "end": 7.16
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher in Virginia ließen Menschen allein in einem leeren Raum sitzen, nur mit ihren Gedanken.",
+   "start": 7.65,
+   "end": 12.67
+  },
+  {
+   "art": "fakt",
+   "text": "Vor ihnen lag ein Knopf, der ihnen einen Stromschlag verpasst.",
+   "start": 13.16,
+   "end": 16.98
+  },
+  {
+   "art": "fakt",
+   "text": "Vorher hatten sie gesagt, sie würden sogar Geld zahlen, um ihn nie wieder zu spüren.",
+   "start": 17.47,
+   "end": 22.01
+  },
+  {
+   "art": "frage",
+   "text": "Rate mal, wie viele Männer trotzdem gedrückt haben.",
+   "start": 22.54,
+   "end": 26.14
+  },
+  {
+   "art": "staunen",
+   "text": "Zwei von drei!",
+   "start": 26.85,
+   "end": 27.73
+  },
+  {
+   "art": "ertappt",
+   "text": "Lieber Schmerz als Stille mit sich selbst.",
+   "start": 28.39,
+   "end": 30.43
+  },
+  {
+   "art": "provokation",
+   "text": "Leg das Handy weg und schau, wie lange du durchhältst.",
+   "start": 30.96,
+   "end": 34.1
+  }
+ ],
+ "ev": {
+  "fuenfzehn": 1.385,
+  "minuten": 1.7,
+  "selbst": 2.58,
+  "handy": 5.6,
+  "still": 6.36,
+  "virginia": 8.33,
+  "allein": 9.59,
+  "gedanken": 12.31,
+  "knopf": 14.52,
+  "strom": 15.84,
+  "geld": 19.83,
+  "nie": 21.09,
+  "spueren": 21.67,
+  "rate": 22.54,
+  "maenner": 24.76,
+  "gedrueckt": 25.535,
+  "zwei": 26.85,
+  "drei": 27.41,
+  "schmerz": 28.83,
+  "stille": 29.39,
+  "leg": 30.96,
+  "weg": 31.96,
+  "durch": 33.52,
+  "end": 35.44,
+  "z0": 0.04,
+  "z1": 3.82,
+  "z2": 7.65,
+  "z3": 13.16,
+  "z4": 17.47,
+  "z5": 22.54,
+  "z6": 26.85,
+  "z7": 28.39,
+  "z8": 30.96
+ }
+}

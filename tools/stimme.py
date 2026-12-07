@@ -38,6 +38,21 @@ REGELN = {
 KLANG = "highpass=f=70,loudnorm=I=-14:TP=-1.5:LRA=9"
 
 
+def stumm_weg(wav, sr, schwelle_db=-42, rand=0.04):
+    """Stille am Anfang und Ende einer Zeile abschneiden (Chatterbox hängt oft bis zu 2 s an)."""
+    fen = int(0.02 * sr)
+    n = len(wav) // fen
+    if n == 0:
+        return wav
+    rms = np.sqrt((wav[: n * fen].reshape(n, fen) ** 2).mean(axis=1) + 1e-12)
+    laut = np.where(20 * np.log10(rms / (rms.max() + 1e-12)) > schwelle_db)[0]
+    if len(laut) == 0:
+        return wav
+    a = max(0, laut[0] * fen - int(rand * sr))
+    b = min(len(wav), (laut[-1] + 1) * fen + int(rand * sr))
+    return wav[a:b]
+
+
 def woerter(s):
     s = s.lower().replace("ß", "ss")
     return re.findall(r"[a-zäöü0-9]+", s)
@@ -79,7 +94,7 @@ def main():
                 torch.manual_seed(1000 * i + v)
                 wav = tts.generate(satz, language_id="de", audio_prompt_path=a.referenz,
                                    exaggeration=r["ausdruck"], cfg_weight=0.5, temperature=0.6)
-                wav = wav.squeeze(0).numpy()
+                wav = stumm_weg(wav.squeeze(0).numpy(), tts.sr)
                 pfad = Path(tmp) / f"{i}_{v}.wav"
                 sf.write(pfad, wav, tts.sr)
                 gehoert = " ".join(s.text for s in ohr.transcribe(str(pfad), language="de")[0])
