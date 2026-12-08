@@ -69,6 +69,7 @@ def main():
     ap.add_argument("--referenz", required=True)
     ap.add_argument("--versuche", type=int, default=3)
     ap.add_argument("--whisper", default="small")
+    ap.add_argument("--neu", default="", help="Zeilennummern (1-basiert), die trotz Zwischenspeicher neu erzeugt werden, z. B. 2,5")
     a = ap.parse_args()
 
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
@@ -83,16 +84,31 @@ def main():
         roh = roh.strip()
         if roh:
             m = re.match(r"\[(\w+)\]\s*(.+)", roh)
-            zeilen.append((m.group(1).lower(), m.group(2)) if m else ("fakt", roh))
+            art, text = (m.group(1).lower(), m.group(2)) if m else ("fakt", roh)
+            # "Text || Aussprache 1 || Aussprache 2": geprüft wird gegen Text, gesprochen reihum
+            formen = [f.strip() for f in text.split("||")]
+            zeilen.append((art, formen))
 
+    neu = {int(x) for x in a.neu.split(",") if x.strip()}
+    cache = Path(a.ausgabe).with_suffix("")
+    cache = cache.parent / (cache.name + "_teile")
+    cache.mkdir(exist_ok=True)
     teile = []
     with tempfile.TemporaryDirectory() as tmp:
-        for i, (art, satz) in enumerate(zeilen):
+        for i, (art, formen) in enumerate(zeilen):
             r = REGELN.get(art, REGELN["fakt"])
+            satz = formen[0]
+            gespeichert = cache / f"{i + 1:02d}.wav"
+            if gespeichert.exists() and (i + 1) not in neu:
+                wav, _ = sf.read(gespeichert, dtype="float32")
+                teile += [np.zeros(int(r["pause"] * tts.sr), dtype=np.float32), wav]
+                print(f"Zeile {i + 1}: aus Zwischenspeicher", flush=True)
+                continue
             bester = (-1.0, None, "")
             for v in range(a.versuche):
                 torch.manual_seed(1000 * i + v)
-                wav = tts.generate(satz, language_id="de", audio_prompt_path=a.referenz,
+                sprich = formen[v % len(formen)]
+                wav = tts.generate(sprich, language_id="de", audio_prompt_path=a.referenz,
                                    exaggeration=r["ausdruck"], cfg_weight=0.5, temperature=0.6)
                 wav = stumm_weg(wav.squeeze(0).numpy(), tts.sr)
                 pfad = Path(tmp) / f"{i}_{v}.wav"
@@ -104,6 +120,7 @@ def main():
                     bester = (q, wav, gehoert)
                 if q >= 0.999:
                     break
+            sf.write(gespeichert, bester[1], tts.sr)
             teile += [np.zeros(int(r["pause"] * tts.sr), dtype=np.float32), bester[1]]
         teile.append(np.zeros(int(0.4 * tts.sr), dtype=np.float32))
         roh = Path(tmp) / "gesamt.wav"

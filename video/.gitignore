@@ -2,3 +2,7 @@ node_modules
 out
 public/**/*.wav
 public/**/*.mp3
+public/ep-groesse/*.mp4
+public/ep-groesse/*.jpg
+public/ep-groesse/clip/
+public/ep-groesse/*.png

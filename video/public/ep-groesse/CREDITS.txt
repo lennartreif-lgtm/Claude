@@ -1,0 +1,6 @@
+dollar: "1 United States dollar banknotes (348734).jpg", Hamster28, Public domain, https://commons.wikimedia.org/wiki/File:1_United_States_dollar_banknotes_(348734).jpg
+journals: "Bookshelves of black-covered journals.jpg", PeaceSeekers, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Bookshelves_of_black-covered_journals.jpg
+meeting: "Business professional engages in note-taking during a meeting at a modern office desk.jpg", Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Business_professional_engages_in_note-taking_during_a_meeting_at_a_modern_office_desk.jpg
+office: "Business professional walks confidently in modern office setting.jpg", Shixart1985, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Business_professional_walks_confidently_in_modern_office_setting.jpg
+crowd: "Crowd crossing the street, Hungary 2011.jpg", Keymeulen, CC0, https://commons.wikimedia.org/wiki/File:Crowd_crossing_the_street,_Hungary_2011.jpg
+tape: "Measuring-tape.jpg", Evan-Amos, Public domain, https://commons.wikimedia.org/wiki/File:Measuring-tape.jpg
