@@ -25,7 +25,10 @@ def norm(w):
 
 
 # ---------- Stimme laden ----------
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+TEMPO = 1.12
+# Diese Zeilen (0-basiert) sind gesprochen, werden aber für die Länge weggelassen
+SKIP = {2, 12, 13, 19}
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-af", f"atempo={TEMPO}", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                      capture_output=True, check=True).stdout
 voice = np.frombuffer(raw, np.float32).copy()
 TAIL = 0.8  # Nachlauf für den Loop
@@ -44,7 +47,10 @@ script = [(w, li) for li, (_, s) in enumerate(lines) for w in s.split()]
 
 from faster_whisper import WhisperModel
 ohr = WhisperModel("small", device="cpu", compute_type="int8")
-heard = [w for seg in ohr.transcribe(VOICE, language="de", word_timestamps=True)[0] for w in seg.words]
+import tempfile, soundfile as sf
+_tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+sf.write(_tmp, voice, SR)
+heard = [w for seg in ohr.transcribe(_tmp, language="de", word_timestamps=True)[0] for w in seg.words]
 a = [norm(w) for w, _ in script]
 b = [norm(w.word) for w in heard]
 times = [None] * len(script)
@@ -73,9 +79,11 @@ for li, (art, s) in enumerate(lines):
 
 # ---------- Straffen: jede Zeile an den Wortzeiten ausschneiden, Pausen selbst setzen ----------
 # Chatterbox hängt manchmal Atem oder Rauschen an; das fliegt hier raus.
-PAUSE = {"provokation": 0.22, "ertappt": 0.3, "fakt": 0.2, "frage": 0.25, "staunen": 0.38, "spott": 0.22, "ekel": 0.22}
+PAUSE = {"provokation": 0.16, "ertappt": 0.22, "fakt": 0.14, "frage": 0.18, "staunen": 0.28, "spott": 0.16, "ekel": 0.16}
 teile, neu_t = [], 0.0
 for li, sg in enumerate(segs):
+    if li in SKIP:
+        continue
     pa = 0.04 if li == 0 else PAUSE.get(sg["art"], 0.3)
     teile.append(np.zeros(int(pa * SR), np.float32))
     neu_t += pa
@@ -95,6 +103,10 @@ for li, sg in enumerate(segs):
     neu_t += len(stueck) / SR
 teile.append(np.zeros(int(TAIL * SR), np.float32))
 voice = np.concatenate(teile)
+# Weggelassene Zeilen entfernen und neu nummerieren
+neu = {alt: k for k, alt in enumerate(li for li in range(len(segs)) if li not in SKIP)}
+words = [dict(w, line=neu[w["line"]]) for w in words if w["line"] not in SKIP]
+segs = [sg for li, sg in enumerate(segs) if li not in SKIP]
 N = len(voice)
 total = N / SR
 
@@ -239,10 +251,10 @@ def tuscheln(dur):
 
 ev = {
     "ertappt": ev_of("ertappt"), "schief": ev_of("schiefgegangen"), "schuld": ev_of("schuld"),
-    "frei": ev_of("frei"), "rein": ev_of("rein", 6), "rate": ev_of("rate"), "aha": ev_of("jemand", 11),
+    "frei": ev_of("frei"), "rein": ev_of("rein", 5), "rate": ev_of("rate"), "aha": ev_of("jemand", 10),
     "kleber": ev_of("kleber"), "zwei": ev_of("zweihundert"), "widerspricht": ev_of("widerspricht"),
-    "teil": ev_of("teil", 17), "haken": ev_of("haken"), "unzuverl": ev_of("unzuverlaessiger"),
-    "kommentar": ev_of("was", 20), "denkzettel": ev_of("denkzettel"), "end": total,
+    "teil": ev_of("teil", 14), "haken": ev_of("haken"), "unzuverl": ev_of("vorwirfst"),
+    "kommentar": ev_of("was", 16), "denkzettel": ev_of("denkzettel"), "end": total,
 }
 for i, s in enumerate(segs):
     ev[f"z{i}"] = s["start"]
@@ -250,9 +262,9 @@ for i, s in enumerate(segs):
 add(0.0, boom(1.0, 46), 0.7)
 add(0.0, tuscheln(min(2.2, ev["z1"])), 0.22)
 signatur(ev["ertappt"])
-for i in [3, 4, 9, 10, 13, 14, 16, 19, 20]:
+for i in [2, 3, 8, 9, 11, 12, 13, 15, 16]:
     add(ev[f"z{i}"] - 0.35, whoosh(0.35), 0.4)
-add(ev["z4"], tuscheln(max(0.5, ev["z5"] - ev["z4"])), 0.25)
+add(ev["z3"], tuscheln(max(0.5, ev["z4"] - ev["z3"])), 0.25)
 add(ev["schief"], boom(0.8, 60), 0.5)
 add(ev["schuld"], klick(), 0.6)
 add(ev["frei"], glitch(), 0.4)

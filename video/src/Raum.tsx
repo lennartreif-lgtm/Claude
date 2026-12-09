@@ -240,7 +240,7 @@ const scenes: React.FC<SP>[] = [
     const close = lt >= HOOK_CUT;
     return (
       <AbsoluteFill>
-        <AbsoluteFill style={{transform: close ? `scale(${1.6 + (lt - HOOK_CUT) * 0.05})` : `scale(${1 + lt * 0.05})`, transformOrigin: close ? '80% 78%' : '50% 60%'}}>
+        <AbsoluteFill style={{transform: close ? `scale(${1.35 + (lt - HOOK_CUT) * 0.05})` : `scale(${1 + lt * 0.05})`, transformOrigin: close ? '82% 85%' : '50% 60%'}}>
           <Kueche t={lt} />
         </AbsoluteFill>
         <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(14,14,17,0.85) 0%, rgba(14,14,17,0) 34%)'}} />
@@ -250,20 +250,10 @@ const scenes: React.FC<SP>[] = [
   },
   // 1 Ertappt
   ({lt}) => <Beweisfoto lt={lt} tArt={FROM[1]} />,
-  // 2 Ausgedachte Kaffeeküche
-  ({lt, d}) => (
-    <AbsoluteFill style={{background: C.bg, transform: `scale(${1 + lt * 0.04})`}}>
-      <Glow x={540} y={980} r={560} o={0.14} />
-      <Mug lt={lt} />
-      <Abs y={330}><Rise lt={lt} at={0.1}><Txt size={120} serif>Kaffeeküche</Txt></Rise></Abs>
-      <Abs y={500}><Chip lt={lt} at={d * 0.25} color="transparent" ink={C.dim}><span style={{border: `4px solid ${C.dim}`, borderRadius: 12, padding: '6px 20px'}}>ausgedacht</span></Chip></Abs>
-      <Abs y={1350}><Rise lt={lt} at={d * 0.6}><Txt size={84} color={C.gold}>aber du kennst sie</Txt></Rise></Abs>
-    </AbsoluteFill>
-  ),
-  // 3 Projekt schiefgegangen: Kurve steigt und stürzt ab
+  // 2 Projekt schiefgegangen: Kurve steigt und stürzt ab
   ({lt}) => {
     const pts = [[120, 1250], [300, 1150], [460, 1180], [620, 1000], [760, 1040], [860, 1500]];
-    const p = lerp(lt, 0.05, at(E.schief, 3) + 0.15, 0, pts.length - 1, Easing.inOut(Easing.quad));
+    const p = lerp(lt, 0.05, at(E.schief, 2) + 0.15, 0, pts.length - 1, Easing.inOut(Easing.quad));
     const k = Math.floor(p);
     const fr = p - k;
     const shown = pts.slice(0, k + 1).concat(k < pts.length - 1 ? [[pts[k][0] + (pts[k + 1][0] - pts[k][0]) * fr, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * fr]] : []);
@@ -273,15 +263,16 @@ const scenes: React.FC<SP>[] = [
         <svg style={{position: 'absolute', left: 0, top: 0}} width={1080} height={1920}>
           <path d={'M' + shown.map(([x, y]) => `${x} ${y}`).join(' L')} fill="none" stroke={crash ? C.red : C.gold} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
+        <Abs y={250}><div style={{fontFamily: F.sans, fontWeight: 700, fontSize: 40, color: C.dim, border: `4px solid ${C.dim}`, borderRadius: 12, padding: '6px 20px'}}>Szene ausgedacht</div></Abs>
         <Abs y={420}><Txt size={110}>Das Projekt</Txt></Abs>
-        <Abs y={560}><Slam lt={lt} at={at(E.schief, 3)}><Txt size={96} color={C.red}>schiefgegangen</Txt></Slam></Abs>
+        <Abs y={560}><Slam lt={lt} at={at(E.schief, 2)}><Txt size={96} color={C.red}>schiefgegangen</Txt></Slam></Abs>
       </AbsoluteFill>
     );
   },
-  // 4 Zwei Minuten, drei Leute, Schuld ist Jonas
+  // 3 Zwei Minuten, drei Leute, Schuld ist Jonas
   ({lt, d}) => {
-    const sec = Math.round(lerp(lt, 0, at(E.schuld, 4) - 0.1, 0, 120, Easing.in(Easing.quad)));
-    const pointing = lt > at(E.schuld, 4) - 0.1;
+    const sec = Math.round(lerp(lt, 0, at(E.schuld, 3) - 0.1, 0, 120, Easing.in(Easing.quad)));
+    const pointing = lt > at(E.schuld, 3) - 0.1;
     return (
       <AbsoluteFill style={{background: C.bg}}>
         <Floor y={1300} />
@@ -289,12 +280,12 @@ const scenes: React.FC<SP>[] = [
         {[150, 300, 450].map((x, k) => <Fig key={k} x={x} y={1290} s={0.75} arm={pointing ? 'point' : 'down'} rot={pointing ? 4 : 0} />)}
         <Fig x={860} y={1290} s={0.75} color={C.red} dashed dash={-lt * 40} />
         <div style={{position: 'absolute', left: 860, top: 920, transform: 'translate(-50%, 0)', fontFamily: F.sans, fontWeight: 900, fontSize: 50, letterSpacing: 6, color: C.red}}>JONAS</div>
-        <Abs y={560}><Slam lt={lt} at={at(E.schuld, 4)}><Txt size={110}>Schuld ist</Txt><Txt size={150} color={C.red}>Jonas</Txt></Slam></Abs>
+        <Abs y={560}><Slam lt={lt} at={at(E.schuld, 3)}><Txt size={110}>Schuld ist</Txt><Txt size={150} color={C.red}>Jonas</Txt></Slam></Abs>
         {lt > d * 0.2 && <Abs y={1340}><Rise lt={lt} at={d * 0.2}><Txt size={60} weight={700} color={C.dim}>3 gegen 0</Txt></Rise></Abs>}
       </AbsoluteFill>
     );
   },
-  // 5 Jonas hat heute frei: leerer Stuhl
+  // 4 Jonas hat heute frei: leerer Stuhl
   ({lt}) => (
     <AbsoluteFill style={{background: C.bg, transform: `scale(${1.1 - lt * 0.03})`}}>
       <Glow x={540} y={1150} r={420} o={0.15} />
@@ -302,13 +293,13 @@ const scenes: React.FC<SP>[] = [
       <Fig x={560} y={1330} s={0.7} color={C.red} dashed dash={-lt * 40} o={0.45} />
       <Chair x={540} y={1420} />
       <Abs y={430}><Txt size={110}>Jonas hat</Txt></Abs>
-      <Abs y={560}><Slam lt={lt} at={at(E.frei, 5)}><Txt size={170} serif color={C.gold}>heute frei.</Txt></Slam></Abs>
+      <Abs y={560}><Slam lt={lt} at={at(E.frei, 4)}><Txt size={170} serif color={C.gold}>heute frei.</Txt></Slam></Abs>
     </AbsoluteFill>
   ),
-  // 6 Am nächsten Morgen kommt Jonas rein: Tür auf, Jonas jetzt durchgezogen
+  // 5 Am nächsten Morgen kommt Jonas rein: Tür auf, Jonas jetzt durchgezogen
   ({lt, d}) => {
-    const open = lerp(lt, at(E.rein, 6) - 0.25, at(E.rein, 6) + 0.25);
-    const walk = lerp(lt, at(E.rein, 6), d, 0, 1, Easing.out(Easing.quad));
+    const open = lerp(lt, at(E.rein, 5) - 0.25, at(E.rein, 5) + 0.25);
+    const walk = lerp(lt, at(E.rein, 5), d, 0, 1, Easing.out(Easing.quad));
     return (
       <AbsoluteFill style={{background: C.bg}}>
         <Floor y={1420} />
@@ -317,11 +308,11 @@ const scenes: React.FC<SP>[] = [
           borderRight: `6px solid ${C.gold}`}} />
         {open > 0.3 && <Fig x={770 - walk * 300} y={1405} s={0.82} o={Math.min(1, open * 1.5)} />}
         <Abs y={330}><Rise lt={lt} at={0.05}><Txt size={86} weight={700} color={C.dim}>Am nächsten Morgen</Txt></Rise></Abs>
-        <Abs y={470}><Rise lt={lt} at={at(E.rein, 6) - 0.1}><Txt size={130}>Jonas kommt rein.</Txt></Rise></Abs>
+        <Abs y={470}><Rise lt={lt} at={at(E.rein, 5) - 0.1}><Txt size={130}>Jonas kommt rein.</Txt></Rise></Abs>
       </AbsoluteFill>
     );
   },
-  // 7 Alle lächeln, keiner sagt ein Wort
+  // 6 Alle lächeln, keiner sagt ein Wort
   ({lt, d}) => {
     const pop = lerp(lt, d * 0.45, d * 0.7);
     return (
@@ -339,7 +330,7 @@ const scenes: React.FC<SP>[] = [
       </AbsoluteFill>
     );
   },
-  // 8 Rate mal
+  // 7 Rate mal
   ({lt}) => {
     const beat = 1 + 0.06 * Math.max(0, Math.sin(lt * Math.PI * 2 / 0.78)) ** 6;
     return (
@@ -350,7 +341,7 @@ const scenes: React.FC<SP>[] = [
       </AbsoluteFill>
     );
   },
-  // 9 Option A
+  // 8 Option A
   ({lt, d}) => (
     <AbsoluteFill style={{background: C.bg}}>
       <Letter x={540} y={300} l="A" />
@@ -358,7 +349,7 @@ const scenes: React.FC<SP>[] = [
       <Abs y={1320}><Rise lt={lt} at={d * 0.2}><Txt size={80}>beide mögen</Txt><Txt size={80} color={C.gold}>dasselbe</Txt></Rise></Abs>
     </AbsoluteFill>
   ),
-  // 10 Option B neben A
+  // 9 Option B neben A
   ({lt, d}) => {
     const slide = lerp(lt, 0, 0.35);
     return (
@@ -376,7 +367,7 @@ const scenes: React.FC<SP>[] = [
       </AbsoluteFill>
     );
   },
-  // 11 Auflösung: B
+  // 10 Auflösung: B
   ({lt}) => {
     const p = sp(lt, 0.02, {damping: 11, stiffness: 200, mass: 0.7});
     return (
@@ -390,42 +381,11 @@ const scenes: React.FC<SP>[] = [
           <OptionB x={540} y={1250} s={1.15} lt={lt} />
         </AbsoluteFill>
         <Abs y={1360}><Slam lt={lt} at={0.05}><Txt size={110} color={C.red}>B</Txt><Txt size={80}>der gemeinsame Feind</Txt></Slam></Abs>
+        <Abs y={1540}><Rise lt={lt} at={0.5}><Txt size={40} weight={600} color={C.dim}>Bosson u. a., 2006 · Personal Relationships</Txt></Rise></Abs>
       </AbsoluteFill>
     );
   },
-  // 12 Bosson 2006: zwei Fremde rücken zusammen
-  ({lt, d}) => {
-    const gap = lerp(lt, 0.2, d, 300, 120, Easing.inOut(Easing.sin));
-    return (
-      <AbsoluteFill style={{background: C.bg}}>
-        <Floor y={1420} />
-        <Fig x={540 - gap} y={1405} s={0.8} arm="point" />
-        <Fig x={540 + gap} y={1405} s={0.8} arm="point" flip />
-        <Abs y={300}><Rise lt={lt} at={0.1}><Txt size={70} weight={700} color={C.dim}>Jennifer Bosson u. a.</Txt></Rise></Abs>
-        <Abs y={400}><Slam lt={lt} at={d * 0.55}><Txt size={190} color={C.gold}>2006</Txt></Slam></Abs>
-        <Abs y={640}><Rise lt={lt} at={d * 0.65}><Txt size={44} weight={600} color={C.dim}>Personal Relationships</Txt></Rise></Abs>
-      </AbsoluteFill>
-    );
-  },
-  // 13 Die Befragten tippten falsch
-  ({lt, d}) => {
-    const x = lerp(lt, d * 0.5, d * 0.65);
-    return (
-      <AbsoluteFill style={{background: C.bg}}>
-        <Abs y={330}><Rise lt={lt} at={0.05}><Txt size={80} weight={700} color={C.dim}>Tipp der Befragten</Txt></Rise></Abs>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: 'translateY(-60px)'}}>
-          <Letter x={540} y={560} l="A" />
-          <OptionA x={540} y={1300} s={0.95} lt={lt} />
-        </div>
-        <svg style={{position: 'absolute', left: 290, top: 560, overflow: 'visible'}} width={500} height={700} viewBox="0 0 500 700">
-          <path d={`M30 30 L${30 + 440 * x} ${30 + 640 * x}`} stroke={C.red} strokeWidth={26} strokeLinecap="round" />
-          <path d={`M470 30 L${470 - 440 * x} ${30 + 640 * x}`} stroke={C.red} strokeWidth={26} strokeLinecap="round" />
-        </svg>
-        <Abs y={1380}><Rise lt={lt} at={d * 0.6}><Txt size={110} serif color={C.red}>falsch getippt</Txt></Rise></Abs>
-      </AbsoluteFill>
-    );
-  },
-  // 14 Jonas ist der Kleber: goldene Fäden laufen durch den Abwesenden
+  // 11 Jonas ist der Kleber: goldene Fäden laufen durch den Abwesenden
   ({lt, d}) => {
     const p = lerp(lt, 0.1, d * 0.6, 0, 1, Easing.out(Easing.cubic));
     const pos: [number, number][] = [[200, 1300], [540, 1480], [880, 1300]];
@@ -438,13 +398,13 @@ const scenes: React.FC<SP>[] = [
         </svg>
         {pos.map(([x, y], k) => <Fig key={k} x={x} y={y} s={0.7} face="smile" />)}
         <Fig x={hub[0]} y={hub[1] + 150} s={0.6} color={C.red} dashed dash={-lt * 40} />
-        <Abs y={250}><Txt size={90}>Jonas ist der</Txt><Slam lt={lt} at={at(E.kleber, 14)}><Txt size={170} serif color={C.gold}>Kleber.</Txt></Slam></Abs>
+        <Abs y={250}><Txt size={90}>Jonas ist der</Txt><Slam lt={lt} at={at(E.kleber, 11)}><Txt size={170} serif color={C.gold}>Kleber.</Txt></Slam></Abs>
       </AbsoluteFill>
     );
   },
-  // 15 Über 260 Studien: Erfolg zu mir, Misserfolg zu den anderen
+  // 12 Über 260 Studien: Erfolg zu mir, Misserfolg zu den anderen
   ({lt, d}) => {
-    const n = Math.round(lerp(lt, 0.1, at(E.zwei, 15) + 0.6, 0, 266, Easing.out(Easing.cubic)));
+    const n = Math.round(lerp(lt, 0.1, at(E.zwei, 12) + 0.6, 0, 266, Easing.out(Easing.cubic)));
     const a1 = lerp(lt, d * 0.35, d * 0.5);
     const a2 = lerp(lt, d * 0.65, d * 0.8);
     return (
@@ -460,21 +420,21 @@ const scenes: React.FC<SP>[] = [
       </AbsoluteFill>
     );
   },
-  // 16 Wer nicht im Raum ist, widerspricht nicht
+  // 13 Wer nicht im Raum ist, widerspricht nicht
   ({lt}) => {
-    const g = lt > at(E.widerspricht, 16) && lt < at(E.widerspricht, 16) + 0.3 ? (Math.floor(lt * 30) % 2 ? 18 : -14) : 0;
+    const g = lt > at(E.widerspricht, 13) && lt < at(E.widerspricht, 13) + 0.3 ? (Math.floor(lt * 30) % 2 ? 18 : -14) : 0;
     return (
       <AbsoluteFill style={{background: C.bg}}>
         <Glow x={540} y={1050} r={480} color={C.red} o={0.14} />
         <Fig x={540} y={1450} s={1.15} color={C.red} dashed dash={-lt * 40} face="zip" />
         <Abs y={300}><Rise lt={lt} at={0.05}><Txt size={90} weight={700} color={C.dim}>Wer nicht im Raum ist,</Txt></Rise></Abs>
-        <Abs y={430} style={{transform: `translateX(${g}px)`}}><Slam lt={lt} at={at(E.widerspricht, 16)}><Txt size={120} color={C.red}>widerspricht nicht.</Txt></Slam></Abs>
+        <Abs y={430} style={{transform: `translateX(${g}px)`}}><Slam lt={lt} at={at(E.widerspricht, 13)}><Txt size={120} color={C.red}>widerspricht nicht.</Txt></Slam></Abs>
       </AbsoluteFill>
     );
   },
-  // 17 Ins Gesicht sagt es keiner: der Zeigefinger dreht sich zum Zuschauer
+  // 14 Ins Gesicht sagt es keiner: der Zeigefinger dreht sich zum Zuschauer
   ({lt}) => {
-    const tt = at(E.teil, 17);
+    const tt = at(E.teil, 14);
     const turn = lerp(lt, tt - 0.9, tt - 0.4);
     return (
       <AbsoluteFill style={{background: C.bg}}>
@@ -488,7 +448,7 @@ const scenes: React.FC<SP>[] = [
       </AbsoluteFill>
     );
   },
-  // 18 Der Haken: das Etikett fliegt als Bumerang zurück
+  // 15 Der Haken: das Etikett fliegt als Bumerang zurück
   ({lt, d}) => {
     const p = lerp(lt, d * 0.2, d * 0.85, 0, 1, Easing.inOut(Easing.quad));
     const x = interpolate(p, [0, 0.5, 1], [880, 760, 230]);
@@ -496,30 +456,18 @@ const scenes: React.FC<SP>[] = [
     return (
       <AbsoluteFill style={{background: C.bg}}>
         <Floor y={1420} />
-        <Fig x={230} y={1405} s={0.8} arm="point" />
+        <Glow x={230} y={1150} r={360} color={C.red} o={0.25 * lerp(lt, d * 0.8, d * 0.95)} />
+        <Fig x={230} y={1405} s={0.8} arm="point" color={p > 0.97 ? C.red : C.white} />
         <Fig x={880} y={1405} s={0.8} color={C.red} dashed dash={-lt * 40} />
         <Tag x={x} y={y} text="UNZUVERLÄSSIG" rot={interpolate(p, [0, 1], [8, 360 * 2 - 6])} s={0.9} />
         <Abs y={250}><Slam lt={lt} at={0.05}><Txt size={130} serif color={C.gold}>Der Haken:</Txt></Slam></Abs>
-        <Abs y={420}><Rise lt={lt} at={d * 0.4}><Txt size={70}>Es klebt an dir.</Txt></Rise></Abs>
+        <Abs y={420}><Rise lt={lt} at={d * 0.4}><Txt size={70}>Was du anderen anhängst,</Txt></Rise></Abs>
+        <Abs y={510}><Rise lt={lt} at={d * 0.7}><Txt size={90} color={C.red}>klebt an dir.</Txt></Rise></Abs>
+        <Abs y={1500}><Rise lt={lt} at={d * 0.3}><Txt size={40} weight={600} color={C.dim}>Skowronski u. a., 1998</Txt></Rise></Abs>
       </AbsoluteFill>
     );
   },
-  // 19 Wer Jonas unzuverlässig nennt, wirkt selbst so
-  ({lt, d}) => {
-    const red = lerp(lt, at(E.unzuverl, 19) - 0.1, at(E.unzuverl, 19) + 0.4);
-    return (
-      <AbsoluteFill style={{background: C.bg, transform: `scale(${1 + lt * 0.05})`, transformOrigin: '50% 65%'}}>
-        <Glow x={540} y={1150} r={460} color={C.red} o={0.18 * red} />
-        <Floor y={1420} />
-        <Fig x={540} y={1405} s={0.95} color={red > 0.5 ? C.red : C.white} arm="point" />
-        <Tag x={540} y={1130} text="UNZUVERLÄSSIG" rot={-6} s={0.95} />
-        <Abs y={300}><Rise lt={lt} at={0.05}><Txt size={86}>Wer andere so nennt,</Txt></Rise></Abs>
-        <Abs y={430}><Slam lt={lt} at={at(E.unzuverl, 19)}><Txt size={110} color={C.red}>wirkt selbst so.</Txt></Slam></Abs>
-        <Abs y={600}><Rise lt={lt} at={d * 0.3}><Txt size={40} weight={600} color={C.dim}>Skowronski u. a., 1998</Txt></Rise></Abs>
-      </AbsoluteFill>
-    );
-  },
-  // 20 Kommentarfrage
+  // 16 Kommentarfrage
   ({lt, d}) => (
     <AbsoluteFill style={{background: C.bg}}>
       <Abs y={330}><Slam lt={lt} at={0.05}><Txt size={140}>Was ist feiger?</Txt></Slam></Abs>
@@ -531,9 +479,9 @@ const scenes: React.FC<SP>[] = [
       </Rise></Abs>
     </AbsoluteFill>
   ),
-  // 21 Dein Denkzettel: dasselbe Beweisfoto, Stempel DENKZETTEL
+  // 17 Dein Denkzettel: dasselbe Beweisfoto, Stempel DENKZETTEL
   ({lt}) => <Beweisfoto lt={lt} tArt={FROM[1]} stamp="DENKZETTEL" stampAt={0.1} />,
-  // 22 Morgen bist du der, der nicht im Raum ist. Danach wird das Bild zu Frame 1 (Loop).
+  // 18 Morgen bist du der, der nicht im Raum ist. Danach wird das Bild zu Frame 1 (Loop).
   ({lt, d}) => {
     const back = lerp(lt, d - 0.55, d - 0.05);
     return (
@@ -554,7 +502,7 @@ const scenes: React.FC<SP>[] = [
 
 // Einstieg je Szene: nie zweimal hintereinander gleich
 type Enter = 'cut' | 'whip' | 'punch' | 'drop' | 'flash' | 'rise';
-const ENTER: Enter[] = ['cut', 'flash', 'whip', 'punch', 'drop', 'cut', 'rise', 'whip', 'punch', 'drop', 'whip', 'flash', 'rise', 'punch', 'drop', 'whip', 'cut', 'punch', 'rise', 'drop', 'whip', 'flash', 'punch'];
+const ENTER: Enter[] = ['cut', 'flash', 'drop', 'punch', 'cut', 'rise', 'whip', 'punch', 'drop', 'whip', 'flash', 'rise', 'punch', 'drop', 'cut', 'whip', 'rise', 'flash', 'punch'];
 const enterStyle = (kind: Enter, lt: number): React.CSSProperties => {
   const p = lerp(lt, 0, 0.28, 0, 1, Easing.out(Easing.cubic));
   if (kind === 'whip') return {transform: `translateX(${(1 - p) * 1080}px)`, filter: `blur(${(1 - p) * 30}px)`};

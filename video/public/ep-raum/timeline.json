@@ -1,0 +1,1034 @@
+{
+ "duration": 63.63702083333333,
+ "words": [
+  {
+   "text": "Du",
+   "start": 0.04,
+   "end": 0.5,
+   "line": 0
+  },
+  {
+   "text": "redest",
+   "start": 0.5,
+   "end": 0.98,
+   "line": 0
+  },
+  {
+   "text": "am",
+   "start": 0.98,
+   "end": 1.22,
+   "line": 0
+  },
+  {
+   "text": "liebsten",
+   "start": 1.22,
+   "end": 1.62,
+   "line": 0
+  },
+  {
+   "text": "über",
+   "start": 1.62,
+   "end": 1.84,
+   "line": 0
+  },
+  {
+   "text": "Leute,",
+   "start": 1.84,
+   "end": 2.16,
+   "line": 0
+  },
+  {
+   "text": "die",
+   "start": 2.54,
+   "end": 2.7,
+   "line": 0
+  },
+  {
+   "text": "gerade",
+   "start": 2.7,
+   "end": 3.02,
+   "line": 0
+  },
+  {
+   "text": "nicht",
+   "start": 3.02,
+   "end": 3.3,
+   "line": 0
+  },
+  {
+   "text": "im",
+   "start": 3.3,
+   "end": 3.5,
+   "line": 0
+  },
+  {
+   "text": "Raum",
+   "start": 3.5,
+   "end": 3.7,
+   "line": 0
+  },
+  {
+   "text": "sind.",
+   "start": 3.7,
+   "end": 4.0,
+   "line": 0
+  },
+  {
+   "text": "Ertappt.",
+   "start": 4.3,
+   "end": 5.132,
+   "line": 1
+  },
+  {
+   "text": "Das",
+   "start": 5.412,
+   "end": 5.532,
+   "line": 2
+  },
+  {
+   "text": "Projekt",
+   "start": 5.532,
+   "end": 5.992,
+   "line": 2
+  },
+  {
+   "text": "ist",
+   "start": 5.992,
+   "end": 6.352,
+   "line": 2
+  },
+  {
+   "text": "schiefgegangen.",
+   "start": 6.352,
+   "end": 7.112,
+   "line": 2
+  },
+  {
+   "text": "Nach",
+   "start": 7.392,
+   "end": 7.572,
+   "line": 3
+  },
+  {
+   "text": "zwei",
+   "start": 7.572,
+   "end": 7.912,
+   "line": 3
+  },
+  {
+   "text": "Minuten",
+   "start": 7.912,
+   "end": 8.272,
+   "line": 3
+  },
+  {
+   "text": "sind",
+   "start": 8.272,
+   "end": 8.712,
+   "line": 3
+  },
+  {
+   "text": "sich",
+   "start": 8.712,
+   "end": 8.912,
+   "line": 3
+  },
+  {
+   "text": "drei",
+   "start": 8.912,
+   "end": 9.152,
+   "line": 3
+  },
+  {
+   "text": "Leute",
+   "start": 9.152,
+   "end": 9.432,
+   "line": 3
+  },
+  {
+   "text": "einig:",
+   "start": 9.432,
+   "end": 9.892,
+   "line": 3
+  },
+  {
+   "text": "Schuld",
+   "start": 10.172,
+   "end": 10.372,
+   "line": 3
+  },
+  {
+   "text": "ist",
+   "start": 10.372,
+   "end": 10.552,
+   "line": 3
+  },
+  {
+   "text": "Jonas.",
+   "start": 10.552,
+   "end": 10.852,
+   "line": 3
+  },
+  {
+   "text": "Jonas",
+   "start": 11.152,
+   "end": 11.612,
+   "line": 4
+  },
+  {
+   "text": "hat",
+   "start": 11.612,
+   "end": 11.932,
+   "line": 4
+  },
+  {
+   "text": "heute",
+   "start": 11.932,
+   "end": 12.212,
+   "line": 4
+  },
+  {
+   "text": "frei.",
+   "start": 12.212,
+   "end": 12.572,
+   "line": 4
+  },
+  {
+   "text": "Am",
+   "start": 12.932,
+   "end": 13.112,
+   "line": 5
+  },
+  {
+   "text": "nächsten",
+   "start": 13.112,
+   "end": 13.512,
+   "line": 5
+  },
+  {
+   "text": "Morgen",
+   "start": 13.512,
+   "end": 14.052,
+   "line": 5
+  },
+  {
+   "text": "kommt",
+   "start": 14.052,
+   "end": 14.492,
+   "line": 5
+  },
+  {
+   "text": "Jonas",
+   "start": 14.492,
+   "end": 14.912,
+   "line": 5
+  },
+  {
+   "text": "rein.",
+   "start": 14.912,
+   "end": 15.272,
+   "line": 5
+  },
+  {
+   "text": "Alle",
+   "start": 15.632,
+   "end": 15.872,
+   "line": 6
+  },
+  {
+   "text": "lächeln,",
+   "start": 15.872,
+   "end": 16.332,
+   "line": 6
+  },
+  {
+   "text": "und",
+   "start": 16.332,
+   "end": 16.712,
+   "line": 6
+  },
+  {
+   "text": "keiner",
+   "start": 16.712,
+   "end": 17.072,
+   "line": 6
+  },
+  {
+   "text": "sagt",
+   "start": 17.072,
+   "end": 17.432,
+   "line": 6
+  },
+  {
+   "text": "ein",
+   "start": 17.432,
+   "end": 17.732,
+   "line": 6
+  },
+  {
+   "text": "Wort.",
+   "start": 17.732,
+   "end": 17.952,
+   "line": 6
+  },
+  {
+   "text": "Rate",
+   "start": 18.272,
+   "end": 18.812,
+   "line": 7
+  },
+  {
+   "text": "mal,",
+   "start": 18.812,
+   "end": 19.132,
+   "line": 7
+  },
+  {
+   "text": "was",
+   "start": 19.532,
+   "end": 19.672,
+   "line": 7
+  },
+  {
+   "text": "zwei",
+   "start": 19.672,
+   "end": 20.092,
+   "line": 7
+  },
+  {
+   "text": "Fremde",
+   "start": 20.092,
+   "end": 20.532,
+   "line": 7
+  },
+  {
+   "text": "schneller",
+   "start": 20.532,
+   "end": 20.812,
+   "line": 7
+  },
+  {
+   "text": "verbindet.",
+   "start": 20.812,
+   "end": 21.272,
+   "line": 7
+  },
+  {
+   "text": "Etwas,",
+   "start": 21.592,
+   "end": 22.392,
+   "line": 8
+  },
+  {
+   "text": "das",
+   "start": 22.552,
+   "end": 22.692,
+   "line": 8
+  },
+  {
+   "text": "beide",
+   "start": 22.692,
+   "end": 23.032,
+   "line": 8
+  },
+  {
+   "text": "mögen?",
+   "start": 23.032,
+   "end": 23.472,
+   "line": 8
+  },
+  {
+   "text": "Oder",
+   "start": 23.792,
+   "end": 24.412,
+   "line": 9
+  },
+  {
+   "text": "jemand,",
+   "start": 24.412,
+   "end": 24.832,
+   "line": 9
+  },
+  {
+   "text": "den",
+   "start": 25.232,
+   "end": 25.272,
+   "line": 9
+  },
+  {
+   "text": "beide",
+   "start": 25.272,
+   "end": 25.612,
+   "line": 9
+  },
+  {
+   "text": "nicht",
+   "start": 25.612,
+   "end": 25.892,
+   "line": 9
+  },
+  {
+   "text": "mögen?",
+   "start": 25.892,
+   "end": 26.292,
+   "line": 9
+  },
+  {
+   "text": "Jemand,",
+   "start": 26.712,
+   "end": 27.232,
+   "line": 10
+  },
+  {
+   "text": "den",
+   "start": 27.572,
+   "end": 27.612,
+   "line": 10
+  },
+  {
+   "text": "beide",
+   "start": 27.612,
+   "end": 27.972,
+   "line": 10
+  },
+  {
+   "text": "nicht",
+   "start": 27.972,
+   "end": 28.252,
+   "line": 10
+  },
+  {
+   "text": "mögen.",
+   "start": 28.252,
+   "end": 28.712,
+   "line": 10
+  },
+  {
+   "text": "Jonas",
+   "start": 29.072,
+   "end": 29.532,
+   "line": 11
+  },
+  {
+   "text": "ist",
+   "start": 29.532,
+   "end": 29.952,
+   "line": 11
+  },
+  {
+   "text": "der",
+   "start": 29.952,
+   "end": 30.212,
+   "line": 11
+  },
+  {
+   "text": "Kleber",
+   "start": 30.212,
+   "end": 30.592,
+   "line": 11
+  },
+  {
+   "text": "der",
+   "start": 30.592,
+   "end": 30.712,
+   "line": 11
+  },
+  {
+   "text": "Gruppe.",
+   "start": 30.712,
+   "end": 31.032,
+   "line": 11
+  },
+  {
+   "text": "Über",
+   "start": 31.312,
+   "end": 31.552,
+   "line": 12
+  },
+  {
+   "text": "zweihundertsechzig",
+   "start": 31.782,
+   "end": 32.15,
+   "line": 12
+  },
+  {
+   "text": "Studien",
+   "start": 32.472,
+   "end": 33.112,
+   "line": 12
+  },
+  {
+   "text": "zeigen:",
+   "start": 33.112,
+   "end": 33.532,
+   "line": 12
+  },
+  {
+   "text": "Erfolge",
+   "start": 34.052,
+   "end": 34.552,
+   "line": 12
+  },
+  {
+   "text": "schreiben",
+   "start": 34.552,
+   "end": 34.892,
+   "line": 12
+  },
+  {
+   "text": "wir",
+   "start": 34.892,
+   "end": 35.132,
+   "line": 12
+  },
+  {
+   "text": "uns",
+   "start": 35.132,
+   "end": 35.312,
+   "line": 12
+  },
+  {
+   "text": "selbst",
+   "start": 35.312,
+   "end": 35.592,
+   "line": 12
+  },
+  {
+   "text": "zu,",
+   "start": 35.592,
+   "end": 35.952,
+   "line": 12
+  },
+  {
+   "text": "Misserfolge",
+   "start": 36.332,
+   "end": 36.952,
+   "line": 12
+  },
+  {
+   "text": "den",
+   "start": 36.952,
+   "end": 37.092,
+   "line": 12
+  },
+  {
+   "text": "Umständen",
+   "start": 37.092,
+   "end": 37.792,
+   "line": 12
+  },
+  {
+   "text": "und",
+   "start": 37.792,
+   "end": 38.112,
+   "line": 12
+  },
+  {
+   "text": "den",
+   "start": 38.112,
+   "end": 38.312,
+   "line": 12
+  },
+  {
+   "text": "anderen.",
+   "start": 38.312,
+   "end": 38.652,
+   "line": 12
+  },
+  {
+   "text": "Und",
+   "start": 38.952,
+   "end": 39.552,
+   "line": 13
+  },
+  {
+   "text": "wer",
+   "start": 39.552,
+   "end": 39.852,
+   "line": 13
+  },
+  {
+   "text": "nicht",
+   "start": 39.852,
+   "end": 40.052,
+   "line": 13
+  },
+  {
+   "text": "im",
+   "start": 40.052,
+   "end": 40.272,
+   "line": 13
+  },
+  {
+   "text": "Raum",
+   "start": 40.272,
+   "end": 40.492,
+   "line": 13
+  },
+  {
+   "text": "ist,",
+   "start": 40.492,
+   "end": 40.812,
+   "line": 13
+  },
+  {
+   "text": "widerspricht",
+   "start": 41.072,
+   "end": 41.552,
+   "line": 13
+  },
+  {
+   "text": "nicht.",
+   "start": 41.552,
+   "end": 41.872,
+   "line": 13
+  },
+  {
+   "text": "Ins",
+   "start": 42.232,
+   "end": 42.412,
+   "line": 14
+  },
+  {
+   "text": "Gesicht",
+   "start": 42.412,
+   "end": 42.812,
+   "line": 14
+  },
+  {
+   "text": "sagt",
+   "start": 42.812,
+   "end": 43.212,
+   "line": 14
+  },
+  {
+   "text": "es",
+   "start": 43.212,
+   "end": 43.412,
+   "line": 14
+  },
+  {
+   "text": "keiner,",
+   "start": 43.412,
+   "end": 43.752,
+   "line": 14
+  },
+  {
+   "text": "denn",
+   "start": 44.292,
+   "end": 44.392,
+   "line": 14
+  },
+  {
+   "text": "dann",
+   "start": 44.392,
+   "end": 44.672,
+   "line": 14
+  },
+  {
+   "text": "käme",
+   "start": 44.672,
+   "end": 45.052,
+   "line": 14
+  },
+  {
+   "text": "die",
+   "start": 45.052,
+   "end": 45.192,
+   "line": 14
+  },
+  {
+   "text": "Frage",
+   "start": 45.192,
+   "end": 45.472,
+   "line": 14
+  },
+  {
+   "text": "zurück:",
+   "start": 45.472,
+   "end": 45.852,
+   "line": 14
+  },
+  {
+   "text": "Und",
+   "start": 45.852,
+   "end": 46.392,
+   "line": 14
+  },
+  {
+   "text": "was",
+   "start": 46.392,
+   "end": 46.632,
+   "line": 14
+  },
+  {
+   "text": "war",
+   "start": 46.632,
+   "end": 46.872,
+   "line": 14
+  },
+  {
+   "text": "dein",
+   "start": 46.872,
+   "end": 47.032,
+   "line": 14
+  },
+  {
+   "text": "Teil?",
+   "start": 47.032,
+   "end": 47.372,
+   "line": 14
+  },
+  {
+   "text": "Der",
+   "start": 47.792,
+   "end": 48.28,
+   "line": 15
+  },
+  {
+   "text": "Haken:",
+   "start": 48.707,
+   "end": 49.227,
+   "line": 15
+  },
+  {
+   "text": "Zuhörer",
+   "start": 49.227,
+   "end": 50.167,
+   "line": 15
+  },
+  {
+   "text": "hängen",
+   "start": 50.467,
+   "end": 50.627,
+   "line": 15
+  },
+  {
+   "text": "dir",
+   "start": 50.627,
+   "end": 50.827,
+   "line": 15
+  },
+  {
+   "text": "genau",
+   "start": 50.827,
+   "end": 51.187,
+   "line": 15
+  },
+  {
+   "text": "die",
+   "start": 51.187,
+   "end": 51.367,
+   "line": 15
+  },
+  {
+   "text": "Eigenschaft",
+   "start": 51.367,
+   "end": 51.827,
+   "line": 15
+  },
+  {
+   "text": "an,",
+   "start": 51.827,
+   "end": 52.147,
+   "line": 15
+  },
+  {
+   "text": "die",
+   "start": 52.487,
+   "end": 52.607,
+   "line": 15
+  },
+  {
+   "text": "du",
+   "start": 52.607,
+   "end": 52.727,
+   "line": 15
+  },
+  {
+   "text": "einem",
+   "start": 52.727,
+   "end": 52.907,
+   "line": 15
+  },
+  {
+   "text": "anderen",
+   "start": 52.907,
+   "end": 53.267,
+   "line": 15
+  },
+  {
+   "text": "vorwirfst.",
+   "start": 53.267,
+   "end": 53.967,
+   "line": 15
+  },
+  {
+   "text": "Was",
+   "start": 54.287,
+   "end": 54.487,
+   "line": 16
+  },
+  {
+   "text": "ist",
+   "start": 54.487,
+   "end": 54.807,
+   "line": 16
+  },
+  {
+   "text": "feiger:",
+   "start": 54.807,
+   "end": 55.247,
+   "line": 16
+  },
+  {
+   "text": "lästern",
+   "start": 55.767,
+   "end": 56.147,
+   "line": 16
+  },
+  {
+   "text": "oder",
+   "start": 56.147,
+   "end": 56.507,
+   "line": 16
+  },
+  {
+   "text": "zuhören",
+   "start": 56.507,
+   "end": 57.187,
+   "line": 16
+  },
+  {
+   "text": "und",
+   "start": 57.187,
+   "end": 57.547,
+   "line": 16
+  },
+  {
+   "text": "schweigen?",
+   "start": 57.547,
+   "end": 57.987,
+   "line": 16
+  },
+  {
+   "text": "Dein",
+   "start": 58.287,
+   "end": 58.947,
+   "line": 17
+  },
+  {
+   "text": "Denkzettel:",
+   "start": 58.947,
+   "end": 59.587,
+   "line": 17
+  },
+  {
+   "text": "Morgen",
+   "start": 59.887,
+   "end": 60.207,
+   "line": 18
+  },
+  {
+   "text": "bist",
+   "start": 60.207,
+   "end": 60.587,
+   "line": 18
+  },
+  {
+   "text": "du",
+   "start": 60.587,
+   "end": 60.847,
+   "line": 18
+  },
+  {
+   "text": "der,",
+   "start": 60.847,
+   "end": 61.067,
+   "line": 18
+  },
+  {
+   "text": "der",
+   "start": 61.527,
+   "end": 61.667,
+   "line": 18
+  },
+  {
+   "text": "nicht",
+   "start": 61.667,
+   "end": 61.947,
+   "line": 18
+  },
+  {
+   "text": "im",
+   "start": 61.947,
+   "end": 62.227,
+   "line": 18
+  },
+  {
+   "text": "Raum",
+   "start": 62.227,
+   "end": 62.447,
+   "line": 18
+  },
+  {
+   "text": "ist.",
+   "start": 62.447,
+   "end": 62.747,
+   "line": 18
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Du redest am liebsten über Leute, die gerade nicht im Raum sind.",
+   "start": 0.04,
+   "end": 4.0
+  },
+  {
+   "art": "provokation",
+   "text": "Ertappt.",
+   "start": 4.3,
+   "end": 5.132
+  },
+  {
+   "art": "fakt",
+   "text": "Das Projekt ist schiefgegangen.",
+   "start": 5.412,
+   "end": 7.112
+  },
+  {
+   "art": "fakt",
+   "text": "Nach zwei Minuten sind sich drei Leute einig: Schuld ist Jonas.",
+   "start": 7.392,
+   "end": 10.852
+  },
+  {
+   "art": "spott",
+   "text": "Jonas hat heute frei.",
+   "start": 11.152,
+   "end": 12.572
+  },
+  {
+   "art": "ertappt",
+   "text": "Am nächsten Morgen kommt Jonas rein.",
+   "start": 12.932,
+   "end": 15.272
+  },
+  {
+   "art": "ertappt",
+   "text": "Alle lächeln, und keiner sagt ein Wort.",
+   "start": 15.632,
+   "end": 17.952
+  },
+  {
+   "art": "frage",
+   "text": "Rate mal, was zwei Fremde schneller verbindet.",
+   "start": 18.272,
+   "end": 21.272
+  },
+  {
+   "art": "frage",
+   "text": "Etwas, das beide mögen?",
+   "start": 21.592,
+   "end": 23.472
+  },
+  {
+   "art": "frage",
+   "text": "Oder jemand, den beide nicht mögen?",
+   "start": 23.792,
+   "end": 26.292
+  },
+  {
+   "art": "staunen",
+   "text": "Jemand, den beide nicht mögen.",
+   "start": 26.712,
+   "end": 28.712
+  },
+  {
+   "art": "ertappt",
+   "text": "Jonas ist der Kleber der Gruppe.",
+   "start": 29.072,
+   "end": 31.032
+  },
+  {
+   "art": "fakt",
+   "text": "Über zweihundertsechzig Studien zeigen: Erfolge schreiben wir uns selbst zu, Misserfolge den Umständen und den anderen.",
+   "start": 31.312,
+   "end": 38.652
+  },
+  {
+   "art": "spott",
+   "text": "Und wer nicht im Raum ist, widerspricht nicht.",
+   "start": 38.952,
+   "end": 41.872
+  },
+  {
+   "art": "ertappt",
+   "text": "Ins Gesicht sagt es keiner, denn dann käme die Frage zurück: Und was war dein Teil?",
+   "start": 42.232,
+   "end": 47.372
+  },
+  {
+   "art": "staunen",
+   "text": "Der Haken: Zuhörer hängen dir genau die Eigenschaft an, die du einem anderen vorwirfst.",
+   "start": 47.792,
+   "end": 53.967
+  },
+  {
+   "art": "frage",
+   "text": "Was ist feiger: lästern oder zuhören und schweigen?",
+   "start": 54.287,
+   "end": 57.987
+  },
+  {
+   "art": "provokation",
+   "text": "Dein Denkzettel:",
+   "start": 58.287,
+   "end": 59.587
+  },
+  {
+   "art": "provokation",
+   "text": "Morgen bist du der, der nicht im Raum ist.",
+   "start": 59.887,
+   "end": 62.747
+  }
+ ],
+ "ev": {
+  "ertappt": 4.3,
+  "schief": 6.352,
+  "schuld": 10.172,
+  "frei": 12.212,
+  "rein": 14.912,
+  "rate": 18.272,
+  "aha": 26.712,
+  "kleber": 30.212,
+  "zwei": 31.782,
+  "widerspricht": 41.072,
+  "teil": 47.032,
+  "haken": 48.707,
+  "unzuverl": 53.267,
+  "kommentar": 54.287,
+  "denkzettel": 58.947,
+  "end": 63.637,
+  "z0": 0.04,
+  "z1": 4.3,
+  "z2": 5.412,
+  "z3": 7.392,
+  "z4": 11.152,
+  "z5": 12.932,
+  "z6": 15.632,
+  "z7": 18.272,
+  "z8": 21.592,
+  "z9": 23.792,
+  "z10": 26.712,
+  "z11": 29.072,
+  "z12": 31.312,
+  "z13": 38.952,
+  "z14": 42.232,
+  "z15": 47.792,
+  "z16": 54.287,
+  "z17": 58.287,
+  "z18": 59.887
+ }
+}
