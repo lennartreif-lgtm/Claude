@@ -1,0 +1,23 @@
+[provokation] Du redest am liebsten über Leute, die gerade nicht im Raum sind.
+[provokation] Ertappt. || Ertappt. Ertappt.
+[fakt] Eine ausgedachte Kaffeeküche, die du trotzdem kennst.
+[fakt] Das Projekt ist schiefgegangen.
+[fakt] Nach zwei Minuten sind sich drei Leute einig: Schuld ist Jonas.
+[spott] Jonas hat heute frei.
+[ertappt] Am nächsten Morgen kommt Jonas rein.
+[ertappt] Alle lächeln, und keiner sagt ein Wort.
+[frage] Rate mal, was zwei Fremde schneller verbindet.
+[frage] Etwas, das beide mögen?
+[frage] Oder jemand, den beide nicht mögen?
+[staunen] Jemand, den beide nicht mögen.
+[fakt] Das hat die Psychologin Jennifer Bosson zweitausendsechs gezeigt.
+[staunen] Und die Befragten selbst hatten auf das Gegenteil getippt.
+[ertappt] Jonas ist der Kleber der Gruppe.
+[fakt] Über zweihundertsechzig Studien zeigen: Erfolge schreiben wir uns selbst zu, Misserfolge den Umständen und den anderen.
+[spott] Und wer nicht im Raum ist, widerspricht nicht.
+[ertappt] Ins Gesicht sagt es keiner, denn dann käme die Frage zurück: Und was war dein Teil?
+[staunen] Der Haken: Zuhörer hängen dir genau die Eigenschaft an, die du einem anderen vorwirfst.
+[fakt] Wer Jonas unzuverlässig nennt, wirkt selbst ein Stück unzuverlässiger.
+[frage] Was ist feiger: lästern oder zuhören und schweigen?
+[provokation] Dein Denkzettel:
+[provokation] Morgen bist du der, der nicht im Raum ist.
