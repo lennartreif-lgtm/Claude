@@ -1,7 +1,15 @@
 # Stimmen für tools/stimme.py
 
-Jede Stimme besteht aus `<name>.wav` (etwa 9 s) und `<name>.txt` (genaues Transkript).
-Alle vier Referenzen hat VoxCPM2 am 10.12.2026 aus einer Textbeschreibung erzeugt (Voice Design).
+Jede Stimme besteht aus `<name>.wav` (etwa 9 bis 10 s) und `<name>.txt` (genaues Transkript).
+
+Standard ist `qwen_e` (Qwen3-TTS, vom Nutzer am 10.12.2026 aus fünf Proben gewählt). Erzeugt mit
+Qwen3-TTS-12Hz-1.7B-VoiceDesign und der Beschreibung: „Male narrator in his early thirties with a
+warm, slightly husky baritone. Speaks native German, conversational and intimate like a top
+storytelling podcaster who is telling the listener a secret about themselves. Confident, a little
+teasing, subtle emotion, brisk natural pace, no dramatic pauses.“ (Seed 1). Gesprochen wird sie
+danach mit Qwen3-TTS-12Hz-1.7B-Base als Klon, damit sie in jedem Video gleich klingt.
+
+Die vier anderen Referenzen hat VoxCPM2 am 10.12.2026 aus einer Textbeschreibung erzeugt (Voice Design).
 Sie gehören keinem echten Menschen. Text der Referenz: „Kennst du das? Du liegst abends im Bett …“
 
 | Datei | Beschreibung beim Entwurf |
@@ -37,10 +45,13 @@ Gemini TTS (Schlüssel vom Nutzer abgelehnt).
 
 ## Einrichten in einer neuen Cloud-Sitzung
 
-    uv venv -p 3.12 vox
-    VIRTUAL_ENV=$PWD/vox uv pip install voxcpm faster-whisper soundfile num2words
-    HF_HUB_DISABLE_XET=1 vox/bin/python tools/stimme.py text.txt stimme.mp3 --stimme tools/stimmen/warm
+    uv venv -p 3.12 qwen
+    VIRTUAL_ENV=$PWD/qwen uv pip install qwen-tts faster-whisper soundfile num2words
+    HF_HUB_DISABLE_XET=1 qwen/bin/python tools/stimme.py text.txt stimme.mp3
 
-Das Modell openbmb/VoxCPM2 (etwa 2B Parameter) lädt beim ersten Aufruf von huggingface.co.
+Für VoxCPM2 ein eigenes venv mit `voxcpm faster-whisper soundfile num2words` und `--engine voxcpm`.
+Die Modelle (Qwen/Qwen3-TTS-12Hz-1.7B-Base, openbmb/VoxCPM2) laden beim ersten Aufruf von huggingface.co.
+Qwen auf der CPU mit float32 rechnen: bf16 war hier fünfmal langsamer. Kurze Absätze sind schneller
+als der ganze Text am Stück (etwa 6-fache statt 13-fache Echtzeit).
 `HF_HUB_DISABLE_XET=1` ist nötig, weil der Proxy cas-server.xethub.hf.co sperrt.
 Die alte Chatterbox-Fassung liegt als `tools/stimme_chatterbox.py` daneben.

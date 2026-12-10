@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Sprechtext -> MP3 mit VoxCPM2 (Apache 2.0, OpenBMB), Absatz für Absatz, geprüft mit Whisper.
+"""Sprechtext -> MP3, Absatz für Absatz, geprüft mit Whisper.
 
-Warum so (Vergleich vom 10.12.2026, siehe tools/stimmen/LIESMICH.md):
+Standard seit 10.12.2026: Qwen3-TTS 1.7B Base (Apache 2.0, Alibaba) mit Stimme E
+(tools/stimmen/qwen_e). Der Nutzer hat E aus fünf Proben gewählt. Ausweich-Engine: VoxCPM2
+(--engine voxcpm, Stimmen warm, tief, jung, frau). Vergleich in tools/stimmen/LIESMICH.md.
+
+Warum so:
 - Ganze Absätze am Stück statt einzelner Zeilen. Dann fließt die Betonung über Satzgrenzen,
   Pausen und Tempo entstehen aus dem Sinn und nicht aus festen Lücken.
-- Feste Stimme per Klon aus einer entworfenen Referenz (tools/stimmen/*.wav + *.txt), damit
-  jedes Video gleich klingt. Die Referenz selbst hat VoxCPM2 aus einer Beschreibung erzeugt,
-  sie gehört keinem echten Menschen.
-- Kein atempo nötig: die Stimme spricht von sich aus etwa 3,2 Wörter pro Sekunde.
+- Feste Stimme per Klon aus einer entworfenen Referenz (<stimme>.wav + <stimme>.txt), damit
+  jedes Video gleich klingt. Die Referenzen hat ein Modell aus einer Beschreibung erzeugt,
+  sie gehören keinem echten Menschen.
+- Kein atempo nötig.
 
 Sprechtext wie bisher: eine Zeile pro Satz, optional mit Markierung vorne
 ([fakt], [frage], [staunen], [provokation], [ertappt], [spott], [ekel]).
@@ -16,9 +20,12 @@ höchstens --max-zeichen Zeichen, und wo die Markierung zu [ertappt], [staunen],
 oder [frage] wechselt, beginnt ein neuer Absatz (dort soll eine echte Pause hin).
 "Text || Aussprachevariante" geht weiter: geprüft wird gegen Text, gesprochen reihum.
 
-Aufruf (venv mit voxcpm, faster-whisper, soundfile, num2words; Python 3.12):
-    HF_HUB_DISABLE_XET=1 python stimme.py text.txt ausgabe.mp3 --stimme tools/stimmen/warm
+Aufruf (venv mit Python 3.12 und qwen-tts, faster-whisper, soundfile, num2words;
+für --engine voxcpm zusätzlich voxcpm):
+    HF_HUB_DISABLE_XET=1 python stimme.py text.txt ausgabe.mp3
     --neu 2,5   erzeugt Absatz 2 und 5 neu, die anderen kommen aus <ausgabe>_teile/
+    --klang studio   wärmerer Sprecherkabinen-Klang statt nur Kompressor und Lautheit
+Rechenzeit auf 4 CPU-Kernen: etwa das Sechsfache der Audiolänge je Versuch.
 """
 import argparse
 import difflib
@@ -35,8 +42,15 @@ import torch
 PAUSE = {"fakt": 0.25, "frage": 0.35, "ertappt": 0.55, "staunen": 0.5,
          "provokation": 0.45, "spott": 0.3, "ekel": 0.35}
 NEUER_ABSATZ = {"ertappt", "staunen", "provokation", "frage"}
-KLANG = ("highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
-         "loudnorm=I=-14:TP=-1.5:LRA=9")
+KLAENGE = {
+    "klar": ("highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+             "loudnorm=I=-14:TP=-1.5:LRA=9"),
+    # etwas Nähe (120 Hz), weniger Pappkarton (350 Hz), Präsenz (4,5 kHz), winziger Raum
+    "studio": ("highpass=f=80,equalizer=f=120:t=q:w=1:g=1.5,equalizer=f=350:t=q:w=1.2:g=-2,"
+               "equalizer=f=4500:t=q:w=1.5:g=1.5,deesser=i=0.3,"
+               "acompressor=threshold=-22dB:ratio=3:attack=5:release=100:makeup=3,"
+               "aecho=0.9:0.9:23|37:0.04|0.025,loudnorm=I=-14:TP=-1.5:LRA=8"),
+}
 
 
 def zahlen_als_wort(s):
@@ -48,10 +62,19 @@ def zahlen_als_wort(s):
     return re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="de"), s)
 
 
+def _norm(t):
+    return re.sub(r"[^a-zäöü]", "", zahlen_als_wort(t).lower().replace("ß", "ss"))
+
+
 def treffer(soll, ist):
     """Vergleich auf Buchstabenebene ohne Leerzeichen: "schief gegangen" = "schiefgegangen"."""
-    norm = lambda t: re.sub(r"[^a-zäöü]", "", zahlen_als_wort(t).lower().replace("ß", "ss"))
-    return difflib.SequenceMatcher(None, norm(soll), norm(ist), autojunk=False).ratio()
+    return difflib.SequenceMatcher(None, _norm(soll), _norm(ist), autojunk=False).ratio()
+
+
+def abweichung(soll, ist):
+    """Zahl der Buchstaben, die fehlen oder anders sind. "Bosson"/"Bossen" = 1, fehlendes "nicht" = 5."""
+    sm = difflib.SequenceMatcher(None, _norm(soll), _norm(ist), autojunk=False)
+    return sum(max(b - a, d - c) for t, a, b, c, d in sm.get_opcodes() if t != "equal")
 
 
 def absaetze(pfad, max_zeichen):
@@ -101,25 +124,47 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("eingabe")
     ap.add_argument("ausgabe")
-    ap.add_argument("--stimme", default=str(Path(__file__).parent / "stimmen" / "warm"),
-                    help="Pfad ohne Endung: <stimme>.wav und <stimme>.txt (Transkript)")
+    ap.add_argument("--engine", choices=["qwen", "voxcpm"], default="qwen")
+    ap.add_argument("--stimme", default=None,
+                    help="Pfad ohne Endung: <stimme>.wav und <stimme>.txt (Transkript). "
+                         "Standard: stimmen/qwen_e (qwen) bzw. stimmen/warm (voxcpm)")
+    ap.add_argument("--temperatur", type=float, default=0.9, help="Qwen: Zufall der Betonung (0.9 Standard)")
     ap.add_argument("--versuche", type=int, default=3)
     ap.add_argument("--schritte", type=int, default=16, help="VoxCPM inference_timesteps (10 schnell, 16 besser)")
     ap.add_argument("--cfg", type=float, default=2.0)
     ap.add_argument("--max-zeichen", type=int, default=220)
     ap.add_argument("--whisper", default="large-v3-turbo", help="small ist schneller, verhört sich aber öfter (z. B. lästern)")
+    ap.add_argument("--klang", choices=list(KLAENGE), default="klar")
     ap.add_argument("--neu", default="", help="Absatznummern (1-basiert), die neu erzeugt werden")
     a = ap.parse_args()
 
     from faster_whisper import WhisperModel
-    from voxcpm import VoxCPM
 
     torch.set_num_threads(4)
-    tts = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
-    sr = tts.tts_model.sample_rate
+    stimme = a.stimme or str(Path(__file__).parent / "stimmen" / ("qwen_e" if a.engine == "qwen" else "warm"))
+    ref_wav = stimme + ".wav"
+    ref_text = Path(stimme + ".txt").read_text(encoding="utf-8").strip()
+    if a.engine == "qwen":
+        # fp32: auf der CPU der Cloud-Sitzung etwa fünfmal schneller als bf16
+        from qwen_tts import Qwen3TTSModel
+        tts = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu",
+                                            dtype=torch.float32, attn_implementation="sdpa")
+        prompt = tts.create_voice_clone_prompt(ref_audio=ref_wav, ref_text=ref_text)
+
+        def erzeuge(text):
+            w, r = tts.generate_voice_clone(text=text, language="German", voice_clone_prompt=prompt,
+                                            temperature=a.temperatur, subtalker_temperature=a.temperatur)
+            return np.asarray(w[0], dtype=np.float32), r
+    else:
+        from voxcpm import VoxCPM
+        tts = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False)
+
+        def erzeuge(text):
+            w = tts.generate(text=text, prompt_wav_path=ref_wav, prompt_text=ref_text,
+                             reference_wav_path=ref_wav, cfg_value=a.cfg, inference_timesteps=a.schritte)
+            return np.asarray(w, dtype=np.float32), tts.tts_model.sample_rate
+    sr = erzeuge("Test.")[1]
     ohr = WhisperModel(a.whisper, device="cpu", compute_type="int8")
-    ref_wav = a.stimme + ".wav"
-    ref_text = Path(a.stimme + ".txt").read_text(encoding="utf-8").strip()
 
     bloecke = absaetze(a.eingabe, a.max_zeichen)
     neu = {int(x) for x in a.neu.split(",") if x.strip()}
@@ -141,10 +186,7 @@ def main():
                 for v in range(a.versuche):
                     torch.manual_seed(1000 * i + v)
                     sprich = " ".join(f[v % len(f)] for _, f in block)
-                    wav = tts.generate(text=sprich, prompt_wav_path=ref_wav, prompt_text=ref_text,
-                                       reference_wav_path=ref_wav, cfg_value=a.cfg,
-                                       inference_timesteps=a.schritte)
-                    wav = stumm_weg(np.asarray(wav, dtype=np.float32), sr)
+                    wav = stumm_weg(erzeuge(sprich)[0], sr)
                     pfad = Path(tmp) / f"{i}_{v}.wav"
                     sf.write(pfad, wav, sr)
                     segs = list(ohr.transcribe(mono16k(pfad), language="de", word_timestamps=True)[0])
@@ -157,7 +199,7 @@ def main():
                     print(f"  Versuch {v + 1}: {q:.2f}  {gehoert.strip()}", flush=True)
                     if q > bester[0]:
                         bester = (q, wav)
-                    if q >= 0.999:
+                    if abweichung(soll, gehoert) <= 2:  # Schreibweise von Namen, kein fehlendes Wort
                         break
                 wav = bester[1]
                 sf.write(gespeichert, wav, sr)
@@ -172,7 +214,7 @@ def main():
         teile.append(np.zeros(int(0.4 * sr), dtype=np.float32))
         roh = Path(tmp) / "gesamt.wav"
         sf.write(roh, np.concatenate(teile), sr)
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(roh), "-af", KLANG,
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(roh), "-af", KLAENGE[a.klang],
                         "-ar", "48000", "-b:a", "192k", a.ausgabe], check=True)
     print("fertig:", a.ausgabe)
 
