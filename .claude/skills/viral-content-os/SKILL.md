@@ -46,7 +46,8 @@ Aus Notion "Regeln für alle Videos" und den Gedächtnisnotizen:
 ## Produktion (Stand 07.12.2026)
 
 - Sprechtext mit Satzart je Zeile: `[fakt]`, `[frage]`, `[staunen]`, `[provokation]`, `[ertappt]`, `[spott]`, `[ekel]`.
-- Stimme: `tools/stimme.py` (Chatterbox Multilingual, MIT; Referenz Thorsten-Voice CC0; Whisper-Prüfung je Zeile). Der Nutzer will Deutlichkeit vor Gefühl.
+- Stimme (seit 10.12.2026): `tools/stimme.py` mit VoxCPM2 (Apache 2.0), feste entworfene Stimme aus `tools/stimmen/`, ganze Absätze am Stück statt Einzelzeilen, Whisper-Prüfung je Absatz. Kein atempo mehr nötig. Leerzeile im Sprechtext = neuer Absatz. Vergleich aller Engines in `tools/stimmen/LIESMICH.md`. Der Nutzer will Deutlichkeit und einen flüssigen, menschlichen Klang. Alte Fassung: `tools/stimme_chatterbox.py`.
+- Sprechtext fürs Ohr schreiben: Sätze, die ineinander übergehen („Und dann …“, „Das Problem:“), nicht lauter isolierte Kurzsätze. Viele Einzeiler hintereinander klingen auch mit guter Stimme abgehackt.
 - Ton: nach dem Muster `video/tools/build_audio_stille.py` (Wortzeiten per Whisper, Zeilen straffen, selbst erzeugte Musik und Effekte, also keine Lizenzfragen, Ducking, -14 LUFS).
 - Bild: Remotion in `video/` (Muster `video/src/Stille.tsx`, Zoom-Durchflug; nicht einfach wiederholen).
 - Export: 1080x1920, 30 fps, H.264 CRF 16, AAC.
