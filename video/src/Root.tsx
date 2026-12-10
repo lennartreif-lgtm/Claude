@@ -6,6 +6,7 @@ import {Stille, STILLE_DURATION} from './Stille';
 import {Groesse, GROESSE_DURATION} from './Groesse';
 import {Raum, RAUM_DURATION} from './Raum';
 import {Optimist, OPTIMIST_DURATION} from './Optimist';
+import {Avatar, Banner} from './Profil';
 import {W, H, FPS} from './theme';
 
 export const Root: React.FC = () => (
@@ -16,6 +17,8 @@ export const Root: React.FC = () => (
     <Composition id="Groesse" component={Groesse} durationInFrames={GROESSE_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Raum" component={Raum} durationInFrames={RAUM_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Optimist" component={Optimist} durationInFrames={OPTIMIST_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={FPS} width={1080} height={1080} />
+    <Composition id="Banner" component={Banner} durationInFrames={1} fps={FPS} width={1920} height={640} />
     <Composition id="Stille" component={Stille} durationInFrames={STILLE_DURATION} fps={FPS} width={W} height={H} />
   </>
 );
