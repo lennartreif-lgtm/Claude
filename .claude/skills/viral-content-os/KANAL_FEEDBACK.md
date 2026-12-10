@@ -26,10 +26,11 @@ Stand 08.12.2026. Grundlage ist die Kanalanalyse einer Analyse-App, die der Nutz
    - Die Frage steht auch als Text im Bild und als angepinnter Kommentar.
    - Wo es passt, kommt zusätzlich eine konkrete Handlung dazu: teilen an eine bestimmte Person, speichern, selbst ausprobieren.
 3. Identität. Als anonymer Kanal fehlt eine greifbare Figur, darum folgen wenige. Seit 08.12.2026 läuft dazu ein Test mit festem Wiedererkennungsaufbau (Wunsch des Nutzers, Vorbild war ein Creator mit festem Satz nach dem Hook, nichts davon kopiert):
-   - Nach dem Hook kommt immer das Wort "Ertappt." (Satzart provokation, eigene Zeile). Der Hook muss deshalb den Zuschauer direkt ertappen.
+   - Seit 10.12.2026 (Entscheidung des Nutzers): Jedes Video beginnt mit "Halt deine Fresse." und direkt danach dem ganzen Thema in einem harten Satz an den Zuschauer, z. B. "Halt deine Fresse. Es schaut dich eh keiner an." Kein Anlauf dazwischen. Vorbild war ein fremdes Video mit festem, vulgärem Einstieg; nichts davon kopiert. Wie TikTok das Schimpfwort bei der Reichweite behandelt, ist offen: am Anteil bei 0:03 gegen die alten Hooks messen.
+   - Danach kommt ein festes Signaturwort (Satzart provokation, eigene Zeile). "Ertappt." wird ersetzt, weil es zum neuen Ton nicht passt. Kandidaten zum Anhören: "Ja, du.", "Tja.", "Erwischt." Gewählt: offen.
    - Dazu der Signaturton: Kameraklick und drei tiefe Klaviertöne abwärts, selbst erzeugt. Musik: Der Nutzer legt in TikTok immer "Dreamers" von Ronnie Mattes darunter (Entscheidung 08.12.2026). Deshalb im Video keine eigene Musik, nur Stimme und Effekte; Stimme auf -14 LUFS. Empfehlung an den Nutzer: Originalton 100 %, Dreamers leise.
    - Dazu das Bild: Blitz, das Bild friert als Beweisfoto mit Goldrahmen ein, unten "Akte" und die Paketnummer. Die Beobachter-Figur in Goldstrich hält die Kamera.
-   - Fester Ablauf: Hook, "Ertappt.", Geschichte, Rate mal, Auflösung, Kommentarfrage, "Dein Denkzettel:", Hook noch einmal als Loop.
+   - Fester Ablauf: "Halt deine Fresse." plus Thema, Signaturwort, Geschichte, Rate mal, Auflösung, Kommentarfrage, "Dein Denkzettel:", Hook noch einmal als Loop.
    - Signatur bleibt immer gleich wie ein Logo. Das Verbot, Tricks zu wiederholen, gilt nur für den Inhalt.
    - Kanalname: Nach etwa fünf Videos mit Signatur prüfen, ob Kommentare "ertappt" aufgreifen. Wenn ja, Umbenennung vorschlagen.
 
