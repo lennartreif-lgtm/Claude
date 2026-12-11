@@ -92,7 +92,7 @@ const Sonne: React.FC<{x: number; y: number; s?: number; t: number; o?: number}>
 
 
 // ---------- Kamera-Wackler auf den Schlägen ----------
-const IMPACTS: [number, number][] = [[0, 30], [E.fresse, 26], [SEGS[0].end, 30], [E.anderen, 22], [E.wahl, 14], [E.zweihundert, 26], [E.gleich, 14],
+const IMPACTS: [number, number][] = [[0, 30], [E.fresse, 26], [E.crack, 30], [E.anderen, 22], [E.wahl, 14], [E.zweihundert, 26], [E.gleich, 14],
   [E.aha, 44], [E.halb, 24], [E.geld11, 16], [E.kostet, 30], [E.unteren, 16], [E.kriegt, 34], [E.denkzettel, 28], [E.fresse2, 26]];
 const useCam = (t: number, f: number) => {
   let amp = 0;
@@ -270,14 +270,18 @@ const HookScene: React.FC<{lt: number; k: HookK}> = ({lt, k}) => {
         <Glow x={560} y={1300} r={760} color={C.red} o={0.3 + rage * 0.15} />
         <CoinRain t={lt + 0.9} n={8} o={0.35} speed={0.6} />
         {/* Schatten-Gesicht hinter dir, wächst mit der Wut */}
-        <BigFace x={650 + tr * 16} y={1240 - rage * 40} r={330 + rage * 60} mood="rage" color={C.red} o={0.55 + rage * 0.35} t={lt} />
-        <BigFace x={470} y={1310} r={300} mood="fake" color={C.white} t={lt} />
+        <BigFace x={720 + tr * 16} y={1130 - rage * 40} r={300 + rage * 70} mood="rage" color={C.red} o={0.75 + rage * 0.25} t={lt} />
+        <BigFace x={420} y={1380} r={280} mood="fake" color={C.white} t={lt} />
         {/* Sprechblase */}
-        {lt >= k.goenn - 0.12 && (
-          <div style={{position: 'absolute', left: 540, top: 760, transform: `translate(-50%, -50%) scale(${pop}) rotate(${-4 + crack * 9}deg) translateX(${crack * tr * 26}px)`}}>
-            <div style={{position: 'relative', fontFamily: F.sans, fontWeight: 900, fontSize: 118, color: C.bg, background: C.white, padding: '26px 54px', borderRadius: 70,
-              whiteSpace: 'nowrap', boxShadow: '0 18px 60px rgba(0,0,0,0.7)', letterSpacing: -2}}>
-              Ich gönn's dir!
+        {(
+          <div style={{position: 'absolute', left: 520, top: 760, transform: `translate(-50%, -50%) scale(${Math.min(1.04, sp(lt, cut, {damping: 12, stiffness: 240, mass: 0.6}) * 0.8 + pop * 0.2)}) rotate(${-4 + crack * 9}deg) translateX(${crack * tr * 26}px)`}}>
+            <div style={{position: 'relative', fontFamily: F.sans, fontWeight: 900, fontSize: 104, color: C.bg, background: C.white, padding: '24px 48px', borderRadius: 64,
+              whiteSpace: 'nowrap', boxShadow: '0 18px 60px rgba(0,0,0,0.7)', letterSpacing: -2, minWidth: 260, textAlign: 'center'}}>
+              {lt < k.goenn - 0.1 ? (
+                <span style={{display: 'inline-flex', gap: 18, alignItems: 'center', height: 110}}>
+                  {[0, 1, 2].map((q) => <span key={q} style={{width: 26, height: 26, borderRadius: 13, background: C.bg, display: 'inline-block', transform: `translateY(${Math.sin(lt * 14 - q) * 9}px)`}} />)}
+                </span>
+              ) : "Ich gönn's dir!"}
               <div style={{position: 'absolute', left: 150, bottom: -46, width: 0, height: 0, borderLeft: '30px solid transparent', borderRight: '30px solid transparent', borderTop: `56px solid ${C.white}`}} />
               {crack > 0 && (
                 <svg style={{position: 'absolute', left: -20, top: -30, overflow: 'visible'}} width={900} height={240} viewBox="0 0 900 240">
@@ -353,7 +357,8 @@ const Browser: React.FC<{lt: number; show: number; mark?: 'unten' | 'oben'; mark
 
 // ---------- Szenen (lt = Zeit seit Szenenbeginn, d = Szenendauer) ----------
 type SP = {lt: number; d: number};
-const K0: HookK = {mit: E.mit, goenn: E.goenn, end: SEGS[0].end};
+const lastWord = (line: number) => WORDS.filter((w) => w.line === line).slice(-1)[0].start + 0.05;
+const K0: HookK = {mit: E.mit, goenn: E.goenn, end: lastWord(0)};
 const scenes: React.FC<SP>[] = [
   // 0 Halt deine Fresse mit deinem "Ich gönn's dir".
   ({lt}) => <HookScene lt={lt} k={K0} />,
@@ -440,7 +445,7 @@ const scenes: React.FC<SP>[] = [
   // 6 Rate mal, wie viele Welt A genommen haben.
   ({lt}) => {
     const beat = 1 + 0.07 * Math.max(0, Math.sin(lt * Math.PI * 2 / 0.78)) ** 6;
-    const num = Math.floor(Math.abs(noise2D('rn', Math.floor(lt * 14), 1)) * 99);
+    const num = (Math.floor(lt * 14) * 37 + 13) % 97 + 1;
     return (
       <AbsoluteFill style={{background: C.bg}}>
         <Abs y={190}><Slam lt={lt} at={0.04}><Txt size={150} serif color={C.gold}>Rate mal.</Txt></Slam></Abs>
@@ -547,8 +552,8 @@ const scenes: React.FC<SP>[] = [
         </div>
         <Fig x={840} y={1300} s={0.62} face="happy" arm="walk" step={lt * 6} />
         <div style={{position: 'absolute', left: 0, top: 0, opacity: other, transform: `translateY(${(1 - other) * 60}px)`}}>
-          <Fig x={980} y={940} s={0.3} color="rgba(245,242,234,0.6)" arm="cross" />
-          <div style={{position: 'absolute', left: 760, top: 940, width: 300, textAlign: 'center', fontFamily: F.sans, fontWeight: 700, fontSize: 40, color: C.dim}}>die anderen? egal</div>
+          <Fig x={960} y={900} s={0.3} color="rgba(245,242,234,0.6)" arm="cross" />
+          <div style={{position: 'absolute', left: 760, top: 560, width: 300, textAlign: 'center', fontFamily: F.sans, fontWeight: 700, fontSize: 40, color: C.dim}}>die anderen?</div>
         </div>
         <Abs y={200}><Rise lt={lt} at={0.04}><Txt size={104}>Mehr freie Wochen.</Txt></Rise></Abs>
         <Abs y={1380}><Slam lt={lt} at={eg - 0.1} from={1.6}><Txt size={96} serif color={C.gold}>Egal, was die</Txt><Txt size={96} serif color={C.gold}>anderen haben.</Txt></Slam></Abs>
@@ -653,10 +658,10 @@ const scenes: React.FC<SP>[] = [
     const up = lerp(lt, o, o + 0.5) * (1 - lerp(lt, kn - 0.05, kn + 0.25, 0, 1, Easing.out(Easing.back(2))));
     return (
       <AbsoluteFill style={{background: C.bg}}>
-        <div style={{transform: 'scale(0.62)', transformOrigin: '50% 40%', position: 'absolute', inset: 0, opacity: 0.8}}>
+        <div style={{transform: 'scale(0.6)', transformOrigin: '540px 470px', position: 'absolute', inset: 0, opacity: 0.85}}>
           <Browser lt={lt + 10} show={0} mark="oben" markT={o} />
         </div>
-        <svg style={{position: 'absolute', left: 190, top: 1050, overflow: 'visible'}} width={700} height={380} viewBox="0 0 700 380">
+        <svg style={{position: 'absolute', left: 240, top: 1080, overflow: 'visible'}} width={600} height={326} viewBox="0 0 700 380">
           <path d="M50 350 A300 300 0 0 1 650 350" fill="none" stroke="rgba(245,242,234,0.25)" strokeWidth={40} />
           <path d="M50 350 A300 300 0 0 1 350 50" fill="none" stroke={C.red} strokeWidth={40} opacity={0.5} />
           <path d="M350 50 A300 300 0 0 1 650 350" fill="none" stroke={C.gold} strokeWidth={40} opacity={0.5} />
@@ -665,9 +670,9 @@ const scenes: React.FC<SP>[] = [
           </g>
           <circle cx={350} cy={350} r={26} fill={C.white} />
         </svg>
-        <Abs y={1460}><Txt size={48} weight={700} color={C.dim}>Zufriedenheit</Txt></Abs>
-        <Abs y={180}><Rise lt={lt} at={0.04}><Txt size={96}>Und wer oben lag?</Txt></Rise></Abs>
-        <Abs y={1560}><Slam lt={lt} at={kn - 0.05} from={1.6}><Txt size={90} serif color={C.gold}>Kein bisschen glücklicher.</Txt></Slam></Abs>
+        <Abs y={1430}><Txt size={44} weight={700} color={C.dim}>Zufriedenheit</Txt></Abs>
+        <Abs y={170}><Rise lt={lt} at={0.04}><Txt size={96}>Und wer oben lag?</Txt></Rise></Abs>
+        <Abs y={310}><Slam lt={lt} at={kn - 0.05} from={1.6}><Txt size={96} serif color={C.gold}>Kein bisschen glücklicher.</Txt></Slam></Abs>
       </AbsoluteFill>
     );
   },
@@ -760,14 +765,14 @@ const scenes: React.FC<SP>[] = [
           display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
           backgroundImage: 'repeating-linear-gradient(180deg, transparent 0 78px, rgba(14,14,17,0.12) 78px 82px)'}}>
           <div style={{fontFamily: F.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 130, color: C.bg}}>Dein</div>
-          <div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 128, color: C.red, letterSpacing: 2}}>DENKZETTEL</div>
+          <div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 108, color: C.red, letterSpacing: 2}}>DENKZETTEL</div>
         </div>
       </AbsoluteFill>
     );
   },
   // 20 Loop: der Einstieg noch einmal, am Ende genau Frame 1
   ({lt, d}) => {
-    const k: HookK = {mit: at(E.fresse2, 20) + 0.3, goenn: at(E.goenn2, 20), end: d - 0.75};
+    const k: HookK = {mit: at(E.fresse2, 20) + 0.45, goenn: at(E.goenn2, 20), end: at(lastWord(20), 20)};
     const back = lerp(lt, d - 0.4, d - 0.03);
     return (
       <AbsoluteFill>

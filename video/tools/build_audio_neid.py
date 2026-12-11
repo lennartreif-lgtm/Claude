@@ -40,6 +40,26 @@ voice = np.concatenate([np.zeros(int(LEAD_IN * SR), np.float32), voice[max(0, lv
 # Stille am Ende kürzen
 lv = np.where(np.abs(voice) > 0.02 * np.abs(voice).max())[0]
 voice = np.concatenate([voice[: lv[-1] + int(0.12 * SR)], np.zeros(int(TAIL * SR), np.float32)])
+# Einstieg straffen: die Pause zwischen Satz 1 und 2 (etwa 2,4 bis 3,4 s) auf 0,18 s kürzen
+env = np.convolve(np.abs(voice), np.ones(int(0.02 * SR)) / int(0.02 * SR), mode="same")
+quiet = env < 0.015 * np.abs(voice).max()
+a0, a1 = int(2.3 * SR), int(3.4 * SR)
+best, run, start = (0, 0), 0, a0
+for i in range(a0, a1):
+    if quiet[i]:
+        if run == 0:
+            start = i
+        run += 1
+        if run > best[1] - best[0]:
+            best = (start, i + 1)
+    else:
+        run = 0
+keep = int(0.18 * SR)
+if best[1] - best[0] > keep:
+    mid = (best[0] + best[1]) // 2
+    cut0, cut1 = mid - (best[1] - best[0] - keep) // 2, mid + (best[1] - best[0] - keep + 1) // 2
+    print("Pause im Einstieg gekürzt um", round((cut1 - cut0) / SR, 2), "s")
+    voice = np.concatenate([voice[:cut0], voice[cut1:]])
 N = len(voice)
 total = N / SR
 
@@ -248,6 +268,8 @@ ev = {
 }
 for i, s in enumerate(segs):
     ev[f"z{i}"] = s["start"]
+ev["crack"] = [w["start"] for w in words if w["line"] == 0][-1] + 0.05
+ev["crack2"] = [w["start"] for w in words if w["line"] == len(segs) - 1][-1] + 0.05
 
 # Hook: Schlag und Klick ab Frame 1, Knall auf "Fresse", Sprechblase platzt am Ende der Zeile
 add(0.0, boom(1.1, 44), 0.9)
@@ -255,8 +277,8 @@ add(0.0, klick(), 0.7)
 add(0.0, coin(), 0.35)
 add(ev["fresse"], boom(0.8, 60), 0.6)
 add(ev["goenn"] - 0.05, plopp(), 0.7)
-add(segs[0]["end"] + 0.02, scratch(), 0.55)
-add(segs[0]["end"] + 0.02, glitch(), 0.35)
+add(ev["crack"], scratch(), 0.55)
+add(ev["crack"], glitch(), 0.35)
 # Übergänge: leises Wusch vor jedem Szenenwechsel
 for i in range(2, len(segs)):
     if i not in (7, 19, 20):
@@ -309,6 +331,7 @@ add(ev["denkzettel"] - 0.05, klick(), 0.8)
 add(ev["denkzettel"], boom(0.9, 46), 0.6)
 add(ev["fresse2"], boom(0.8, 60), 0.55)
 add(ev["goenn2"] - 0.05, plopp(), 0.6)
+add(ev["crack2"], scratch(), 0.45)
 add(total - 0.55, whoosh(0.55), 0.5)
 
 mix = voice + sfx * 0.5
