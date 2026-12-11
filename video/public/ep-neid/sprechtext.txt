@@ -1,0 +1,27 @@
+[provokation] Halt deine Fresse.
+[provokation] Dir ist egal, wie viel du verdienst. Hauptsache, mehr als die anderen.
+
+[fakt] Forscher in Harvard haben Leute vor eine Wahl gestellt.
+[fakt] Welt A: Du verdienst fünfzigtausend Dollar im Jahr, alle anderen fünfundzwanzigtausend.
+[fakt] Welt B: Du verdienst hunderttausend, alle anderen zweihunderttausend.
+[fakt] Die Preise sind in beiden Welten gleich.
+[frage] Rate mal, wie viele Welt A genommen haben.
+
+[staunen] Rund die Hälfte.
+[staunen] Halb so viel Geld. Hauptsache, mehr als die anderen.
+
+[fakt] Beim Urlaub war es umgekehrt.
+[fakt] Da wollten die meisten einfach mehr freie Wochen, egal, wie viele die anderen haben.
+[spott] Freizeit vergleicht keiner. Geld vergleicht jeder.
+
+[fakt] Und das kostet dich was.
+[fakt] In Kalifornien hat man Uni-Angestellten gezeigt, wo sie die Gehälter ihrer Kollegen nachlesen können.
+[fakt] Wer in der unteren Hälfte lag, war danach unzufriedener und hat öfter nach einem neuen Job gesucht.
+[staunen] Und wer oben lag? Kein bisschen glücklicher.
+[ertappt] Dein Gehalt war gestern noch okay. Bis du gehört hast, was dein Kollege kriegt.
+
+[frage] Welt A oder Welt B? Schreib's in die Kommentare.
+[frage] Und schick das dem, der immer fragt, was du verdienst.
+
+[provokation] Dein Denkzettel:
+[provokation] Halt deine Fresse. Dir ist egal, wie viel du hast. Hauptsache, mehr als die anderen.
