@@ -24,12 +24,14 @@ const KopfZu: React.FC<{size: number}> = ({size}) => (
   </svg>
 );
 
+// Ab 11.12.2026: Name "Halt deine Fresse. Psychologie", Schriftzug steht im Vordergrund.
+// Profilbild: TikTok schneidet rund zu, darum bleibt alles im Kreis mit Radius 440 um die Mitte.
 export const Avatar: React.FC = () => (
-  <AbsoluteFill style={{background: `radial-gradient(circle at 50% 42%, #3A2A12 0%, ${C.bg} 62%)`, alignItems: 'center'}}>
-    <div style={{position: 'absolute', top: 150}}><KopfZu size={560} /></div>
-    <div style={{position: 'absolute', top: 760, width: '100%', textAlign: 'center', fontFamily: F.sans, fontWeight: 900, letterSpacing: 6}}>
-      <div style={{fontSize: 74, color: C.white}}>GESCHICHTEN</div>
-      <div style={{fontSize: 60, color: C.gold, marginTop: 4}}>ZUM DENKEN</div>
+  <AbsoluteFill style={{background: `radial-gradient(circle at 50% 34%, #3A2A12 0%, ${C.bg} 60%)`, alignItems: 'center'}}>
+    <div style={{position: 'absolute', top: 120}}><KopfZu size={400} /></div>
+    <div style={{position: 'absolute', top: 600, width: '100%', textAlign: 'center', fontFamily: F.sans, fontWeight: 900, lineHeight: 0.92, letterSpacing: -4}}>
+      <div style={{fontSize: 150, color: C.white}}>HALT DEINE</div>
+      <div style={{fontSize: 190, color: C.red}}>FRESSE.</div>
     </div>
   </AbsoluteFill>
 );
@@ -41,7 +43,7 @@ export const Banner: React.FC = () => (
       <div style={{fontFamily: F.sans, fontWeight: 900, lineHeight: 0.98, letterSpacing: -3}}>
         <div style={{fontSize: 120, color: C.white}}>HALT DEINE</div>
         <div style={{fontSize: 150, color: C.red}}>FRESSE.</div>
-        <div style={{fontFamily: F.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 64, color: C.gold, letterSpacing: 0, marginTop: 14}}>Psychologie mit echten Studien.</div>
+        <div style={{fontFamily: F.serif, fontStyle: 'italic', fontWeight: 700, fontSize: 56, color: C.gold, letterSpacing: 0, marginTop: 14, lineHeight: 1.15}}>Du bist gemeint.<br />Psychologie mit echten Studien.</div>
       </div>
     </div>
   </AbsoluteFill>
