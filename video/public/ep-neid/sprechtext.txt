@@ -1,5 +1,5 @@
-[provokation] Halt deine Fresse.
-[provokation] Dir ist egal, wie viel du verdienst. Hauptsache, mehr als die anderen.
+[provokation] Halt deine Fresse mit deinem „Ich gönn's dir“.
+[provokation] Du willst nur mehr haben als die anderen.
 
 [fakt] Forscher in Harvard haben Leute vor eine Wahl gestellt.
 [fakt] Welt A: Du verdienst fünfzigtausend Dollar im Jahr, alle anderen fünfundzwanzigtausend.
@@ -24,4 +24,4 @@
 [frage] Und schick das dem, der immer fragt, was du verdienst.
 
 [provokation] Dein Denkzettel:
-[provokation] Halt deine Fresse. Dir ist egal, wie viel du hast. Hauptsache, mehr als die anderen.
+[provokation] Halt deine Fresse mit deinem „Ich gönn's dir“.
