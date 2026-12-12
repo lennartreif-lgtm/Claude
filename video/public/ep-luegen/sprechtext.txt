@@ -1,0 +1,35 @@
+[provokation] Halt deine Fresse.
+[provokation] Du bist kein ehrlicher Mensch.
+[provokation] Du lügst in fast jedem Gespräch. Und merkst es nicht mal.
+
+[ertappt] Jemand fragt, wie es dir geht. Du sagst: gut.
+[ertappt] Das Essen war mies. Du sagst: super.
+[ertappt] Du liegst noch im Bett. Du schreibst: bin gleich da.
+
+[fakt] Massachusetts, zweitausendzwei.
+[fakt] Zwei Fremde sollen sich zehn Minuten unterhalten. Heimlich läuft eine Kamera.
+[fakt] Danach schauen sie sich das Video an. Satz für Satz.
+
+[frage] Rate mal, wie viele in diesen zehn Minuten gelogen haben.
+
+[staunen] Sechzig von hundert.
+
+[staunen] Im Schnitt fast drei Lügen. In zehn Minuten. Mit einem Fremden.
+
+[fakt] Und die meisten waren überrascht, wie oft.
+[fakt] Wer sympathisch wirken sollte, log noch mehr.
+
+[provokation] Du lügst, damit man dich mag.
+
+[fakt] In einer anderen Studie schrieben Menschen eine Woche lang jede Lüge auf.
+[fakt] Ein bis zwei am Tag. Und das waren nur die, die sie selbst bemerkt haben.
+
+[provokation] Du hältst dich für ehrlich, weil du deine Lügen nicht mitzählst.
+
+[frage] Sei ehrlich: Wie oft hast du heute schon gelogen? Schreib die Zahl in die Kommentare.
+
+[provokation] Folg mir, wenn du die Wahrheit aushältst.
+
+[provokation] Und wenn du jetzt null schreibst:
+[provokation] Halt deine Fresse.
+[provokation] Du bist kein ehrlicher Mensch.
