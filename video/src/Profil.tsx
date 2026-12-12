@@ -5,7 +5,7 @@ import {C, F} from './theme';
 // Profilbild und Profil-Hintergrund für den TikTok-Kanal, im Look des Einstiegs "Halt deine Fresse." (ab 10.12.2026).
 // Motiv: der Kopf aus den Videos mit zugezipptem Mund, dahinter die goldene Sonne (aus Schwarzsehen wird Zuversicht).
 
-const KopfZu: React.FC<{size: number}> = ({size}) => (
+export const KopfZu: React.FC<{size: number}> = ({size}) => (
   <svg width={size} height={size} viewBox="0 0 600 600" style={{overflow: 'visible'}}>
     <g transform="translate(300 300)">
       {Array.from({length: 16}).map((_, k) => (

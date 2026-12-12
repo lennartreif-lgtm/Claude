@@ -8,6 +8,7 @@ import {Raum, RAUM_DURATION} from './Raum';
 import {Optimist, OPTIMIST_DURATION} from './Optimist';
 import {Neid, NEID_DURATION} from './Neid';
 import {Avatar, Banner} from './Profil';
+import {Story1, Story2, Story3, Story4} from './Story';
 import {W, H, FPS} from './theme';
 
 export const Root: React.FC = () => (
@@ -19,6 +20,10 @@ export const Root: React.FC = () => (
     <Composition id="Raum" component={Raum} durationInFrames={RAUM_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Optimist" component={Optimist} durationInFrames={OPTIMIST_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Neid" component={Neid} durationInFrames={NEID_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="Story1" component={Story1} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Story2" component={Story2} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Story3" component={Story3} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="Story4" component={Story4} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={FPS} width={1080} height={1080} />
     <Composition id="Banner" component={Banner} durationInFrames={1} fps={FPS} width={1920} height={640} />
     <Composition id="Stille" component={Stille} durationInFrames={STILLE_DURATION} fps={FPS} width={W} height={H} />
