@@ -1,0 +1,46 @@
+[provokation] Halt deine Fresse.
+[provokation] Du hättest auch nur zugeschaut.
+[provokation] Je mehr Leute danebenstehen, desto länger wartest du.
+
+[ertappt] Du kennst das.
+[ertappt] Am Bahnsteig liegt einer auf dem Boden.
+[ertappt] Zwanzig Leute laufen vorbei.
+[ertappt] Und jeder denkt: Da kümmert sich bestimmt schon wer.
+
+[fakt] New York, neunzehnhundertachtundsechzig.
+[fakt] Studenten sitzen allein in einer Kabine und reden über eine Sprechanlage mit anderen.
+
+[staunen] Plötzlich bekommt einer von ihnen einen Anfall.
+[staunen] Er stottert, er ringt nach Luft, er bittet um Hilfe.
+
+[fakt] Den Anfall gab es nie. Es war ein Tonband.
+
+[fakt] Wer glaubte, er hört das als Einziger, sprang auf.
+[fakt] Fünfundachtzig von hundert, noch bevor der Anfall vorbei war.
+
+[frage] Und wer glaubte, vier andere hören mit?
+[frage] Rate mal.
+
+[staunen] Einunddreißig.
+
+[ertappt] Die anderen blieben sitzen, mit nassen Händen, und warteten, dass einer der anderen geht.
+[ertappt] Kalt war keiner von ihnen.
+
+[fakt] Die Forscher erklären es so: Jeder teilt die Verantwortung durch fünf, bis für ihn selbst fast nichts übrig bleibt.
+
+[provokation] Und jetzt nehm ich dir die letzte Ausrede.
+
+[fakt] Forscher haben zweihundertneunzehn echte Streits und Schlägereien auf Überwachungsvideos ausgewertet.
+[fakt] In Lancaster, Amsterdam und Kapstadt.
+
+[staunen] In neun von zehn Fällen ging jemand dazwischen.
+[staunen] Irgendwer hilft fast immer.
+
+[provokation] Die Frage ist nur, ob du dieser Irgendwer bist.
+
+[frage] Sei ehrlich: Gehst du als Erster hin, wenn zwanzig Leute zuschauen?
+[frage] Ja oder nein. Schreib es in die Kommentare.
+
+[provokation] Und bis du ehrlich Ja sagen kannst:
+[provokation] Halt deine Fresse.
+[provokation] Du hättest auch nur zugeschaut.

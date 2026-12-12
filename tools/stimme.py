@@ -59,7 +59,11 @@ def zahlen_als_wort(s):
         from num2words import num2words
     except ImportError:
         return s
-    return re.sub(r"\d+", lambda m: num2words(int(m.group()), lang="de"), s)
+    def wort(m):
+        z = int(m.group())
+        # Jahreszahlen wie gesprochen: 1968 = neunzehnhundertachtundsechzig
+        return num2words(z, lang="de", to="year" if 1100 <= z <= 1999 and len(m.group()) == 4 else "cardinal")
+    return re.sub(r"\d+", wort, s)
 
 
 def _norm(t):
