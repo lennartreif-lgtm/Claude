@@ -250,15 +250,15 @@ const Stopwatch: React.FC<{x: number; y: number; r: number; a: number; fill: num
 const Platform: React.FC<{t: number; push?: number}> = ({t, push = 0}) => (
   <>
     <AbsoluteFill style={{transform: `translateX(${-push * 40}px) scale(${1 + push * 0.03})`}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 380, height: 760, background: 'repeating-linear-gradient(90deg, rgba(245,242,234,0.05) 0 118px, rgba(245,242,234,0.09) 118px 122px), repeating-linear-gradient(180deg, transparent 0 58px, rgba(245,242,234,0.06) 58px 62px)'}} />
-      <div style={{position: 'absolute', left: 560, top: 560, width: 360, height: 120, borderRadius: 14, background: '#1C1C22', border: `5px solid ${C.gold}`,
+      <div style={{position: 'absolute', left: 0, right: 0, top: 500, height: 640, background: 'repeating-linear-gradient(90deg, rgba(245,242,234,0.05) 0 118px, rgba(245,242,234,0.09) 118px 122px), repeating-linear-gradient(180deg, transparent 0 58px, rgba(245,242,234,0.06) 58px 62px)'}} />
+      <div style={{position: 'absolute', left: 560, top: 660, width: 360, height: 120, borderRadius: 14, background: '#1C1C22', border: `5px solid ${C.gold}`,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 28px', boxSizing: 'border-box'}}>
         <span style={{fontFamily: F.sans, fontWeight: 900, fontSize: 64, color: C.gold}}>2</span>
         <span style={{fontFamily: F.sans, fontWeight: 700, fontSize: 44, color: C.white}}>{`0${Math.floor(t) % 10 < 5 ? '1' : '2'} Min`}</span>
       </div>
       {/* Lampen mit Flackern */}
       {[180, 540, 900].map((x, k) => (
-        <div key={k} style={{position: 'absolute', left: x - 120, top: 380, width: 240, height: 16, borderRadius: 8, background: C.white,
+        <div key={k} style={{position: 'absolute', left: x - 120, top: 500, width: 240, height: 16, borderRadius: 8, background: C.white,
           opacity: k === 1 && random(`lamp${Math.floor(t * 12)}`) > 0.85 ? 0.25 : 0.85, boxShadow: '0 0 60px rgba(245,242,234,0.6)'}} />
       ))}
     </AbsoluteFill>
@@ -738,7 +738,7 @@ const scenes: SceneFC[] = [
         </svg>
         {/* Hände */}
         {[300, 780].map((x, k) => (
-          <div key={k} style={{position: 'absolute', left: x - 90 + shake * (k ? -1 : 1), top: 1400, width: 180, height: 140, borderRadius: '90px 90px 50px 50px', border: `10px solid ${C.white}`, background: '#141418'}}>
+          <div key={k} style={{position: 'absolute', left: x - 90 + shake * (k ? -1 : 1), top: 1400, opacity: 1 - lerp(lt, ka - 0.35, ka - 0.1), width: 180, height: 140, borderRadius: '90px 90px 50px 50px', border: `10px solid ${C.white}`, background: '#141418'}}>
             {lt > ha - 0.1 && [0, 1].map((dd) => <div key={dd} style={{position: 'absolute', left: 40 + dd * 70, top: 130 + ((lt * 300 + dd * 90) % 200), width: 16, height: 24, borderRadius: 10, background: '#8FB7D9'}} />)}
           </div>
         ))}
