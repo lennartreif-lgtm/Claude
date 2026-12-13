@@ -1,0 +1,5 @@
+Quelle: https://github.com/CloudAI-X/threejs-skills
+Pfad: skills/threejs-react-three-fiber
+Commit: 0e181866f095b5f06d005133876e926515390d95
+Lizenz: MIT (LICENSE daneben)
+Uebernommen: 2026-12-13 nach skill-inspector APPROVE (Score 52 HIGH, Fehlalarme in Code-Kommentaren)
