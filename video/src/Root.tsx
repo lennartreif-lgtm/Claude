@@ -9,6 +9,7 @@ import {Optimist, OPTIMIST_DURATION} from './Optimist';
 import {Neid, NEID_DURATION} from './Neid';
 import {Zuschauer, ZUSCHAUER_DURATION} from './Zuschauer';
 import {Luegen, LUEGEN_DURATION} from './Luegen';
+import {Doom, DOOM_DURATION} from './Doom';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {W, H, FPS} from './theme';
@@ -24,6 +25,7 @@ export const Root: React.FC = () => (
     <Composition id="Neid" component={Neid} durationInFrames={NEID_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Zuschauer" component={Zuschauer} durationInFrames={ZUSCHAUER_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Luegen" component={Luegen} durationInFrames={LUEGEN_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="Doom" component={Doom} durationInFrames={DOOM_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Story1" component={Story1} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Story2" component={Story2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Story3" component={Story3} durationInFrames={1} fps={FPS} width={W} height={H} />

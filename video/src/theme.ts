@@ -3,6 +3,7 @@ import {staticFile} from 'remotion';
 
 // Schriften liegen lokal in public/fonts, damit das Rendern ohne Netz klappt
 loadFont({family: 'Inter Tight', url: staticFile('fonts/InterTight-var.woff2'), weight: '100 900'});
+loadFont({family: 'Caveat', url: staticFile('fonts/Caveat-700.woff2'), weight: '700'});
 loadFont({family: 'Playfair Display', url: staticFile('fonts/PlayfairDisplay-italic-700.woff2'), weight: '700', style: 'italic'});
 
 // CI aus der Neufassung vom 01.12.2026
@@ -17,6 +18,8 @@ export const C = {
 export const F = {
   sans: "'Inter Tight', sans-serif",
   serif: "'Playfair Display', serif",
+  // Handschrift für Randnotizen (seit Paket 28)
+  hand: "'Caveat', cursive",
 };
 
 export const W = 1080;
