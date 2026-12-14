@@ -19,12 +19,14 @@ import numpy as np
 
 VOICE, TEXT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 SR = 48000
-TEMPO = 1.15
+TEMPO = 1.09
 LEAD_IN = 0.06   # "Halt deine Fresse" in Sekunde 0
 TAIL = 0.3       # Nachlauf für den Loop
-GAPMAX = 0.15    # längste Pause zwischen zwei Wörtern
+GAPMAX = 0.2     # längste Pause zwischen zwei Wörtern
+SATZGAP = 0.3    # nach Satzende innerhalb einer Zeile
+LINEGAP = 0.38   # zwischen zwei Zeilen: Luft zum Atmen, der Schnitt sitzt hier
 # Spannungspausen vor bestimmten Wörtern: (Wort, Zeile) -> Pause in Sekunden
-SPANNUNG = {("eine", 8): 0.35, ("du", 10): 0.25, ("und", 12): 0.22}
+SPANNUNG = {("eine", 8): 0.5, ("du", 10): 0.4, ("das", 9): 0.5, ("deine", 11): 0.45}
 
 
 def norm(w):
@@ -112,7 +114,13 @@ else:
     for i in range(1, len(words)):
         a_, b_ = words[i - 1]["end"], words[i]["start"]
         key = (norm(words[i]["text"]), words[i]["line"])
-        soll = SPANNUNG.get(key, GAPMAX) if words[i - 1]["line"] != words[i]["line"] else SPANNUNG.get(key, GAPMAX)
+        if words[i - 1]["line"] != words[i]["line"]:
+            basis = LINEGAP
+        elif words[i - 1]["text"][-1:] in ".?!:":
+            basis = SATZGAP
+        else:
+            basis = GAPMAX
+        soll = SPANNUNG.get(key, basis)
         gap = b_ - a_
         if gap > soll + 0.02:
             weg = int((gap - soll) * SR)
@@ -342,8 +350,10 @@ if voice is not None:
     add(ev["warum"] - 0.12, riss(), 0.5)
     add(ev["kommt"], spulen(0.4), 0.35)
     add(ev["gleich3"] + 0.2, ping(), 0.45)
-    for i in (4, 5, 6, 7, 9, 10, 11):
-        add(ev[f"z{i}"] - 0.2, wisch(), 0.5)
+    for i in (5, 6, 7):  # echtes Wischen im Feed: Loslassen etwa 0,26 s vor dem Satz
+        add(ev[f"z{i}"] - 0.3, wisch(), 0.45)
+    for i in (3, 4, 9):  # weiche Blenden
+        add(ev[f"z{i}"] - 0.35, whoosh(0.45, 1800), 0.22)
     add(ev["drei4"], uhr(12, 0.04), 0.45)
     add(ev["produktiv"], ping(), 0.35)
     add(ev["kind"], plopp(), 0.35)
@@ -373,7 +383,7 @@ if voice is not None:
     add(ev["drei12"] + 0.12, alarm(), 0.5)
     add(total - 0.45, whoosh(0.45), 0.45)
 
-    mix = voice + sfx * 0.5
+    mix = voice + sfx * 0.36
     mix /= max(1e-6, np.abs(mix).max())
     mix *= 0.93
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",

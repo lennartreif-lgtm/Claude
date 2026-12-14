@@ -21,7 +21,8 @@ const END = tl.duration;
 export const DOOM30_DURATION = Math.round(END * 30);
 
 const SCENE_LINE = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-const FROM = SCENE_LINE.map((l, i) => (i === 0 ? 0 : SEGS[l].start - (i === 1 ? 0.05 : 0.15)));
+const LEADS = [0, 0.05, 0.3, 0.35, 0.45, 0.45, 0.4, 0.1, 0.3, 0.12, 0.35];
+const FROM = SCENE_LINE.map((l, i) => (i === 0 ? 0 : SEGS[l].start - LEADS[i]));
 const TO = FROM.map((_, i) => (i < FROM.length - 1 ? FROM[i + 1] : END));
 const sceneAt = (t: number) => FROM.reduce((k, v, i) => (t >= v ? i : k), 0);
 const at = (key: number, scene: number) => key - FROM[scene];
@@ -57,21 +58,68 @@ const HookScene: React.FC<{lt: number; ent: number}> = ({lt, ent}) => {
   );
 };
 
-// Feed-Leiste rechts: die Ertappt-Momente sind Posts, durch die du wischst
-const Rail: React.FC<{t: number; o: number}> = ({t, o}) => {
-  const likes = Math.floor(1200 + t * 3700 + noise2D('lk', t, 0) * 200);
-  const items: [string, string][] = [['heart', `${(likes / 1000).toFixed(1)}k`], ['chat', String(Math.floor(40 + t * 23))], ['bookmark', String(Math.floor(9 + t * 4))], ['share', 'Teilen']];
+// Echte Feed-Oberfläche: Leiste rechts, Name und Text unten, Fortschrittsbalken. Gehört zum Post und wischt mit.
+const IconPath: Record<string, string> = {
+  heart: 'M12 21.2s-7.6-4.6-9.7-9.3C.8 8.3 3 4.4 6.7 4.4c2.1 0 3.6 1.2 4.4 2.7.8-1.5 2.3-2.7 4.4-2.7 3.7 0 5.9 3.9 4.4 7.5-2.1 4.7-9.9 9.3-9.9 9.3z',
+  chat: 'M12 3.5c5.2 0 9.4 3.5 9.4 7.9s-4.2 7.9-9.4 7.9c-1.1 0-2.1-.1-3.1-.4L4 21l1.3-4.2C3.8 15.4 2.6 13.5 2.6 11.4c0-4.4 4.2-7.9 9.4-7.9z',
+  save: 'M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1z',
+  share: 'M13.5 4.5 22 11.6l-8.5 7.2v-4.3c-5.4 0-8.9 1.6-11.5 5.6.9-6 4.4-10.6 11.5-11.4V4.5z',
+};
+const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace('.', ',')}K` : String(n));
+const Post: React.FC<{k: number; l: number; t: number; children: React.ReactNode}> = ({k, l, t, children}) => {
+  const [line, likes, tag] = POSTS[k];
+  const liked = k === 5 && l > 0.9;
+  const vals = [likes + (liked ? 1 : 0), Math.floor(likes / 31), Math.floor(likes / 54), Math.floor(likes / 120)];
+  const ws = WORDS.filter((w) => w.line === line);
+  const cur = ws.reduce((m, w, j) => (t >= w.start - 0.05 ? j : m), -1);
+  const dur = TO[k] - FROM[k];
   return (
-    <div style={{position: 'absolute', right: 26, top: 1060, width: 130, opacity: o}}>
-      {items.map(([n, v], k) => (
-        <div key={n} style={{height: 150, position: 'relative'}}>
-          <Doodle name={n} x={65} y={45} size={92} color={k === 0 ? C.red : C.white} p={1} w={4} />
-          <div style={{position: 'absolute', top: 96, left: 0, right: 0, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: 30, color: C.white, textShadow: '0 2px 8px #000'}}>{v}</div>
+    <AbsoluteFill>
+      {children}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, transparent 72%, rgba(0,0,0,0.75) 100%)'}} />
+      <div style={{position: 'absolute', right: 28, top: 900, width: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34}}>
+        <div style={{width: 104, height: 104, borderRadius: 52, background: 'linear-gradient(140deg, #3A3A44, #1C1C22)', border: '4px solid #fff', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.gold}}>du
+          <div style={{position: 'absolute', bottom: -18, width: 40, height: 40, borderRadius: 20, background: '#FE2C55', color: '#fff', fontSize: 34, lineHeight: '38px', textAlign: 'center'}}>+</div></div>
+        {(['heart', 'chat', 'save', 'share'] as const).map((n, j) => {
+          const pop = n === 'heart' && liked ? 1 + 0.35 * Math.max(0, Math.sin(Math.min(1, (l - 0.9) / 0.3) * Math.PI)) : 1;
+          return (
+            <div key={n} style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+              <svg width={88} height={88} viewBox="0 0 24 24" style={{filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.6))', transform: `scale(${pop})`}}>
+                <path d={IconPath[n]} fill={n === 'heart' && liked ? '#FE2C55' : n === 'save' && false ? C.gold : '#fff'} /></svg>
+              <div style={{fontFamily: F.sans, fontWeight: 700, fontSize: 30, color: '#fff', textShadow: '0 2px 6px #000', marginTop: 4}}>{fmt(vals[j])}</div>
+            </div>
+          );
+        })}
+        <div style={{width: 92, height: 92, borderRadius: 46, background: 'radial-gradient(circle, #555 0 18%, #111 19% 100%)', border: '10px solid #222', transform: `rotate(${t * 120}deg)`}} />
+      </div>
+      <div style={{position: 'absolute', left: 36, right: 190, bottom: 130, fontFamily: F.sans, color: '#fff', textShadow: '0 2px 8px #000'}}>
+        <div style={{fontWeight: 800, fontSize: 42}}>@du</div>
+        <div style={{fontWeight: 600, fontSize: 40, lineHeight: 1.25, marginTop: 10}}>
+          {ws.map((w, j) => <span key={j} style={{color: j === cur ? C.gold : j < cur ? '#fff' : 'rgba(255,255,255,0.45)'}}>{w.text} </span>)}
+          <span style={{color: 'rgba(255,255,255,0.8)', fontWeight: 700}}>{tag}</span>
         </div>
-      ))}
-    </div>
+        <div style={{fontWeight: 600, fontSize: 32, marginTop: 14, opacity: 0.9, whiteSpace: 'nowrap', overflow: 'hidden'}}>♫ Originalton · du · Originalton · du</div>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: 70, height: 6, background: 'rgba(255,255,255,0.25)'}}>
+        <div style={{width: `${Math.min(100, (l / dur) * 100)}%`, height: '100%', background: '#fff'}} /></div>
+    </AbsoluteFill>
   );
 };
+const Tabs: React.FC<{o: number}> = ({o}) => (
+  <div style={{position: 'absolute', left: 0, right: 0, top: 90, display: 'flex', justifyContent: 'center', gap: 46, fontFamily: F.sans, fontSize: 40, fontWeight: 700, opacity: o, textShadow: '0 2px 8px #000'}}>
+    <span style={{color: 'rgba(255,255,255,0.6)'}}>Folge ich</span>
+    <span style={{color: '#fff', borderBottom: '5px solid #fff', paddingBottom: 8}}>Für dich</span>
+  </div>
+);
+// Daumen, der auf das Glas drückt (realistischer Schatten, beim Drücken leicht platt)
+const Thumb: React.FC<{x: number; y: number; press: number; o: number}> = ({x, y, press, o}) => (
+  <svg style={{position: 'absolute', left: x - 110, top: y - 90, overflow: 'visible', opacity: o, filter: 'drop-shadow(0 24px 30px rgba(0,0,0,0.55))'}} width={220} height={700}>
+    <defs><linearGradient id="skin" x1="0" x2="1"><stop offset="0" stopColor="#E9B999" /><stop offset="0.55" stopColor="#F4CBAE" /><stop offset="1" stopColor="#D79F7E" /></linearGradient></defs>
+    <path d={`M 30 ${120 + press * 6} C 30 40, 190 40, 190 ${120 + press * 6} L 205 700 L 15 700 Z`} fill="url(#skin)" transform={`scale(1 ${1 - press * 0.03})`} />
+    <path d="M 62 86 C 66 46, 154 46, 158 86 C 160 116, 60 116, 62 86 Z" fill="#F8DDCB" stroke="#D9A88A" strokeWidth={3} />
+  </svg>
+);
 
 type SceneFC = React.FC<{lt: number; d: number; f: number}>;
 const scenes: SceneFC[] = [
@@ -206,30 +254,38 @@ const scenes: SceneFC[] = [
       </AbsoluteFill>
     );
   },
-  // 6 Forscher bezahlten Leute, Facebook abzuschalten.
+  // 6 Forscher bezahlten Leute, Facebook abzuschalten. Echtes Facebook-Blau, Finger tippt auf "Deaktivieren"
   ({lt, f}) => {
     const be = at(E.bezahlten, 6), fb = at(E.facebook, 6), ab = at(E.abschalten, 6);
-    const off = lerp(lt, ab, ab + 0.18, 0, 1, Easing.out(Easing.back(1.5)));
+    const tap = ab - 0.15;
+    const press = lt > tap && lt < tap + 0.18 ? 1 : 0;
+    const done = lt > tap + 0.18;
+    const icon = sp(lt, Math.max(0.05, fb - 0.6), {damping: 14, stiffness: 160, mass: 0.7});
+    const card = sp(lt, Math.max(0.2, fb - 0.1), {damping: 16, stiffness: 150, mass: 0.7});
+    const fx = lerp(lt, tap - 0.5, tap, 1150, 560, Easing.out(Easing.cubic)), fy = lerp(lt, tap - 0.5, tap, 1900, 1335, Easing.out(Easing.cubic));
     return (
       <AbsoluteFill style={{background: C.bg}}>
-        <Glow x={540} y={1000} r={540} color={off > 0.5 ? C.red : '#4A6FD0'} o={0.2} />
-        {Array.from({length: 12}).map((_, k) => {
-          const tk = be - 0.1 + k * 0.06, y = (lt - tk) * 1700 - 200;
-          return lt < tk || y > 2000 ? null : <div key={k} style={{position: 'absolute', left: 40 + random(`m30${k}`) * 900, top: y, width: 170, height: 86, borderRadius: 8, background: '#3D8B5A',
-            border: '4px solid #CDE7C8', transform: `rotate(${(random(`r30${k}`) - 0.5) * 80 + (lt - tk) * 140}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 48, color: '#CDE7C8'}}>$</div>;
+        <Glow x={540} y={760} r={560} color="#0866FF" o={0.28 * (done ? 0.4 : 1)} />
+        {Array.from({length: 7}).map((_, k) => {
+          const tk = be - 0.2 + k * 0.12, y = (lt - tk) * 900 - 160;
+          return lt < tk || y > 2000 ? null : <div key={k} style={{position: 'absolute', left: 60 + random(`m31${k}`) * 880, top: y, width: 150, height: 76, borderRadius: 8, background: '#3D8B5A', opacity: 0.85,
+            border: '4px solid #CDE7C8', transform: `rotate(${(random(`r31${k}`) - 0.5) * 50 + Math.sin((lt - tk) * 3 + k) * 20}deg)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 42, color: '#CDE7C8'}}>$</div>;
         })}
-        <div style={{position: 'absolute', left: 390, top: 780, width: 300, height: 300, borderRadius: 70, background: '#3B5BCC', filter: `grayscale(${off})`, opacity: 1 - off * 0.4,
-          transform: `scale(${sp(lt, fb - 0.15, {damping: 10, stiffness: 220, mass: 0.6})})`, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden'}}>
-          <div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 290, color: C.white, lineHeight: 0.8, transform: 'translate(30px, 20px)'}}>f</div>
+        <svg style={{position: 'absolute', left: 540 - 170, top: 520, overflow: 'visible', transform: `scale(${icon})`, transformOrigin: '170px 170px', filter: done ? 'grayscale(1) brightness(0.6)' : 'drop-shadow(0 20px 50px rgba(8,102,255,0.5))'}} width={340} height={340} viewBox="0 0 100 100">
+          <defs><clipPath id="fbc"><circle cx={50} cy={50} r={50} /></clipPath></defs>
+          <circle cx={50} cy={50} r={50} fill="#0866FF" />
+          <path clipPath="url(#fbc)" fill="#FFFFFF" d="M 57.5 100 L 57.5 63.5 L 69.5 63.5 L 71.8 49.5 L 57.5 49.5 L 57.5 41 C 57.5 37 59.4 34 65 34 L 72.2 34 L 72.2 22 C 70.9 21.8 66.6 21.2 61.7 21.2 C 51.4 21.2 43.6 27.5 43.6 39.6 L 43.6 49.5 L 31.5 49.5 L 31.5 63.5 L 43.6 63.5 L 43.6 100 Z" />
+        </svg>
+        <div style={{position: 'absolute', left: 110, right: 110, top: 1000, borderRadius: 34, background: '#1C1C1E', padding: '34px 40px', transform: `translateY(${(1 - card) * 120}px)`, opacity: card,
+          boxShadow: '0 30px 80px rgba(0,0,0,0.6)', fontFamily: F.sans}}>
+          <div style={{fontWeight: 800, fontSize: 44, color: C.white}}>Konto deaktivieren</div>
+          <div style={{fontWeight: 600, fontSize: 30, color: 'rgba(245,242,234,0.55)', marginTop: 10}}>für 4 Wochen</div>
+          <div style={{marginTop: 34, height: 110, borderRadius: 22, background: done ? '#2C2C2E' : '#0866FF', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 44,
+            color: done ? 'rgba(245,242,234,0.7)' : C.white, transform: `scale(${press ? 0.96 : 1})`}}>{done ? 'Deaktiviert ✓' : 'Deaktivieren'}</div>
         </div>
-        <div style={{position: 'absolute', left: 440, top: 1140, width: 200, height: 100, borderRadius: 50, background: off > 0.5 ? '#3A3A44' : '#4FB89A', border: `5px solid ${C.white}`}}>
-          <div style={{position: 'absolute', top: 8, left: 8 + (1 - off) * 100, width: 74, height: 74, borderRadius: 37, background: C.white}} />
-        </div>
-        {off > 0.2 && <div style={{position: 'absolute', left: 540, top: 930, transform: `translate(-50%, -50%) rotate(-14deg) scale(${interpolate(off, [0, 1], [2.4, 1])})`, fontFamily: F.sans, fontWeight: 900,
-          fontSize: 120, color: C.red, border: `10px solid ${C.red}`, borderRadius: 18, padding: '0 26px', background: 'rgba(14,14,17,0.6)'}}>AUS</div>}
-        <Rough f={f} shape={{kind: 'rect', x: 360, y: 750, w: 360, h: 520}} color={C.gold} width={5} p={lerp(lt, ab + 0.2, ab + 0.6)} />
+        {lt > tap - 0.55 && lt < tap + 0.9 && <Thumb x={fx} y={fy} press={press} o={lt > tap + 0.4 ? 1 - (lt - tap - 0.4) * 2 : 1} />}
         <Abs y={220}><Reveal lt={lt} at={0.02}><Fit text="Forscher zahlen Geld," max={110} /></Reveal></Abs>
-        <Abs y={1420}><Rise lt={lt} at={fb - 0.2}><Txt size={100} weight={900}>fürs <Marker lt={lt} at={ab - 0.05} color={C.red} ink={C.white}>Abschalten.</Marker></Txt></Rise></Abs>
+        <Abs y={340}><Rise lt={lt} at={fb - 0.3}><Txt size={86} weight={800} color={C.dim}>fürs Abschalten.</Txt></Rise></Abs>
       </AbsoluteFill>
     );
   },
@@ -348,19 +404,17 @@ const scenes: SceneFC[] = [
 ];
 
 // Kamera: Wackler auf Schlägen, Punch-in auf Schlüsselwörter
-const IMPACTS: [number, number][] = [[E.fresse, 26], [E.einsam, 34], [E.kommt, 10], [E.drei4, 14], [E.ja5, 12], [E.abschalten, 18], [E.aha, 44], [E.warum9, 16],
-  [E.zufaellig, 14], [E.du10, 22], [E.taube, 34], [E.bildschirm, 14], [E.drei12 + 0.08, 26]];
-const PUNCH: [number, number, number, number][] = [[E.einsam, 540, 520, 0.08], [E.drei4, 300, 650, 0.07], [E.ja5, 770, 1000, 0.08], [E.abschalten, 540, 930, 0.08],
-  [E.aha, 540, 300, 0.1], [E.zufaellig, 540, 1650, 0.08], [E.taube, 540, 430, 0.12], [E.bildschirm, 540, 280, 0.06], [E.drei12, 540, 700, 0.09]];
+const IMPACTS: [number, number][] = [[E.fresse, 12], [E.einsam, 18], [E.aha, 22], [E.du10, 10], [E.taube, 18], [E.drei12 + 0.08, 12]];
+const PUNCH: [number, number, number, number][] = [[E.einsam, 540, 520, 0.07], [E.aha, 540, 300, 0.08], [E.zufaellig, 540, 1650, 0.06], [E.taube, 540, 430, 0.09], [E.drei12, 540, 700, 0.06]];
 const cam = (t: number, f: number) => {
   let amp = 0;
-  for (const [i, a] of IMPACTS) { const d = t - i; if (d >= 0 && d < 0.6) amp += a * Math.exp(-d * 8); }
+  for (const [i, a] of IMPACTS) { const d = t - i; if (d >= 0 && d < 0.8) amp += a * Math.exp(-d * 6); }
   let ps = 0, px = 540, py = 960, fast = false;
   for (const [i, x, y, a] of PUNCH) {
     const d = t - i;
-    if (d >= -0.02 && d < 1.0) {
-      const e = d < 0.07 ? Easing.out(Easing.cubic)(Math.max(0, d) / 0.07) : Math.exp(-(d - 0.07) * 3.4);
-      if (d < 0.12) fast = true;
+    if (d >= -0.02 && d < 2.0) {
+      const e = d < 0.18 ? Easing.inOut(Easing.sin)(Math.max(0, d) / 0.18) : Math.exp(-(d - 0.18) * 1.6);
+      if (d < 0.2) fast = true;
       if (a * e > ps) { ps = a * e; px = x; py = y; }
     }
   }
@@ -368,11 +422,12 @@ const cam = (t: number, f: number) => {
   return {x: noise2D('cx', f / 1.3, 0) * amp, y: noise2D('cy', 0, f / 1.3) * amp, r: noise2D('cr', f / 2, 3) * amp * 0.03, s: drift, amp, ps, px, py, fast};
 };
 
-type Tr = 'cut' | 'flash' | 'feed' | 'scrub' | 'lightsout' | 'drop' | 'zoom';
-const TRANS: Tr[] = ['cut', 'cut', 'scrub', 'zoom', 'feed', 'feed', 'lightsout', 'flash', 'scrub', 'cut', 'drop'];
-const TRDUR: Partial<Record<Tr, number>> = {feed: 0.32, scrub: 0.32, lightsout: 0.36, drop: 0.4, zoom: 0.3};
-const RAIL_FROM = 3, RAIL_TO = 5;
-const NO_CAP = new Set([0, 1, 2, 3, 8, 10, 11, 12]);
+type Tr = 'cut' | 'flash' | 'tiktok' | 'soft' | 'drop';
+const TRANS: Tr[] = ['cut', 'cut', 'soft', 'soft', 'tiktok', 'tiktok', 'tiktok', 'flash', 'soft', 'cut', 'drop'];
+const TRDUR: Partial<Record<Tr, number>> = {tiktok: 0.62, soft: 0.5, drop: 0.6};
+const NO_CAP = new Set([0, 1, 2, 3, 4, 5, 6, 8, 10, 11, 12]);
+// Die drei Ertappt-Momente sind Posts in deinem Feed: Szene -> [Zeile, Likes, Hashtag]
+const POSTS: Record<number, [number, number, string]> = {3: [4, 18400, '#produktiv #lernen'], 4: [5, 2300, '#familie'], 5: [6, 96100, '#nurnocheins']};
 
 const Captions: React.FC<{t: number}> = ({t}) => {
   const li = SEGS.findIndex((s, i) => t >= s.start - 0.1 && (i === SEGS.length - 1 || t < SEGS[i + 1].start - 0.1));
@@ -403,46 +458,45 @@ const Body: React.FC = () => {
   const Prev = scenes[i - 1];
   const prev = inTr ? <Prev lt={t - FROM[i - 1]} d={TO[i - 1] - FROM[i - 1]} f={f} /> : null;
   const cur = <Sc lt={lt} d={TO[i] - FROM[i]} f={f} />;
-  let body: React.ReactNode = <Layer>{cur}</Layer>;
+  let body: React.ReactNode = null;
+  let overlay: React.ReactNode = null;
+  const wrap = (k: number, el: React.ReactNode, l: number) => (POSTS[k] ? <Post k={k} l={l} t={t}>{el}</Post> : el);
   if (inTr) {
-    if (kind === 'feed') {
-      const q = Easing.out(Easing.cubic)(p), b = Easing.out(Easing.back(1.3))(p);
+    if (kind === 'tiktok') {
+      // wie beim echten Wischen: Daumen zieht an, das Video folgt dem Finger, loslassen, es rastet weich ein
+      const drag = Easing.out(Easing.quad)(Math.min(1, p / 0.3));
+      const rel = p < 0.3 ? 0 : Easing.out(Easing.cubic)((p - 0.3) / 0.7);
+      const off = -drag * 240 - rel * (1920 - 240);
       body = (
         <AbsoluteFill style={{background: '#000'}}>
-          <Layer style={{transform: `translateY(${-q * 2000}px) scale(0.94)`, borderRadius: 50, overflow: 'hidden'}}>{prev}</Layer>
-          <Layer style={{transform: `translateY(${(1 - b) * 2000}px) scale(${0.94 + 0.06 * interpolate(p, [0.6, 1], [0, 1], clamp)})`, borderRadius: 50 * (1 - p), overflow: 'hidden'}}>{cur}</Layer>
+          <Layer style={{transform: `translateY(${off}px)`}}>{wrap(i - 1, prev, t - FROM[i - 1])}</Layer>
+          <Layer style={{transform: `translateY(${off + 1920}px)`}}>{wrap(i, cur, lt)}</Layer>
         </AbsoluteFill>
       );
-    } else if (kind === 'zoom') {
-      const q = Easing.in(Easing.cubic)(p);
-      body = p < 0.5
-        ? <Layer style={{transform: `scale(${1 + q * 6})`, transformOrigin: '540px 1000px', opacity: 1 - q}}>{prev}</Layer>
-        : <Layer style={{transform: `scale(${0.4 + 0.6 * Easing.out(Easing.cubic)((p - 0.5) * 2)})`, transformOrigin: '540px 1000px'}}>{cur}</Layer>;
-    } else if (kind === 'lightsout') {
-      const dark = p < 0.3 ? 1 - p / 0.3 : 0, on = p < 0.4 ? 0 : (p - 0.4) / 0.6;
-      body = p < 0.3 ? <Layer style={{filter: `brightness(${dark})`}}>{prev}</Layer> : <Layer style={{opacity: on * (on < 0.5 && Math.floor(on * 20) % 3 === 0 ? 0.3 : 1)}}>{cur}</Layer>;
-    } else if (kind === 'drop') {
-      body = <><Layer style={{filter: `brightness(${1 - p * 0.6})`}}>{prev}</Layer><Layer style={{transform: `translateY(${(Easing.bounce(p) - 1) * 1920}px)`}}>{cur}</Layer></>;
-    } else if (kind === 'scrub') {
+      overlay = <Thumb x={760} y={1560 - drag * 240 - rel * 260} press={p < 0.3 ? 1 : 0} o={p < 0.3 ? Math.min(1, p / 0.1) : Math.max(0, 1 - (p - 0.3) / 0.35)} />;
+    } else if (kind === 'soft') {
+      const q = Easing.inOut(Easing.cubic)(p);
       body = (
         <>
-          {Array.from({length: 7}).map((_, k) => (
-            <AbsoluteFill key={k} style={{clipPath: `inset(${(k / 7) * 100}% 0 ${100 - ((k + 1) / 7) * 100}% 0)`, transform: `translateX(${Math.sin(k * 2.3 + p * 20) * 150 * Math.sin(p * Math.PI)}px)`}}>
-              <Layer>{p < 0.5 ? prev : cur}</Layer>
-            </AbsoluteFill>
-          ))}
-          <div style={{position: 'absolute', left: 60, top: 90, fontFamily: 'monospace', fontWeight: 700, fontSize: 64, color: C.white, opacity: Math.sin(p * Math.PI)}}>▶▶</div>
+          <Layer style={{opacity: 1 - q, transform: `scale(${1 + q * 0.08})`, filter: `blur(${q * 14}px)`}}>{wrap(i - 1, prev, t - FROM[i - 1])}</Layer>
+          <Layer style={{opacity: q, transform: `scale(${1.06 - q * 0.06})`, filter: `blur(${(1 - q) * 14}px)`}}>{wrap(i, cur, lt)}</Layer>
         </>
       );
+    } else if (kind === 'drop') {
+      const b = Easing.out(Easing.back(1.1))(p);
+      body = <><Layer style={{filter: `brightness(${1 - p * 0.5})`, transform: `scale(${1 - p * 0.04})`}}>{prev}</Layer><Layer style={{transform: `translateY(${(b - 1) * 1920}px)`, boxShadow: '0 -30px 80px rgba(0,0,0,0.7)'}}>{cur}</Layer></>;
     }
+  } else {
+    body = <Layer>{wrap(i, cur, lt)}</Layer>;
   }
-  const railO = i >= RAIL_FROM && i <= RAIL_TO ? Math.min(1, (t - FROM[RAIL_FROM]) / 0.3) * Math.min(1, (TO[RAIL_TO] - t) / 0.2) : 0;
+  const tabsO = [3, 4, 5].includes(i) ? (i === 3 ? Math.min(1, lt / 0.4) : 1) : i === 6 && inTr ? 1 - p : 0;
   return (
     <AbsoluteFill style={{transform: `translate(${c.x}px, ${c.y}px) rotate(${c.r}deg) scale(${1.03 * c.s})`}}>
       <AbsoluteFill style={{transform: `translate(${c.px}px, ${c.py}px) scale(${1 + c.ps}) translate(${-c.px}px, ${-c.py}px)`}}>
         <AbsoluteFill style={{filter: 'url(#boil)'}}>{body}</AbsoluteFill>
-        {railO > 0 && <Rail t={t} o={railO} />}
       </AbsoluteFill>
+      {tabsO > 0 && <Tabs o={tabsO} />}
+      {overlay}
     </AbsoluteFill>
   );
 };
@@ -450,7 +504,7 @@ const Body: React.FC = () => {
 // Zeitfenster mit schneller Bewegung: dort rechnet die Kamera echte Bewegungsunschärfe
 const FAST: [number, number][] = [
   ...FROM.slice(1).map((s, k) => [s, s + (TRDUR[TRANS[k + 1]] ?? 0.12)] as [number, number]),
-  ...PUNCH.map(([s]) => [s - 0.02, s + 0.12] as [number, number]),
+  ...PUNCH.map(([s]) => [s - 0.02, s + 0.2] as [number, number]),
   [FROM[1] + 0.1, E.einsam + 0.2],
 ];
 
@@ -461,8 +515,8 @@ export const Doom30: React.FC = () => {
   const i = sceneAt(t);
   const lt = t - FROM[i];
   const blur = FAST.some(([a, b]) => t >= a && t <= b);
-  const flash = Math.max(TRANS[i] === 'flash' ? Math.exp(-lt * 9) : 0, t >= E.aha ? Math.exp(-(t - E.aha) * 8) * 0.7 : 0, t >= E.taube ? Math.exp(-(t - E.taube) * 10) * 0.35 : 0);
-  const rgb = Math.min(20, c.amp * 0.5);
+  const flash = Math.max(TRANS[i] === 'flash' ? Math.exp(-lt * 7) * 0.5 : 0, t >= E.aha ? Math.exp(-(t - E.aha) * 6) * 0.35 : 0);
+  const rgb = c.amp > 10 ? Math.min(8, (c.amp - 10) * 0.6) : 0;
   const leakAt = Math.round((E.aha - 0.15) * 30);
   return (
     <AbsoluteFill style={{backgroundColor: C.bg}}>
