@@ -33,15 +33,15 @@ const sceneAt = (t: number) => {
 const at = (key: number, scene: number) => key - FROM[scene];
 
 // ---------- wiederkehrende Bilder ----------
-const HookText: React.FC<{s?: number; o?: number; y?: number}> = ({s = 1, o = 1, y = 140}) => (
+export const HookText: React.FC<{s?: number; o?: number; y?: number}> = ({s = 1, o = 1, y = 140}) => (
   <Abs y={y} style={{opacity: o, transform: `scale(${s})`, transformOrigin: '50% 0%'}}>
     <Txt size={170} weight={900} style={{letterSpacing: -4}}>HALT DEINE</Txt>
     <Txt size={210} weight={900} color={C.red} style={{letterSpacing: -5}}>FRESSE.</Txt>
   </Abs>
 );
-const CARD = ['#2B2B36', '#3A2E2A', '#243139', '#38263A', '#2E3527'];
+export const CARD = ['#2B2B36', '#3A2E2A', '#243139', '#38263A', '#2E3527'];
 // Endlos-Feed aus Karten, die nach oben rauschen
-const FeedWall: React.FC<{t: number; speed?: number; o?: number; blur?: number}> = ({t, speed = 1400, o = 1, blur = 0}) => (
+export const FeedWall: React.FC<{t: number; speed?: number; o?: number; blur?: number}> = ({t, speed = 1400, o = 1, blur = 0}) => (
   <AbsoluteFill style={{opacity: o, filter: blur ? `blur(${blur}px)` : undefined}}>
     {[0, 1, 2].map((c) => {
       const off = ((t * speed * (1 + c * 0.18) + c * 300) % 520);
@@ -66,7 +66,7 @@ const FeedWall: React.FC<{t: number; speed?: number; o?: number; blur?: number}>
   </AbsoluteFill>
 );
 // Sofa in Nahaufnahme, Figur liegt mit Handy. Kein Hintergrund: der Raum drumherum ist dieselbe Farbe.
-const Sofa: React.FC<{x?: number; y?: number; s?: number}> = ({x = 540, y = 1420, s = 1}) => (
+export const Sofa: React.FC<{x?: number; y?: number; s?: number}> = ({x = 540, y = 1420, s = 1}) => (
   <svg style={{position: 'absolute', left: x - 470 * s, top: y - 260 * s, overflow: 'visible'}} width={940 * s} height={400 * s} viewBox="0 0 940 400">
     <rect x={20} y={40} width={900} height={190} rx={70} fill="#4A3426" stroke={C.white} strokeWidth={8} />
     <rect x={0} y={170} width={940} height={150} rx={60} fill="#5A3E2C" stroke={C.white} strokeWidth={8} />
@@ -75,10 +75,10 @@ const Sofa: React.FC<{x?: number; y?: number; s?: number}> = ({x = 540, y = 1420
     <path d="M90 320 L80 390 M850 320 L860 390" stroke={C.white} strokeWidth={10} strokeLinecap="round" />
   </svg>
 );
-const Lieger: React.FC<{lt: number; x?: number; y?: number; s?: number; face?: 'closed' | 'flat'; glow?: number}> = ({lt, x = 760, y = 1300, s = 1.1, face = 'flat', glow = 1}) => (
+export const Lieger: React.FC<{lt: number; x?: number; y?: number; s?: number; face?: 'closed' | 'flat'; glow?: number}> = ({lt, x = 760, y = 1300, s = 1.1, face = 'flat', glow = 1}) => (
   <Fig x={x} y={y} s={s} rot={-90} arm="phone2" face={face} glow={glow * (0.85 + 0.15 * Math.sin(lt * 7))} />
 );
-const Kerze: React.FC<{x: number; y: number; lt: number; k: number}> = ({x, y, lt, k}) => (
+export const Kerze: React.FC<{x: number; y: number; lt: number; k: number}> = ({x, y, lt, k}) => (
   <svg style={{position: 'absolute', left: x - 30, top: y - 160, overflow: 'visible'}} width={60} height={160}>
     <circle cx={30} cy={40} r={60} fill="url(#kitPhoneGlow)" opacity={0} />
     <ellipse cx={30 + noise2D('kx' + k, lt * 3, 0) * 4} cy={44} rx={12 + noise2D('kr' + k, lt * 4, 0) * 2} ry={26} fill={C.gold} opacity={0.95} />
@@ -87,7 +87,7 @@ const Kerze: React.FC<{x: number; y: number; lt: number; k: number}> = ({x, y, l
   </svg>
 );
 // Wellness-Nahaufnahme für "Entspannung"
-const SofaClose: React.FC<{lt: number}> = ({lt}) => (
+export const SofaClose: React.FC<{lt: number}> = ({lt}) => (
   <>
     <Glow x={540} y={1250} r={700} color={C.gold} o={0.13} />
     <Glow x={430} y={1080} r={300} color="#7FA8FF" o={0.22 + 0.04 * Math.sin(lt * 7)} />
@@ -103,8 +103,8 @@ const SofaClose: React.FC<{lt: number}> = ({lt}) => (
   </>
 );
 // Weit draußen: Fenster, in denen Menschen zusammen sind (Koordinaten des Sofa-Bildes, nur beim Rückzug sichtbar)
-const FERNE: [number, number, number][] = [[-1900, 400, 2], [-1500, 1700, 3], [-2400, 2600, 2], [2300, 300, 3], [2700, 1500, 2], [1900, 2900, 2], [-300, -1600, 3], [600, 3600, 2], [-1200, -900, 2], [1500, -1300, 2]];
-const Ferne: React.FC<{lt: number; o: number}> = ({lt, o}) => (
+export const FERNE: [number, number, number][] = [[-1900, 400, 2], [-1500, 1700, 3], [-2400, 2600, 2], [2300, 300, 3], [2700, 1500, 2], [1900, 2900, 2], [-300, -1600, 3], [600, 3600, 2], [-1200, -900, 2], [1500, -1300, 2]];
+export const Ferne: React.FC<{lt: number; o: number}> = ({lt, o}) => (
   <>
     {FERNE.map(([x, y, n], k) => (
       <div key={k} style={{position: 'absolute', left: x * 1.5 - 260, top: y * 1.4 - 330, width: 520, height: 560, opacity: o, transform: 'scale(2.6)'}}>
@@ -115,7 +115,7 @@ const Ferne: React.FC<{lt: number; o: number}> = ({lt, o}) => (
     ))}
   </>
 );
-const ZoomOut: React.FC<{z: number; lt: number}> = ({z, lt}) => (
+export const ZoomOut: React.FC<{z: number; lt: number}> = ({z, lt}) => (
   <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '540px 1150px'}}>
     <Ferne lt={lt} o={interpolate(z, [0.25, 0.55], [1, 0], clamp)} />
     <SofaClose lt={lt} />
@@ -159,7 +159,7 @@ const PullScene: React.FC<{lt: number; d: number; ein: number; dabei: number}> =
   );
 };
 // Abspielbalken: Brücke (Szene 2) und Rückgriff (Szene 14)
-const Scrubber: React.FC<{y: number; head: number; pin: number; open?: number; w?: number}> = ({y, head, pin, open = 0, w = 900}) => {
+export const Scrubber: React.FC<{y: number; head: number; pin: number; open?: number; w?: number}> = ({y, head, pin, open = 0, w = 900}) => {
   const x0 = 540 - w / 2;
   return (
     <div style={{position: 'absolute', left: x0, top: y, width: w, height: 16}}>
@@ -177,7 +177,7 @@ const Scrubber: React.FC<{y: number; head: number; pin: number; open?: number; w
   );
 };
 // kleine Bildschirm-Welten: Strand, Party, Paar
-const ScreenLife: React.FC<{k: number; lt: number; w?: number; h?: number}> = ({k, lt, w = 300, h = 300}) => (
+export const ScreenLife: React.FC<{k: number; lt: number; w?: number; h?: number}> = ({k, lt, w = 300, h = 300}) => (
   <svg width={w} height={h} viewBox="0 0 300 300" style={{position: 'absolute', left: 0, top: 0}}>
     {k % 3 === 0 && <g>
       <rect width={300} height={300} fill="#2F6E8E" /><rect y={190} width={300} height={110} fill="#E2C48A" />
@@ -798,7 +798,7 @@ const scenes: SceneFC[] = [
 ];
 
 // Skinner-Box: Käfig mit Taste und Futterschale, Taube davor
-function SkinnerBox({lt, peck, lean, keyLit, food, count, slot}: {lt: number; peck: number; lean: number; keyLit: boolean; food: number; count: number | null; slot?: boolean}) {
+export function SkinnerBox({lt, peck, lean, keyLit, food, count, slot}: {lt: number; peck: number; lean: number; keyLit: boolean; food: number; count: number | null; slot?: boolean}) {
   const fallen = lt - food;
   return (
     <>
@@ -826,7 +826,7 @@ function SkinnerBox({lt, peck, lean, keyLit, food, count, slot}: {lt: number; pe
   );
 }
 // Bildschirmzeit-Karte mit Wochenbalken
-function ScreenWidget({lt, y, num, pulse, red}: {lt: number; y: number; num: string; pulse?: boolean; red?: boolean}) {
+export function ScreenWidget({lt, y, num, pulse, red}: {lt: number; y: number; num: string; pulse?: boolean; red?: boolean}) {
   const DAYS = ['M', 'D', 'M', 'D', 'F', 'S', 'S'];
   const HS = [0.55, 0.7, 0.62, 0.8, 0.66, 0.95, 0.88];
   const grow = sp(lt, 0.1, {damping: 16, stiffness: 120, mass: 0.8});

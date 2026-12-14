@@ -1,3 +1,5 @@
+import rough from 'roughjs';
+import {DOODLES} from '../assets/doodles/doodles';
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, Easing} from 'remotion';
 import {noise2D} from '@remotion/noise';
@@ -244,3 +246,38 @@ export const BoilDefs: React.FC<{f: number; scale?: number}> = ({f, scale = 3.2}
     </defs>
   </svg>
 );
+
+// ---------- Ab Paket 28/30 s: handgezeichnete Symbole und Rough.js ----------
+// Doodle: Symbol aus oreo-design/doodle-icons (MIT), zeichnet sich selbst (p = 0..1), wackelt leicht mit dem Boil-Takt
+export const Doodle: React.FC<{name: string; x: number; y: number; size?: number; color?: string; p?: number; rot?: number; o?: number; w?: number}> =
+  ({name, x, y, size = 160, color = C.white, p = 1, rot = 0, o = 1, w = 3.4}) => {
+    const ds = DOODLES[name] ?? [];
+    const n = ds.length;
+    return (
+      <svg style={{position: 'absolute', left: x - size / 2, top: y - size / 2, overflow: 'visible', opacity: o, transform: `rotate(${rot}deg)`}} width={size} height={size} viewBox="0 0 48 48">
+        {ds.map((d, k) => {
+          const q = Math.max(0, Math.min(1, p * n - k));
+          return <path key={k} d={d} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - q} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+        })}
+      </svg>
+    );
+  };
+
+// Rough: Rough.js-Formen als SVG-Pfade; seed wechselt alle 3 Frames, dadurch "lebt" der Strich wie gezeichnet
+type RoughShape = {kind: 'rect'; x: number; y: number; w: number; h: number} | {kind: 'ellipse'; x: number; y: number; w: number; h: number}
+  | {kind: 'line'; x1: number; y1: number; x2: number; y2: number} | {kind: 'path'; d: string};
+const gen = rough.generator();
+export const Rough: React.FC<{shape: RoughShape; f: number; color?: string; width?: number; rough?: number; fill?: string; fillStyle?: string; p?: number; o?: number; bow?: number}> =
+  ({shape, f, color = C.red, width = 6, rough: r = 1.6, fill, fillStyle = 'hachure', p = 1, o = 1, bow = 1.2}) => {
+    const seed = 1 + (Math.floor(f / 3) % 7);
+    const opt = {seed, stroke: color, strokeWidth: width, roughness: r, bowing: bow, fill, fillStyle, fillWeight: width * 0.5, hachureGap: width * 2.4};
+    const dr = shape.kind === 'rect' ? gen.rectangle(shape.x, shape.y, shape.w, shape.h, opt)
+      : shape.kind === 'ellipse' ? gen.ellipse(shape.x, shape.y, shape.w, shape.h, opt)
+      : shape.kind === 'line' ? gen.line(shape.x1, shape.y1, shape.x2, shape.y2, opt) : gen.path(shape.d, opt);
+    const ps = gen.toPaths(dr);
+    return (
+      <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: o, pointerEvents: 'none'}} width={1080} height={1920}>
+        {ps.map((q, k) => <path key={k} d={q.d} stroke={q.stroke} strokeWidth={q.strokeWidth} fill={q.fill ?? 'none'} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - Math.max(0, Math.min(1, p))} strokeLinecap="round" />)}
+      </svg>
+    );
+  };

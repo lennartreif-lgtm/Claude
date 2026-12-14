@@ -1,0 +1,656 @@
+{
+ "duration": 29.542,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse.",
+   "start": 0.42,
+   "end": 0.82,
+   "line": 0
+  },
+  {
+   "text": "Du",
+   "start": 0.97,
+   "end": 1.15,
+   "line": 1
+  },
+  {
+   "text": "nennst",
+   "start": 1.15,
+   "end": 1.45,
+   "line": 1
+  },
+  {
+   "text": "es",
+   "start": 1.45,
+   "end": 1.55,
+   "line": 1
+  },
+  {
+   "text": "Entspannung.",
+   "start": 1.55,
+   "end": 2.05,
+   "line": 1
+  },
+  {
+   "text": "Dabei",
+   "start": 2.2,
+   "end": 2.64,
+   "line": 2
+  },
+  {
+   "text": "macht",
+   "start": 2.64,
+   "end": 2.92,
+   "line": 2
+  },
+  {
+   "text": "dein",
+   "start": 2.92,
+   "end": 3.08,
+   "line": 2
+  },
+  {
+   "text": "Handy",
+   "start": 3.08,
+   "end": 3.34,
+   "line": 2
+  },
+  {
+   "text": "dich",
+   "start": 3.34,
+   "end": 3.52,
+   "line": 2
+  },
+  {
+   "text": "einsam.",
+   "start": 3.52,
+   "end": 3.96,
+   "line": 2
+  },
+  {
+   "text": "Warum",
+   "start": 4.11,
+   "end": 4.55,
+   "line": 3
+  },
+  {
+   "text": "du",
+   "start": 4.55,
+   "end": 4.69,
+   "line": 3
+  },
+  {
+   "text": "nicht",
+   "start": 4.69,
+   "end": 4.85,
+   "line": 3
+  },
+  {
+   "text": "aufhörst?",
+   "start": 4.85,
+   "end": 5.37,
+   "line": 3
+  },
+  {
+   "text": "Kommt",
+   "start": 5.49,
+   "end": 5.81,
+   "line": 3
+  },
+  {
+   "text": "gleich.",
+   "start": 5.81,
+   "end": 6.05,
+   "line": 3
+  },
+  {
+   "text": "Du",
+   "start": 6.2,
+   "end": 6.6,
+   "line": 4
+  },
+  {
+   "text": "wolltest",
+   "start": 6.6,
+   "end": 6.9,
+   "line": 4
+  },
+  {
+   "text": "lernen.",
+   "start": 6.9,
+   "end": 7.22,
+   "line": 4
+  },
+  {
+   "text": "Drei",
+   "start": 7.43,
+   "end": 7.65,
+   "line": 4
+  },
+  {
+   "text": "Stunden",
+   "start": 7.65,
+   "end": 7.89,
+   "line": 4
+  },
+  {
+   "text": "später:",
+   "start": 7.89,
+   "end": 8.31,
+   "line": 4
+  },
+  {
+   "text": "Videos",
+   "start": 8.46,
+   "end": 8.9,
+   "line": 4
+  },
+  {
+   "text": "über",
+   "start": 8.9,
+   "end": 9.16,
+   "line": 4
+  },
+  {
+   "text": "Produktivität.",
+   "start": 9.16,
+   "end": 9.92,
+   "line": 4
+  },
+  {
+   "text": "Dein",
+   "start": 10.07,
+   "end": 10.39,
+   "line": 5
+  },
+  {
+   "text": "Kind",
+   "start": 10.39,
+   "end": 10.59,
+   "line": 5
+  },
+  {
+   "text": "erzählt",
+   "start": 10.59,
+   "end": 10.91,
+   "line": 5
+  },
+  {
+   "text": "dir",
+   "start": 10.91,
+   "end": 11.01,
+   "line": 5
+  },
+  {
+   "text": "was.",
+   "start": 11.01,
+   "end": 11.23,
+   "line": 5
+  },
+  {
+   "text": "Ja,",
+   "start": 11.38,
+   "end": 11.68,
+   "line": 5
+  },
+  {
+   "text": "gleich.",
+   "start": 11.76,
+   "end": 12.0,
+   "line": 5
+  },
+  {
+   "text": "Ein",
+   "start": 12.15,
+   "end": 12.43,
+   "line": 6
+  },
+  {
+   "text": "Uhr",
+   "start": 12.43,
+   "end": 12.55,
+   "line": 6
+  },
+  {
+   "text": "nachts.",
+   "start": 12.55,
+   "end": 12.87,
+   "line": 6
+  },
+  {
+   "text": "Noch",
+   "start": 13.02,
+   "end": 13.16,
+   "line": 6
+  },
+  {
+   "text": "ein",
+   "start": 13.16,
+   "end": 13.32,
+   "line": 6
+  },
+  {
+   "text": "Video.",
+   "start": 13.32,
+   "end": 13.56,
+   "line": 6
+  },
+  {
+   "text": "Forscher",
+   "start": 13.79,
+   "end": 14.21,
+   "line": 7
+  },
+  {
+   "text": "bezahlten",
+   "start": 14.21,
+   "end": 14.63,
+   "line": 7
+  },
+  {
+   "text": "Leute,",
+   "start": 14.63,
+   "end": 14.97,
+   "line": 7
+  },
+  {
+   "text": "Facebook",
+   "start": 15.19,
+   "end": 15.65,
+   "line": 7
+  },
+  {
+   "text": "abzuschalten.",
+   "start": 15.65,
+   "end": 16.43,
+   "line": 7
+  },
+  {
+   "text": "Eine",
+   "start": 16.78,
+   "end": 17.08,
+   "line": 8
+  },
+  {
+   "text": "Stunde",
+   "start": 17.08,
+   "end": 17.32,
+   "line": 8
+  },
+  {
+   "text": "mehr",
+   "start": 17.32,
+   "end": 17.54,
+   "line": 8
+  },
+  {
+   "text": "Zeit.",
+   "start": 17.54,
+   "end": 17.86,
+   "line": 8
+  },
+  {
+   "text": "Jeden",
+   "start": 18.04,
+   "end": 18.22,
+   "line": 8
+  },
+  {
+   "text": "Tag.",
+   "start": 18.22,
+   "end": 18.48,
+   "line": 8
+  },
+  {
+   "text": "Das",
+   "start": 18.63,
+   "end": 18.85,
+   "line": 9
+  },
+  {
+   "text": "Warum:",
+   "start": 18.85,
+   "end": 19.09,
+   "line": 9
+  },
+  {
+   "text": "Tauben",
+   "start": 19.41,
+   "end": 19.91,
+   "line": 9
+  },
+  {
+   "text": "picken",
+   "start": 19.91,
+   "end": 20.23,
+   "line": 9
+  },
+  {
+   "text": "am",
+   "start": 20.23,
+   "end": 20.39,
+   "line": 9
+  },
+  {
+   "text": "wildesten,",
+   "start": 20.39,
+   "end": 20.79,
+   "line": 9
+  },
+  {
+   "text": "wenn",
+   "start": 20.91,
+   "end": 20.99,
+   "line": 9
+  },
+  {
+   "text": "Futter",
+   "start": 20.99,
+   "end": 21.25,
+   "line": 9
+  },
+  {
+   "text": "zufällig",
+   "start": 21.25,
+   "end": 21.75,
+   "line": 9
+  },
+  {
+   "text": "kommt.",
+   "start": 21.75,
+   "end": 21.97,
+   "line": 9
+  },
+  {
+   "text": "Dein",
+   "start": 22.13,
+   "end": 22.43,
+   "line": 10
+  },
+  {
+   "text": "Feed",
+   "start": 22.43,
+   "end": 22.67,
+   "line": 10
+  },
+  {
+   "text": "ist",
+   "start": 22.67,
+   "end": 22.87,
+   "line": 10
+  },
+  {
+   "text": "dieselbe",
+   "start": 22.87,
+   "end": 23.29,
+   "line": 10
+  },
+  {
+   "text": "Taste.",
+   "start": 23.29,
+   "end": 23.51,
+   "line": 10
+  },
+  {
+   "text": "Du",
+   "start": 23.77,
+   "end": 23.95,
+   "line": 10
+  },
+  {
+   "text": "bist",
+   "start": 23.95,
+   "end": 24.11,
+   "line": 10
+  },
+  {
+   "text": "die",
+   "start": 24.11,
+   "end": 24.27,
+   "line": 10
+  },
+  {
+   "text": "Taube.",
+   "start": 24.27,
+   "end": 24.55,
+   "line": 10
+  },
+  {
+   "text": "Deine",
+   "start": 24.7,
+   "end": 24.98,
+   "line": 11
+  },
+  {
+   "text": "Bildschirmzeit",
+   "start": 24.98,
+   "end": 25.58,
+   "line": 11
+  },
+  {
+   "text": "heute?",
+   "start": 25.58,
+   "end": 25.92,
+   "line": 11
+  },
+  {
+   "text": "Zahl",
+   "start": 26.17,
+   "end": 26.45,
+   "line": 11
+  },
+  {
+   "text": "in",
+   "start": 26.45,
+   "end": 26.61,
+   "line": 11
+  },
+  {
+   "text": "die",
+   "start": 26.61,
+   "end": 26.67,
+   "line": 11
+  },
+  {
+   "text": "Kommentare.",
+   "start": 26.67,
+   "end": 26.99,
+   "line": 11
+  },
+  {
+   "text": "Und",
+   "start": 26.99,
+   "end": 27.81,
+   "line": 12
+  },
+  {
+   "text": "wenn",
+   "start": 27.81,
+   "end": 27.97,
+   "line": 12
+  },
+  {
+   "text": "es",
+   "start": 27.97,
+   "end": 28.11,
+   "line": 12
+  },
+  {
+   "text": "mehr",
+   "start": 28.11,
+   "end": 28.33,
+   "line": 12
+  },
+  {
+   "text": "als",
+   "start": 28.33,
+   "end": 28.55,
+   "line": 12
+  },
+  {
+   "text": "drei",
+   "start": 28.55,
+   "end": 28.71,
+   "line": 12
+  },
+  {
+   "text": "sind:",
+   "start": 28.71,
+   "end": 29.05,
+   "line": 12
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse.",
+   "start": 0.0,
+   "end": 0.82
+  },
+  {
+   "art": "provokation",
+   "text": "Du nennst es Entspannung.",
+   "start": 0.97,
+   "end": 2.05
+  },
+  {
+   "art": "provokation",
+   "text": "Dabei macht dein Handy dich einsam.",
+   "start": 2.2,
+   "end": 3.96
+  },
+  {
+   "art": "frage",
+   "text": "Warum du nicht aufhörst? Kommt gleich.",
+   "start": 4.11,
+   "end": 6.05
+  },
+  {
+   "art": "ertappt",
+   "text": "Du wolltest lernen. Drei Stunden später: Videos über Produktivität.",
+   "start": 6.2,
+   "end": 9.92
+  },
+  {
+   "art": "ertappt",
+   "text": "Dein Kind erzählt dir was. Ja, gleich.",
+   "start": 10.07,
+   "end": 12.0
+  },
+  {
+   "art": "ertappt",
+   "text": "Ein Uhr nachts. Noch ein Video.",
+   "start": 12.15,
+   "end": 13.56
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher bezahlten Leute, Facebook abzuschalten.",
+   "start": 13.79,
+   "end": 16.43
+  },
+  {
+   "art": "staunen",
+   "text": "Eine Stunde mehr Zeit. Jeden Tag.",
+   "start": 16.78,
+   "end": 18.48
+  },
+  {
+   "art": "provokation",
+   "text": "Das Warum: Tauben picken am wildesten, wenn Futter zufällig kommt.",
+   "start": 18.63,
+   "end": 21.97
+  },
+  {
+   "art": "provokation",
+   "text": "Dein Feed ist dieselbe Taste. Du bist die Taube.",
+   "start": 22.13,
+   "end": 24.55
+  },
+  {
+   "art": "frage",
+   "text": "Deine Bildschirmzeit heute? Zahl in die Kommentare.",
+   "start": 24.7,
+   "end": 26.99
+  },
+  {
+   "art": "provokation",
+   "text": "Und wenn es mehr als drei sind:",
+   "start": 26.99,
+   "end": 29.05
+  }
+ ],
+ "ev": {
+  "fresse": 0.42,
+  "entspannung": 1.55,
+  "dabei": 2.2,
+  "handy": 3.08,
+  "einsam": 3.52,
+  "warum": 4.11,
+  "aufhoerst": 4.85,
+  "kommt": 5.49,
+  "gleich3": 5.81,
+  "lernen": 6.9,
+  "drei4": 7.43,
+  "videos": 8.46,
+  "produktiv": 9.16,
+  "kind": 10.39,
+  "ja5": 11.38,
+  "gleich5": 11.76,
+  "uhr": 12.43,
+  "nachts": 12.55,
+  "noch6": 13.02,
+  "video6": 13.32,
+  "forscher": 13.79,
+  "bezahlten": 14.21,
+  "abschalten": 15.65,
+  "facebook": 15.19,
+  "aha": 16.78,
+  "stunde": 17.08,
+  "jeden": 18.04,
+  "warum9": 18.85,
+  "tauben": 19.41,
+  "picken": 19.91,
+  "wildesten": 20.39,
+  "futter": 20.99,
+  "zufaellig": 21.25,
+  "feed": 22.43,
+  "taste": 23.29,
+  "du10": 23.77,
+  "taube": 24.27,
+  "bildschirm": 24.98,
+  "heute": 25.58,
+  "zahl": 26.17,
+  "kommentare": 26.67,
+  "mehr12": 28.11,
+  "drei12": 28.55,
+  "sind": 28.71,
+  "end": 29.542,
+  "z0": 0.0,
+  "z1": 0.97,
+  "z2": 2.2,
+  "z3": 4.11,
+  "z4": 6.2,
+  "z5": 10.07,
+  "z6": 12.15,
+  "z7": 13.79,
+  "z8": 16.78,
+  "z9": 18.63,
+  "z10": 22.13,
+  "z11": 24.7,
+  "z12": 26.99
+ }
+}
