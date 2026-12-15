@@ -11,7 +11,7 @@ import {Zuschauer, ZUSCHAUER_DURATION} from './Zuschauer';
 import {Luegen, LUEGEN_DURATION} from './Luegen';
 import {Doom, DOOM_DURATION} from './Doom';
 import {Doom30, DOOM30_DURATION} from './Doom30';
-import {CoverDoom, CoverLisa} from './Cover';
+import {CoverDoom, CoverLisa, COVERS} from './Cover';
 import {Lisa30, LISA30_DURATION} from './Lisa30';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
@@ -32,6 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="Doom30" component={Doom30} durationInFrames={DOOM30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Lisa30" component={Lisa30} durationInFrames={LISA30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="CoverLisa" component={CoverLisa} durationInFrames={1} fps={FPS} width={W} height={H} />
+    {Object.entries(COVERS).map(([k, C0]) => <Composition key={k} id={`Cover${k}`} component={C0} durationInFrames={1} fps={FPS} width={W} height={H} />)}
     <Composition id="CoverDoom" component={CoverDoom} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Story1" component={Story1} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Story2" component={Story2} durationInFrames={1} fps={FPS} width={W} height={H} />
