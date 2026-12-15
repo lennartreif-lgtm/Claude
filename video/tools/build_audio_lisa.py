@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""Paket 29 "Denglisch-Lisa" (Zimmermann & Neyer 2013, Wicklund & Gollwitzer 1981), Psycho-Falle #2:
+Stimme + Effekte, ohne Musik (der Nutzer legt "Dreamers" in TikTok darunter), Wortzeiten per Whisper.
+
+Aufruf (im Qwen-venv mit faster-whisper, scipy, num2words):
+    HF_HUB_DISABLE_XET=1 python build_audio_lisa.py stimme.mp3 ../public/ep-lisa/sprechtext.txt ../public/ep-lisa
+Platzhalter ohne Stimme (Zeiten aus der Textlänge geschätzt, für Layout-Vorschauen):
+    python build_audio_lisa.py - ../public/ep-lisa/sprechtext.txt ../public/ep-lisa
+Ergebnis: mix.wav (nur mit Stimme) und timeline.json (Wörter, Zeilen, Ereignisse).
+"""
+import difflib
+import json
+import re
+import subprocess
+import sys
+from math import exp, pi
+
+import numpy as np
+
+VOICE, TEXT, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+SR = 48000
+TEMPO = 1.09
+LEAD_IN = 0.06   # "Halt deine Fresse" in Sekunde 0
+TAIL = 0.3       # Nachlauf für den Loop
+GAPMAX = 0.2     # längste Pause zwischen zwei Wörtern
+SATZGAP = 0.3    # nach Satzende innerhalb einer Zeile
+LINEGAP = 0.38   # zwischen zwei Zeilen: Luft zum Atmen, der Schnitt sitzt hier
+# Spannungspausen vor bestimmten Wörtern: (Wort, Zeile) -> Pause in Sekunden
+SPANNUNG = {("appointment", 4): 0.32, ("nur", 7): 0.45, ("das", 8): 0.5, ("seht", 9): 0.35, ("und", 11): 0.4}
+
+
+def norm(w):
+    w = w.lower().replace("ß", "ss").replace("ä", "ae").replace("ö", "oe").replace("ü", "ue")
+    return re.sub(r"[^a-z0-9]", "", w)
+
+
+lines = []
+paras = []  # Absatznummer je Zeile
+p = 0
+for l in open(TEXT, encoding="utf-8"):
+    l = l.strip()
+    if not l:
+        p += 1
+        continue
+    m = re.match(r"\[(\w+)\]\s*(.+)", l)
+    art, s = (m.group(1), m.group(2)) if m else ("fakt", l)
+    lines.append((art, s.split("||")[0].strip()))
+    paras.append(p)
+script = [(w, li) for li, (_, s) in enumerate(lines) for w in s.split()]
+
+if VOICE == "-":
+    # ---------- Platzhalter: etwa 3 Wörter pro Sekunde, Pausen nach Satz und Absatz ----------
+    t, words = LEAD_IN, []
+    for k, (w, li) in enumerate(script):
+        if k and script[k - 1][1] != li:
+            t += 0.42 if paras[li] != paras[script[k - 1][1]] else 0.22
+        d = 0.07 + 0.04 * len(w)
+        words.append({"text": w, "start": round(t, 3), "end": round(t + d, 3), "line": li})
+        t += d + (0.12 if w[-1] in ".?:!," else 0.02)
+    total = t + TAIL
+    voice = None
+else:
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-af", f"atempo={TEMPO}", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    voice = np.frombuffer(raw, np.float32).copy()
+    lv = np.where(np.abs(voice) > 0.02 * np.abs(voice).max())[0]
+    voice = np.concatenate([np.zeros(int(LEAD_IN * SR), np.float32), voice[max(0, lv[0] - int(0.01 * SR)):]])
+    lv = np.where(np.abs(voice) > 0.02 * np.abs(voice).max())[0]
+    voice = np.concatenate([voice[: lv[-1] + int(0.12 * SR)], np.zeros(int(TAIL * SR), np.float32)])
+    total = len(voice) / SR
+
+    # ---------- Wortzeiten: Whisper hören, auf den Skripttext ausrichten ----------
+    from faster_whisper import WhisperModel
+    from num2words import num2words
+    from scipy.signal import resample_poly
+    ohr = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+    v16 = resample_poly(voice, 1, SR // 16000).astype(np.float32)
+    heard = [w for seg in ohr.transcribe(v16, language="de", word_timestamps=True)[0] for w in seg.words]
+
+    def wort(w):
+        z = re.sub(r"[^0-9]", "", w)
+        if z and len(z) == len(re.sub(r"[^0-9a-zA-Z]", "", w)):
+            try:
+                return num2words(int(z), lang="de", to="year" if len(z) == 4 else "cardinal")
+            except Exception:
+                return w
+        return w
+
+    a = [norm(w) for w, _ in script]
+    b = [norm(wort(w.word)) for w in heard]
+    times = [None] * len(script)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            h = heard[blk.b + k]
+            times[blk.a + k] = (h.start, h.end)
+    known = [i for i, t in enumerate(times) if t]
+    for i in range(len(times)):
+        if times[i] is None:
+            prev = max([k for k in known if k < i], default=None)
+            nxt = min([k for k in known if k > i], default=None)
+            s0 = times[prev][1] if prev is not None else 0.0
+            s1 = times[nxt][0] if nxt is not None else total - TAIL
+            span = (nxt if nxt is not None else len(times)) - (prev if prev is not None else -1)
+            pos = i - (prev if prev is not None else -1)
+            st = s0 + (s1 - s0) * (pos - 0.5) / span
+            times[i] = (st, st + (s1 - s0) / span * 0.8)
+    print("nicht gehört:", [script[i][0] for i in range(len(script)) if i not in known])
+    words = [{"text": w, "start": round(t[0], 3), "end": round(t[1], 3), "line": li} for (w, li), t in zip(script, times)]
+
+    # ---------- Pausen straffen (nur stille Samples), Spannungspausen einfügen ----------
+    env2 = np.convolve(np.abs(voice), np.ones(int(0.01 * SR)) / int(0.01 * SR), mode="same")
+    ruhig = env2 < 0.02 * np.abs(voice).max()
+    schnitte = []
+    for i in range(1, len(words)):
+        a_, b_ = words[i - 1]["end"], words[i]["start"]
+        key = (norm(words[i]["text"]), words[i]["line"])
+        if words[i - 1]["line"] != words[i]["line"]:
+            basis = LINEGAP
+        elif words[i - 1]["text"][-1:] in ".?!:":
+            basis = SATZGAP
+        else:
+            basis = GAPMAX
+        soll = SPANNUNG.get(key, basis)
+        gap = b_ - a_
+        if gap > soll + 0.02:
+            weg = int((gap - soll) * SR)
+            mitte = int((a_ + b_) / 2 * SR)
+            lo, hi = mitte - weg // 2, mitte + weg - weg // 2
+            while hi - lo > int(0.02 * SR) and not ruhig[lo:hi].all():
+                lo += int(0.005 * SR)
+                hi -= int(0.005 * SR)
+            if hi - lo > int(0.02 * SR):
+                schnitte.append((lo, hi - lo))
+        elif gap < soll - 0.05 and key in SPANNUNG:
+            schnitte.append((int((a_ + b_) / 2 * SR), -int((soll - gap) * SR)))
+    teile, pos = [], 0
+    for at_, n_ in sorted(schnitte):
+        teile.append(voice[pos:at_])
+        if n_ > 0:
+            pos = at_ + n_
+        else:
+            teile.append(np.zeros(-n_, np.float32))
+            pos = at_
+    teile.append(voice[pos:])
+    voice = np.concatenate(teile)
+
+    def verschoben(t):
+        s_ = int(t * SR)
+        return t - sum(n_ for at_, n_ in schnitte if at_ < s_) / SR
+    for w in words:
+        w["start"], w["end"] = round(verschoben(w["start"]), 3), round(verschoben(w["end"]), 3)
+    total = len(voice) / SR
+    print("Pausen gestrafft, neue Dauer", round(total, 2))
+
+segs = []
+for li, (art, s) in enumerate(lines):
+    ws = [w for w in words if w["line"] == li]
+    segs.append({"art": art, "text": s, "start": ws[0]["start"], "end": ws[-1]["end"]})
+
+
+def ev_of(key, line, last=False):
+    hits = [w["start"] for w in words if norm(w["text"]).startswith(key) and w["line"] == line]
+    if not hits:
+        raise SystemExit(f"Ereignis {key} in Zeile {line} nicht gefunden")
+    return hits[-1] if last else hits[0]
+
+
+def ev_end(key, line):
+    hits = [w["end"] for w in words if norm(w["text"]).startswith(key) and w["line"] == line]
+    return hits[0]
+
+
+ev = {
+    "fresse": ev_of("fresse", 0), "jahr": ev_of("jahr", 1), "australien": ev_of("australien", 1),
+    "ploetzlich": ev_of("ploetzlich", 1), "kein": ev_of("kein", 1), "deutsch": ev_of("deutsch", 1),
+    "warum": ev_of("warum", 2), "redet": ev_of("redet", 2), "kommt": ev_of("kommt", 2), "gleich2": ev_of("gleich", 2),
+    "lisa3": ev_of("lisa", 3), "ausgedacht": ev_of("ausgedacht", 3), "kennst": ev_of("kennst", 3),
+    "busy": ev_of("busy", 4), "termin": ev_of("termin", 4), "appointment": ev_of("appointment", 4),
+    "geschichte": ev_of("geschichte", 5), "sydney": ev_of("sydney", 5),
+    "forscher": ev_of("forscher", 6), "jena": ev_of("jena", 6), "mit6": ev_of("mit", 6), "ohne": ev_of("ohne", 6),
+    "vorher": ev_of("vorher", 7), "offener": ev_of("offener", 7), "jahr7": ev_of("jahr", 7), "nur": ev_of("nur", 7), "stueck": ev_of("stueck", 7),
+    "warum8": ev_of("warum", 8), "unsicher": ev_of("unsicher", 8), "dazu": ev_of("dazugehoert", 8),
+    "abzeichen": ev_of("abzeichen", 8), "lautesten": ev_of("lautesten", 8),
+    "denglisch": ev_of("denglisch", 9), "abzeichen9": ev_of("abzeichen", 9), "seht": ev_of("seht", 9), "weg": ev_of("weg", 9),
+    "viele": ev_of("viele", 10), "lisas": ev_of("lisas", 10), "zahl": ev_of("zahl", 10), "kommentare": ev_of("kommentare", 10),
+    "du11": ev_of("du", 11), "selbst": ev_of("selbst", 11), "bist": ev_of("bist", 11),
+    "end": total,
+}
+for i, s in enumerate(segs):
+    ev[f"z{i}"] = s["start"]
+
+if voice is not None:
+    from scipy.signal import lfilter
+    N = len(voice)
+    rng = np.random.default_rng(29)
+    sfx = np.zeros(N, np.float32)
+
+    def add(at, x, gain=1.0):
+        i = int(at * SR)
+        if i < 0:
+            x, i = x[-i:], 0
+        if i >= N:
+            return
+        n = min(len(x), N - i)
+        sfx[i:i + n] += gain * x[:n]
+
+    def onepole(x, cutoff):
+        k = exp(-2 * pi * cutoff / SR)
+        return lfilter([1 - k], [1, -k], x).astype(np.float32)
+
+    def tone(f, dur, decay):
+        x = np.arange(int(dur * SR)) / SR
+        return (np.sin(2 * pi * f * x) * np.minimum(1, x / 0.003) * np.exp(-x * decay)).astype(np.float32)
+
+    def boom(dur=1.2, f0=48):
+        x = np.arange(int(dur * SR)) / SR
+        return (np.sin(2 * pi * np.cumsum(f0 + 120 * np.exp(-x * 18)) / SR) * np.exp(-x * 4.5)).astype(np.float32)
+
+    def whoosh(dur=0.5, hi=4000):
+        n = int(dur * SR)
+        x = rng.standard_normal(n).astype(np.float32)
+        x = onepole(x, hi) - onepole(x, 250)
+        e = np.linspace(0, 1, n) ** 2.2
+        e[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))
+        return (x * e / (np.abs(x).max() + 1e-6)).astype(np.float32)
+
+    def wisch():
+        # Daumen wischt über Glas: kurzes, helles Rauschen mit Klick am Ende
+        n = int(0.22 * SR)
+        x = rng.standard_normal(n).astype(np.float32)
+        x = onepole(x, 7000) - onepole(x, 1800)
+        e = np.sin(np.linspace(0, pi, n)) ** 1.5
+        y = x * e / (np.abs(x).max() + 1e-6) * 0.7
+        y[-int(0.03 * SR):] += tone(3000, 0.03, 200)
+        return y.astype(np.float32)
+
+    def klick():
+        n = int(0.09 * SR)
+        x = np.arange(n) / SR
+        a_ = rng.standard_normal(n) * np.exp(-x * 160)
+        return (onepole(a_, 6000) * 1.6).astype(np.float32)
+
+    def pick():
+        # Schnabel auf Taste: trockenes, hölzernes Tock
+        x = np.arange(int(0.07 * SR)) / SR
+        y = np.sin(2 * pi * 1350 * x) * np.exp(-x * 90) + rng.standard_normal(len(x)) * np.exp(-x * 400) * 0.5
+        return onepole(y.astype(np.float32), 5000)
+
+    def gurr(dur=0.9):
+        # Taubengurren: tiefer Ton mit Vibrato, zweimal an- und abschwellend
+        x = np.arange(int(dur * SR)) / SR
+        f = 300 + 40 * np.sin(2 * pi * 2.2 * x) + 25 * np.sin(2 * pi * 31 * x)
+        y = np.sin(2 * pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * pi * np.cumsum(2 * f) / SR)
+        e = np.sin(np.clip(x / dur, 0, 1) * pi * 2) ** 2
+        return onepole((y * e * 0.5).astype(np.float32), 1600)
+
+    def ping():
+        # Benachrichtigung: zwei helle Töne
+        return np.concatenate([tone(1568, 0.09, 30) * 0.6, tone(2093, 0.3, 14) * 0.6]).astype(np.float32)
+
+    def muenzen(n=10):
+        y = np.zeros(int((n * 0.06 + 0.4) * SR), np.float32)
+        for k in range(n):
+            i = int((k * 0.06 + rng.random() * 0.03) * SR)
+            c = (tone(2093 + rng.random() * 400, 0.35, 16) + 0.6 * tone(3136 + rng.random() * 300, 0.35, 20)) * 0.35
+            y[i:i + len(c)] += c[: len(y) - i]
+        return y
+
+    def schalter():
+        # Kippschalter AUS: zwei harte Klicks und ein tiefes Absacken
+        y = np.zeros(int(0.5 * SR), np.float32)
+        k = klick()
+        y[: len(k)] += k
+        y[int(0.05 * SR): int(0.05 * SR) + len(k)] += k * 0.7
+        x = np.arange(int(0.45 * SR)) / SR
+        d = np.sin(2 * pi * np.cumsum(120 * np.exp(-x * 5) + 30) / SR) * np.exp(-x * 7) * 0.5
+        y[int(0.05 * SR): int(0.05 * SR) + len(d)] += d.astype(np.float32)
+        return y
+
+    def riss(dur=0.45):
+        # Papier reißt: körniges, unregelmäßiges Rauschen
+        n = int(dur * SR)
+        x = rng.standard_normal(n).astype(np.float32)
+        x = onepole(x, 6000) - onepole(x, 700)
+        grain = (rng.random(n) > 0.55).astype(np.float32)
+        e = np.minimum(1, np.arange(n) / (0.02 * SR)) * np.exp(-np.arange(n) / SR * 3)
+        return (x * grain * e / (np.abs(x).max() + 1e-6)).astype(np.float32)
+
+    def uhr(n=12, dt=0.06):
+        y = np.zeros(int((n * dt + 0.1) * SR), np.float32)
+        for k in range(n):
+            c = tone(2400 if k % 2 else 1900, 0.04, 140) * 0.5
+            i = int(k * dt * SR)
+            y[i:i + len(c)] += c
+        return y
+
+    def herz():
+        x = np.arange(int(0.5 * SR)) / SR
+        return (0.55 * np.sin(2 * pi * np.cumsum(42 + 100 * np.exp(-x * 30)) / SR) * np.exp(-x * 7)).astype(np.float32)
+
+    def spulen(dur=0.7, fwd=True):
+        # Band spult: Zirpen steigt (vor) oder fällt (zurück)
+        n = int(dur * SR)
+        x = np.arange(n) / SR
+        f = (300 + 2600 * x / dur) if fwd else (2600 * np.exp(-x * 2.2) + 300)
+        y = np.sign(np.sin(2 * pi * np.cumsum(f) / SR)) * 0.22 + rng.standard_normal(n) * 0.15
+        return onepole((y * np.minimum(1, x / 0.03) * np.minimum(1, (dur - x) / 0.05)).astype(np.float32), 5000)
+
+    def funkeln(dur=1.0):
+        y = np.zeros(int(dur * SR), np.float32)
+        for k in range(14):
+            c = tone(1800 * 2 ** (k / 7 + rng.random() * 0.1), 0.25, 18) * 0.35
+            i = int(k / 14 * (dur - 0.25) * SR)
+            y[i:i + len(c)] += c
+        return y
+
+    def plopp():
+        x = np.arange(int(0.12 * SR)) / SR
+        return (np.sin(2 * pi * np.cumsum(300 + 900 * np.exp(-x * 40)) / SR) * np.exp(-x * 30)).astype(np.float32)
+
+    def gong():
+        x = np.arange(int(1.6 * SR)) / SR
+        y = sum(a * np.sin(2 * pi * f * x) * np.exp(-x * d) for f, a, d in [(196, 1, 1.6), (392.5, 0.5, 2.2), (588, 0.3, 3), (811, 0.2, 4)])
+        return (y * np.minimum(1, x / 0.004) * 0.5).astype(np.float32)
+
+    def slot(dur=0.9):
+        # Walzen rattern: schnelle Klicks, die langsamer werden
+        y = np.zeros(int(dur * SR), np.float32)
+        t, dt = 0.0, 0.03
+        while t < dur - 0.05:
+            c = klick() * 0.4
+            i = int(t * SR)
+            y[i:i + len(c)] += c[: len(y) - i]
+            t += dt
+            dt *= 1.08
+        return y
+
+    def alarm():
+        return np.concatenate([tone(880, 0.12, 6), tone(660, 0.12, 6), tone(880, 0.12, 6), tone(660, 0.2, 6)]).astype(np.float32) * 0.4
+
+    def flaps(n=14, dt=0.035):
+        # Fallblattanzeige am Flughafen: Blätter klappern
+        y = np.zeros(int((n * dt + 0.15) * SR), np.float32)
+        for k in range(n):
+            c = klick() * (0.5 + 0.3 * rng.random())
+            i = int((k * dt + rng.random() * 0.008) * SR)
+            y[i:i + len(c)] += c[: len(y) - i]
+        return onepole(y, 4500)
+
+    def jet(dur=1.4):
+        # Flugzeug zieht vorbei: Rauschen, dessen Filter erst steigt und dann fällt
+        n = int(dur * SR)
+        x = rng.standard_normal(n).astype(np.float32)
+        lo, hi = onepole(x, 900), onepole(x, 3200)
+        m = np.sin(np.linspace(0, pi, n))
+        y = lo * (1 - m) + hi * m
+        return (y * m ** 1.4 / (np.abs(y).max() + 1e-6)).astype(np.float32)
+
+    def scratch(dur=0.45):
+        # Plattennadel kratzt: Tonhöhe hoch und wieder runter
+        n = int(dur * SR)
+        x = np.arange(n) / SR
+        f = 220 + 900 * np.sin(np.clip(x / dur, 0, 1) * pi * 1.5) ** 2
+        y = np.sign(np.sin(2 * pi * np.cumsum(f) / SR)) * 0.3 + rng.standard_normal(n) * 0.25
+        return onepole((y * np.minimum(1, x / 0.01) * np.minimum(1, (dur - x) / 0.04)).astype(np.float32), 3500)
+
+    def tipp(n=6, dt=0.09):
+        y = np.zeros(int((n * dt + 0.1) * SR), np.float32)
+        for k in range(n):
+            c = (tone(1800 + rng.random() * 300, 0.03, 220) * 0.4 + klick()[: int(0.03 * SR)] * 0.3)
+            i = int((k * dt + rng.random() * 0.03) * SR)
+            y[i:i + len(c)] += c[: len(y) - i]
+        return y
+
+    def senden():
+        x = np.arange(int(0.25 * SR)) / SR
+        return (np.sin(2 * pi * np.cumsum(500 + 1400 * x / 0.25) / SR) * np.exp(-x * 9) * 0.5).astype(np.float32)
+
+    def stempel():
+        y = boom(0.5, 70) * 0.7
+        k = klick()
+        y[: len(k)] += k
+        return y
+
+    def welle(dur=1.4):
+        n = int(dur * SR)
+        x = rng.standard_normal(n).astype(np.float32)
+        x = onepole(x, 2200) - onepole(x, 200)
+        e = np.sin(np.linspace(0, pi, n)) ** 2
+        return (x * e / (np.abs(x).max() + 1e-6) * 0.6).astype(np.float32)
+
+    def neon():
+        # Leuchtröhre zündet: Brummen mit Flackern
+        x = np.arange(int(0.6 * SR)) / SR
+        hum = np.sin(2 * pi * 100 * x) * 0.3 + np.sin(2 * pi * 200 * x) * 0.15
+        flick = (np.sin(2 * pi * 13 * x) > -0.2).astype(np.float32)
+        return (hum * flick * np.minimum(1, x / 0.02) * np.exp(-x * 2)).astype(np.float32)
+
+    def pling():
+        return (tone(2637, 0.25, 22) * 0.5).astype(np.float32)
+
+    # Einstieg: Fallblattanzeige klappert, Schlag auf "Fresse", Flugzeug, Nadel kratzt bei "kein Deutsch"
+    add(0.0, boom(1.1, 44), 0.8)
+    add(0.0, flaps(18, 0.03), 0.55)
+    add(ev["fresse"], boom(0.8, 60), 0.6)
+    add(ev["jahr"] - 0.25, jet(1.6), 0.5)
+    add(ev["australien"] + 0.1, flaps(10), 0.4)
+    add(ev["kein"] - 0.08, scratch(0.4), 0.5)
+    add(ev["deutsch"] + 0.15, flaps(16, 0.03), 0.5)
+    add(ev["warum"] - 0.12, riss(), 0.5)
+    add(ev["kommt"], spulen(0.4), 0.35)
+    add(ev["gleich2"] + 0.2, ping(), 0.45)
+    add(ev["z2"] + 0.55, gurr(0.7), 0.6)
+    add(ev["lisa3"] - 0.05, klick(), 0.5)
+    add(ev["ausgedacht"] + 0.05, stempel(), 0.8)
+    add(ev["kennst"], whoosh(0.4, 2500), 0.35)
+    for i in (3, 4, 5, 6, 8):
+        add(ev[f"z{i}"] - 0.35, whoosh(0.45, 1800), 0.22)
+    add(ev["busy"] - 0.2, ping(), 0.4)
+    add(ev["termin"] - 0.75, tipp(12, 0.065), 0.45)
+    add(ev["termin"] + 0.2, tipp(6, 0.05), 0.3)
+    add(ev["appointment"] - 0.1, tipp(10, 0.05), 0.4)
+    add(ev["appointment"] + 0.52, senden(), 0.55)
+    add(ev["appointment"] + 0.9, plopp(), 0.35)
+    add(ev["geschichte"], plopp(), 0.4)
+    add(ev["sydney"], welle(1.4), 0.5)
+    for k in range(4):
+        add(ev["sydney"] + 0.35 + k * 0.16, plopp(), 0.25)
+    add(ev["forscher"], klick(), 0.4)
+    add(ev["jena"], plopp(), 0.4)
+    add(ev["mit6"], plopp(), 0.35)
+    add(ev["ohne"], plopp(), 0.35)
+    add(ev["vorher"] - 0.35, spulen(0.45, False), 0.5)
+    add(ev["vorher"] - 0.03, boom(1.3, 40), 1.0)
+    add(ev["vorher"] - 0.03, gong(), 0.3)
+    add(ev["stueck"] + 0.05, pling(), 0.6)
+    add(ev["warum8"] - 0.3, spulen(0.5), 0.5)
+    add(ev["warum8"] + 0.2, ping(), 0.45)
+    for k in range(6):
+        add(ev["abzeichen"] + k * 0.12, klick(), 0.35 + k * 0.05)
+    add(ev["lautesten"], boom(0.9, 52), 0.6)
+    add(ev["denglisch"], funkeln(0.8), 0.35)
+    add(ev["abzeichen9"], klick(), 0.5)
+    add(ev["seht"] - 0.05, neon(), 0.7)
+    add(ev["weg"], whoosh(0.4, 3000), 0.4)
+    add(ev["lisas"], slot(0.6), 0.35)
+    add(ev["zahl"], klick(), 0.4)
+    add(ev["selbst"] - 0.05, boom(0.9, 45), 0.6)
+    add(total - 0.45, whoosh(0.45), 0.45)
+
+    mix = voice + sfx * 0.36
+    mix /= max(1e-6, np.abs(mix).max())
+    mix *= 0.93
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    "-af", "loudnorm=I=-14:TP=-1.0:LRA=9", "-ar", str(SR), "-ac", "2", f"{OUT}/mix.wav"],
+                   input=mix.astype(np.float32).tobytes(), check=True)
+
+json.dump({"duration": round(total, 3), "platzhalter": voice is None, "words": words, "segs": segs,
+           "ev": {k: round(v, 3) for k, v in ev.items()}},
+          open(f"{OUT}/timeline.json", "w"), ensure_ascii=False, indent=1)
+print("Dauer", round(total, 2))
+for i, s in enumerate(segs):
+    print(f'{i:2} {s["start"]:6.2f} {s["end"]:6.2f} {s["art"]:12} {s["text"]}')

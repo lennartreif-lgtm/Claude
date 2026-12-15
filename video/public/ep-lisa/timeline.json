@@ -1,0 +1,726 @@
+{
+ "duration": 34.82,
+ "platzhalter": true,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.06,
+   "end": 0.29,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.31,
+   "end": 0.58,
+   "line": 0
+  },
+  {
+   "text": "Fresse.",
+   "start": 0.6,
+   "end": 0.95,
+   "line": 0
+  },
+  {
+   "text": "Ein",
+   "start": 1.29,
+   "end": 1.48,
+   "line": 1
+  },
+  {
+   "text": "Jahr",
+   "start": 1.5,
+   "end": 1.73,
+   "line": 1
+  },
+  {
+   "text": "Australien",
+   "start": 1.75,
+   "end": 2.22,
+   "line": 1
+  },
+  {
+   "text": "und",
+   "start": 2.24,
+   "end": 2.43,
+   "line": 1
+  },
+  {
+   "text": "plötzlich",
+   "start": 2.45,
+   "end": 2.88,
+   "line": 1
+  },
+  {
+   "text": "kein",
+   "start": 2.9,
+   "end": 3.13,
+   "line": 1
+  },
+  {
+   "text": "Deutsch",
+   "start": 3.15,
+   "end": 3.5,
+   "line": 1
+  },
+  {
+   "text": "mehr?",
+   "start": 3.52,
+   "end": 3.79,
+   "line": 1
+  },
+  {
+   "text": "Warum",
+   "start": 4.33,
+   "end": 4.6,
+   "line": 2
+  },
+  {
+   "text": "Lisa",
+   "start": 4.62,
+   "end": 4.85,
+   "line": 2
+  },
+  {
+   "text": "so",
+   "start": 4.87,
+   "end": 5.02,
+   "line": 2
+  },
+  {
+   "text": "redet?",
+   "start": 5.04,
+   "end": 5.35,
+   "line": 2
+  },
+  {
+   "text": "Kommt",
+   "start": 5.47,
+   "end": 5.74,
+   "line": 2
+  },
+  {
+   "text": "gleich.",
+   "start": 5.76,
+   "end": 6.11,
+   "line": 2
+  },
+  {
+   "text": "Lisa.",
+   "start": 6.65,
+   "end": 6.92,
+   "line": 3
+  },
+  {
+   "text": "Ausgedacht,",
+   "start": 7.04,
+   "end": 7.55,
+   "line": 3
+  },
+  {
+   "text": "aber",
+   "start": 7.67,
+   "end": 7.9,
+   "line": 3
+  },
+  {
+   "text": "du",
+   "start": 7.92,
+   "end": 8.07,
+   "line": 3
+  },
+  {
+   "text": "kennst",
+   "start": 8.09,
+   "end": 8.4,
+   "line": 3
+  },
+  {
+   "text": "sie.",
+   "start": 8.42,
+   "end": 8.65,
+   "line": 3
+  },
+  {
+   "text": "Sie",
+   "start": 8.99,
+   "end": 9.18,
+   "line": 4
+  },
+  {
+   "text": "ist",
+   "start": 9.2,
+   "end": 9.39,
+   "line": 4
+  },
+  {
+   "text": "jetzt",
+   "start": 9.41,
+   "end": 9.68,
+   "line": 4
+  },
+  {
+   "text": "busy.",
+   "start": 9.7,
+   "end": 9.97,
+   "line": 4
+  },
+  {
+   "text": "Termin",
+   "start": 10.09,
+   "end": 10.4,
+   "line": 4
+  },
+  {
+   "text": "heißt",
+   "start": 10.42,
+   "end": 10.69,
+   "line": 4
+  },
+  {
+   "text": "bei",
+   "start": 10.71,
+   "end": 10.9,
+   "line": 4
+  },
+  {
+   "text": "ihr",
+   "start": 10.92,
+   "end": 11.11,
+   "line": 4
+  },
+  {
+   "text": "Appointment.",
+   "start": 11.13,
+   "end": 11.68,
+   "line": 4
+  },
+  {
+   "text": "Und",
+   "start": 12.02,
+   "end": 12.21,
+   "line": 5
+  },
+  {
+   "text": "jede",
+   "start": 12.23,
+   "end": 12.46,
+   "line": 5
+  },
+  {
+   "text": "Geschichte",
+   "start": 12.48,
+   "end": 12.95,
+   "line": 5
+  },
+  {
+   "text": "beginnt",
+   "start": 12.97,
+   "end": 13.32,
+   "line": 5
+  },
+  {
+   "text": "in",
+   "start": 13.34,
+   "end": 13.49,
+   "line": 5
+  },
+  {
+   "text": "Sydney.",
+   "start": 13.51,
+   "end": 13.86,
+   "line": 5
+  },
+  {
+   "text": "Forscher",
+   "start": 14.4,
+   "end": 14.79,
+   "line": 6
+  },
+  {
+   "text": "in",
+   "start": 14.81,
+   "end": 14.96,
+   "line": 6
+  },
+  {
+   "text": "Jena",
+   "start": 14.98,
+   "end": 15.21,
+   "line": 6
+  },
+  {
+   "text": "verglichen",
+   "start": 15.23,
+   "end": 15.7,
+   "line": 6
+  },
+  {
+   "text": "Studenten",
+   "start": 15.72,
+   "end": 16.15,
+   "line": 6
+  },
+  {
+   "text": "mit",
+   "start": 16.17,
+   "end": 16.36,
+   "line": 6
+  },
+  {
+   "text": "und",
+   "start": 16.38,
+   "end": 16.57,
+   "line": 6
+  },
+  {
+   "text": "ohne",
+   "start": 16.59,
+   "end": 16.82,
+   "line": 6
+  },
+  {
+   "text": "Auslandsjahr.",
+   "start": 16.84,
+   "end": 17.43,
+   "line": 6
+  },
+  {
+   "text": "Die",
+   "start": 17.77,
+   "end": 17.96,
+   "line": 7
+  },
+  {
+   "text": "waren",
+   "start": 17.98,
+   "end": 18.25,
+   "line": 7
+  },
+  {
+   "text": "vorher",
+   "start": 18.27,
+   "end": 18.58,
+   "line": 7
+  },
+  {
+   "text": "schon",
+   "start": 18.6,
+   "end": 18.87,
+   "line": 7
+  },
+  {
+   "text": "offener.",
+   "start": 18.89,
+   "end": 19.28,
+   "line": 7
+  },
+  {
+   "text": "Das",
+   "start": 19.4,
+   "end": 19.59,
+   "line": 7
+  },
+  {
+   "text": "Jahr",
+   "start": 19.61,
+   "end": 19.84,
+   "line": 7
+  },
+  {
+   "text": "änderte",
+   "start": 19.86,
+   "end": 20.21,
+   "line": 7
+  },
+  {
+   "text": "sie",
+   "start": 20.23,
+   "end": 20.42,
+   "line": 7
+  },
+  {
+   "text": "nur",
+   "start": 20.44,
+   "end": 20.63,
+   "line": 7
+  },
+  {
+   "text": "ein",
+   "start": 20.65,
+   "end": 20.84,
+   "line": 7
+  },
+  {
+   "text": "Stück.",
+   "start": 20.86,
+   "end": 21.17,
+   "line": 7
+  },
+  {
+   "text": "Das",
+   "start": 21.71,
+   "end": 21.9,
+   "line": 8
+  },
+  {
+   "text": "Warum:",
+   "start": 21.92,
+   "end": 22.23,
+   "line": 8
+  },
+  {
+   "text": "Wer",
+   "start": 22.35,
+   "end": 22.54,
+   "line": 8
+  },
+  {
+   "text": "unsicher",
+   "start": 22.56,
+   "end": 22.95,
+   "line": 8
+  },
+  {
+   "text": "ist,",
+   "start": 22.97,
+   "end": 23.2,
+   "line": 8
+  },
+  {
+   "text": "ob",
+   "start": 23.32,
+   "end": 23.47,
+   "line": 8
+  },
+  {
+   "text": "er",
+   "start": 23.49,
+   "end": 23.64,
+   "line": 8
+  },
+  {
+   "text": "dazugehört,",
+   "start": 23.66,
+   "end": 24.17,
+   "line": 8
+  },
+  {
+   "text": "zeigt",
+   "start": 24.29,
+   "end": 24.56,
+   "line": 8
+  },
+  {
+   "text": "seine",
+   "start": 24.58,
+   "end": 24.85,
+   "line": 8
+  },
+  {
+   "text": "Abzeichen",
+   "start": 24.87,
+   "end": 25.3,
+   "line": 8
+  },
+  {
+   "text": "am",
+   "start": 25.32,
+   "end": 25.47,
+   "line": 8
+  },
+  {
+   "text": "lautesten.",
+   "start": 25.49,
+   "end": 25.96,
+   "line": 8
+  },
+  {
+   "text": "Lisas",
+   "start": 26.3,
+   "end": 26.57,
+   "line": 9
+  },
+  {
+   "text": "Denglisch",
+   "start": 26.59,
+   "end": 27.02,
+   "line": 9
+  },
+  {
+   "text": "ist",
+   "start": 27.04,
+   "end": 27.23,
+   "line": 9
+  },
+  {
+   "text": "so",
+   "start": 27.25,
+   "end": 27.4,
+   "line": 9
+  },
+  {
+   "text": "ein",
+   "start": 27.42,
+   "end": 27.61,
+   "line": 9
+  },
+  {
+   "text": "Abzeichen.",
+   "start": 27.63,
+   "end": 28.1,
+   "line": 9
+  },
+  {
+   "text": "Seht",
+   "start": 28.22,
+   "end": 28.45,
+   "line": 9
+  },
+  {
+   "text": "her,",
+   "start": 28.47,
+   "end": 28.7,
+   "line": 9
+  },
+  {
+   "text": "ich",
+   "start": 28.82,
+   "end": 29.01,
+   "line": 9
+  },
+  {
+   "text": "war",
+   "start": 29.03,
+   "end": 29.22,
+   "line": 9
+  },
+  {
+   "text": "weg.",
+   "start": 29.24,
+   "end": 29.47,
+   "line": 9
+  },
+  {
+   "text": "Wie",
+   "start": 30.01,
+   "end": 30.2,
+   "line": 10
+  },
+  {
+   "text": "viele",
+   "start": 30.22,
+   "end": 30.49,
+   "line": 10
+  },
+  {
+   "text": "Lisas",
+   "start": 30.51,
+   "end": 30.78,
+   "line": 10
+  },
+  {
+   "text": "kennst",
+   "start": 30.8,
+   "end": 31.11,
+   "line": 10
+  },
+  {
+   "text": "du?",
+   "start": 31.13,
+   "end": 31.32,
+   "line": 10
+  },
+  {
+   "text": "Zahl",
+   "start": 31.44,
+   "end": 31.67,
+   "line": 10
+  },
+  {
+   "text": "in",
+   "start": 31.69,
+   "end": 31.84,
+   "line": 10
+  },
+  {
+   "text": "die",
+   "start": 31.86,
+   "end": 32.05,
+   "line": 10
+  },
+  {
+   "text": "Kommentare.",
+   "start": 32.07,
+   "end": 32.58,
+   "line": 10
+  },
+  {
+   "text": "Und",
+   "start": 32.92,
+   "end": 33.11,
+   "line": 11
+  },
+  {
+   "text": "wenn",
+   "start": 33.13,
+   "end": 33.36,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 33.38,
+   "end": 33.53,
+   "line": 11
+  },
+  {
+   "text": "selbst",
+   "start": 33.55,
+   "end": 33.86,
+   "line": 11
+  },
+  {
+   "text": "eine",
+   "start": 33.88,
+   "end": 34.11,
+   "line": 11
+  },
+  {
+   "text": "bist:",
+   "start": 34.13,
+   "end": 34.4,
+   "line": 11
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse.",
+   "start": 0.06,
+   "end": 0.95
+  },
+  {
+   "art": "provokation",
+   "text": "Ein Jahr Australien und plötzlich kein Deutsch mehr?",
+   "start": 1.29,
+   "end": 3.79
+  },
+  {
+   "art": "frage",
+   "text": "Warum Lisa so redet? Kommt gleich.",
+   "start": 4.33,
+   "end": 6.11
+  },
+  {
+   "art": "spott",
+   "text": "Lisa. Ausgedacht, aber du kennst sie.",
+   "start": 6.65,
+   "end": 8.65
+  },
+  {
+   "art": "spott",
+   "text": "Sie ist jetzt busy. Termin heißt bei ihr Appointment.",
+   "start": 8.99,
+   "end": 11.68
+  },
+  {
+   "art": "spott",
+   "text": "Und jede Geschichte beginnt in Sydney.",
+   "start": 12.02,
+   "end": 13.86
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher in Jena verglichen Studenten mit und ohne Auslandsjahr.",
+   "start": 14.4,
+   "end": 17.43
+  },
+  {
+   "art": "staunen",
+   "text": "Die waren vorher schon offener. Das Jahr änderte sie nur ein Stück.",
+   "start": 17.77,
+   "end": 21.17
+  },
+  {
+   "art": "provokation",
+   "text": "Das Warum: Wer unsicher ist, ob er dazugehört, zeigt seine Abzeichen am lautesten.",
+   "start": 21.71,
+   "end": 25.96
+  },
+  {
+   "art": "provokation",
+   "text": "Lisas Denglisch ist so ein Abzeichen. Seht her, ich war weg.",
+   "start": 26.3,
+   "end": 29.47
+  },
+  {
+   "art": "frage",
+   "text": "Wie viele Lisas kennst du? Zahl in die Kommentare.",
+   "start": 30.01,
+   "end": 32.58
+  },
+  {
+   "art": "provokation",
+   "text": "Und wenn du selbst eine bist:",
+   "start": 32.92,
+   "end": 34.4
+  }
+ ],
+ "ev": {
+  "fresse": 0.6,
+  "jahr": 1.5,
+  "australien": 1.75,
+  "ploetzlich": 2.45,
+  "kein": 2.9,
+  "deutsch": 3.15,
+  "warum": 4.33,
+  "redet": 5.04,
+  "kommt": 5.47,
+  "gleich2": 5.76,
+  "lisa3": 6.65,
+  "ausgedacht": 7.04,
+  "kennst": 8.09,
+  "busy": 9.7,
+  "termin": 10.09,
+  "appointment": 11.13,
+  "geschichte": 12.48,
+  "sydney": 13.51,
+  "forscher": 14.4,
+  "jena": 14.98,
+  "mit6": 16.17,
+  "ohne": 16.59,
+  "vorher": 18.27,
+  "offener": 18.89,
+  "jahr7": 19.61,
+  "nur": 20.44,
+  "stueck": 20.86,
+  "warum8": 21.92,
+  "unsicher": 22.56,
+  "dazu": 23.66,
+  "abzeichen": 24.87,
+  "lautesten": 25.49,
+  "denglisch": 26.59,
+  "abzeichen9": 27.63,
+  "seht": 28.22,
+  "weg": 29.24,
+  "viele": 30.22,
+  "lisas": 30.51,
+  "zahl": 31.44,
+  "kommentare": 32.07,
+  "du11": 33.38,
+  "selbst": 33.55,
+  "bist": 34.13,
+  "end": 34.82,
+  "z0": 0.06,
+  "z1": 1.29,
+  "z2": 4.33,
+  "z3": 6.65,
+  "z4": 8.99,
+  "z5": 12.02,
+  "z6": 14.4,
+  "z7": 17.77,
+  "z8": 21.71,
+  "z9": 26.3,
+  "z10": 30.01,
+  "z11": 32.92
+ }
+}
