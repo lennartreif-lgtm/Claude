@@ -136,21 +136,28 @@ else:
             if hi - lo > int(0.02 * SR):
                 schnitte.append((lo, hi - lo))
         elif gap < soll - 0.05 and key in SPANNUNG:
-            schnitte.append((int((a_ + b_) / 2 * SR), -int((soll - gap) * SR)))
+            # Pause an der leisesten Stelle zwischen den Wörtern einfügen, nicht in der Mitte: sonst reißt der Nachklang ab
+            w0, w1 = int((a_ - 0.03) * SR), int((b_ + 0.03) * SR)
+            still = w0 + int(np.argmin(env2[w0:w1])) if w1 > w0 else int((a_ + b_) / 2 * SR)
+            schnitte.append((still, -int((soll - gap) * SR)))
     teile, pos = [], 0
-    XF = int(0.012 * SR)  # kurze Blende an jeder Schnittstelle gegen hartes Abreißen
+    XF = int(0.02 * SR)  # kurze Blende an jeder Schnittstelle gegen hartes Abreißen
     for at_, n_ in sorted(schnitte):
         stueck = voice[pos:at_].copy()
         if len(stueck) > 2 * XF:
-            stueck[:XF] *= np.linspace(0.3, 1, XF) if pos else 1
-            stueck[-XF:] *= np.linspace(1, 0.3, XF)
+            if pos:
+                stueck[:XF] *= np.linspace(0, 1, XF) ** 0.7
+            stueck[-XF:] *= np.linspace(1, 0, XF) ** 0.7
         teile.append(stueck)
         if n_ > 0:
             pos = at_ + n_
         else:
             teile.append(np.zeros(-n_, np.float32))
             pos = at_
-    teile.append(voice[pos:])
+    rest = voice[pos:].copy()
+    if pos and len(rest) > XF:
+        rest[:XF] *= np.linspace(0, 1, XF) ** 0.7
+    teile.append(rest)
     voice = np.concatenate(teile)
 
     def verschoben(t):

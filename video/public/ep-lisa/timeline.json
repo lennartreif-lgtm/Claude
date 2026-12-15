@@ -1,5 +1,5 @@
 {
- "duration": 36.095,
+ "duration": 36.097,
  "platzhalter": false,
  "words": [
   {
@@ -17,577 +17,577 @@
   {
    "text": "Fresse.",
    "start": 0.44,
-   "end": 0.86,
+   "end": 0.84,
    "line": 0
   },
   {
    "text": "Ein",
-   "start": 1.24,
-   "end": 1.6,
+   "start": 1.22,
+   "end": 1.58,
    "line": 1
   },
   {
    "text": "Jahr",
-   "start": 1.6,
-   "end": 1.82,
+   "start": 1.58,
+   "end": 1.8,
    "line": 1
   },
   {
    "text": "Australien",
-   "start": 1.82,
-   "end": 2.46,
+   "start": 1.8,
+   "end": 2.44,
    "line": 1
   },
   {
    "text": "und",
-   "start": 2.46,
-   "end": 2.7,
+   "start": 2.44,
+   "end": 2.68,
    "line": 1
   },
   {
    "text": "plötzlich",
-   "start": 2.7,
-   "end": 3.04,
+   "start": 2.68,
+   "end": 3.02,
    "line": 1
   },
   {
    "text": "kein",
-   "start": 3.04,
-   "end": 3.3,
+   "start": 3.02,
+   "end": 3.28,
    "line": 1
   },
   {
    "text": "Deutsch",
-   "start": 3.3,
-   "end": 3.56,
+   "start": 3.28,
+   "end": 3.54,
    "line": 1
   },
   {
    "text": "mehr?",
-   "start": 3.56,
-   "end": 3.74,
+   "start": 3.54,
+   "end": 3.72,
    "line": 1
   },
   {
    "text": "Warum",
-   "start": 3.96,
+   "start": 3.92,
    "end": 4.44,
    "line": 2
   },
   {
    "text": "Lisa",
    "start": 4.44,
-   "end": 4.74,
+   "end": 4.72,
    "line": 2
   },
   {
    "text": "so",
-   "start": 4.74,
+   "start": 4.72,
    "end": 4.92,
    "line": 2
   },
   {
    "text": "redet?",
    "start": 4.92,
-   "end": 5.3,
+   "end": 5.28,
    "line": 2
   },
   {
    "text": "Kommt",
-   "start": 5.44,
-   "end": 5.78,
+   "start": 5.42,
+   "end": 5.76,
    "line": 2
   },
   {
    "text": "gleich.",
-   "start": 5.78,
-   "end": 6.04,
+   "start": 5.76,
+   "end": 6.02,
    "line": 2
   },
   {
    "text": "Lisa.",
-   "start": 6.28,
-   "end": 6.72,
+   "start": 6.42,
+   "end": 6.8,
    "line": 3
   },
   {
    "text": "Ausgedacht,",
-   "start": 7.02,
-   "end": 7.54,
+   "start": 7.1,
+   "end": 7.62,
    "line": 3
   },
   {
    "text": "aber",
-   "start": 7.68,
-   "end": 7.96,
+   "start": 7.78,
+   "end": 8.04,
    "line": 3
   },
   {
    "text": "du",
-   "start": 7.96,
-   "end": 8.08,
+   "start": 8.04,
+   "end": 8.18,
    "line": 3
   },
   {
    "text": "kennst",
-   "start": 8.08,
-   "end": 8.38,
+   "start": 8.18,
+   "end": 8.46,
    "line": 3
   },
   {
    "text": "sie.",
-   "start": 8.38,
-   "end": 8.54,
+   "start": 8.46,
+   "end": 8.62,
    "line": 3
   },
   {
    "text": "Sie",
-   "start": 8.7,
-   "end": 8.94,
+   "start": 8.8,
+   "end": 9.02,
    "line": 4
   },
   {
    "text": "ist",
-   "start": 8.94,
-   "end": 9.14,
+   "start": 9.02,
+   "end": 9.22,
    "line": 4
   },
   {
    "text": "jetzt",
-   "start": 9.14,
-   "end": 9.32,
+   "start": 9.22,
+   "end": 9.42,
    "line": 4
   },
   {
    "text": "busy.",
-   "start": 9.32,
-   "end": 9.66,
+   "start": 9.42,
+   "end": 9.76,
    "line": 4
   },
   {
    "text": "Termin",
-   "start": 9.94,
-   "end": 10.26,
+   "start": 10.04,
+   "end": 10.34,
    "line": 4
   },
   {
    "text": "heißt",
-   "start": 10.26,
-   "end": 10.46,
+   "start": 10.34,
+   "end": 10.54,
    "line": 4
   },
   {
    "text": "bei",
-   "start": 10.46,
-   "end": 10.6,
+   "start": 10.54,
+   "end": 10.68,
    "line": 4
   },
   {
    "text": "ihr",
-   "start": 10.6,
-   "end": 10.74,
+   "start": 10.68,
+   "end": 10.82,
    "line": 4
   },
   {
    "text": "Appointment.",
-   "start": 10.74,
-   "end": 11.56,
+   "start": 10.82,
+   "end": 11.66,
    "line": 4
   },
   {
    "text": "Und",
-   "start": 11.56,
-   "end": 11.98,
+   "start": 11.66,
+   "end": 12.08,
    "line": 5
   },
   {
    "text": "jede",
-   "start": 11.98,
-   "end": 12.24,
+   "start": 12.08,
+   "end": 12.34,
    "line": 5
   },
   {
    "text": "Geschichte",
-   "start": 12.24,
-   "end": 12.64,
+   "start": 12.34,
+   "end": 12.72,
    "line": 5
   },
   {
    "text": "beginnt",
-   "start": 12.64,
-   "end": 13.0,
+   "start": 12.72,
+   "end": 13.1,
    "line": 5
   },
   {
    "text": "in",
-   "start": 13.0,
-   "end": 13.14,
+   "start": 13.1,
+   "end": 13.24,
    "line": 5
   },
   {
    "text": "Sydney.",
-   "start": 13.14,
-   "end": 13.38,
+   "start": 13.24,
+   "end": 13.48,
    "line": 5
   },
   {
    "text": "Forscher",
-   "start": 13.76,
-   "end": 14.24,
+   "start": 13.91,
+   "end": 14.39,
    "line": 6
   },
   {
    "text": "in",
-   "start": 14.24,
-   "end": 14.42,
+   "start": 14.39,
+   "end": 14.55,
    "line": 6
   },
   {
    "text": "Jena",
-   "start": 14.42,
-   "end": 14.66,
+   "start": 14.55,
+   "end": 14.81,
    "line": 6
   },
   {
    "text": "verglichen",
-   "start": 14.66,
-   "end": 15.16,
+   "start": 14.81,
+   "end": 15.31,
    "line": 6
   },
   {
    "text": "Studenten",
-   "start": 15.16,
-   "end": 15.72,
+   "start": 15.31,
+   "end": 15.87,
    "line": 6
   },
   {
    "text": "mit",
-   "start": 15.72,
-   "end": 16.1,
+   "start": 15.87,
+   "end": 16.25,
    "line": 6
   },
   {
    "text": "und",
-   "start": 16.1,
-   "end": 16.4,
+   "start": 16.25,
+   "end": 16.55,
    "line": 6
   },
   {
    "text": "ohne",
-   "start": 16.4,
-   "end": 16.74,
+   "start": 16.55,
+   "end": 16.89,
    "line": 6
   },
   {
    "text": "Auslandsjahr.",
-   "start": 16.74,
-   "end": 17.46,
+   "start": 16.89,
+   "end": 17.61,
    "line": 6
   },
   {
    "text": "Die",
-   "start": 17.86,
-   "end": 18.12,
+   "start": 17.99,
+   "end": 18.25,
    "line": 7
   },
   {
    "text": "waren",
-   "start": 18.12,
-   "end": 18.34,
+   "start": 18.25,
+   "end": 18.49,
    "line": 7
   },
   {
    "text": "vorher",
-   "start": 18.34,
-   "end": 18.64,
+   "start": 18.49,
+   "end": 18.77,
    "line": 7
   },
   {
    "text": "schon",
-   "start": 18.64,
-   "end": 18.84,
+   "start": 18.77,
+   "end": 18.99,
    "line": 7
   },
   {
    "text": "offener.",
-   "start": 18.84,
-   "end": 19.22,
+   "start": 18.99,
+   "end": 19.37,
    "line": 7
   },
   {
    "text": "Das",
-   "start": 19.52,
-   "end": 19.76,
+   "start": 19.67,
+   "end": 19.93,
    "line": 7
   },
   {
    "text": "Jahr",
-   "start": 19.76,
-   "end": 19.98,
+   "start": 19.93,
+   "end": 20.15,
    "line": 7
   },
   {
    "text": "änderte",
-   "start": 19.98,
-   "end": 20.38,
+   "start": 20.15,
+   "end": 20.55,
    "line": 7
   },
   {
    "text": "sie",
-   "start": 20.38,
-   "end": 20.54,
+   "start": 20.55,
+   "end": 21.16,
    "line": 7
   },
   {
    "text": "nur",
-   "start": 20.54,
-   "end": 21.17,
+   "start": 21.16,
+   "end": 21.34,
    "line": 7
   },
   {
    "text": "ein",
-   "start": 21.17,
-   "end": 21.35,
+   "start": 21.34,
+   "end": 21.52,
    "line": 7
   },
   {
    "text": "Stück.",
-   "start": 21.35,
-   "end": 21.53,
+   "start": 21.52,
+   "end": 21.7,
    "line": 7
   },
   {
    "text": "Das",
-   "start": 22.03,
-   "end": 22.29,
+   "start": 22.2,
+   "end": 22.42,
    "line": 8
   },
   {
    "text": "Warum:",
-   "start": 22.29,
-   "end": 22.57,
+   "start": 22.42,
+   "end": 22.7,
    "line": 8
   },
   {
    "text": "Wer",
-   "start": 22.87,
-   "end": 23.13,
+   "start": 22.96,
+   "end": 23.34,
    "line": 8
   },
   {
    "text": "unsicher",
-   "start": 23.13,
-   "end": 23.63,
+   "start": 23.34,
+   "end": 23.84,
    "line": 8
   },
   {
    "text": "ist,",
-   "start": 23.63,
-   "end": 23.89,
+   "start": 23.84,
+   "end": 24.08,
    "line": 8
   },
   {
    "text": "ob",
-   "start": 23.97,
-   "end": 24.05,
+   "start": 24.18,
+   "end": 24.24,
    "line": 8
   },
   {
    "text": "er",
-   "start": 24.05,
-   "end": 24.15,
+   "start": 24.24,
+   "end": 24.34,
    "line": 8
   },
   {
    "text": "dazugehört,",
-   "start": 24.15,
-   "end": 24.77,
+   "start": 24.34,
+   "end": 24.96,
    "line": 8
   },
   {
    "text": "zeigt",
-   "start": 24.99,
-   "end": 25.25,
+   "start": 25.18,
+   "end": 25.46,
    "line": 8
   },
   {
    "text": "seine",
-   "start": 25.25,
-   "end": 25.49,
+   "start": 25.46,
+   "end": 25.68,
    "line": 8
   },
   {
    "text": "Abzeichen",
-   "start": 25.49,
-   "end": 26.01,
+   "start": 25.68,
+   "end": 26.2,
    "line": 8
   },
   {
    "text": "am",
-   "start": 26.01,
-   "end": 26.15,
+   "start": 26.2,
+   "end": 26.36,
    "line": 8
   },
   {
    "text": "lautesten.",
-   "start": 26.15,
-   "end": 26.61,
+   "start": 26.36,
+   "end": 26.8,
    "line": 8
   },
   {
    "text": "Lisas",
-   "start": 26.61,
-   "end": 27.63,
+   "start": 27.18,
+   "end": 27.52,
    "line": 9
   },
   {
    "text": "Denglisch",
-   "start": 27.63,
-   "end": 28.05,
+   "start": 27.52,
+   "end": 27.96,
    "line": 9
   },
   {
    "text": "ist",
-   "start": 28.05,
-   "end": 28.25,
+   "start": 27.96,
+   "end": 28.14,
    "line": 9
   },
   {
    "text": "so",
-   "start": 28.25,
-   "end": 28.39,
+   "start": 28.14,
+   "end": 28.3,
    "line": 9
   },
   {
    "text": "ein",
-   "start": 28.39,
-   "end": 28.57,
+   "start": 28.3,
+   "end": 28.46,
    "line": 9
   },
   {
    "text": "Abzeichen.",
-   "start": 28.57,
-   "end": 29.11,
+   "start": 28.46,
+   "end": 29.02,
    "line": 9
   },
   {
    "text": "Seht",
-   "start": 29.46,
-   "end": 29.84,
+   "start": 29.37,
+   "end": 29.75,
    "line": 9
   },
   {
    "text": "her,",
-   "start": 29.84,
-   "end": 30.02,
+   "start": 29.75,
+   "end": 29.91,
    "line": 9
   },
   {
    "text": "ich",
-   "start": 30.22,
-   "end": 30.5,
+   "start": 30.11,
+   "end": 30.41,
    "line": 9
   },
   {
    "text": "war",
-   "start": 30.5,
-   "end": 30.64,
+   "start": 30.41,
+   "end": 30.53,
    "line": 9
   },
   {
    "text": "weg.",
-   "start": 30.64,
-   "end": 30.86,
+   "start": 30.53,
+   "end": 30.75,
    "line": 9
   },
   {
    "text": "Wie",
-   "start": 31.24,
-   "end": 31.48,
+   "start": 31.13,
+   "end": 31.33,
    "line": 10
   },
   {
    "text": "viele",
-   "start": 31.48,
-   "end": 31.78,
+   "start": 31.33,
+   "end": 31.63,
    "line": 10
   },
   {
    "text": "Lisas",
-   "start": 31.78,
-   "end": 32.14,
+   "start": 31.63,
+   "end": 32.03,
    "line": 10
   },
   {
    "text": "kennst",
-   "start": 32.14,
-   "end": 32.5,
+   "start": 32.03,
+   "end": 32.35,
    "line": 10
   },
   {
    "text": "du?",
-   "start": 32.5,
-   "end": 32.64,
+   "start": 32.35,
+   "end": 32.49,
    "line": 10
   },
   {
    "text": "Zahl",
-   "start": 32.96,
-   "end": 33.24,
+   "start": 32.79,
+   "end": 33.09,
    "line": 10
   },
   {
    "text": "in",
-   "start": 33.24,
-   "end": 33.42,
+   "start": 33.09,
+   "end": 33.27,
    "line": 10
   },
   {
    "text": "die",
-   "start": 33.42,
-   "end": 33.5,
+   "start": 33.27,
+   "end": 33.37,
    "line": 10
   },
   {
    "text": "Kommentare.",
-   "start": 33.5,
-   "end": 33.88,
+   "start": 33.37,
+   "end": 33.79,
    "line": 10
   },
   {
    "text": "Und",
-   "start": 34.28,
-   "end": 34.52,
+   "start": 34.19,
+   "end": 34.53,
    "line": 11
   },
   {
    "text": "wenn",
-   "start": 34.52,
-   "end": 34.66,
+   "start": 34.53,
+   "end": 34.67,
    "line": 11
   },
   {
    "text": "du",
-   "start": 34.66,
-   "end": 34.78,
+   "start": 34.67,
+   "end": 34.79,
    "line": 11
   },
   {
    "text": "selbst",
-   "start": 34.78,
-   "end": 35.08,
+   "start": 34.79,
+   "end": 35.09,
    "line": 11
   },
   {
    "text": "eine",
-   "start": 35.08,
-   "end": 35.28,
+   "start": 35.09,
+   "end": 35.29,
    "line": 11
   },
   {
    "text": "bist:",
-   "start": 35.28,
-   "end": 35.6,
+   "start": 35.29,
+   "end": 35.61,
    "line": 11
   }
  ],
@@ -596,131 +596,131 @@
    "art": "provokation",
    "text": "Halt deine Fresse.",
    "start": 0.0,
-   "end": 0.86
+   "end": 0.84
   },
   {
    "art": "provokation",
    "text": "Ein Jahr Australien und plötzlich kein Deutsch mehr?",
-   "start": 1.24,
-   "end": 3.74
+   "start": 1.22,
+   "end": 3.72
   },
   {
    "art": "frage",
    "text": "Warum Lisa so redet? Kommt gleich.",
-   "start": 3.96,
-   "end": 6.04
+   "start": 3.92,
+   "end": 6.02
   },
   {
    "art": "spott",
    "text": "Lisa. Ausgedacht, aber du kennst sie.",
-   "start": 6.28,
-   "end": 8.54
+   "start": 6.42,
+   "end": 8.62
   },
   {
    "art": "spott",
    "text": "Sie ist jetzt busy. Termin heißt bei ihr Appointment.",
-   "start": 8.7,
-   "end": 11.56
+   "start": 8.8,
+   "end": 11.66
   },
   {
    "art": "spott",
    "text": "Und jede Geschichte beginnt in Sydney.",
-   "start": 11.56,
-   "end": 13.38
+   "start": 11.66,
+   "end": 13.48
   },
   {
    "art": "fakt",
    "text": "Forscher in Jena verglichen Studenten mit und ohne Auslandsjahr.",
-   "start": 13.76,
-   "end": 17.46
+   "start": 13.91,
+   "end": 17.61
   },
   {
    "art": "staunen",
    "text": "Die waren vorher schon offener. Das Jahr änderte sie nur ein Stück.",
-   "start": 17.86,
-   "end": 21.53
+   "start": 17.99,
+   "end": 21.7
   },
   {
    "art": "provokation",
    "text": "Das Warum: Wer unsicher ist, ob er dazugehört, zeigt seine Abzeichen am lautesten.",
-   "start": 22.03,
-   "end": 26.61
+   "start": 22.2,
+   "end": 26.8
   },
   {
    "art": "provokation",
    "text": "Lisas Denglisch ist so ein Abzeichen. Seht her, ich war weg.",
-   "start": 26.61,
-   "end": 30.86
+   "start": 27.18,
+   "end": 30.75
   },
   {
    "art": "frage",
    "text": "Wie viele Lisas kennst du? Zahl in die Kommentare.",
-   "start": 31.24,
-   "end": 33.88
+   "start": 31.13,
+   "end": 33.79
   },
   {
    "art": "provokation",
    "text": "Und wenn du selbst eine bist:",
-   "start": 34.28,
-   "end": 35.6
+   "start": 34.19,
+   "end": 35.61
   }
  ],
  "ev": {
   "fresse": 0.44,
-  "jahr": 1.6,
-  "australien": 1.82,
-  "ploetzlich": 2.7,
-  "kein": 3.04,
-  "deutsch": 3.3,
-  "warum": 3.96,
+  "jahr": 1.58,
+  "australien": 1.8,
+  "ploetzlich": 2.68,
+  "kein": 3.02,
+  "deutsch": 3.28,
+  "warum": 3.92,
   "redet": 4.92,
-  "kommt": 5.44,
-  "gleich2": 5.78,
-  "lisa3": 6.28,
-  "ausgedacht": 7.02,
-  "kennst": 8.08,
-  "busy": 9.32,
-  "termin": 9.94,
-  "appointment": 10.74,
-  "geschichte": 12.24,
-  "sydney": 13.14,
-  "forscher": 13.76,
-  "jena": 14.42,
-  "mit6": 15.72,
-  "ohne": 16.4,
-  "vorher": 18.34,
-  "offener": 18.84,
-  "jahr7": 19.76,
-  "nur": 20.54,
-  "stueck": 21.35,
-  "warum8": 22.29,
-  "unsicher": 23.13,
-  "dazu": 24.15,
-  "abzeichen": 25.49,
-  "lautesten": 26.15,
-  "denglisch": 27.63,
-  "abzeichen9": 28.57,
-  "seht": 29.46,
-  "weg": 30.64,
-  "viele": 31.48,
-  "lisas": 31.78,
-  "zahl": 32.96,
-  "kommentare": 33.5,
-  "du11": 34.66,
-  "selbst": 34.78,
-  "bist": 35.28,
-  "end": 36.095,
+  "kommt": 5.42,
+  "gleich2": 5.76,
+  "lisa3": 6.42,
+  "ausgedacht": 7.1,
+  "kennst": 8.18,
+  "busy": 9.42,
+  "termin": 10.04,
+  "appointment": 10.82,
+  "geschichte": 12.34,
+  "sydney": 13.24,
+  "forscher": 13.91,
+  "jena": 14.55,
+  "mit6": 15.87,
+  "ohne": 16.55,
+  "vorher": 18.49,
+  "offener": 18.99,
+  "jahr7": 19.93,
+  "nur": 21.16,
+  "stueck": 21.52,
+  "warum8": 22.42,
+  "unsicher": 23.34,
+  "dazu": 24.34,
+  "abzeichen": 25.68,
+  "lautesten": 26.36,
+  "denglisch": 27.52,
+  "abzeichen9": 28.46,
+  "seht": 29.37,
+  "weg": 30.53,
+  "viele": 31.33,
+  "lisas": 31.63,
+  "zahl": 32.79,
+  "kommentare": 33.37,
+  "du11": 34.67,
+  "selbst": 34.79,
+  "bist": 35.29,
+  "end": 36.097,
   "z0": 0.0,
-  "z1": 1.24,
-  "z2": 3.96,
-  "z3": 6.28,
-  "z4": 8.7,
-  "z5": 11.56,
-  "z6": 13.76,
-  "z7": 17.86,
-  "z8": 22.03,
-  "z9": 26.61,
-  "z10": 31.24,
-  "z11": 34.28
+  "z1": 1.22,
+  "z2": 3.92,
+  "z3": 6.42,
+  "z4": 8.8,
+  "z5": 11.66,
+  "z6": 13.91,
+  "z7": 17.99,
+  "z8": 22.2,
+  "z9": 27.18,
+  "z10": 31.13,
+  "z11": 34.19
  }
 }
