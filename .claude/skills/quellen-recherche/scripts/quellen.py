@@ -5,14 +5,14 @@ Nur Standardbibliothek plus pypdf (für den Befehl pdf). Schnittstellen:
 OpenAlex, PubMed (NCBI E-utilities), Crossref, Unpaywall.
 Ergebnisse und Suchprotokoll landen in ./recherche/ (in .gitignore).
 """
-import argparse, csv, datetime, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, csv, datetime, http.cookiejar, unicodedata, json, os, re, sys, time, urllib.parse, urllib.request
 
 UA = "quellen-recherche/1.0 (literature search client)"
 UNPAYWALL_MAIL = "research-client@example.org"  # Unpaywall verlangt eine Adresse; bewusst keine private
 OUT = os.path.join(os.getcwd(), "recherche")
 
 
-def get(url, raw=False, tries=3):
+def get(url, raw=False, tries=5):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -23,7 +23,8 @@ def get(url, raw=False, tries=3):
             if e.code == 404:
                 return None
             if e.code in (429, 500, 502, 503) and i < tries - 1:
-                time.sleep(2 * (i + 1)); continue
+                ra = e.headers.get("Retry-After", "")
+                time.sleep(min(30, int(ra)) if ra.isdigit() else 3 * (i + 1)); continue
             raise
         except urllib.error.URLError:
             if i < tries - 1:
@@ -80,7 +81,11 @@ def openalex_search(q, a):
     if a.min_zit: filt.append(f"cited_by_count:>{a.min_zit - 1}")
     filt.append("is_retracted:false")
     sel = "id,doi,title,publication_year,cited_by_count,open_access,type,authorships,primary_location,is_retracted"
-    params = {"search": q, "per_page": a.n, "select": sel, "filter": ",".join(filt)}
+    if a.genau:  # nur Titel und Abstract durchsuchen, verhindert Zufallstreffer im Volltext
+        filt.append("title_and_abstract.search:" + q.replace(",", " "))
+        params = {"per_page": a.n, "select": sel, "filter": ",".join(filt)}
+    else:
+        params = {"search": q, "per_page": a.n, "select": sel, "filter": ",".join(filt)}
     if a.sort == "zitationen":
         params["sort"] = "cited_by_count:desc"
     elif a.sort == "neu":
@@ -212,14 +217,17 @@ def apa(m):
     if len(names) > 20:
         names = names[:19] + ["... " + names[-1]]
     a_str = names[0] if len(names) == 1 else (", ".join(names[:-1]) + ", & " + names[-1] if names else "o. A.")
-    year = (m.get("issued", {}).get("date-parts") or [[None]])[0][0] or "o. J."
+    # Jahr der Heftausgabe vor Online-Vorabveröffentlichung (passt dann zu Band/Heft)
+    year = next((m[k]["date-parts"][0][0] for k in ("published-print", "issued")
+                 if m.get(k, {}).get("date-parts", [[None]])[0][0]), "o. J.")
     title = (m.get("title") or [""])[0].rstrip(".")
+    end = "" if title[-1:] in "?!" else "."
     j = (m.get("container-title") or [""])[0]
     vol, iss, pg = m.get("volume"), m.get("issue"), m.get("page") or m.get("article-number")
-    s = f"{a_str} ({year}). {title}. {j}"
+    s = f"{a_str} ({year}). {title}{end} {j}"
     if vol: s += f", {vol}"
     if iss: s += f"({iss})"
-    if pg: s += f", {pg}"
+    if pg: s += ", " + str(pg).replace("-", "\u2013")
     return s + f". https://doi.org/{m['DOI'].lower()}"
 
 
@@ -245,23 +253,114 @@ def cmd_zitat(a):
         print(text)
 
 
+# ---------- Volltext laden ----------
+
+def cmd_laden(a):
+    d_out = os.path.join(OUT, "pdf"); os.makedirs(d_out, exist_ok=True)
+    for d in map(norm_doi, a.doi):
+        up = get(f"https://api.unpaywall.org/v2/{urllib.parse.quote(d)}?email={UNPAYWALL_MAIL}") or {}
+        urls = [l.get("url_for_pdf") for l in up.get("oa_locations", []) if l.get("url_for_pdf")]
+        fn = os.path.join(d_out, re.sub(r"[^a-z0-9]+", "_", d) + ".pdf")
+        # Springer/Nature leiten über einen Cookie-Server um, daher eigener Opener mit Cookies
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        for u in urls:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 " + UA})
+                data = opener.open(req, timeout=60).read()
+                if data[:5] == b"%PDF-":
+                    open(fn, "wb").write(data); print(f"{d}: {fn}"); break
+            except Exception as e:
+                print(f"{d}: {u} fehlgeschlagen ({e})", file=sys.stderr)
+        else:
+            print(f"{d}: kein freies PDF ladbar. Nutzer um das PDF bitten.")
+
+
 # ---------- PDF belegen ----------
+
+def _norm(t):
+    t = unicodedata.normalize("NFKC", t).replace("\u00ad", "")  # NFKC löst Ligaturen wie "fi" auf
+    t = re.sub(r"(\w)[-\u2010\u2011]\s+(\w)", r"\1\2", t)  # Silbentrennung am Zeilenende
+    t = re.sub(r"[\u201c\u201d\u201e\u201f\u00ab\u00bb\"']", "", t)
+    return re.sub(r"\s+", " ", t).lower().strip()
+
+
+def _labels(r):
+    try:
+        return list(r.page_labels)
+    except Exception:
+        return [str(i) for i in range(1, len(r.pages) + 1)]
+
+
+def cmd_beleg(a):
+    """Prüft wörtliche Zitate: steht der Text so im PDF, auf welcher Seite?"""
+    from pypdf import PdfReader
+    import logging; logging.getLogger("pypdf").setLevel(logging.ERROR)
+    r = PdfReader(a.datei)
+    lab = _labels(r)
+    raw = [_norm(p.extract_text() or "") for p in r.pages]
+    pages = [re.sub(r"\s+", "", t) for t in raw]  # PDFs verlieren oft Leerzeichen im Blocksatz
+    for z in a.zitat:
+        q = re.sub(r"\s+", "", _norm(z))
+        hit = [i for i, t in enumerate(pages) if q in t]
+        if not hit:  # über Seitengrenzen
+            hit = [i for i in range(len(pages) - 1) if q in pages[i] + " " + pages[i + 1]]
+        if hit:
+            i = hit[0]
+            print(f"GEFUNDEN S. {lab[i]} (PDF-Seite {i + 1}): \"{z[:80]}\"")
+        else:
+            words = [w for w in _norm(z).split() if len(w) > 3] or _norm(z).split()
+            best = max(range(len(pages)), key=lambda i: sum(w in pages[i] for w in words))
+            share = sum(w in pages[best] for w in words) / max(1, len(words))
+            print(f"NICHT WÖRTLICH GEFUNDEN: \"{z[:80]}\" | ähnlichste Seite S. {lab[best]} ({share:.0%} der Wörter)")
 
 def cmd_pdf(a):
     from pypdf import PdfReader
+    import logging; logging.getLogger("pypdf").setLevel(logging.ERROR)
     r = PdfReader(a.datei)
     off = a.seiten_offset
+    lab = _labels(r)
     pat = re.compile("|".join(re.escape(b) for b in a.begriffe), re.I)
     hits = 0
     for i, page in enumerate(r.pages, 1):
         txt = re.sub(r"\s+", " ", page.extract_text() or "")
         for m in pat.finditer(txt):
             s, e = max(0, m.start() - a.kontext), min(len(txt), m.end() + a.kontext)
-            print(f"S. {i + off} (PDF-Seite {i}): ...{txt[s:e]}...")
+            seite = i + off if off else lab[i - 1]
+            print(f"S. {seite} (PDF-Seite {i}): ...{txt[s:e]}...")
             hits += 1
             if hits >= a.max:
                 print(f"(nach {a.max} Stellen abgebrochen)"); return
     print(f"{hits} Stellen in {len(r.pages)} Seiten")
+
+
+def cmd_screenshot(a):
+    """Zitat im PDF gelb markieren und als PNG ausschneiden (Nachweis für den Anhang)."""
+    import pymupdf
+    doc = pymupdf.open(a.datei)
+    lab = [doc[i].get_label() or str(i + 1) for i in range(len(doc))]
+    flat = [re.sub(r"\s+", "", _norm(pg.get_text())) for pg in doc]
+    os.makedirs(os.path.join(OUT, "screenshots"), exist_ok=True)
+    for n, z in enumerate(a.zitat, 1):
+        q = re.sub(r"\s+", "", _norm(z))
+        idx = next((i for i, t in enumerate(flat) if q in t), None)
+        if idx is None:
+            print(f"NICHT GEFUNDEN: \"{z[:60]}\" (erst mit beleg prüfen)"); continue
+        page = doc[idx]
+        rects = page.search_for(z)
+        if not rects:  # Zeilenumbrüche/Trennung: in Stücken suchen
+            w = z.split()
+            for k in range(0, len(w), 3):
+                rects += page.search_for(" ".join(w[k:k + 3]))
+        if not rects:
+            print(f"S. {lab[idx]}: Text gefunden, Position nicht bestimmbar"); continue
+        for r in rects:
+            page.add_highlight_annot(r)
+        y0 = max(0, min(r.y0 for r in rects) - 60); y1 = min(page.rect.y1, max(r.y1 for r in rects) + 60)
+        x0 = max(0, min(r.x0 for r in rects) - 25); x1 = min(page.rect.x1, max(r.x1 for r in rects) + 25)
+        clip = pymupdf.Rect(x0, y0, x1, y1)  # nur die Spalte mit dem Zitat
+        fn = os.path.join(OUT, "screenshots", f"{a.name}_S{lab[idx]}_{n}.png")
+        page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=clip).save(fn)
+        print(f"S. {lab[idx]}: {fn}")
 
 
 def main():
@@ -273,6 +372,7 @@ def main():
     s.add_argument("--oa", action="store_true", help="nur frei verfügbare Volltexte")
     s.add_argument("--reviews", action="store_true", help="nur Reviews/Metaanalysen")
     s.add_argument("--min-zit", type=int, default=0)
+    s.add_argument("--genau", action="store_true", help="nur in Titel und Abstract suchen (OpenAlex)")
     s.add_argument("--sort", choices=["relevanz", "zitationen", "neu"], default="relevanz")
     s.set_defaults(f=cmd_suche)
     for name, fn in (("abstract", cmd_abstract), ("pruefen", cmd_pruefen)):
@@ -287,6 +387,10 @@ def main():
     d.add_argument("--seiten-offset", type=int, default=0, help="Druckseite = PDF-Seite + Offset")
     d.add_argument("--kontext", type=int, default=200); d.add_argument("--max", type=int, default=30)
     d.set_defaults(f=cmd_pdf)
+    l = sp.add_parser("laden"); l.add_argument("doi", nargs="+"); l.set_defaults(f=cmd_laden)
+    b = sp.add_parser("beleg"); b.add_argument("datei"); b.add_argument("zitat", nargs="+"); b.set_defaults(f=cmd_beleg)
+    sc = sp.add_parser("screenshot"); sc.add_argument("datei"); sc.add_argument("zitat", nargs="+")
+    sc.add_argument("--name", default="zitat", help="Dateiname-Präfix, z. B. Ueda2023"); sc.set_defaults(f=cmd_screenshot)
     a = p.parse_args(); a.f(a)
 
 
