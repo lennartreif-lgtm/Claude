@@ -281,3 +281,40 @@ export const Rough: React.FC<{shape: RoughShape; f: number; color?: string; widt
       </svg>
     );
   };
+
+// ---------- Serie und Maskottchen (seit Paket 28, Punkt 6 der Marketing-Liste) ----------
+// Jede Folge trägt im Hook dasselbe Abzeichen. Name und Nummer kommen aus SERIE, damit eine Änderung überall greift.
+export const SERIE = {name: 'PSYCHO-FALLE'};
+export const TaubenIcon: React.FC<{size: number; puff?: number}> = ({size, puff = 0}) => (
+  <svg width={size} height={size} viewBox="-50 -50 120 130" style={{overflow: 'visible'}}><TaubenKopf cx={0} cy={0} puff={puff} /></svg>
+);
+export const SeriesBadge: React.FC<{nr: number; y: number; lt?: number; o?: number; s?: number}> = ({nr, y, lt = 1, o = 1, s = 1}) => {
+  const k = sp(lt, 0);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: y, display: 'flex', justifyContent: 'center', opacity: o * Math.min(1, k * 1.4),
+      transform: `scale(${s * (0.85 + k * 0.15)})`, transformOrigin: '50% 50%'}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '10px 34px 10px 18px', borderRadius: 60,
+        background: 'rgba(14,14,17,0.82)', border: `4px solid ${C.gold}`, boxShadow: '0 10px 40px rgba(0,0,0,0.5)'}}>
+        <TaubenIcon size={78} puff={Math.max(0, Math.sin(lt * 5)) * 0.6} />
+        <span style={{fontFamily: F.sans, fontWeight: 900, fontSize: 50, letterSpacing: 4, color: C.white}}>{SERIE.name}</span>
+        <span style={{fontFamily: F.serif, fontStyle: 'italic', fontSize: 62, color: C.gold, marginLeft: 4}}>#{nr}</span>
+      </div>
+    </div>
+  );
+};
+// Cameo der Taube: schiebt sich vom linken Rand ins Bild, nickt, sagt „gurr“ und zieht sich zurück.
+// Linker Rand auf Bildmitte, weil TikTok rechts die Leiste und unten den Text darüberlegt.
+export const Maskottchen: React.FC<{lt: number; at: number; dur?: number; y?: number; text?: string}> = ({lt, at, dur = 1.6, y = 1130, text = 'gurr.'}) => {
+  const l = lt - at;
+  if (l < 0 || l > dur + 0.5) return null;
+  const inn = sp(l, 0, {damping: 14, stiffness: 160, mass: 0.9});
+  const out = l > dur ? Easing.in(Easing.cubic)(Math.min(1, (l - dur) / 0.45)) : 0;
+  const x = -170 + (inn - out) * 260;
+  const bob = Math.max(0, Math.sin((l - 0.35) * 9)) * (l > 0.35 && l < dur ? 1 : 0);
+  return (
+    <>
+      <Taube x={x} y={y} s={1.05} bob={bob} puff={bob * 0.5} />
+      {l > 0.45 && l < dur && <Bubble x={x + 190} y={y - 310} text={text} size={50} s={0.9} tail="l" rot={-4} o={Math.min(1, (l - 0.45) / 0.15)} />}
+    </>
+  );
+};

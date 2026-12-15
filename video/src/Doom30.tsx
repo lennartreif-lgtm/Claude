@@ -5,7 +5,7 @@ import {CameraMotionBlur} from '@remotion/motion-blur';
 import {LightLeak} from '@remotion/light-leaks';
 import {fitText} from '@remotion/layout-utils';
 import {C, F} from './theme';
-import {clamp, lerp, sp, Txt, Abs, Slam, Rise, Pop, Reveal, Marker, Stutter, Glow, Floor, Layer, Klammer, Notiz, Fig, Bubble, Phone, BoilDefs, Doodle, Rough} from './components/Kit';
+import {clamp, lerp, sp, Txt, Abs, Slam, Rise, Pop, Reveal, Marker, Stutter, Glow, Floor, Layer, Klammer, Notiz, Fig, Bubble, Phone, BoilDefs, Doodle, Rough, SeriesBadge, Maskottchen} from './components/Kit';
 import {HookText, FeedWall, CARD, SofaClose, ZoomOut, Scrubber, SkinnerBox, ScreenWidget} from './Doom';
 import tl from '../public/ep-doom30/timeline.json';
 
@@ -44,6 +44,7 @@ const HookScene: React.FC<{lt: number; ent: number}> = ({lt, ent}) => {
         <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 60%, rgba(14,14,17,0.2) 0%, rgba(14,14,17,0.85) 75%)'}} />
         <Glow x={540} y={1250} r={520} color="#7FA8FF" o={0.2} />
         <HookText y={250} s={0.97 - Math.min(lt, 0.25) * 0.12} />
+        <SeriesBadge nr={1} y={660} lt={lt - 0.05} />
       </AbsoluteFill>
     );
   }
@@ -154,6 +155,7 @@ const scenes: SceneFC[] = [
         <Abs y={1420}><Slam lt={lt} at={ko - 0.05} from={1.6}><Txt size={96} serif color={C.gold}>Kommt gleich.</Txt></Slam></Abs>
         <Rough f={f} shape={{kind: 'path', d: 'M 300 1660 Q 620 1750 930 1150'}} color={C.red} width={6} p={lerp(lt, gl + 0.1, gl + 0.45)} />
         <Notiz lt={lt} at={gl + 0.3} x={250} y={1740} tx={300} ty={1660} text="nicht vorspulen!" size={56} />
+        <Maskottchen lt={lt} at={0.3} dur={1.5} />
       </AbsoluteFill>
     );
   },
