@@ -304,6 +304,9 @@ def cmd_beleg(a):
         hit = [i for i, t in enumerate(pages) if q in t]
         if not hit:  # über Seitengrenzen
             hit = [i for i in range(len(pages) - 1) if q in pages[i] + " " + pages[i + 1]]
+        if not hit:  # Bindestriche am Zeilenende sind mehrdeutig ("decision-makers" / "decisionmakers")
+            nh = lambda t: re.sub(r"[-\u2010\u2011]", "", t)
+            hit = [i for i, t in enumerate(pages) if nh(q) in nh(t)]
         if hit:
             i = hit[0]
             print(f"GEFUNDEN S. {lab[i]} (PDF-Seite {i + 1}): \"{z[:80]}\"")
@@ -342,15 +345,19 @@ def cmd_screenshot(a):
     os.makedirs(os.path.join(OUT, "screenshots"), exist_ok=True)
     for n, z in enumerate(a.zitat, 1):
         q = re.sub(r"\s+", "", _norm(z))
+        nh = lambda t: re.sub(r"[-\u2010\u2011]", "", t)
         idx = next((i for i, t in enumerate(flat) if q in t), None)
+        if idx is None:
+            idx = next((i for i, t in enumerate(flat) if nh(q) in nh(t)), None)
         if idx is None:
             print(f"NICHT GEFUNDEN: \"{z[:60]}\" (erst mit beleg prüfen)"); continue
         page = doc[idx]
-        rects = page.search_for(z)
+        fl = pymupdf.TEXT_DEHYPHENATE  # ohne PRESERVE_LIGATURES, damit "fl"/"fi" die Ligaturen finden
+        rects = page.search_for(z, flags=fl)
         if not rects:  # Zeilenumbrüche/Trennung: in Stücken suchen
             w = z.split()
             for k in range(0, len(w), 3):
-                rects += page.search_for(" ".join(w[k:k + 3]))
+                rects += page.search_for(" ".join(w[k:k + 3]), flags=fl)
         if not rects:
             print(f"S. {lab[idx]}: Text gefunden, Position nicht bestimmbar"); continue
         for r in rects:
