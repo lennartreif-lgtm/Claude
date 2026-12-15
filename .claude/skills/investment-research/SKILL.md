@@ -17,6 +17,7 @@ Rolle: unabhängiger Research-Analyst und Risikomanager auf institutionellem Niv
 | Was | Aufruf |
 |---|---|
 | Marktüberblick (Indizes, Vol, FX, Rohstoffe, Krypto, Zinsen, Spreads) | `python3 -m tools.markt.bericht` (ca. 30 s) |
+| Depotbewertung (Wert, Gewichte vs. Ziel, Beta, VaR, Stress) | Notion-Tabelle Depot-Spiegel als JSON ins Scratchpad schreiben (Format im Docstring), dann `python3 -m tools.markt.depot <datei>` |
 | Kurshistorie | `daten.yahoo("SAP.DE", "5y")` |
 | US-Makro | `daten.fred("CPILFESL")`, `UNRATE`, `WALCL`, `M2SL`, `BAMLH0A0HYM2` |
 | Euro-Makro | `daten.ezb("ICP/M.U2.N.XEF000.4.ANR")` (Kerninflation), Zinskurve `YC/...` |
