@@ -5,7 +5,7 @@ import {CameraMotionBlur} from '@remotion/motion-blur';
 import {LightLeak} from '@remotion/light-leaks';
 import {fitText} from '@remotion/layout-utils';
 import {C, F} from './theme';
-import {lerp, sp, Txt, Abs, Slam, Rise, Pop, Reveal, Marker, Glow, Layer, Klammer, Notiz, Fig, Bubble, BoilDefs, Doodle, Rough, SeriesBadge, Maskottchen, DrawOn} from './components/Kit';
+import {lerp, sp, Txt, Abs, Slam, Rise, Pop, Reveal, Glow, Layer, Klammer, Notiz, Fig, Bubble, BoilDefs, Doodle, Rough, SeriesBadge, Maskottchen, DrawOn} from './components/Kit';
 import {HookText, Scrubber} from './Doom';
 import {DOODLES as DOODLE_PATHS} from './assets/doodles/doodles';
 import tl from '../public/ep-lisa/timeline.json';
@@ -33,6 +33,42 @@ const Fit: React.FC<{text: string; max: number; color?: string; weight?: number;
     const fam = serif ? F.serif : F.sans;
     const fs = Math.min(max, fitText({text, withinWidth: w, fontFamily: fam, fontWeight: weight}).fontSize);
     return <Txt size={fs} weight={weight} serif={serif} color={color} style={{whiteSpace: 'nowrap', ...style}}>{text}</Txt>;
+  };
+
+// Auswahlrahmen wie in einem Designprogramm: dünner Rahmen, vier Anfasspunkte (Idee aus einem Referenzvideo vom 15.12.2026)
+const SEL = '#8AB4FF';
+const SelBox: React.FC<{lt: number; at: number; children: React.ReactNode; color?: string}> = ({lt, at: a, children, color = SEL}) => {
+  const k = lt < a ? 0 : sp(lt, a, {damping: 15, stiffness: 260, mass: 0.6});
+  const h = lt < a + 0.08 ? 0 : sp(lt, a + 0.08, {damping: 10, stiffness: 300, mass: 0.4});
+  return (
+    <span style={{position: 'relative', display: 'inline-block'}}>
+      {children}
+      {k > 0 && <span style={{position: 'absolute', left: -14, right: -14, top: '4%', bottom: '-2%', border: `3px solid ${color}`, opacity: Math.min(1, k * 1.5),
+        transform: `scale(${0.9 + 0.1 * k})`, background: 'rgba(138,180,255,0.07)'}}>
+        {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) => (
+          <span key={`${x}${y}`} style={{position: 'absolute', left: `${x * 100}%`, top: `${y * 100}%`, width: 16, height: 16, background: C.white, border: `3px solid ${color}`,
+            transform: `translate(-50%, -50%) scale(${h})`}} />
+        ))}
+      </span>}
+    </span>
+  );
+};
+// Sachliche Beschriftung: kleine Großbuchstaben, feine Linie mit Punkt am Ziel
+const Label: React.FC<{lt: number; at: number; x: number; y: number; tx: number; ty: number; text: string; color?: string; align?: 'l' | 'r'}> =
+  ({lt, at: a, x, y, tx, ty, text, color = 'rgba(245,242,234,0.85)', align = 'l'}) => {
+    if (lt < a) return null;
+    const pl = lerp(lt, a, a + 0.3, 0, 1, Easing.out(Easing.cubic));
+    const pt = lerp(lt, a + 0.15, a + 0.45, 0, 1, Easing.out(Easing.cubic));
+    return (
+      <>
+        <svg style={{position: 'absolute', inset: 0, overflow: 'visible'}} width={1080} height={1920}>
+          <line x1={x} y1={y} x2={x + (tx - x) * pl} y2={y + (ty - y) * pl} stroke={color} strokeWidth={2.5} />
+          {pl > 0.95 && <circle cx={tx} cy={ty} r={7} fill={C.bg} stroke={color} strokeWidth={3} />}
+        </svg>
+        <div style={{position: 'absolute', left: x, top: y, transform: `translate(${align === 'r' ? '-100%' : '0'}, -120%)`, fontFamily: F.sans, fontWeight: 700, fontSize: 32,
+          letterSpacing: 5, color, whiteSpace: 'nowrap', opacity: pt, clipPath: `inset(-20% ${(1 - pt) * 100}% -20% 0)`}}>{text}</div>
+      </>
+    );
   };
 
 // ---------- Fallblattanzeige: jedes Feld klappert durch Zufallszeichen und rastet nacheinander ein ----------
@@ -94,7 +130,7 @@ export const Lisa: React.FC<{x: number; y: number; s?: number; arm?: 'down' | 'w
 const LisaHead: React.FC<{size: number; du?: number}> = ({size, du = 0}) => (
   <svg width={size} height={size} viewBox="40 0 120 120" style={{overflow: 'visible'}}>
     <circle cx={100} cy={60} r={42} fill="none" stroke={C.white} strokeWidth={9} />
-    <g transform="translate(0 0)"><path d="M62 44 Q100 -4 140 46 Q168 70 176 120 Q160 96 142 74" fill="none" stroke={C.gold} strokeWidth={10} strokeLinecap="round" />
+    <g opacity={1 - du}><path d="M62 44 Q100 -4 140 46 Q168 70 176 120 Q160 96 142 74" fill="none" stroke={C.gold} strokeWidth={10} strokeLinecap="round" />
       <path d="M66 52 L94 52 L92 66 Q80 74 68 66 Z M106 52 L134 52 L132 66 Q120 74 108 66 Z" fill="#111" stroke={C.white} strokeWidth={5} />
       <path d="M86 84 Q100 96 114 84" fill="none" stroke={C.white} strokeWidth={6} strokeLinecap="round" /></g>
     {du > 0 && <text x={100} y={78} textAnchor="middle" fontFamily={F.sans} fontWeight={900} fontSize={50} fill={C.red} opacity={du}>DU</text>}
@@ -233,9 +269,11 @@ const HookScene: React.FC<{lt: number; f: number}> = ({lt, f}) => {
         <div style={{position: 'absolute', left: bx(fp) - 75, top: by(fp) - 75, transform: `rotate(${ang + 45}deg) scale(${1 + Math.sin(fp * Math.PI) * 0.35})`}}>
           <svg width={150} height={150} viewBox="0 0 48 48">{(DOODLE_PATHS.send ?? []).map((d, i) => <path key={i} d={d} fill={C.bg} stroke={C.white} strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round" />)}</svg>
         </div>
+        <Label lt={lt} at={E.jahr + 0.1} x={70} y={1010} tx={P0[0] - 10} ty={P0[1] + 90} text="ABFLUG" />
+        <Label lt={lt} at={E.australien + 0.2} x={1010} y={1420} tx={P2[0] + 10} ty={P2[1] + 90} text="ANKUNFT" align="r" />
         <Flap text="1 JAHR" x={540} y={1460} cell={110} lt={lt} t0={E.jahr - 0.05} prev="      " stagger={0.05} color="#F2C14E" />
         <Abs y={260}><Reveal lt={lt} at={E.jahr - 0.08}><Txt size={100} weight={900}>Ein Jahr</Txt></Reveal></Abs>
-        <Abs y={380}><Slam lt={lt} at={E.australien - 0.05} from={1.5}><Txt size={130} serif color={C.gold}>Australien.</Txt></Slam></Abs>
+        <Abs y={380}><Slam lt={lt} at={E.australien - 0.05} from={1.5}><Txt size={130} serif color={C.gold}><SelBox lt={lt} at={E.australien + 0.15}>Australien.</SelBox></Txt></Slam></Abs>
       </AbsoluteFill>
     );
   }
@@ -246,8 +284,8 @@ const HookScene: React.FC<{lt: number; f: number}> = ({lt, f}) => {
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(8,8,10,0.4) 0%, rgba(8,8,10,0.95) 70%)'}} />
       <Glow x={540} y={900} r={560} color={C.red} o={0.12 + Math.max(0, 1 - Math.abs(lt - E.deutsch - 0.5) * 2) * 0.12} />
       <Abs y={330}><Reveal lt={pl} at={0}><Txt size={96} weight={800} color={C.dim}>plötzlich kein</Txt></Reveal></Abs>
-      <Flap text=" DEUTSCH " x={540} y={820} cell={122} lt={lt} t0={E.ploetzlich} prev="         " stagger={0.03} />
-      {lt > E.deutsch + 0.1 && <Flap text="DENGLISCH" prev=" DEUTSCH " x={540} y={820} cell={122} lt={lt} t0={E.deutsch + 0.12} stagger={0.05} color="#F2C14E" />}
+      <Flap text=" DEUTSCH " x={540} y={820} cell={112} lt={lt} t0={E.ploetzlich} prev="         " stagger={0.03} />
+      {lt > E.deutsch + 0.1 && <Flap text="DENGLISCH" prev=" DEUTSCH " x={540} y={820} cell={112} lt={lt} t0={E.deutsch + 0.12} stagger={0.05} color="#F2C14E" />}
       <Abs y={1100}><Pop lt={lt} at={E.deutsch + 0.6}><Txt size={86} weight={800}>mehr?</Txt></Pop></Abs>
       <Bubble x={720} y={1460} text="sorry, wie sagt man…?" size={50} tail="l" rot={-3} o={lerp(lt, E.deutsch + 0.7, E.deutsch + 0.9)} />
       <Rough f={f} shape={{kind: 'line', x1: 140, y1: 1000, x2: 940, y2: 1000}} color={C.red} width={7} p={lerp(lt, E.deutsch + 0.12, E.deutsch + 0.45)} o={0.9} />
@@ -268,7 +306,7 @@ const scenes: SceneFC[] = [
         <Glow x={540} y={1000} r={560} color={C.gold} o={0.12 + jump * 0.15} />
         <Doodle name="circle-question-mark" x={540} y={800} size={330} color={C.gold} p={lerp(lt, 0.05, 0.6)} rot={noise2D('q', lt * 2, 0) * 6} />
         <Abs y={230}><Reveal lt={lt} at={0.02}><Fit text="Warum Lisa" max={130} /></Reveal></Abs>
-        <Abs y={380}><Reveal lt={lt} at={0.25}><Txt size={120} weight={900}><Marker lt={lt} at={0.45} color={C.red} ink={C.white}>so redet?</Marker></Txt></Reveal></Abs>
+        <Abs y={380}><Reveal lt={lt} at={0.25}><Txt size={120} weight={900}><SelBox lt={lt} at={0.45}>so redet?</SelBox></Txt></Reveal></Abs>
         <Scrubber y={1240} head={0.06 + jump * 0.94} pin={pin} open={jump > 0.9 ? 1 : 0} />
         <Abs y={1420}><Slam lt={lt} at={ko - 0.05} from={1.6}><Txt size={96} serif color={C.gold}>Kommt gleich.</Txt></Slam></Abs>
         <Rough f={f} shape={{kind: 'path', d: 'M 300 1660 Q 620 1750 930 1150'}} color={C.red} width={6} p={lerp(lt, gl + 0.1, gl + 0.45)} />
@@ -345,18 +383,18 @@ const scenes: SceneFC[] = [
             <div style={{fontSize: 34, color: status === 'online' ? 'rgba(233,237,239,0.6)' : '#25D366'}}>{status}</div>
           </div>
         </div>
-        <Msg y={420} text="Kommst du Sonntag zum Essen? Oma kommt auch." time="18:02" p={lerp(lt, 0.05, 0.3)} />
-        <Msg y={620} mine text="sorry, bin grad so busy" time="18:04" ticks p={lerp(lt, bu - 0.12, bu + 0.12)} />
-        <Msg y={800} mine time="18:04" ticks p={sent ? lerp(lt, send, send + 0.2) : 0}
+        <Msg y={760} text="Kommst du Sonntag zum Essen? Oma kommt auch." time="18:02" p={lerp(lt, 0.05, 0.3)} />
+        <Msg y={950} mine text="sorry, bin grad so busy" time="18:04" ticks p={lerp(lt, bu - 0.12, bu + 0.12)} />
+        <Msg y={1110} mine time="18:04" ticks p={sent ? lerp(lt, send, send + 0.2) : 0}
           text={<>hab da nen <span style={{position: 'relative'}}>Appointment</span></>} />
-        {sent && <Rough f={f} shape={{kind: 'ellipse', x: 750, y: 846, w: 360, h: 120}} color={C.red} width={6} p={lerp(lt, send + 0.15, send + 0.45)} />}
-        {sent && <Msg y={990} text="Ein was?" time="18:05" p={lerp(lt, send + 0.35, send + 0.55)} />}
+        {sent && <Rough f={f} shape={{kind: 'ellipse', x: 750, y: 1156, w: 360, h: 120}} color={C.red} width={6} p={lerp(lt, send + 0.15, send + 0.45)} />}
+        {sent && <Msg y={1230} text="Ein was?" time="18:05" p={lerp(lt, send + 0.35, send + 0.55)} />}
         <div style={{position: 'absolute', left: 30, right: 30, top: 1340, height: 110, borderRadius: 55, background: '#2A3942', display: 'flex', alignItems: 'center', padding: '0 40px',
           fontFamily: F.sans, fontSize: 46, color: typed ? '#E9EDEF' : 'rgba(233,237,239,0.45)'}}>
           {typed || 'Nachricht'}{typed && caret && <span style={{width: 4, height: 54, background: '#25D366', marginLeft: 3, display: 'inline-block'}} />}
         </div>
         <Keyboard hit={hit} />
-        {lt > del0 - 0.02 && lt < del1 + 0.1 && <Abs x={760} y={1215} w={500}><Txt size={44} hand color={C.red} style={{transform: 'rotate(-4deg)'}}>Termin? kenn ich nicht.</Txt></Abs>}
+        {lt > del0 - 0.02 && lt < del1 + 0.1 && <Abs x={700} y={600} w={600}><Txt size={54} hand color={C.red} style={{transform: 'rotate(-4deg)'}}>Termin? kenn ich nicht.</Txt></Abs>}
       </AbsoluteFill>
     );
   },
@@ -377,7 +415,7 @@ const scenes: SceneFC[] = [
           const t0 = k === 0 ? ge - 0.1 : sy + 0.3 + (k - 1) * 0.22;
           if (lt < t0) return null;
           const lift = lines.filter((_, j) => j > k && lt >= (j === 0 ? ge - 0.1 : sy + 0.3 + (j - 1) * 0.22)).length;
-          return <Bubble key={k} x={500 + (k % 2) * 60} y={1080 - lift * 150} text={l} size={46} tail="l" rot={(k % 2 ? 2 : -2)} o={Math.min(1, (lt - t0) * 6) * (1 - lift * 0.18)} />;
+          return <Bubble key={k} x={520 + (k % 2) * 40} y={1080 - lift * 150} text={l} size={42} tail="l" rot={(k % 2 ? 2 : -2)} o={Math.min(1, (lt - t0) * 6) * (1 - lift * 0.18)} />;
         })}
         <Abs y={260}><Reveal lt={lt} at={ge - 0.05}><Txt size={88} weight={800}>Jede Geschichte</Txt></Reveal></Abs>
         <Abs y={370}><Slam lt={lt} at={sy - 0.05} from={1.5}><Txt size={140} serif color={C.gold}>in Sydney.</Txt></Slam></Abs>
@@ -401,6 +439,7 @@ const scenes: SceneFC[] = [
           {[0, 1, 2, 3].map((k) => <div key={k} style={{height: 14, background: '#D8D1C2', borderRadius: 7, marginTop: k ? 16 : 34, width: `${96 - k * 9}%`}} />)}
         </div>
         <Doodle name="map-pin" x={860} y={180 - up * 30} size={130} color={C.red} p={lerp(lt, je - 0.1, je + 0.25)} />
+        <Label lt={lt} at={je + 0.25} x={1010} y={480 - up * 60} tx={860} ty={250 - up * 30} text="UNIVERSITÄT JENA" align="r" />
         {lt > je && <Abs x={860} y={240 - up * 30} w={300}><Pop lt={lt} at={je}><Txt size={56} weight={900} color={C.red}>Jena</Txt></Pop></Abs>}
         {lt > mi - 0.15 && <>
           {[0, 1, 2].map((k) => <Fig key={k} x={150 + k * 120} y={1500} s={0.5} o={lerp(lt, mi - 0.1 + k * 0.06, mi + 0.1 + k * 0.06)} arm={k === 1 ? 'wave' : 'down'} />)}
@@ -436,15 +475,15 @@ const scenes: SceneFC[] = [
         <div style={{position: 'absolute', left: 140, right: 140, top: base, height: 6, background: C.white}} />
         <Abs x={330} y={base + 30} w={400}><Txt size={50} weight={800} color={C.gold}>mit</Txt></Abs>
         <Abs x={750} y={base + 30} w={400}><Txt size={50} weight={800} color={C.dim}>ohne</Txt></Abs>
-        <Abs y={base + 110}><Txt size={40} weight={700} color={C.dim}>Offenheit, vor der Abreise · vereinfacht</Txt></Abs>
+        <Abs y={base + 110}><Txt size={36} weight={600} color={C.dim}>vereinfacht dargestellt</Txt></Abs>
+        <Label lt={lt} at={vo + 0.35} x={1010} y={base - hB - 120} tx={760} ty={base - hB + 20} text="OFFENHEIT VORHER" align="r" />
         <Abs y={250}><Slam lt={lt} at={vo - 0.04} from={1.8}><Klammer lt={lt} at={vo + 0.2}><Txt size={150} weight={900}>VORHER</Txt></Klammer></Slam></Abs>
-        <Abs y={430}><Reveal lt={lt} at={vo + 0.3}><Txt size={96} serif color={C.gold}>schon offener.</Txt></Reveal></Abs>
+        <Abs y={430} style={{opacity: 1 - lerp(lt, nu - 0.25, nu)}}><Reveal lt={lt} at={vo + 0.3}><Txt size={96} serif color={C.gold}>schon offener.</Txt></Reveal></Abs>
         {lt > nu - 0.1 && <>
           <div style={{position: 'absolute', left: 330 - 150, top: base - hA - grow / 2 - 150, width: 300, height: 300, borderRadius: 150, border: `14px solid ${C.white}`,
             transform: `scale(${lens})`, background: 'rgba(255,226,154,0.08)', boxShadow: '0 0 0 4px rgba(0,0,0,0.5)'}} />
           <div style={{position: 'absolute', left: 330 + 95, top: base - hA - grow / 2 + 95, width: 40, height: 170, background: C.white, borderRadius: 20, transform: `rotate(-45deg) scale(${lens})`, transformOrigin: '50% 0%'}} />
-          <Abs x={760} y={720} w={600}><Pop lt={lt} at={nu}><Txt size={110} weight={900}>nur ein</Txt></Pop></Abs>
-          <Abs x={760} y={850} w={600}><Pop lt={lt} at={st - 0.05}><Txt size={130} serif color={C.gold}>Stück.</Txt></Pop></Abs>
+          <Abs x={540} y={440} w={900}><Pop lt={lt} at={nu}><Txt size={110} weight={900}>nur ein <span style={{fontFamily: F.serif, fontStyle: 'italic', fontWeight: 400, color: C.gold}}>Stück.</span></Txt></Pop></Abs>
           <Notiz lt={lt} at={st + 0.15} x={620} y={1120} tx={445} ty={base - hA - grow + 10} text="da." size={64} />
         </>}
         {lt < ja - 0.3 && <Notiz lt={lt} at={vo + 0.55} x={560} y={700} tx={420} ty={base - hA + 30} text="noch nie weg gewesen" size={50} rot={-3} />}
@@ -461,7 +500,7 @@ const scenes: SceneFC[] = [
   // 7 Das Warum: Wer unsicher ist, ob er dazugehört, zeigt seine Abzeichen am lautesten.
   ({lt, f}) => {
     const un = at(E.unsicher, 7), da = at(E.dazu, 7), ab = at(E.abzeichen, 7), la = at(E.lautesten, 7);
-    const back = lt < 0.9;
+    const back = lt < un - 0.15;
     const pins: [number, number, string, string][] = [[470, 1264, 'flag', '#E7B66B'], [610, 1240, 'star-medal', C.gold], [540, 1324, 'map-pin', '#D9785A'], [450, 1360, 'sun', '#F2C14E'],
       [640, 1330, 'heart', '#E06C9F'], [540, 1402, 'globe', '#4FA3D9'], [620, 1408, 'camera', '#9BC27A'], [460, 1444, 'send', '#C9A24C']];
     const shake = lt > un && lt < ab ? noise2D('sh', lt * 12, 0) * 8 : 0;
@@ -477,13 +516,14 @@ const scenes: SceneFC[] = [
             <Fig x={540} y={1700} s={1.6} face={lt > ab + 0.6 ? 'happy' : 'scared'} arm={lt > la ? 'up' : 'down'} />
           </div>
           {pins.map(([x, y, ic, col], k) => <Pin key={k} x={x + shake} y={y} icon={ic} color={col} p={lt - (ab + k * 0.12)} rot={(k % 3 - 1) * 12} />)}
-          <Abs y={240}><Reveal lt={lt} at={un - 0.1}><Txt size={86} weight={800}>Wer <Marker lt={lt} at={un} color={C.red} ink={C.white}>unsicher</Marker> ist,</Txt></Reveal></Abs>
+          <Abs y={240}><Reveal lt={lt} at={un - 0.1}><Txt size={86} weight={800}>Wer <SelBox lt={lt} at={un}>unsicher</SelBox> ist,</Txt></Reveal></Abs>
           <Abs y={350}><Reveal lt={lt} at={da - 0.15}><Txt size={86} weight={800} color={C.dim}>ob er dazugehört,</Txt></Reveal></Abs>
-          {lt > ab - 0.05 && <Abs y={470}><Slam lt={lt} at={ab - 0.05} from={1.5}><Txt size={120} serif color={C.gold}>zeigt Abzeichen.</Txt></Slam></Abs>}
+          {lt > ab - 0.05 && <Abs y={470}><Slam lt={lt} at={ab - 0.05} from={1.5}><Txt size={120} serif color={C.gold}>zeigt <SelBox lt={lt} at={ab + 0.2}>Abzeichen.</SelBox></Txt></Slam></Abs>}
+          <Label lt={lt} at={ab + 0.7} x={70} y={1640} tx={440} ty={1450} text="ANSTECKER" />
           <Doodle name="megaphone" x={850} y={760} size={200} color={C.red} p={lerp(lt, la - 0.1, la + 0.25)} rot={-12} />
           {lt > la && [0, 1, 2].map((k) => <Rough key={k} f={f} shape={{kind: 'path', d: `M ${930 + k * 25} ${680 - k * 30} Q ${990 + k * 30} 760 ${930 + k * 25} ${840 + k * 30}`}} color={C.red} width={5}
             p={lerp(lt, la + 0.1 + k * 0.08, la + 0.3 + k * 0.08)} />)}
-          <Abs y={1760}><Txt size={34} weight={600} color={C.dim}>Symbolische Selbstergänzung · Wicklund & Gollwitzer 1981</Txt></Abs>
+          <Abs y={1680}><Txt size={34} weight={600} color={C.dim}>Symbolische Selbstergänzung · Wicklund & Gollwitzer 1981</Txt></Abs>
         </>}
       </AbsoluteFill>
     );
@@ -514,7 +554,7 @@ const scenes: SceneFC[] = [
           );
         })}
         <Abs y={240}><Reveal lt={lt} at={de - 0.15}><Txt size={86} weight={800}>Denglisch ist</Txt></Reveal></Abs>
-        <Abs y={340}><Slam lt={lt} at={ab - 0.05} from={1.5}><Txt size={110} serif color={C.gold}>ihr Abzeichen.</Txt></Slam></Abs>
+        <Abs y={340}><Slam lt={lt} at={ab - 0.05} from={1.5}><Txt size={110} serif color={C.gold}>ihr <SelBox lt={lt} at={ab + 0.15}>Abzeichen.</SelBox></Txt></Slam></Abs>
         {neonOn && (
           <div style={{position: 'absolute', left: 0, right: 0, top: 520, textAlign: 'center', opacity: flick}}>
             <div style={{display: 'inline-block', padding: '26px 50px', border: `6px solid #FF6B5E`, borderRadius: 40, boxShadow: `0 0 30px #FF4433, inset 0 0 30px #FF4433`,
@@ -551,6 +591,14 @@ const scenes: SceneFC[] = [
             </div>
           );
         })}
+        {lt < za - 0.2 && (
+          <div style={{position: 'absolute', left: 140, right: 140, top: 1460, height: 104, borderRadius: 24, background: '#1E1E24', border: '2px solid rgba(245,242,234,0.15)',
+            display: 'flex', alignItems: 'center', gap: 22, padding: '0 34px', opacity: Math.min(1, lt * 4) * Math.min(1, (za - 0.2 - lt) * 4),
+            transform: `translateY(${(1 - sp(lt, 0.05)) * 160}px)`, boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
+            <svg width={56} height={56} viewBox="0 0 48 48">{DOODLE_PATHS.bookmark.map((d0, i) => <path key={i} d={d0} fill={C.gold} stroke={C.gold} strokeWidth={3} strokeLinejoin="round" />)}</svg>
+            <span style={{fontFamily: F.sans, fontSize: 40, color: C.white, fontWeight: 700}}>Gespeichert in <span style={{color: C.gold}}>Psycho-Fallen</span></span>
+          </div>
+        )}
         <Abs y={250}><Reveal lt={lt} at={vi - 0.1}><Txt size={96} weight={800}>Wie viele Lisas</Txt></Reveal></Abs>
         <Abs y={370}><Slam lt={lt} at={li + 0.25} from={1.5}><Txt size={120} serif color={C.gold}>kennst du?</Txt></Slam></Abs>
         {lt > za - 0.15 && coll < 0.5 && (
@@ -586,9 +634,11 @@ const cam = (t: number, f: number) => {
   return {x: noise2D('cx', f / 1.3, 0) * amp, y: noise2D('cy', 0, f / 1.3) * amp, r: noise2D('cr', f / 2, 3) * amp * 0.03, s: drift, amp, ps, px, py};
 };
 
-type Tr = 'cut' | 'flash' | 'soft' | 'app' | 'drop';
-const TRANS: Tr[] = ['cut', 'cut', 'soft', 'app', 'soft', 'app', 'flash', 'soft', 'cut', 'soft'];
-const TRDUR: Partial<Record<Tr, number>> = {soft: 0.5, app: 0.6};
+type Tr = 'cut' | 'flash' | 'soft' | 'app' | 'drop' | 'zoom';
+const TRANS: Tr[] = ['cut', 'cut', 'soft', 'zoom', 'app', 'soft', 'flash', 'soft', 'cut', 'zoom'];
+// Fahrt in ein Objekt: Lisas Profil in der Mitte des Rasters, die Leuchtschrift
+const ZO: Record<number, [number, number]> = {3: [540, 1020], 9: [540, 610]};
+const TRDUR: Partial<Record<Tr, number>> = {soft: 0.5, app: 0.6, zoom: 0.55};
 const NO_CAP = new Set([0, 1, 2, 3, 4, 5, 7, 9, 10, 11]);
 
 const Captions: React.FC<{t: number}> = ({t}) => {
@@ -617,8 +667,13 @@ const Body: React.FC = () => {
   const p = Math.min(1, lt / (TRDUR[kind] ?? 0.3));
   const inTr = i > 0 && p < 1 && kind !== 'cut' && kind !== 'flash';
   const Prev = scenes[i - 1];
-  const prev = inTr ? <Prev lt={t - FROM[i - 1]} d={TO[i - 1] - FROM[i - 1]} f={f} /> : null;
-  const cur = <Sc lt={lt} d={TO[i] - FROM[i]} f={f} />;
+  // die Kamera schiebt in jeder Szene langsam nach vorn, wie bei einer durchgehenden Fahrt
+  const push = (k: number, el: React.ReactNode) => {
+    const u = Math.min(1, Math.max(0, (t - FROM[k]) / (TO[k] - FROM[k])));
+    return <AbsoluteFill style={{transform: `scale(${1 + 0.035 * Easing.inOut(Easing.sin)(u)})`}}>{el}</AbsoluteFill>;
+  };
+  const prev = inTr ? push(i - 1, <Prev lt={t - FROM[i - 1]} d={TO[i - 1] - FROM[i - 1]} f={f} />) : null;
+  const cur = push(i, <Sc lt={lt} d={TO[i] - FROM[i]} f={f} />);
   let body: React.ReactNode;
   if (inTr && kind === 'soft') {
     const q = Easing.inOut(Easing.cubic)(p);
@@ -627,6 +682,15 @@ const Body: React.FC = () => {
         <Layer style={{opacity: 1 - q, transform: `scale(${1 + q * 0.08})`, filter: `blur(${q * 14}px)`}}>{prev}</Layer>
         <Layer style={{opacity: q, transform: `scale(${1.06 - q * 0.06})`, filter: `blur(${(1 - q) * 14}px)`}}>{cur}</Layer>
       </>
+    );
+  } else if (inTr && kind === 'zoom') {
+    const q = Easing.inOut(Easing.cubic)(p);
+    const [ox, oy] = ZO[i] ?? [540, 960];
+    body = (
+      <AbsoluteFill style={{background: C.bg}}>
+        <Layer style={{transform: `scale(${1 + q * q * 6})`, transformOrigin: `${ox}px ${oy}px`, opacity: 1 - Math.max(0, q - 0.45) / 0.55, filter: `blur(${q * 12}px)`}}>{prev}</Layer>
+        <Layer style={{transform: `scale(${0.2 + 0.8 * q})`, transformOrigin: `${ox}px ${oy}px`, opacity: Math.min(1, Math.max(0, q - 0.25) / 0.4), filter: `blur(${(1 - q) * 10}px)`}}>{cur}</Layer>
+      </AbsoluteFill>
     );
   } else if (inTr && kind === 'app') {
     // wie der App-Wechsel am Handy: die alte Karte schrumpft und schiebt nach links, die neue kommt von rechts
@@ -684,7 +748,7 @@ export const Lisa30: React.FC = () => {
       <AbsoluteFill style={{filter: rgb > 1.5 ? 'url(#rgb29)' : undefined}}>
         {blur ? <CameraMotionBlur shutterAngle={220} samples={8}><Body /></CameraMotionBlur> : <Body />}
       </AbsoluteFill>
-      <LightLeak from={leakAt} durationInFrames={24} seed={5} hueShift={20} style={{mixBlendMode: 'screen', opacity: 0.85}} />
+      <LightLeak from={leakAt} durationInFrames={24} seed={5} hueShift={20} style={{mixBlendMode: 'screen', opacity: 0.55}} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%)'}} />
       <AbsoluteFill style={{background: C.white, opacity: flash * 0.85}} />
       <svg style={{position: 'absolute', inset: 0, opacity: 0.08, mixBlendMode: 'overlay'}} width={1080} height={1920}><rect width={1080} height={1920} filter="url(#grain29)" /></svg>
