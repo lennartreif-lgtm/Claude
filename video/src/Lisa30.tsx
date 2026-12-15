@@ -22,7 +22,7 @@ const END = tl.duration;
 export const LISA30_DURATION = Math.round(END * 30);
 
 const SCENE_LINE = [0, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const LEADS = [0, 0.05, 0.3, 0.32, 0.2, 0.35, 0.12, 0.3, 0.2, 0.3];
+const LEADS = [0, 0.05, 0.3, 0.32, 0, 0.35, 0.12, 0.3, 0.2, 0.3];
 const FROM = SCENE_LINE.map((l, i) => (i === 0 ? 0 : SEGS[l].start - LEADS[i]));
 const TO = FROM.map((_, i) => (i < FROM.length - 1 ? FROM[i + 1] : END));
 const sceneAt = (t: number) => FROM.reduce((k, v, i) => (t >= v ? i : k), 0);
