@@ -199,7 +199,15 @@ def main():
                     # Nachlauf (Atmen, Rauschen) hinter dem letzten erkannten Wort abschneiden
                     worte = [w for s in segs for w in s.words]
                     if worte:
-                        wav = wav[: min(len(wav), int((worte[-1].end + 0.12) * sr))]
+                        # Whisper setzt das Ende des letzten Worts oft zu früh. Darum nach Lautstärke schneiden:
+                        # bis zur letzten hörbaren Stelle (-40 dB) innerhalb von 0,5 s, dann 80 ms ausblenden.
+                        ende = min(len(wav), int((worte[-1].end + 0.05) * sr))
+                        env = np.convolve(np.abs(wav), np.ones(int(0.01 * sr)) / int(0.01 * sr), mode="same")
+                        laut = np.where(env[ende: ende + int(0.5 * sr)] > 0.01 * env.max())[0]
+                        stopp = min(len(wav), ende + (laut[-1] if len(laut) else 0) + int(0.08 * sr))
+                        wav = wav[:stopp].copy()
+                        n = min(len(wav), int(0.08 * sr))
+                        wav[-n:] *= np.linspace(1, 0, n) ** 1.5
                     print(f"  Versuch {v + 1}: {q:.2f}  {gehoert.strip()}", flush=True)
                     if q > bester[0]:
                         bester = (q, wav)

@@ -123,9 +123,13 @@ else:
         soll = SPANNUNG.get(key, basis)
         gap = b_ - a_
         if gap > soll + 0.02:
-            weg = int((gap - soll) * SR)
-            mitte = int((a_ + b_) / 2 * SR)
-            lo, hi = mitte - weg // 2, mitte + weg - weg // 2
+            # Nachklang des vorigen Worts schonen: frühestens 0,15 s nach seinem Ende schneiden,
+            # Schnitt kurz vor dem nächsten Wort (Wortanfänge erkennt Whisper genauer als Wortenden)
+            weg = int(min(gap - soll, max(0.0, (b_ - 0.05) - (a_ + 0.15))) * SR)
+            if weg < int(0.02 * SR):
+                continue
+            hi = int((b_ - 0.05) * SR)
+            lo = hi - weg
             while hi - lo > int(0.02 * SR) and not ruhig[lo:hi].all():
                 lo += int(0.005 * SR)
                 hi -= int(0.005 * SR)
@@ -134,8 +138,13 @@ else:
         elif gap < soll - 0.05 and key in SPANNUNG:
             schnitte.append((int((a_ + b_) / 2 * SR), -int((soll - gap) * SR)))
     teile, pos = [], 0
+    XF = int(0.012 * SR)  # kurze Blende an jeder Schnittstelle gegen hartes Abreißen
     for at_, n_ in sorted(schnitte):
-        teile.append(voice[pos:at_])
+        stueck = voice[pos:at_].copy()
+        if len(stueck) > 2 * XF:
+            stueck[:XF] *= np.linspace(0.3, 1, XF) if pos else 1
+            stueck[-XF:] *= np.linspace(1, 0.3, XF)
+        teile.append(stueck)
         if n_ > 0:
             pos = at_ + n_
         else:
