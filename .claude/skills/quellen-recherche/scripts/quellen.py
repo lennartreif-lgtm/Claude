@@ -356,8 +356,11 @@ def cmd_screenshot(a):
         for r in rects:
             page.add_highlight_annot(r)
         y0 = max(0, min(r.y0 for r in rects) - 60); y1 = min(page.rect.y1, max(r.y1 for r in rects) + 60)
-        x0 = max(0, min(r.x0 for r in rects) - 25); x1 = min(page.rect.x1, max(r.x1 for r in rects) + 25)
-        clip = pymupdf.Rect(x0, y0, x1, y1)  # nur die Spalte mit dem Zitat
+        # Ausschnitt auf die Textblöcke (Spalte) begrenzen, in denen das Zitat steht
+        blocks = [pymupdf.Rect(b[:4]) for b in page.get_text("blocks") if any(pymupdf.Rect(b[:4]).intersects(r) for r in rects)]
+        xs = blocks or rects
+        x0 = max(0, min(b.x0 for b in xs) - 8); x1 = min(page.rect.x1, max(b.x1 for b in xs) + 8)
+        clip = pymupdf.Rect(x0, y0, x1, y1)
         fn = os.path.join(OUT, "screenshots", f"{a.name}_S{lab[idx]}_{n}.png")
         page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=clip).save(fn)
         print(f"S. {lab[idx]}: {fn}")
