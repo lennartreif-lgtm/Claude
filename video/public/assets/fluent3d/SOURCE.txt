@@ -1,0 +1,5 @@
+Quelle: https://github.com/microsoft/fluentui-emoji (Ordner assets/<Name>/3D, Hände aus Default/3D)
+Commit: 1ffb34c752ecf5d402f04cfb4b392c77f57c54bc (main am 16.12.2026)
+Lizenz: MIT, Copyright (c) Microsoft Corporation, siehe LICENSE in diesem Ordner
+Auswahl: 84 Gegenstände und Gesichter für Kanalthemen, 256 x 256 PNG mit Transparenz.
+Einsatz: als einzelne Requisiten im gezeichneten Stil, nicht als ganze Szenen (realistische Bilder kamen am 09.12.2026 schlecht an).

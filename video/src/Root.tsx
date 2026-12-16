@@ -14,6 +14,7 @@ import {Doom30, DOOM30_DURATION} from './Doom30';
 import {CoverDoom, CoverLisa, CoverAllein, COVERS} from './Cover';
 import {Lisa30, LISA30_DURATION} from './Lisa30';
 import {Allein30, ALLEIN30_DURATION} from './Allein30';
+import {ZeichnerTest} from './ZeichnerTest';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {W, H, FPS} from './theme';
@@ -31,6 +32,7 @@ export const Root: React.FC = () => (
     <Composition id="Luegen" component={Luegen} durationInFrames={LUEGEN_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Doom" component={Doom} durationInFrames={DOOM_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Doom30" component={Doom30} durationInFrames={DOOM30_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="ZeichnerTest" component={ZeichnerTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="Allein30" component={Allein30} durationInFrames={ALLEIN30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Lisa30" component={Lisa30} durationInFrames={LISA30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="CoverAllein" component={CoverAllein} durationInFrames={1} fps={FPS} width={W} height={H} />

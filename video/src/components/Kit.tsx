@@ -126,12 +126,12 @@ export const Notiz: React.FC<{lt: number; at: number; x: number; y: number; tx: 
 
 // ---------- Figuren ----------
 export type Face = 'none' | 'smile' | 'flat' | 'sad' | 'scared' | 'happy' | 'closed';
-const FACES: Record<Face, string> = {
+export const FACES: Record<Face, string> = {
   none: '', smile: 'M80 72 Q100 90 120 72', happy: 'M78 68 Q100 98 122 68 Z', flat: 'M84 78 L116 78',
   sad: 'M82 86 Q100 68 118 86', scared: 'M88 82 Q100 70 112 82 Q100 92 88 82', closed: 'M82 76 Q100 86 118 76',
 };
 export type Arm = 'down' | 'point' | 'up' | 'phone' | 'phone2' | 'walk' | 'wave' | 'tap';
-const ARMS: Record<Arm, string> = {
+export const ARMS: Record<Arm, string> = {
   down: 'M100 140 L58 235 M100 140 L142 235',
   point: 'M100 140 L58 235 M100 140 L196 118',
   up: 'M100 140 L45 55 M100 140 L155 55',
