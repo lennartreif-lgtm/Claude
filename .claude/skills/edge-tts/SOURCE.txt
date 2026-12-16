@@ -1,0 +1,5 @@
+Quelle: https://github.com/aahl/skills/tree/47edd621dff44253677d2ed14c223393ca020407/skills/edge-tts
+Commit: 47edd621dff44253677d2ed14c223393ca020407
+Lizenz: MIT (Copyright (c) 2026 aahl), siehe LICENSE
+Übernommen: 07.12.2026 nach skill-inspector APPROVE (skillspector 2.13.7: 11/100, LOW, SAFE)
+Lokale Änderungen: edge-tts auf Version 7.4.2 festgelegt (uvx edge-tts==7.4.2); Abschnitt "German voices" am Ende ergänzt.

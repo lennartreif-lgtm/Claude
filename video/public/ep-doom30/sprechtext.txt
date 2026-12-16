@@ -1,0 +1,18 @@
+[provokation] Halt deine Fresse.
+[provokation] Du nennst es Entspannung.
+[provokation] Dabei macht dein Handy dich einsam.
+
+[frage] Warum du nicht aufhörst? Kommt gleich.
+
+[ertappt] Du wolltest lernen. Drei Stunden später: Videos über Produktivität.
+[ertappt] Dein Kind erzählt dir was. Ja, gleich.
+[ertappt] Ein Uhr nachts. Noch ein Video.
+
+[fakt] Forscher bezahlten Leute, Facebook abzuschalten.
+[staunen] Eine Stunde mehr Zeit. Jeden Tag.
+
+[provokation] Das Warum: Tauben picken am wildesten, wenn Futter zufällig kommt.
+[provokation] Dein Feed ist dieselbe Taste. Du bist die Taube.
+
+[frage] Deine Bildschirmzeit heute? Zahl in die Kommentare.
+[provokation] Und wenn es mehr als drei sind:

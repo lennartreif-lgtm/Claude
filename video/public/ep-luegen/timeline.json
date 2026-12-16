@@ -1,0 +1,1336 @@
+{
+ "duration": 64.94091666666667,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.28,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.28,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse.",
+   "start": 0.42,
+   "end": 0.84,
+   "line": 0
+  },
+  {
+   "text": "Du",
+   "start": 1.06,
+   "end": 1.28,
+   "line": 1
+  },
+  {
+   "text": "bist",
+   "start": 1.28,
+   "end": 1.42,
+   "line": 1
+  },
+  {
+   "text": "kein",
+   "start": 1.42,
+   "end": 1.58,
+   "line": 1
+  },
+  {
+   "text": "ehrlicher",
+   "start": 1.58,
+   "end": 2.0,
+   "line": 1
+  },
+  {
+   "text": "Mensch.",
+   "start": 2.0,
+   "end": 2.28,
+   "line": 1
+  },
+  {
+   "text": "Du",
+   "start": 2.54,
+   "end": 2.74,
+   "line": 2
+  },
+  {
+   "text": "lügst",
+   "start": 2.74,
+   "end": 3.06,
+   "line": 2
+  },
+  {
+   "text": "in",
+   "start": 3.06,
+   "end": 3.16,
+   "line": 2
+  },
+  {
+   "text": "fast",
+   "start": 3.16,
+   "end": 3.36,
+   "line": 2
+  },
+  {
+   "text": "jedem",
+   "start": 3.36,
+   "end": 3.58,
+   "line": 2
+  },
+  {
+   "text": "Gespräch.",
+   "start": 3.58,
+   "end": 4.08,
+   "line": 2
+  },
+  {
+   "text": "Und",
+   "start": 4.34,
+   "end": 4.72,
+   "line": 2
+  },
+  {
+   "text": "merkst",
+   "start": 4.72,
+   "end": 5.1,
+   "line": 2
+  },
+  {
+   "text": "es",
+   "start": 5.1,
+   "end": 5.2,
+   "line": 2
+  },
+  {
+   "text": "nicht",
+   "start": 5.2,
+   "end": 5.34,
+   "line": 2
+  },
+  {
+   "text": "mal.",
+   "start": 5.34,
+   "end": 5.6,
+   "line": 2
+  },
+  {
+   "text": "Jemand",
+   "start": 5.86,
+   "end": 6.38,
+   "line": 3
+  },
+  {
+   "text": "fragt,",
+   "start": 6.38,
+   "end": 6.76,
+   "line": 3
+  },
+  {
+   "text": "wie",
+   "start": 6.82,
+   "end": 6.88,
+   "line": 3
+  },
+  {
+   "text": "es",
+   "start": 6.88,
+   "end": 7.04,
+   "line": 3
+  },
+  {
+   "text": "dir",
+   "start": 7.04,
+   "end": 7.16,
+   "line": 3
+  },
+  {
+   "text": "geht.",
+   "start": 7.16,
+   "end": 7.44,
+   "line": 3
+  },
+  {
+   "text": "Du",
+   "start": 7.62,
+   "end": 7.92,
+   "line": 3
+  },
+  {
+   "text": "sagst:",
+   "start": 7.92,
+   "end": 8.28,
+   "line": 3
+  },
+  {
+   "text": "gut.",
+   "start": 8.4,
+   "end": 8.76,
+   "line": 3
+  },
+  {
+   "text": "Das",
+   "start": 9.04,
+   "end": 9.34,
+   "line": 4
+  },
+  {
+   "text": "Essen",
+   "start": 9.34,
+   "end": 9.6,
+   "line": 4
+  },
+  {
+   "text": "war",
+   "start": 9.6,
+   "end": 9.78,
+   "line": 4
+  },
+  {
+   "text": "mies.",
+   "start": 9.78,
+   "end": 10.1,
+   "line": 4
+  },
+  {
+   "text": "Du",
+   "start": 10.32,
+   "end": 10.6,
+   "line": 4
+  },
+  {
+   "text": "sagst:",
+   "start": 10.6,
+   "end": 10.96,
+   "line": 4
+  },
+  {
+   "text": "super.",
+   "start": 11.18,
+   "end": 11.48,
+   "line": 4
+  },
+  {
+   "text": "Du",
+   "start": 11.74,
+   "end": 12.1,
+   "line": 5
+  },
+  {
+   "text": "liegst",
+   "start": 12.1,
+   "end": 12.38,
+   "line": 5
+  },
+  {
+   "text": "noch",
+   "start": 12.38,
+   "end": 12.52,
+   "line": 5
+  },
+  {
+   "text": "im",
+   "start": 12.52,
+   "end": 12.66,
+   "line": 5
+  },
+  {
+   "text": "Bett.",
+   "start": 12.66,
+   "end": 12.88,
+   "line": 5
+  },
+  {
+   "text": "Du",
+   "start": 13.14,
+   "end": 13.36,
+   "line": 5
+  },
+  {
+   "text": "schreibst:",
+   "start": 13.36,
+   "end": 13.84,
+   "line": 5
+  },
+  {
+   "text": "bin",
+   "start": 14.04,
+   "end": 14.22,
+   "line": 5
+  },
+  {
+   "text": "gleich",
+   "start": 14.22,
+   "end": 14.5,
+   "line": 5
+  },
+  {
+   "text": "da.",
+   "start": 14.5,
+   "end": 14.7,
+   "line": 5
+  },
+  {
+   "text": "Massachusetts,",
+   "start": 14.96,
+   "end": 15.48,
+   "line": 6
+  },
+  {
+   "text": "zweitausendzwei.",
+   "start": 15.48,
+   "end": 16.68,
+   "line": 6
+  },
+  {
+   "text": "Zwei",
+   "start": 17.04,
+   "end": 17.42,
+   "line": 7
+  },
+  {
+   "text": "Fremde",
+   "start": 17.42,
+   "end": 17.8,
+   "line": 7
+  },
+  {
+   "text": "sollen",
+   "start": 17.8,
+   "end": 18.0,
+   "line": 7
+  },
+  {
+   "text": "sich",
+   "start": 18.0,
+   "end": 18.18,
+   "line": 7
+  },
+  {
+   "text": "zehn",
+   "start": 18.18,
+   "end": 18.44,
+   "line": 7
+  },
+  {
+   "text": "Minuten",
+   "start": 18.44,
+   "end": 18.8,
+   "line": 7
+  },
+  {
+   "text": "unterhalten.",
+   "start": 18.8,
+   "end": 19.32,
+   "line": 7
+  },
+  {
+   "text": "Heimlich",
+   "start": 19.56,
+   "end": 20.06,
+   "line": 7
+  },
+  {
+   "text": "läuft",
+   "start": 20.06,
+   "end": 20.3,
+   "line": 7
+  },
+  {
+   "text": "eine",
+   "start": 20.3,
+   "end": 20.5,
+   "line": 7
+  },
+  {
+   "text": "Kamera.",
+   "start": 20.5,
+   "end": 20.84,
+   "line": 7
+  },
+  {
+   "text": "Danach",
+   "start": 21.1,
+   "end": 21.46,
+   "line": 8
+  },
+  {
+   "text": "schauen",
+   "start": 21.46,
+   "end": 21.72,
+   "line": 8
+  },
+  {
+   "text": "sie",
+   "start": 21.72,
+   "end": 21.84,
+   "line": 8
+  },
+  {
+   "text": "sich",
+   "start": 21.84,
+   "end": 21.98,
+   "line": 8
+  },
+  {
+   "text": "das",
+   "start": 21.98,
+   "end": 22.16,
+   "line": 8
+  },
+  {
+   "text": "Video",
+   "start": 22.16,
+   "end": 22.42,
+   "line": 8
+  },
+  {
+   "text": "an.",
+   "start": 22.42,
+   "end": 22.7,
+   "line": 8
+  },
+  {
+   "text": "Satz",
+   "start": 22.96,
+   "end": 23.28,
+   "line": 8
+  },
+  {
+   "text": "für",
+   "start": 23.28,
+   "end": 23.54,
+   "line": 8
+  },
+  {
+   "text": "Satz.",
+   "start": 23.54,
+   "end": 23.9,
+   "line": 8
+  },
+  {
+   "text": "Rate",
+   "start": 24.16,
+   "end": 24.6,
+   "line": 9
+  },
+  {
+   "text": "mal,",
+   "start": 24.6,
+   "end": 24.88,
+   "line": 9
+  },
+  {
+   "text": "wie",
+   "start": 24.98,
+   "end": 25.08,
+   "line": 9
+  },
+  {
+   "text": "viele",
+   "start": 25.08,
+   "end": 25.36,
+   "line": 9
+  },
+  {
+   "text": "in",
+   "start": 25.36,
+   "end": 25.52,
+   "line": 9
+  },
+  {
+   "text": "diesen",
+   "start": 25.52,
+   "end": 25.76,
+   "line": 9
+  },
+  {
+   "text": "zehn",
+   "start": 25.76,
+   "end": 26.0,
+   "line": 9
+  },
+  {
+   "text": "Minuten",
+   "start": 26.0,
+   "end": 26.32,
+   "line": 9
+  },
+  {
+   "text": "gelogen",
+   "start": 26.32,
+   "end": 26.72,
+   "line": 9
+  },
+  {
+   "text": "haben.",
+   "start": 26.72,
+   "end": 27.0,
+   "line": 9
+  },
+  {
+   "text": "Sechzig",
+   "start": 27.95,
+   "end": 28.47,
+   "line": 10
+  },
+  {
+   "text": "von",
+   "start": 28.47,
+   "end": 28.79,
+   "line": 10
+  },
+  {
+   "text": "hundert.",
+   "start": 28.97,
+   "end": 29.258,
+   "line": 10
+  },
+  {
+   "text": "Im",
+   "start": 29.51,
+   "end": 29.77,
+   "line": 11
+  },
+  {
+   "text": "Schnitt",
+   "start": 29.77,
+   "end": 30.09,
+   "line": 11
+  },
+  {
+   "text": "fast",
+   "start": 30.09,
+   "end": 30.63,
+   "line": 11
+  },
+  {
+   "text": "drei",
+   "start": 30.63,
+   "end": 30.87,
+   "line": 11
+  },
+  {
+   "text": "Lügen.",
+   "start": 30.87,
+   "end": 31.23,
+   "line": 11
+  },
+  {
+   "text": "In",
+   "start": 31.41,
+   "end": 31.83,
+   "line": 11
+  },
+  {
+   "text": "zehn",
+   "start": 31.83,
+   "end": 32.07,
+   "line": 11
+  },
+  {
+   "text": "Minuten.",
+   "start": 32.07,
+   "end": 32.47,
+   "line": 11
+  },
+  {
+   "text": "Mit",
+   "start": 32.47,
+   "end": 33.13,
+   "line": 11
+  },
+  {
+   "text": "einem",
+   "start": 33.13,
+   "end": 33.35,
+   "line": 11
+  },
+  {
+   "text": "Fremden.",
+   "start": 33.35,
+   "end": 33.75,
+   "line": 11
+  },
+  {
+   "text": "Und",
+   "start": 33.95,
+   "end": 34.23,
+   "line": 12
+  },
+  {
+   "text": "die",
+   "start": 34.23,
+   "end": 34.37,
+   "line": 12
+  },
+  {
+   "text": "meisten",
+   "start": 34.37,
+   "end": 34.69,
+   "line": 12
+  },
+  {
+   "text": "waren",
+   "start": 34.69,
+   "end": 34.95,
+   "line": 12
+  },
+  {
+   "text": "überrascht,",
+   "start": 34.95,
+   "end": 35.47,
+   "line": 12
+  },
+  {
+   "text": "wie",
+   "start": 35.59,
+   "end": 35.85,
+   "line": 12
+  },
+  {
+   "text": "oft.",
+   "start": 35.85,
+   "end": 36.13,
+   "line": 12
+  },
+  {
+   "text": "Wer",
+   "start": 36.39,
+   "end": 36.75,
+   "line": 13
+  },
+  {
+   "text": "sympathisch",
+   "start": 36.75,
+   "end": 37.37,
+   "line": 13
+  },
+  {
+   "text": "wirken",
+   "start": 37.37,
+   "end": 37.65,
+   "line": 13
+  },
+  {
+   "text": "sollte,",
+   "start": 37.65,
+   "end": 38.01,
+   "line": 13
+  },
+  {
+   "text": "log",
+   "start": 38.29,
+   "end": 38.45,
+   "line": 13
+  },
+  {
+   "text": "noch",
+   "start": 38.45,
+   "end": 38.65,
+   "line": 13
+  },
+  {
+   "text": "mehr.",
+   "start": 38.65,
+   "end": 38.89,
+   "line": 13
+  },
+  {
+   "text": "Du",
+   "start": 39.11,
+   "end": 39.49,
+   "line": 14
+  },
+  {
+   "text": "lügst,",
+   "start": 39.49,
+   "end": 39.83,
+   "line": 14
+  },
+  {
+   "text": "damit",
+   "start": 39.87,
+   "end": 39.99,
+   "line": 14
+  },
+  {
+   "text": "man",
+   "start": 39.99,
+   "end": 40.17,
+   "line": 14
+  },
+  {
+   "text": "dich",
+   "start": 40.17,
+   "end": 40.33,
+   "line": 14
+  },
+  {
+   "text": "mag.",
+   "start": 40.33,
+   "end": 40.55,
+   "line": 14
+  },
+  {
+   "text": "In",
+   "start": 40.81,
+   "end": 41.01,
+   "line": 15
+  },
+  {
+   "text": "einer",
+   "start": 41.01,
+   "end": 41.23,
+   "line": 15
+  },
+  {
+   "text": "anderen",
+   "start": 41.23,
+   "end": 41.61,
+   "line": 15
+  },
+  {
+   "text": "Studie",
+   "start": 41.61,
+   "end": 42.07,
+   "line": 15
+  },
+  {
+   "text": "schrieben",
+   "start": 42.07,
+   "end": 42.39,
+   "line": 15
+  },
+  {
+   "text": "Menschen",
+   "start": 42.39,
+   "end": 42.73,
+   "line": 15
+  },
+  {
+   "text": "eine",
+   "start": 42.73,
+   "end": 42.99,
+   "line": 15
+  },
+  {
+   "text": "Woche",
+   "start": 42.99,
+   "end": 43.23,
+   "line": 15
+  },
+  {
+   "text": "lang",
+   "start": 43.23,
+   "end": 43.45,
+   "line": 15
+  },
+  {
+   "text": "jede",
+   "start": 43.45,
+   "end": 43.77,
+   "line": 15
+  },
+  {
+   "text": "Lüge",
+   "start": 43.77,
+   "end": 44.05,
+   "line": 15
+  },
+  {
+   "text": "auf.",
+   "start": 44.05,
+   "end": 44.35,
+   "line": 15
+  },
+  {
+   "text": "Ein",
+   "start": 44.55,
+   "end": 44.93,
+   "line": 16
+  },
+  {
+   "text": "bis",
+   "start": 44.93,
+   "end": 45.13,
+   "line": 16
+  },
+  {
+   "text": "zwei",
+   "start": 45.13,
+   "end": 45.39,
+   "line": 16
+  },
+  {
+   "text": "am",
+   "start": 45.39,
+   "end": 45.59,
+   "line": 16
+  },
+  {
+   "text": "Tag.",
+   "start": 45.59,
+   "end": 45.85,
+   "line": 16
+  },
+  {
+   "text": "Und",
+   "start": 46.11,
+   "end": 46.33,
+   "line": 16
+  },
+  {
+   "text": "das",
+   "start": 46.33,
+   "end": 46.47,
+   "line": 16
+  },
+  {
+   "text": "waren",
+   "start": 46.47,
+   "end": 46.71,
+   "line": 16
+  },
+  {
+   "text": "nur",
+   "start": 46.71,
+   "end": 46.89,
+   "line": 16
+  },
+  {
+   "text": "die,",
+   "start": 46.89,
+   "end": 47.07,
+   "line": 16
+  },
+  {
+   "text": "die",
+   "start": 47.21,
+   "end": 47.49,
+   "line": 16
+  },
+  {
+   "text": "sie",
+   "start": 47.49,
+   "end": 47.63,
+   "line": 16
+  },
+  {
+   "text": "selbst",
+   "start": 47.63,
+   "end": 47.95,
+   "line": 16
+  },
+  {
+   "text": "bemerkt",
+   "start": 47.95,
+   "end": 48.35,
+   "line": 16
+  },
+  {
+   "text": "haben.",
+   "start": 48.35,
+   "end": 48.61,
+   "line": 16
+  },
+  {
+   "text": "Du",
+   "start": 48.87,
+   "end": 49.03,
+   "line": 17
+  },
+  {
+   "text": "hältst",
+   "start": 49.03,
+   "end": 49.31,
+   "line": 17
+  },
+  {
+   "text": "dich",
+   "start": 49.31,
+   "end": 49.43,
+   "line": 17
+  },
+  {
+   "text": "für",
+   "start": 49.43,
+   "end": 49.59,
+   "line": 17
+  },
+  {
+   "text": "ehrlich,",
+   "start": 49.59,
+   "end": 49.87,
+   "line": 17
+  },
+  {
+   "text": "weil",
+   "start": 50.11,
+   "end": 50.31,
+   "line": 17
+  },
+  {
+   "text": "du",
+   "start": 50.31,
+   "end": 50.41,
+   "line": 17
+  },
+  {
+   "text": "deine",
+   "start": 50.41,
+   "end": 50.65,
+   "line": 17
+  },
+  {
+   "text": "Lügen",
+   "start": 50.65,
+   "end": 50.95,
+   "line": 17
+  },
+  {
+   "text": "nicht",
+   "start": 50.95,
+   "end": 51.15,
+   "line": 17
+  },
+  {
+   "text": "mitzählst.",
+   "start": 51.15,
+   "end": 51.71,
+   "line": 17
+  },
+  {
+   "text": "Sei",
+   "start": 51.91,
+   "end": 52.43,
+   "line": 18
+  },
+  {
+   "text": "ehrlich:",
+   "start": 52.43,
+   "end": 52.79,
+   "line": 18
+  },
+  {
+   "text": "Wie",
+   "start": 53.1,
+   "end": 53.32,
+   "line": 18
+  },
+  {
+   "text": "oft",
+   "start": 53.32,
+   "end": 53.58,
+   "line": 18
+  },
+  {
+   "text": "hast",
+   "start": 53.58,
+   "end": 53.76,
+   "line": 18
+  },
+  {
+   "text": "du",
+   "start": 53.76,
+   "end": 53.88,
+   "line": 18
+  },
+  {
+   "text": "heute",
+   "start": 53.88,
+   "end": 54.08,
+   "line": 18
+  },
+  {
+   "text": "schon",
+   "start": 54.08,
+   "end": 54.28,
+   "line": 18
+  },
+  {
+   "text": "gelogen?",
+   "start": 54.28,
+   "end": 54.68,
+   "line": 18
+  },
+  {
+   "text": "Schreib",
+   "start": 54.92,
+   "end": 55.36,
+   "line": 18
+  },
+  {
+   "text": "die",
+   "start": 55.36,
+   "end": 55.5,
+   "line": 18
+  },
+  {
+   "text": "Zahl",
+   "start": 55.5,
+   "end": 55.82,
+   "line": 18
+  },
+  {
+   "text": "in",
+   "start": 55.82,
+   "end": 56.0,
+   "line": 18
+  },
+  {
+   "text": "die",
+   "start": 56.0,
+   "end": 56.08,
+   "line": 18
+  },
+  {
+   "text": "Kommentare.",
+   "start": 56.08,
+   "end": 56.46,
+   "line": 18
+  },
+  {
+   "text": "Folg",
+   "start": 56.46,
+   "end": 57.3,
+   "line": 19
+  },
+  {
+   "text": "mir,",
+   "start": 57.3,
+   "end": 57.48,
+   "line": 19
+  },
+  {
+   "text": "wenn",
+   "start": 57.72,
+   "end": 57.94,
+   "line": 19
+  },
+  {
+   "text": "du",
+   "start": 57.94,
+   "end": 58.02,
+   "line": 19
+  },
+  {
+   "text": "die",
+   "start": 58.02,
+   "end": 58.16,
+   "line": 19
+  },
+  {
+   "text": "Wahrheit",
+   "start": 58.16,
+   "end": 58.54,
+   "line": 19
+  },
+  {
+   "text": "aushältst.",
+   "start": 58.54,
+   "end": 59.14,
+   "line": 19
+  },
+  {
+   "text": "Und",
+   "start": 59.36,
+   "end": 59.88,
+   "line": 20
+  },
+  {
+   "text": "wenn",
+   "start": 59.88,
+   "end": 60.02,
+   "line": 20
+  },
+  {
+   "text": "du",
+   "start": 60.02,
+   "end": 60.16,
+   "line": 20
+  },
+  {
+   "text": "jetzt",
+   "start": 60.16,
+   "end": 60.42,
+   "line": 20
+  },
+  {
+   "text": "null",
+   "start": 60.42,
+   "end": 60.68,
+   "line": 20
+  },
+  {
+   "text": "schreibst:",
+   "start": 60.68,
+   "end": 61.06,
+   "line": 20
+  },
+  {
+   "text": "Halt",
+   "start": 61.3,
+   "end": 61.46,
+   "line": 21
+  },
+  {
+   "text": "deine",
+   "start": 61.46,
+   "end": 61.74,
+   "line": 21
+  },
+  {
+   "text": "Fresse.",
+   "start": 61.74,
+   "end": 62.14,
+   "line": 21
+  },
+  {
+   "text": "Du",
+   "start": 62.4,
+   "end": 62.82,
+   "line": 22
+  },
+  {
+   "text": "bist",
+   "start": 62.82,
+   "end": 63.06,
+   "line": 22
+  },
+  {
+   "text": "kein",
+   "start": 63.06,
+   "end": 63.3,
+   "line": 22
+  },
+  {
+   "text": "ehrlicher",
+   "start": 63.3,
+   "end": 63.72,
+   "line": 22
+  },
+  {
+   "text": "Mensch.",
+   "start": 63.72,
+   "end": 64.04,
+   "line": 22
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse.",
+   "start": 0.0,
+   "end": 0.84
+  },
+  {
+   "art": "provokation",
+   "text": "Du bist kein ehrlicher Mensch.",
+   "start": 1.06,
+   "end": 2.28
+  },
+  {
+   "art": "provokation",
+   "text": "Du lügst in fast jedem Gespräch. Und merkst es nicht mal.",
+   "start": 2.54,
+   "end": 5.6
+  },
+  {
+   "art": "ertappt",
+   "text": "Jemand fragt, wie es dir geht. Du sagst: gut.",
+   "start": 5.86,
+   "end": 8.76
+  },
+  {
+   "art": "ertappt",
+   "text": "Das Essen war mies. Du sagst: super.",
+   "start": 9.04,
+   "end": 11.48
+  },
+  {
+   "art": "ertappt",
+   "text": "Du liegst noch im Bett. Du schreibst: bin gleich da.",
+   "start": 11.74,
+   "end": 14.7
+  },
+  {
+   "art": "fakt",
+   "text": "Massachusetts, zweitausendzwei.",
+   "start": 14.96,
+   "end": 16.68
+  },
+  {
+   "art": "fakt",
+   "text": "Zwei Fremde sollen sich zehn Minuten unterhalten. Heimlich läuft eine Kamera.",
+   "start": 17.04,
+   "end": 20.84
+  },
+  {
+   "art": "fakt",
+   "text": "Danach schauen sie sich das Video an. Satz für Satz.",
+   "start": 21.1,
+   "end": 23.9
+  },
+  {
+   "art": "frage",
+   "text": "Rate mal, wie viele in diesen zehn Minuten gelogen haben.",
+   "start": 24.16,
+   "end": 27.0
+  },
+  {
+   "art": "staunen",
+   "text": "Sechzig von hundert.",
+   "start": 27.95,
+   "end": 29.258
+  },
+  {
+   "art": "staunen",
+   "text": "Im Schnitt fast drei Lügen. In zehn Minuten. Mit einem Fremden.",
+   "start": 29.51,
+   "end": 33.75
+  },
+  {
+   "art": "fakt",
+   "text": "Und die meisten waren überrascht, wie oft.",
+   "start": 33.95,
+   "end": 36.13
+  },
+  {
+   "art": "fakt",
+   "text": "Wer sympathisch wirken sollte, log noch mehr.",
+   "start": 36.39,
+   "end": 38.89
+  },
+  {
+   "art": "provokation",
+   "text": "Du lügst, damit man dich mag.",
+   "start": 39.11,
+   "end": 40.55
+  },
+  {
+   "art": "fakt",
+   "text": "In einer anderen Studie schrieben Menschen eine Woche lang jede Lüge auf.",
+   "start": 40.81,
+   "end": 44.35
+  },
+  {
+   "art": "fakt",
+   "text": "Ein bis zwei am Tag. Und das waren nur die, die sie selbst bemerkt haben.",
+   "start": 44.55,
+   "end": 48.61
+  },
+  {
+   "art": "provokation",
+   "text": "Du hältst dich für ehrlich, weil du deine Lügen nicht mitzählst.",
+   "start": 48.87,
+   "end": 51.71
+  },
+  {
+   "art": "frage",
+   "text": "Sei ehrlich: Wie oft hast du heute schon gelogen? Schreib die Zahl in die Kommentare.",
+   "start": 51.91,
+   "end": 56.46
+  },
+  {
+   "art": "provokation",
+   "text": "Folg mir, wenn du die Wahrheit aushältst.",
+   "start": 56.46,
+   "end": 59.14
+  },
+  {
+   "art": "provokation",
+   "text": "Und wenn du jetzt null schreibst:",
+   "start": 59.36,
+   "end": 61.06
+  },
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse.",
+   "start": 61.3,
+   "end": 62.14
+  },
+  {
+   "art": "provokation",
+   "text": "Du bist kein ehrlicher Mensch.",
+   "start": 62.4,
+   "end": 64.04
+  }
+ ],
+ "ev": {
+  "fresse": 0.42,
+  "kein1": 1.42,
+  "ehrlich1": 1.58,
+  "luegst2": 2.74,
+  "gespraech": 3.58,
+  "merkst": 4.72,
+  "fragt": 6.38,
+  "gut": 8.4,
+  "essen": 9.34,
+  "mies": 9.78,
+  "super": 11.18,
+  "bett": 12.66,
+  "schreibst": 13.36,
+  "gleich": 14.22,
+  "da5": 14.5,
+  "mass": 14.96,
+  "jahr": 15.48,
+  "fremde": 17.42,
+  "zehn7": 18.18,
+  "kamera": 20.5,
+  "video": 22.16,
+  "satz": 22.96,
+  "rate": 24.16,
+  "aha": 27.95,
+  "drei": 30.63,
+  "zehn11": 31.83,
+  "fremden": 33.35,
+  "ueberrascht": 34.95,
+  "oft": 35.85,
+  "sympathisch": 36.75,
+  "mehr13": 38.65,
+  "mag": 40.33,
+  "damit": 39.87,
+  "woche": 42.99,
+  "luege15": 43.77,
+  "ein16": 44.55,
+  "tag": 45.59,
+  "bemerkt": 47.95,
+  "haeltst": 49.03,
+  "ehrlich17": 49.59,
+  "mitzaehlst": 51.15,
+  "oft18": 53.32,
+  "kommentare": 56.08,
+  "folg": 56.46,
+  "wahrheit": 58.16,
+  "null": 60.42,
+  "fresse2": 61.74,
+  "kein2": 63.06,
+  "ehrlich2": 63.3,
+  "end": 64.941,
+  "z0": 0.0,
+  "z1": 1.06,
+  "z2": 2.54,
+  "z3": 5.86,
+  "z4": 9.04,
+  "z5": 11.74,
+  "z6": 14.96,
+  "z7": 17.04,
+  "z8": 21.1,
+  "z9": 24.16,
+  "z10": 27.95,
+  "z11": 29.51,
+  "z12": 33.95,
+  "z13": 36.39,
+  "z14": 39.11,
+  "z15": 40.81,
+  "z16": 44.55,
+  "z17": 48.87,
+  "z18": 51.91,
+  "z19": 56.46,
+  "z20": 59.36,
+  "z21": 61.3,
+  "z22": 62.4
+ }
+}
