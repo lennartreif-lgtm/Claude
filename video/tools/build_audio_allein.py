@@ -23,11 +23,11 @@ SR = 48000
 TEMPO = 1.14
 LEAD_IN = 0.06   # "Halt deine Fresse" in Sekunde 0
 TAIL = 0.3       # Nachlauf für den Loop
-GAPMAX = 0.2     # längste Pause zwischen zwei Wörtern
+GAPMAX = 0.1    # längste Pause zwischen zwei Wörtern im Satz (0.2 klang an Zögerern wie Stocken)
 SATZGAP = 0.26   # nach Satzende innerhalb einer Zeile
 LINEGAP = 0.34   # zwischen zwei Zeilen: Luft zum Atmen, der Schnitt sitzt hier
 # Spannungspausen vor bestimmten Wörtern: (Wort, Zeile) -> Pause in Sekunden
-SPANNUNG = {("krankenkasse", 5): 0.3, ("feige", 9): 0.3, ("so", 12): 0.35, ("einsamkeit", 14): 0.3, ("null", 17): 0.3}
+SPANNUNG = {("so", 12): 0.35}  # nur zwischen Zeilen: Pausen mitten im Satz klangen wie ein Hänger (16.12.2026)
 
 
 def norm(w):
@@ -168,6 +168,46 @@ else:
         w["start"], w["end"] = round(verschoben(w["start"]), 3), round(verschoben(w["end"]), 3)
     total = len(voice) / SR
     print("Pausen gestrafft, neue Dauer", round(total, 2))
+
+    # Zögerer der Stimme mitten im Satz kürzen. Whisper zieht das Wortende über solche Stillen, darum nach Lautstärke.
+    # Satzpausen (nach . ? ! :) bleiben, alles andere über 0,1 s wird auf 0,07 s gekürzt (16.12.2026, "Stimme stockt").
+    env3 = np.sqrt(np.convolve(voice ** 2, np.ones(480) / 480, mode="same"))
+    still = env3 < 0.03 * env3.max()
+    kurz = []
+    for li in sorted(set(w["line"] for w in words)):
+        ws = [w for w in words if w["line"] == li]
+        a0, b0 = int((ws[0]["start"] + 0.05) * SR), int((ws[-1]["end"] - 0.05) * SR)
+        q = np.concatenate([[False], still[a0:b0], [False]]).astype(np.int8)
+        d_ = np.diff(q)
+        for st, en in zip(np.where(d_ == 1)[0], np.where(d_ == -1)[0]):
+            if en - st <= int(0.1 * SR):
+                continue
+            t = (a0 + st) / SR
+            prev = [w["text"] for w in ws if w["start"] < t][-1:]
+            if prev and prev[0][-1] in ".?!:":
+                continue
+            keep = int(0.07 * SR)
+            kurz.append((a0 + st + keep // 2, (en - st) - keep))
+    if kurz:
+        teile, pos = [], 0
+        for at_, n_ in sorted(kurz):
+            stueck = voice[pos:at_].copy()
+            if len(stueck) > 2 * XF:
+                if pos:
+                    stueck[:XF] *= np.linspace(0, 1, XF) ** 0.7
+                stueck[-XF:] *= np.linspace(1, 0, XF) ** 0.7
+            teile.append(stueck)
+            pos = at_ + n_
+        rest = voice[pos:].copy()
+        rest[:XF] *= np.linspace(0, 1, XF) ** 0.7
+        teile.append(rest)
+        voice = np.concatenate(teile)
+        for w in words:
+            for k_ in ("start", "end"):
+                s_ = int(w[k_] * SR)
+                w[k_] = round(w[k_] - sum(n_ for at_, n_ in kurz if at_ < s_) / SR, 3)
+        total = len(voice) / SR
+        print("Zögerer gekürzt:", len(kurz), "neue Dauer", round(total, 2))
 
 segs = []
 for li, (art, s) in enumerate(lines):
@@ -502,6 +542,9 @@ if voice is not None:
     add(ev["null"] - 0.05, boom(0.9, 44), 0.5)
     add(total - 0.5, whoosh(0.5, 1800), 0.4)
 
+    import os
+    if os.environ.get("NUR_STIMME"):
+        np.save(os.environ["NUR_STIMME"], voice)
     mix = voice + sfx * 0.36
     mix /= max(1e-6, np.abs(mix).max())
     mix *= 0.93
