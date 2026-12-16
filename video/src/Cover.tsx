@@ -27,6 +27,11 @@ export const CoverLisa: React.FC = () => (
   <Cover nr={2} thema="Auslandsjahr" zeile1="DENGLISCH" zeile2="ist ein Abzeichen." size2={112}
     figur={<><Lisa x={540} y={1640} s={1.3} arm="wave" /><Pin x={505} y={1300} icon="flag" color="#E7B66B" p={1} size={78} rot={-10} /><Pin x={578} y={1335} icon="sun" color="#F2C14E" p={1} size={78} rot={8} /><Pin x={520} y={1392} icon="globe" color="#4FA3D9" p={1} size={78} /><Taube x={850} y={1640} s={0.8} bob={0.4} /></>} />
 );
+export const CoverAllein: React.FC = () => (
+  <Cover nr={3} thema="Einsamkeit" zeile1="0 ANRUFE" zeile2="nachts um drei." size2={120}
+    figur={<><div style={{position: 'absolute', left: 540 - 300, top: 1580, width: 600, height: 120, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(255,226,160,0.45) 0%, rgba(255,226,160,0) 70%)'}} />
+      <Fig x={540} y={1640} s={1.3} sit arm="phone" face="flat" glow={0.9} /><Bubble x={720} y={1110} text="ich brauch niemanden." size={50} tail="l" rot={-3} /><Taube x={880} y={1640} s={0.7} bob={0.3} /></>} />
+);
 
 // Titelbilder für die Videos vor der Serie (ohne Folgennummer), 15.12.2026
 const Y = 1640;
