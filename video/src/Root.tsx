@@ -11,10 +11,11 @@ import {Zuschauer, ZUSCHAUER_DURATION} from './Zuschauer';
 import {Luegen, LUEGEN_DURATION} from './Luegen';
 import {Doom, DOOM_DURATION} from './Doom';
 import {Doom30, DOOM30_DURATION} from './Doom30';
-import {CoverDoom, CoverLisa, CoverAllein, CoverKinder, COVERS} from './Cover';
+import {CoverDoom, CoverLisa, CoverAllein, CoverKinder, CoverEltern, COVERS} from './Cover';
 import {Lisa30, LISA30_DURATION} from './Lisa30';
 import {Allein30, ALLEIN30_DURATION} from './Allein30';
 import {Kinder31, KINDER31_DURATION} from './Kinder31';
+import {Eltern32, ELTERN32_DURATION} from './Eltern32';
 import {ZeichnerTest} from './ZeichnerTest';
 import {Test31Figuren} from './Test31Figuren';
 import {Test31Welt} from './Test31Welt';
@@ -41,6 +42,8 @@ export const Root: React.FC = () => (
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="Allein30" component={Allein30} durationInFrames={ALLEIN30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Kinder31" component={Kinder31} durationInFrames={KINDER31_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="Eltern32" component={Eltern32} durationInFrames={ELTERN32_DURATION} fps={FPS} width={W} height={H} />
+    <Composition id="CoverEltern" component={CoverEltern} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Lisa30" component={Lisa30} durationInFrames={LISA30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="CoverAllein" component={CoverAllein} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CoverKinder" component={CoverKinder} durationInFrames={1} fps={FPS} width={W} height={H} />

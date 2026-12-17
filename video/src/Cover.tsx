@@ -7,6 +7,7 @@ import {FeedWall} from './Doom';
 import {Lisa, Pin} from './Lisa30';
 import {KinderAuge} from './components/KinderFiguren';
 import {Bildschirmlicht} from './components/KinderWelt';
+import {RotKreis} from './components/Haus';
 
 // Titelbild für das Profilraster. TikTok zeigt dort nur die Mitte (etwa y 240 bis 1680), also steht alles Wichtige dazwischen.
 export const Cover: React.FC<{nr?: number; thema: string; zeile1: string; zeile2: string; size2?: number; figur?: React.ReactNode}> = ({nr, thema, zeile1, zeile2, size2 = 170, figur}) => (
@@ -79,3 +80,21 @@ export const CoverKinder: React.FC = () => (
     <Abs y={1440}><Txt size={190} serif color={C.gold}>als ich.</Txt></Abs>
   </AbsoluteFill>
 );
+
+// ---------- Paket 32 "Eltern" (Psycho-Falle #5), CI ab Paket 32: Nacht, die eine Zahl in Anton Gold, Rotstift-Kreis, Siegel bei y 300 ----------
+export const CoverEltern: React.FC = () => {
+  const box = {x: 250, y: 610, w: 580, h: 470};
+  return (
+    <AbsoluteFill style={{background: '#0E0E11'}}>
+      <BoilDefs f={0} />
+      <Glow x={540} y={860} r={560} color="#E9A79B" o={0.16} />
+      <Glow x={540} y={860} r={300} color={C.gold} o={0.12} />
+      <SeriesBadge nr={5} y={300} s={1.05} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 560, height: 600, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: F.zahl, fontSize: 560, lineHeight: 1, color: C.gold, letterSpacing: 6}}>60</div>
+      <RotKreis box={box} p={1} nacht dicke={20} pad={34} seed="cov" />
+      <Abs y={1250}><Txt size={180} weight={900} style={{letterSpacing: -6}}>TREFFEN.</Txt></Abs>
+      <Abs y={1450}><Txt size={112} serif color={C.rose}>Mit deinen Eltern.</Txt></Abs>
+    </AbsoluteFill>
+  );
+};
