@@ -125,3 +125,8 @@ Feste Eckpunkte: 8 bis 9 Szenen, mindestens 3 Anschlussschnitte (einer ist die S
 - Bildtext außerhalb der sicheren Zonen, Untertitel an anderer Stelle als y 1250 bis 1420.
 - Taube, Papierriss als Übergang, Siegel im Video.
 - Fragen, die man nicht mit einer Zahl beantworten kann.
+
+## Ergänzungen aus Abnahme 2, Paket 32
+
+- Die Quellenzeile zählt nicht zu den höchstens fünf Bildtext-Wörtern pro Szene. Sie steht ohne Jahreszahl, damit keine zweite Zahl entsteht.
+- App-Beschriftungen wie „4:00“, „2x“, „1x“ zählen nicht als Zahl im Sinne der einen Anton-Zahl. Sie stehen in Tusche, nie in Gold, mindestens 60 px.

@@ -4,6 +4,7 @@ import {loadFont} from '@remotion/fonts';
 import {C, F} from './theme';
 import {Rough, BoilDefs, SeriesBadge} from './components/Kit';
 import {Ink} from './components/Zeichner';
+import {HausFigur} from './components/Haus';
 
 // Markenbrett "Halt deine Fresse. Psychologie", Vorschlag des Illustrators für die CI ab Paket 32 (17.12.2026).
 // Zeigt Farben mit fester Bedeutung, sechs Textrollen, Hausfigur und vier Signaturen auf einem Standbild.
@@ -20,31 +21,7 @@ export const CI = {
 };
 const ZAHL = "'Anton', 'Inter Tight', sans-serif";
 
-// ---------- Hausfigur: Tuschekontur, flache Füllung, Brauen tragen das Gefühl ----------
-type Mimik = 'neutral' | 'ertappt' | 'traurig';
-const BRAUEN: Record<Mimik, string> = {
-  neutral: 'M78 46 L93 46 M107 46 L122 46',
-  ertappt: 'M77 42 Q85 36 93 41 M107 41 Q115 36 123 42',
-  traurig: 'M78 44 L93 39 M107 39 L122 44',
-};
-const MUND: Record<Mimik, string> = {neutral: 'M90 80 L110 80', ertappt: 'M93 82 Q100 76 107 82', traurig: 'M89 84 Q100 76 111 84'};
-export const HausFigur: React.FC<{x: number; y: number; s?: number; pulli?: string; nacht?: boolean; mimik?: Mimik; f?: number; seed?: string}> =
-  ({x, y, s = 1, pulli, nacht = true, mimik = 'neutral', f = 0, seed = 'hf'}) => {
-    const kontur = nacht ? CI.kreide : CI.tusche;
-    const stoff = pulli ?? (nacht ? CI.grauNacht : CI.grauPapier);
-    const torso = 'M60 120 Q100 104 140 120 L148 252 Q100 264 52 252 Z';
-    return (
-      <svg style={{position: 'absolute', left: x - 100 * s, top: y - 400 * s, overflow: 'visible'}} width={200 * s} height={400 * s} viewBox="0 0 200 400">
-        <path d={torso} fill={stoff} />
-        <circle cx={100} cy={62} r={40} fill={CI.haut} />
-        <Ink d={`${torso} M62 124 Q46 186 56 244 M138 124 Q154 186 144 244 M80 258 L74 386 M120 258 L126 386`} size={9} color={kontur} f={f} wobble={0.6} seed={seed} />
-        <Ink d="M100 22 C123 22 140 40 140 62 C140 84 123 102 100 102 C77 102 60 84 60 62 C60 40 77 22 100 22" size={9} color={kontur} f={f} wobble={0.6} seed={seed + 'k'} />
-        <circle cx={86} cy={60} r={4.5} fill={CI.tusche} /><circle cx={114} cy={60} r={4.5} fill={CI.tusche} />
-        <Ink d={BRAUEN[mimik]} size={5} color={CI.tusche} seed={seed + 'b'} />
-        <Ink d={MUND[mimik]} size={5} color={CI.tusche} seed={seed + 'm'} />
-      </svg>
-    );
-  };
+// Hausfigur: siehe components/Haus.tsx
 
 // ---------- Kleine Helfer fürs Brett ----------
 const Box: React.FC<{x: number; y: number; w: number; h: number; bg?: string; children?: React.ReactNode; style?: React.CSSProperties}> = ({x, y, w, h, bg, children, style}) => (
