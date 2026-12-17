@@ -1,0 +1,794 @@
+{
+ "duration": 34.081,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.42,
+   "end": 0.84,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.84,
+   "end": 1.0,
+   "line": 0
+  },
+  {
+   "text": "„Social",
+   "start": 1.0,
+   "end": 1.34,
+   "line": 0
+  },
+  {
+   "text": "Media",
+   "start": 1.34,
+   "end": 1.7,
+   "line": 0
+  },
+  {
+   "text": "macht",
+   "start": 1.7,
+   "end": 2.04,
+   "line": 0
+  },
+  {
+   "text": "unsere",
+   "start": 2.04,
+   "end": 2.32,
+   "line": 0
+  },
+  {
+   "text": "Kinder",
+   "start": 2.32,
+   "end": 2.56,
+   "line": 0
+  },
+  {
+   "text": "kaputt“.",
+   "start": 2.56,
+   "end": 2.94,
+   "line": 0
+  },
+  {
+   "text": "Die",
+   "start": 3.16,
+   "end": 3.34,
+   "line": 1
+  },
+  {
+   "text": "machen",
+   "start": 3.34,
+   "end": 3.56,
+   "line": 1
+  },
+  {
+   "text": "nur",
+   "start": 3.56,
+   "end": 3.72,
+   "line": 1
+  },
+  {
+   "text": "nach,",
+   "start": 3.72,
+   "end": 4.0,
+   "line": 1
+  },
+  {
+   "text": "was",
+   "start": 4.1,
+   "end": 4.18,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 4.18,
+   "end": 4.28,
+   "line": 1
+  },
+  {
+   "text": "ihnen",
+   "start": 4.28,
+   "end": 4.42,
+   "line": 1
+  },
+  {
+   "text": "vorlebst.",
+   "start": 4.42,
+   "end": 4.92,
+   "line": 1
+  },
+  {
+   "text": "Warum?",
+   "start": 5.26,
+   "end": 5.54,
+   "line": 2
+  },
+  {
+   "text": "Kommt",
+   "start": 5.8,
+   "end": 6.22,
+   "line": 2
+  },
+  {
+   "text": "am",
+   "start": 6.22,
+   "end": 6.32,
+   "line": 2
+  },
+  {
+   "text": "Ende.",
+   "start": 6.32,
+   "end": 6.56,
+   "line": 2
+  },
+  {
+   "text": "Spielplatz.",
+   "start": 7.06,
+   "end": 7.54,
+   "line": 3
+  },
+  {
+   "text": "„Mama,",
+   "start": 7.8,
+   "end": 8.2,
+   "line": 3
+  },
+  {
+   "text": "guck",
+   "start": 8.32,
+   "end": 8.46,
+   "line": 3
+  },
+  {
+   "text": "mal!“",
+   "start": 8.46,
+   "end": 8.72,
+   "line": 3
+  },
+  {
+   "text": "Mama",
+   "start": 8.733,
+   "end": 9.053,
+   "line": 3
+  },
+  {
+   "text": "scrollt.",
+   "start": 9.053,
+   "end": 9.533,
+   "line": 3
+  },
+  {
+   "text": "Beim",
+   "start": 9.753,
+   "end": 9.913,
+   "line": 4
+  },
+  {
+   "text": "Essen:",
+   "start": 9.913,
+   "end": 10.213,
+   "line": 4
+  },
+  {
+   "text": "dein",
+   "start": 10.333,
+   "end": 10.673,
+   "line": 4
+  },
+  {
+   "text": "Handy",
+   "start": 10.673,
+   "end": 10.893,
+   "line": 4
+  },
+  {
+   "text": "neben",
+   "start": 10.893,
+   "end": 11.113,
+   "line": 4
+  },
+  {
+   "text": "dem",
+   "start": 11.113,
+   "end": 11.293,
+   "line": 4
+  },
+  {
+   "text": "Teller.",
+   "start": 11.293,
+   "end": 11.573,
+   "line": 4
+  },
+  {
+   "text": "Und",
+   "start": 11.793,
+   "end": 12.038,
+   "line": 5
+  },
+  {
+   "text": "wenn",
+   "start": 12.038,
+   "end": 12.178,
+   "line": 5
+  },
+  {
+   "text": "das",
+   "start": 12.178,
+   "end": 12.358,
+   "line": 5
+  },
+  {
+   "text": "Kind",
+   "start": 12.358,
+   "end": 12.538,
+   "line": 5
+  },
+  {
+   "text": "nervt,",
+   "start": 12.538,
+   "end": 12.958,
+   "line": 5
+  },
+  {
+   "text": "kriegt",
+   "start": 12.967,
+   "end": 13.267,
+   "line": 5
+  },
+  {
+   "text": "es",
+   "start": 13.267,
+   "end": 13.367,
+   "line": 5
+  },
+  {
+   "text": "das",
+   "start": 13.367,
+   "end": 13.507,
+   "line": 5
+  },
+  {
+   "text": "Tablet.",
+   "start": 13.507,
+   "end": 13.847,
+   "line": 5
+  },
+  {
+   "text": "Forscher",
+   "start": 14.187,
+   "end": 14.587,
+   "line": 6
+  },
+  {
+   "text": "haben",
+   "start": 14.587,
+   "end": 14.787,
+   "line": 6
+  },
+  {
+   "text": "Müttern",
+   "start": 14.787,
+   "end": 15.047,
+   "line": 6
+  },
+  {
+   "text": "gesagt:",
+   "start": 15.047,
+   "end": 15.427,
+   "line": 6
+  },
+  {
+   "text": "Zwei",
+   "start": 15.707,
+   "end": 15.967,
+   "line": 6
+  },
+  {
+   "text": "Minuten",
+   "start": 15.967,
+   "end": 16.347,
+   "line": 6
+  },
+  {
+   "text": "nur",
+   "start": 16.347,
+   "end": 16.707,
+   "line": 6
+  },
+  {
+   "text": "aufs",
+   "start": 16.707,
+   "end": 16.967,
+   "line": 6
+  },
+  {
+   "text": "Handy",
+   "start": 16.967,
+   "end": 17.167,
+   "line": 6
+  },
+  {
+   "text": "schauen.",
+   "start": 17.167,
+   "end": 17.427,
+   "line": 6
+  },
+  {
+   "text": "Die",
+   "start": 17.747,
+   "end": 17.956,
+   "line": 7
+  },
+  {
+   "text": "Babys",
+   "start": 17.956,
+   "end": 18.316,
+   "line": 7
+  },
+  {
+   "text": "haben",
+   "start": 18.316,
+   "end": 18.516,
+   "line": 7
+  },
+  {
+   "text": "gelacht,",
+   "start": 18.516,
+   "end": 18.936,
+   "line": 7
+  },
+  {
+   "text": "gezeigt,",
+   "start": 19.047,
+   "end": 19.407,
+   "line": 7
+  },
+  {
+   "text": "gerufen.",
+   "start": 19.647,
+   "end": 20.007,
+   "line": 7
+  },
+  {
+   "text": "Dann",
+   "start": 20.557,
+   "end": 20.737,
+   "line": 8
+  },
+  {
+   "text": "haben",
+   "start": 20.737,
+   "end": 20.957,
+   "line": 8
+  },
+  {
+   "text": "sie",
+   "start": 20.957,
+   "end": 21.077,
+   "line": 8
+  },
+  {
+   "text": "geweint.",
+   "start": 21.077,
+   "end": 21.417,
+   "line": 8
+  },
+  {
+   "text": "Und",
+   "start": 21.577,
+   "end": 21.819,
+   "line": 9
+  },
+  {
+   "text": "jetzt",
+   "start": 21.819,
+   "end": 22.039,
+   "line": 9
+  },
+  {
+   "text": "das",
+   "start": 22.039,
+   "end": 22.219,
+   "line": 9
+  },
+  {
+   "text": "Warum.",
+   "start": 22.219,
+   "end": 22.459,
+   "line": 9
+  },
+  {
+   "text": "Ein",
+   "start": 22.799,
+   "end": 23.037,
+   "line": 10
+  },
+  {
+   "text": "Kind",
+   "start": 23.037,
+   "end": 23.277,
+   "line": 10
+  },
+  {
+   "text": "lernt,",
+   "start": 23.277,
+   "end": 23.557,
+   "line": 10
+  },
+  {
+   "text": "was",
+   "start": 23.637,
+   "end": 23.717,
+   "line": 10
+  },
+  {
+   "text": "es",
+   "start": 23.717,
+   "end": 23.857,
+   "line": 10
+  },
+  {
+   "text": "sieht.",
+   "start": 23.857,
+   "end": 24.077,
+   "line": 10
+  },
+  {
+   "text": "Und",
+   "start": 24.357,
+   "end": 24.607,
+   "line": 11
+  },
+  {
+   "text": "es",
+   "start": 24.607,
+   "end": 24.747,
+   "line": 11
+  },
+  {
+   "text": "sieht",
+   "start": 24.747,
+   "end": 24.907,
+   "line": 11
+  },
+  {
+   "text": "jeden",
+   "start": 24.907,
+   "end": 25.127,
+   "line": 11
+  },
+  {
+   "text": "Tag:",
+   "start": 25.127,
+   "end": 25.427,
+   "line": 11
+  },
+  {
+   "text": "Das",
+   "start": 25.667,
+   "end": 25.867,
+   "line": 11
+  },
+  {
+   "text": "Handy",
+   "start": 25.867,
+   "end": 26.107,
+   "line": 11
+  },
+  {
+   "text": "ist",
+   "start": 26.107,
+   "end": 26.307,
+   "line": 11
+  },
+  {
+   "text": "wichtiger",
+   "start": 26.307,
+   "end": 26.627,
+   "line": 11
+  },
+  {
+   "text": "als",
+   "start": 26.627,
+   "end": 26.867,
+   "line": 11
+  },
+  {
+   "text": "ich.",
+   "start": 26.867,
+   "end": 27.047,
+   "line": 11
+  },
+  {
+   "text": "Wie",
+   "start": 27.491,
+   "end": 27.616,
+   "line": 12
+  },
+  {
+   "text": "viele",
+   "start": 27.616,
+   "end": 27.876,
+   "line": 12
+  },
+  {
+   "text": "Stunden",
+   "start": 27.876,
+   "end": 28.176,
+   "line": 12
+  },
+  {
+   "text": "Bildschirmzeit",
+   "start": 28.176,
+   "end": 28.876,
+   "line": 12
+  },
+  {
+   "text": "hattest",
+   "start": 28.876,
+   "end": 29.176,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 29.176,
+   "end": 29.256,
+   "line": 12
+  },
+  {
+   "text": "gestern?",
+   "start": 29.256,
+   "end": 29.616,
+   "line": 12
+  },
+  {
+   "text": "Zahl",
+   "start": 29.896,
+   "end": 30.258,
+   "line": 13
+  },
+  {
+   "text": "in",
+   "start": 30.258,
+   "end": 30.478,
+   "line": 13
+  },
+  {
+   "text": "die",
+   "start": 30.478,
+   "end": 30.558,
+   "line": 13
+  },
+  {
+   "text": "Kommentare.",
+   "start": 30.558,
+   "end": 30.998,
+   "line": 13
+  },
+  {
+   "text": "Und",
+   "start": 31.358,
+   "end": 31.595,
+   "line": 14
+  },
+  {
+   "text": "wer",
+   "start": 31.595,
+   "end": 31.735,
+   "line": 14
+  },
+  {
+   "text": "dann",
+   "start": 31.735,
+   "end": 31.875,
+   "line": 14
+  },
+  {
+   "text": "noch",
+   "start": 31.875,
+   "end": 32.055,
+   "line": 14
+  },
+  {
+   "text": "sagt,",
+   "start": 32.055,
+   "end": 32.395,
+   "line": 14
+  },
+  {
+   "text": "die",
+   "start": 32.436,
+   "end": 32.576,
+   "line": 14
+  },
+  {
+   "text": "Kinder",
+   "start": 32.576,
+   "end": 32.816,
+   "line": 14
+  },
+  {
+   "text": "sind",
+   "start": 32.816,
+   "end": 32.976,
+   "line": 14
+  },
+  {
+   "text": "das",
+   "start": 32.976,
+   "end": 33.156,
+   "line": 14
+  },
+  {
+   "text": "Problem:",
+   "start": 33.156,
+   "end": 33.496,
+   "line": 14
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Social Media macht unsere Kinder kaputt“.",
+   "start": 0.0,
+   "end": 2.94
+  },
+  {
+   "art": "provokation",
+   "text": "Die machen nur nach, was du ihnen vorlebst.",
+   "start": 3.16,
+   "end": 4.92
+  },
+  {
+   "art": "frage",
+   "text": "Warum? Kommt am Ende.",
+   "start": 5.26,
+   "end": 6.56
+  },
+  {
+   "art": "spott",
+   "text": "Spielplatz. „Mama, guck mal!“ Mama scrollt.",
+   "start": 7.06,
+   "end": 9.533
+  },
+  {
+   "art": "spott",
+   "text": "Beim Essen: dein Handy neben dem Teller.",
+   "start": 9.753,
+   "end": 11.573
+  },
+  {
+   "art": "ertappt",
+   "text": "Und wenn das Kind nervt, kriegt es das Tablet.",
+   "start": 11.793,
+   "end": 13.847
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher haben Müttern gesagt: Zwei Minuten nur aufs Handy schauen.",
+   "start": 14.187,
+   "end": 17.427
+  },
+  {
+   "art": "staunen",
+   "text": "Die Babys haben gelacht, gezeigt, gerufen.",
+   "start": 17.747,
+   "end": 20.007
+  },
+  {
+   "art": "staunen",
+   "text": "Dann haben sie geweint.",
+   "start": 20.557,
+   "end": 21.417
+  },
+  {
+   "art": "frage",
+   "text": "Und jetzt das Warum.",
+   "start": 21.577,
+   "end": 22.459
+  },
+  {
+   "art": "fakt",
+   "text": "Ein Kind lernt, was es sieht.",
+   "start": 22.799,
+   "end": 24.077
+  },
+  {
+   "art": "ertappt",
+   "text": "Und es sieht jeden Tag: Das Handy ist wichtiger als ich.",
+   "start": 24.357,
+   "end": 27.047
+  },
+  {
+   "art": "frage",
+   "text": "Wie viele Stunden Bildschirmzeit hattest du gestern?",
+   "start": 27.491,
+   "end": 29.616
+  },
+  {
+   "art": "frage",
+   "text": "Zahl in die Kommentare.",
+   "start": 29.896,
+   "end": 30.998
+  },
+  {
+   "art": "provokation",
+   "text": "Und wer dann noch sagt, die Kinder sind das Problem:",
+   "start": 31.358,
+   "end": 33.496
+  }
+ ],
+ "ev": {
+  "fresse0": 0.42,
+  "kinder0": 2.32,
+  "kaputt0": 2.56,
+  "machen1": 3.34,
+  "vorleb1": 4.42,
+  "warum2": 5.26,
+  "ende2": 6.32,
+  "spielplatz3": 7.06,
+  "mama3": 7.8,
+  "guck3": 8.32,
+  "scroll3": 9.053,
+  "essen4": 9.913,
+  "handy4": 10.673,
+  "teller4": 11.293,
+  "kind5": 12.358,
+  "nerv5": 12.538,
+  "tablet5": 13.507,
+  "forscher6": 14.187,
+  "muetter6": 14.787,
+  "zwei6": 15.707,
+  "minuten6": 15.967,
+  "handy6": 16.967,
+  "bab7": 17.956,
+  "gelacht7": 18.516,
+  "gezeigt7": 19.047,
+  "gerufen7": 19.647,
+  "dann8": 20.557,
+  "geweint8": 21.077,
+  "warum9": 22.219,
+  "lernt10": 23.277,
+  "sieht10": 23.857,
+  "tag11": 25.127,
+  "handy11": 25.867,
+  "wichtiger11": 26.307,
+  "ich11": 26.867,
+  "stunden12": 27.876,
+  "bildschirm12": 28.176,
+  "gestern12": 29.256,
+  "zahl13": 29.896,
+  "kommentare13": 30.558,
+  "kinder14": 32.576,
+  "problem14": 33.156,
+  "end": 34.081,
+  "z0": 0.0,
+  "z1": 3.16,
+  "z2": 5.26,
+  "z3": 7.06,
+  "z4": 9.753,
+  "z5": 11.793,
+  "z6": 14.187,
+  "z7": 17.747,
+  "z8": 20.557,
+  "z9": 21.577,
+  "z10": 22.799,
+  "z11": 24.357,
+  "z12": 27.491,
+  "z13": 29.896,
+  "z14": 31.358
+ }
+}

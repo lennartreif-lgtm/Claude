@@ -5,6 +5,8 @@ import {fitText} from '@remotion/layout-utils';
 import {Txt, Abs, Glow, BoilDefs, SeriesBadge, Taube, Fig, Bubble, Doodle} from './components/Kit';
 import {FeedWall} from './Doom';
 import {Lisa, Pin} from './Lisa30';
+import {KinderAuge} from './components/KinderFiguren';
+import {Bildschirmlicht} from './components/KinderWelt';
 
 // Titelbild für das Profilraster. TikTok zeigt dort nur die Mitte (etwa y 240 bis 1680), also steht alles Wichtige dazwischen.
 export const Cover: React.FC<{nr?: number; thema: string; zeile1: string; zeile2: string; size2?: number; figur?: React.ReactNode}> = ({nr, thema, zeile1, zeile2, size2 = 170, figur}) => (
@@ -55,3 +57,25 @@ export const COVERS: Record<string, React.FC> = {
   Luegen: () => <Cover thema="Lügen" zeile1="DU LÜGST" zeile2="in fast jedem Gespräch." size2={104}
     figur={<><Fig x={540} y={Y} s={1.4} face="smile" /><Bubble x={720} y={1110} text="Mir geht's gut!" size={58} tail="l" rot={-4} /></>} />,
 };
+
+// ---------- Paket 31 "Kinder machen nur nach": Kinderauge (Zeichner) mit Handy in der Pupille (17.12.2026) ----------
+// Standbild-Idee aus S7: das Auge spiegelt nur noch das leuchtende Handy. Kaltes Licht von links unten.
+const HandySpiegel: React.FC = () => (
+  <AbsoluteFill style={{background: '#06060A'}}>
+    <div style={{position: 'absolute', left: 104 - 52, top: 112 - 84, width: 104, height: 168, borderRadius: 18, background: '#7FB0FF', filter: 'blur(16px)', opacity: 0.9}} />
+    <div style={{position: 'absolute', left: 104 - 40, top: 112 - 70, width: 80, height: 140, borderRadius: 14, background: '#E4EEFF', transform: 'rotate(-6deg)'}}>
+      <div style={{position: 'absolute', inset: 6, borderRadius: 8, background: 'linear-gradient(180deg, #BFD5FF, #8FB4F5)'}} />
+    </div>
+  </AbsoluteFill>
+);
+export const CoverKinder: React.FC = () => (
+  <AbsoluteFill style={{background: C.bg}}>
+    <BoilDefs f={0} />
+    <KinderAuge x={540 - 60} y={860 - 54} s={1.2} blick={[50, 45]}><HandySpiegel /></KinderAuge>
+    <Bildschirmlicht x={120} y={1180} r={720} o={0.9} />
+    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(14,14,17,0) 0%, rgba(14,14,17,0) 58%, rgba(14,14,17,0.88) 68%, rgba(14,14,17,0.96) 100%)'}} />
+    <SeriesBadge nr={4} y={260} s={1.05} />
+    <Abs y={1260}><Txt size={180} weight={900} style={{letterSpacing: -6}}>WICHTIGER</Txt></Abs>
+    <Abs y={1440}><Txt size={190} serif color={C.gold}>als ich.</Txt></Abs>
+  </AbsoluteFill>
+);
