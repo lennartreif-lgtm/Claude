@@ -20,6 +20,7 @@ import {Test31Figuren} from './Test31Figuren';
 import {Test31Welt} from './Test31Welt';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
+import {CIBoard} from './CIBoard';
 import {W, H, FPS} from './theme';
 
 export const Root: React.FC = () => (
@@ -52,6 +53,7 @@ export const Root: React.FC = () => (
     <Composition id="Story4" component={Story4} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={FPS} width={1080} height={1080} />
     <Composition id="Banner" component={Banner} durationInFrames={1} fps={FPS} width={1920} height={640} />
+    <Composition id="CIBoard" component={CIBoard} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Stille" component={Stille} durationInFrames={STILLE_DURATION} fps={FPS} width={W} height={H} />
   </>
 );

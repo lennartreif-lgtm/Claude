@@ -1,0 +1,911 @@
+{
+ "duration": 38.841,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.44,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.44,
+   "end": 0.82,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.82,
+   "end": 1.0,
+   "line": 0
+  },
+  {
+   "text": "„Ich",
+   "start": 1.2,
+   "end": 1.28,
+   "line": 0
+  },
+  {
+   "text": "hab",
+   "start": 1.28,
+   "end": 1.42,
+   "line": 0
+  },
+  {
+   "text": "grad",
+   "start": 1.42,
+   "end": 1.62,
+   "line": 0
+  },
+  {
+   "text": "keine",
+   "start": 1.62,
+   "end": 1.88,
+   "line": 0
+  },
+  {
+   "text": "Zeit",
+   "start": 1.88,
+   "end": 2.18,
+   "line": 0
+  },
+  {
+   "text": "für",
+   "start": 2.18,
+   "end": 2.32,
+   "line": 0
+  },
+  {
+   "text": "meine",
+   "start": 2.32,
+   "end": 2.5,
+   "line": 0
+  },
+  {
+   "text": "Eltern“.",
+   "start": 2.5,
+   "end": 2.82,
+   "line": 0
+  },
+  {
+   "text": "Für",
+   "start": 3.16,
+   "end": 3.34,
+   "line": 1
+  },
+  {
+   "text": "TikTok",
+   "start": 3.34,
+   "end": 3.66,
+   "line": 1
+  },
+  {
+   "text": "hast",
+   "start": 3.66,
+   "end": 4.021,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 4.021,
+   "end": 4.141,
+   "line": 1
+  },
+  {
+   "text": "jeden",
+   "start": 4.141,
+   "end": 4.401,
+   "line": 1
+  },
+  {
+   "text": "Abend",
+   "start": 4.401,
+   "end": 4.661,
+   "line": 1
+  },
+  {
+   "text": "Zeit.",
+   "start": 4.661,
+   "end": 4.981,
+   "line": 1
+  },
+  {
+   "text": "Die",
+   "start": 5.221,
+   "end": 5.425,
+   "line": 2
+  },
+  {
+   "text": "Rechnung",
+   "start": 5.425,
+   "end": 5.805,
+   "line": 2
+  },
+  {
+   "text": "kommt",
+   "start": 5.805,
+   "end": 6.005,
+   "line": 2
+  },
+  {
+   "text": "am",
+   "start": 6.005,
+   "end": 6.165,
+   "line": 2
+  },
+  {
+   "text": "Ende.",
+   "start": 6.165,
+   "end": 6.365,
+   "line": 2
+  },
+  {
+   "text": "Mama",
+   "start": 6.705,
+   "end": 6.985,
+   "line": 3
+  },
+  {
+   "text": "schickt",
+   "start": 6.985,
+   "end": 7.245,
+   "line": 3
+  },
+  {
+   "text": "dir",
+   "start": 7.245,
+   "end": 7.365,
+   "line": 3
+  },
+  {
+   "text": "vier",
+   "start": 7.365,
+   "end": 7.565,
+   "line": 3
+  },
+  {
+   "text": "Minuten",
+   "start": 7.565,
+   "end": 7.825,
+   "line": 3
+  },
+  {
+   "text": "Sprachnachricht.",
+   "start": 7.825,
+   "end": 8.645,
+   "line": 3
+  },
+  {
+   "text": "Du",
+   "start": 8.845,
+   "end": 9.035,
+   "line": 4
+  },
+  {
+   "text": "hörst",
+   "start": 9.035,
+   "end": 9.315,
+   "line": 4
+  },
+  {
+   "text": "sie",
+   "start": 9.315,
+   "end": 9.435,
+   "line": 4
+  },
+  {
+   "text": "auf",
+   "start": 9.435,
+   "end": 9.595,
+   "line": 4
+  },
+  {
+   "text": "doppelter",
+   "start": 9.595,
+   "end": 9.955,
+   "line": 4
+  },
+  {
+   "text": "Geschwindigkeit.",
+   "start": 9.955,
+   "end": 10.575,
+   "line": 4
+  },
+  {
+   "text": "Papa",
+   "start": 10.915,
+   "end": 11.195,
+   "line": 5
+  },
+  {
+   "text": "fragt",
+   "start": 11.195,
+   "end": 11.575,
+   "line": 5
+  },
+  {
+   "text": "zum",
+   "start": 11.575,
+   "end": 11.715,
+   "line": 5
+  },
+  {
+   "text": "dritten",
+   "start": 11.715,
+   "end": 11.995,
+   "line": 5
+  },
+  {
+   "text": "Mal",
+   "start": 11.995,
+   "end": 12.175,
+   "line": 5
+  },
+  {
+   "text": "nach",
+   "start": 12.175,
+   "end": 12.355,
+   "line": 5
+  },
+  {
+   "text": "dem",
+   "start": 12.355,
+   "end": 12.475,
+   "line": 5
+  },
+  {
+   "text": "WLAN.",
+   "start": 12.475,
+   "end": 12.815,
+   "line": 5
+  },
+  {
+   "text": "Du",
+   "start": 13.075,
+   "end": 13.415,
+   "line": 5
+  },
+  {
+   "text": "verdrehst",
+   "start": 13.415,
+   "end": 13.795,
+   "line": 5
+  },
+  {
+   "text": "die",
+   "start": 13.795,
+   "end": 13.895,
+   "line": 5
+  },
+  {
+   "text": "Augen.",
+   "start": 13.895,
+   "end": 14.135,
+   "line": 5
+  },
+  {
+   "text": "Sie",
+   "start": 14.475,
+   "end": 14.615,
+   "line": 6
+  },
+  {
+   "text": "schreibt:",
+   "start": 14.615,
+   "end": 14.995,
+   "line": 6
+  },
+  {
+   "text": "„Hab",
+   "start": 15.275,
+   "end": 15.535,
+   "line": 6
+  },
+  {
+   "text": "dich",
+   "start": 15.535,
+   "end": 15.755,
+   "line": 6
+  },
+  {
+   "text": "lieb.“",
+   "start": 15.755,
+   "end": 16.135,
+   "line": 6
+  },
+  {
+   "text": "Du",
+   "start": 16.134,
+   "end": 16.314,
+   "line": 6
+  },
+  {
+   "text": "schickst",
+   "start": 16.314,
+   "end": 16.674,
+   "line": 6
+  },
+  {
+   "text": "einen",
+   "start": 16.674,
+   "end": 16.834,
+   "line": 6
+  },
+  {
+   "text": "Daumen.",
+   "start": 16.834,
+   "end": 17.154,
+   "line": 6
+  },
+  {
+   "text": "Harvard",
+   "start": 17.514,
+   "end": 17.934,
+   "line": 7
+  },
+  {
+   "text": "begleitet",
+   "start": 17.934,
+   "end": 18.454,
+   "line": 7
+  },
+  {
+   "text": "seit",
+   "start": 18.454,
+   "end": 18.654,
+   "line": 7
+  },
+  {
+   "text": "über",
+   "start": 18.654,
+   "end": 18.934,
+   "line": 7
+  },
+  {
+   "text": "achtzig",
+   "start": 18.934,
+   "end": 19.214,
+   "line": 7
+  },
+  {
+   "text": "Jahren",
+   "start": 19.214,
+   "end": 19.534,
+   "line": 7
+  },
+  {
+   "text": "Menschen",
+   "start": 19.534,
+   "end": 19.874,
+   "line": 7
+  },
+  {
+   "text": "durchs",
+   "start": 19.874,
+   "end": 20.174,
+   "line": 7
+  },
+  {
+   "text": "Leben.",
+   "start": 20.174,
+   "end": 20.354,
+   "line": 7
+  },
+  {
+   "text": "Am",
+   "start": 20.634,
+   "end": 20.954,
+   "line": 8
+  },
+  {
+   "text": "Ende",
+   "start": 20.954,
+   "end": 21.154,
+   "line": 8
+  },
+  {
+   "text": "zählt",
+   "start": 21.154,
+   "end": 21.414,
+   "line": 8
+  },
+  {
+   "text": "vor",
+   "start": 21.414,
+   "end": 21.574,
+   "line": 8
+  },
+  {
+   "text": "allem",
+   "start": 21.574,
+   "end": 21.714,
+   "line": 8
+  },
+  {
+   "text": "eins:",
+   "start": 21.714,
+   "end": 22.034,
+   "line": 8
+  },
+  {
+   "text": "enge",
+   "start": 22.294,
+   "end": 22.474,
+   "line": 8
+  },
+  {
+   "text": "Beziehungen.",
+   "start": 22.474,
+   "end": 23.034,
+   "line": 8
+  },
+  {
+   "text": "Du",
+   "start": 23.214,
+   "end": 23.414,
+   "line": 9
+  },
+  {
+   "text": "siehst",
+   "start": 23.414,
+   "end": 23.674,
+   "line": 9
+  },
+  {
+   "text": "sie",
+   "start": 23.674,
+   "end": 23.794,
+   "line": 9
+  },
+  {
+   "text": "zweimal",
+   "start": 23.794,
+   "end": 24.294,
+   "line": 9
+  },
+  {
+   "text": "im",
+   "start": 24.294,
+   "end": 24.454,
+   "line": 9
+  },
+  {
+   "text": "Jahr.",
+   "start": 24.454,
+   "end": 24.654,
+   "line": 9
+  },
+  {
+   "text": "Sie",
+   "start": 24.994,
+   "end": 25.174,
+   "line": 10
+  },
+  {
+   "text": "haben",
+   "start": 25.174,
+   "end": 25.354,
+   "line": 10
+  },
+  {
+   "text": "vielleicht",
+   "start": 25.354,
+   "end": 25.654,
+   "line": 10
+  },
+  {
+   "text": "noch",
+   "start": 25.654,
+   "end": 25.834,
+   "line": 10
+  },
+  {
+   "text": "dreißig",
+   "start": 25.834,
+   "end": 26.114,
+   "line": 10
+  },
+  {
+   "text": "Jahre.",
+   "start": 26.114,
+   "end": 26.494,
+   "line": 10
+  },
+  {
+   "text": "Das",
+   "start": 26.934,
+   "end": 27.177,
+   "line": 11
+  },
+  {
+   "text": "sind",
+   "start": 27.177,
+   "end": 27.337,
+   "line": 11
+  },
+  {
+   "text": "sechzig",
+   "start": 27.337,
+   "end": 27.637,
+   "line": 11
+  },
+  {
+   "text": "Treffen.",
+   "start": 27.637,
+   "end": 27.997,
+   "line": 11
+  },
+  {
+   "text": "Und",
+   "start": 28.697,
+   "end": 28.96,
+   "line": 12
+  },
+  {
+   "text": "irgendwann",
+   "start": 28.96,
+   "end": 29.4,
+   "line": 12
+  },
+  {
+   "text": "ist",
+   "start": 29.4,
+   "end": 29.68,
+   "line": 12
+  },
+  {
+   "text": "diese",
+   "start": 29.68,
+   "end": 29.92,
+   "line": 12
+  },
+  {
+   "text": "Sprachnachricht",
+   "start": 29.92,
+   "end": 30.6,
+   "line": 12
+  },
+  {
+   "text": "das",
+   "start": 30.6,
+   "end": 30.8,
+   "line": 12
+  },
+  {
+   "text": "Einzige,",
+   "start": 30.8,
+   "end": 31.16,
+   "line": 12
+  },
+  {
+   "text": "was",
+   "start": 31.28,
+   "end": 31.4,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 31.4,
+   "end": 31.52,
+   "line": 12
+  },
+  {
+   "text": "noch",
+   "start": 31.52,
+   "end": 31.68,
+   "line": 12
+  },
+  {
+   "text": "von",
+   "start": 31.68,
+   "end": 31.86,
+   "line": 12
+  },
+  {
+   "text": "ihrer",
+   "start": 31.86,
+   "end": 32.04,
+   "line": 12
+  },
+  {
+   "text": "Stimme",
+   "start": 32.04,
+   "end": 32.36,
+   "line": 12
+  },
+  {
+   "text": "hast.",
+   "start": 32.36,
+   "end": 32.58,
+   "line": 12
+  },
+  {
+   "text": "Vor",
+   "start": 33.11,
+   "end": 33.43,
+   "line": 13
+  },
+  {
+   "text": "wie",
+   "start": 33.43,
+   "end": 33.61,
+   "line": 13
+  },
+  {
+   "text": "vielen",
+   "start": 33.61,
+   "end": 33.83,
+   "line": 13
+  },
+  {
+   "text": "Tagen",
+   "start": 33.83,
+   "end": 34.11,
+   "line": 13
+  },
+  {
+   "text": "hast",
+   "start": 34.11,
+   "end": 34.37,
+   "line": 13
+  },
+  {
+   "text": "du",
+   "start": 34.37,
+   "end": 34.49,
+   "line": 13
+  },
+  {
+   "text": "deine",
+   "start": 34.49,
+   "end": 34.61,
+   "line": 13
+  },
+  {
+   "text": "Mama",
+   "start": 34.61,
+   "end": 34.83,
+   "line": 13
+  },
+  {
+   "text": "zuletzt",
+   "start": 34.83,
+   "end": 35.25,
+   "line": 13
+  },
+  {
+   "text": "angerufen?",
+   "start": 35.25,
+   "end": 35.71,
+   "line": 13
+  },
+  {
+   "text": "Zahl",
+   "start": 35.95,
+   "end": 36.19,
+   "line": 14
+  },
+  {
+   "text": "in",
+   "start": 36.19,
+   "end": 36.33,
+   "line": 14
+  },
+  {
+   "text": "die",
+   "start": 36.33,
+   "end": 36.41,
+   "line": 14
+  },
+  {
+   "text": "Kommentare.",
+   "start": 36.41,
+   "end": 36.81,
+   "line": 14
+  },
+  {
+   "text": "Und",
+   "start": 37.11,
+   "end": 37.316,
+   "line": 15
+  },
+  {
+   "text": "wenn",
+   "start": 37.316,
+   "end": 37.456,
+   "line": 15
+  },
+  {
+   "text": "du",
+   "start": 37.456,
+   "end": 37.576,
+   "line": 15
+  },
+  {
+   "text": "gleich",
+   "start": 37.576,
+   "end": 37.796,
+   "line": 15
+  },
+  {
+   "text": "wieder",
+   "start": 37.796,
+   "end": 37.976,
+   "line": 15
+  },
+  {
+   "text": "sagst:",
+   "start": 37.976,
+   "end": 38.396,
+   "line": 15
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Ich hab grad keine Zeit für meine Eltern“.",
+   "start": 0.0,
+   "end": 2.82
+  },
+  {
+   "art": "provokation",
+   "text": "Für TikTok hast du jeden Abend Zeit.",
+   "start": 3.16,
+   "end": 4.981
+  },
+  {
+   "art": "frage",
+   "text": "Die Rechnung kommt am Ende.",
+   "start": 5.221,
+   "end": 6.365
+  },
+  {
+   "art": "ertappt",
+   "text": "Mama schickt dir vier Minuten Sprachnachricht.",
+   "start": 6.705,
+   "end": 8.645
+  },
+  {
+   "art": "ertappt",
+   "text": "Du hörst sie auf doppelter Geschwindigkeit.",
+   "start": 8.845,
+   "end": 10.575
+  },
+  {
+   "art": "spott",
+   "text": "Papa fragt zum dritten Mal nach dem WLAN. Du verdrehst die Augen.",
+   "start": 10.915,
+   "end": 14.135
+  },
+  {
+   "art": "ertappt",
+   "text": "Sie schreibt: „Hab dich lieb.“ Du schickst einen Daumen.",
+   "start": 14.475,
+   "end": 17.154
+  },
+  {
+   "art": "fakt",
+   "text": "Harvard begleitet seit über achtzig Jahren Menschen durchs Leben.",
+   "start": 17.514,
+   "end": 20.354
+  },
+  {
+   "art": "fakt",
+   "text": "Am Ende zählt vor allem eins: enge Beziehungen.",
+   "start": 20.634,
+   "end": 23.034
+  },
+  {
+   "art": "fakt",
+   "text": "Du siehst sie zweimal im Jahr.",
+   "start": 23.214,
+   "end": 24.654
+  },
+  {
+   "art": "fakt",
+   "text": "Sie haben vielleicht noch dreißig Jahre.",
+   "start": 24.994,
+   "end": 26.494
+  },
+  {
+   "art": "staunen",
+   "text": "Das sind sechzig Treffen.",
+   "start": 26.934,
+   "end": 27.997
+  },
+  {
+   "art": "ertappt",
+   "text": "Und irgendwann ist diese Sprachnachricht das Einzige, was du noch von ihrer Stimme hast.",
+   "start": 28.697,
+   "end": 32.58
+  },
+  {
+   "art": "frage",
+   "text": "Vor wie vielen Tagen hast du deine Mama zuletzt angerufen?",
+   "start": 33.11,
+   "end": 35.71
+  },
+  {
+   "art": "frage",
+   "text": "Zahl in die Kommentare.",
+   "start": 35.95,
+   "end": 36.81
+  },
+  {
+   "art": "provokation",
+   "text": "Und wenn du gleich wieder sagst:",
+   "start": 37.11,
+   "end": 38.396
+  }
+ ],
+ "ev": {
+  "fresse0": 0.44,
+  "zeit0": 1.88,
+  "eltern0": 2.5,
+  "tik1": 3.34,
+  "abend1": 4.401,
+  "rechnung2": 5.425,
+  "ende2": 6.165,
+  "mama3": 6.705,
+  "vier3": 7.365,
+  "minuten3": 7.565,
+  "sprach3": 7.825,
+  "hoerst4": 9.035,
+  "doppelt4": 9.595,
+  "geschwind4": 9.955,
+  "papa5": 10.915,
+  "dritten5": 11.715,
+  "wlan5": 12.475,
+  "verdrehst5": 13.415,
+  "augen5": 13.895,
+  "schreibt6": 14.615,
+  "lieb6": 15.755,
+  "daumen6": 16.834,
+  "harvard7": 17.514,
+  "achtzig7": 18.934,
+  "menschen7": 19.534,
+  "zaehlt8": 21.154,
+  "eins8": 21.714,
+  "bezieh8": 22.474,
+  "zweimal9": 23.794,
+  "jahr9": 24.454,
+  "dreissig10": 25.834,
+  "jahre10": 26.114,
+  "sechzig11": 27.337,
+  "treffen11": 27.637,
+  "irgendwann12": 28.96,
+  "sprach12": 29.92,
+  "einzige12": 30.8,
+  "stimme12": 32.04,
+  "tagen13": 33.83,
+  "mama13": 34.61,
+  "angeruf13": 35.25,
+  "zahl14": 35.95,
+  "kommentare14": 36.41,
+  "sagst15": 37.976,
+  "end": 38.841,
+  "z0": 0.0,
+  "z1": 3.16,
+  "z2": 5.221,
+  "z3": 6.705,
+  "z4": 8.845,
+  "z5": 10.915,
+  "z6": 14.475,
+  "z7": 17.514,
+  "z8": 20.634,
+  "z9": 23.214,
+  "z10": 24.994,
+  "z11": 26.934,
+  "z12": 28.697,
+  "z13": 33.11,
+  "z14": 35.95,
+  "z15": 37.11
+ }
+}

@@ -295,7 +295,8 @@ export const SeriesBadge: React.FC<{nr: number; y: number; lt?: number; o?: numb
       transform: `scale(${s * (0.85 + k * 0.15)})`, transformOrigin: '50% 50%'}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '10px 34px 10px 18px', borderRadius: 60,
         background: 'rgba(14,14,17,0.82)', border: `4px solid ${C.gold}`, boxShadow: '0 10px 40px rgba(0,0,0,0.5)'}}>
-        <TaubenIcon size={78} puff={Math.max(0, Math.sin(lt * 5)) * 0.6} />
+        {/* Ab Paket 32: roter Rotstift-Strich statt Taube (CI.md) */}
+        <svg width={70} height={40} viewBox="0 0 70 40"><path d="M 4 28 C 20 18, 40 14, 66 10" stroke={C.red} strokeWidth={9} strokeLinecap="round" fill="none" /></svg>
         <span style={{fontFamily: F.sans, fontWeight: 900, fontSize: 50, letterSpacing: 4, color: C.white}}>{SERIE.name}</span>
         <span style={{fontFamily: F.serif, fontStyle: 'italic', fontSize: 62, color: C.gold, marginLeft: 4}}>#{nr}</span>
       </div>
