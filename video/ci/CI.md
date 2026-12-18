@@ -19,7 +19,7 @@ Rot nimmt nie mehr als 10 % der Bildfläche ein. Höhepunkt: Umkehrung (Tuschegr
 Nur Inter Tight. Hook und Schlüsselwort 800, Untertitel 600, Quelle 400. Die eine Zahl des Videos in Inter Tight 800, 300 px oder größer, in Tusche. Keine zweite Schriftart, keine Umrisse, keine Schatten, kein Halo.
 
 ## Bild
-Ein Blickpunkt je Bild. Mindestens 40 % Leerraum. Höchstens drei Elemente gleichzeitig (Figur, Objekt, Text). Untertitel fest bei y 1250 bis 1420, Tusche auf Papier, höchstens zwei Zeilen, das gesprochene Wort in Tusche, die kommenden in Grau. Bildtext außerhalb der Untertitelzone höchstens drei Wörter.
+Ein Blickpunkt je Bild. Mindestens 40 % Leerraum. Höchstens drei Elemente gleichzeitig (Figur, Objekt, Text). Untertitel fest bei y 1250 bis 1420, x 100 bis 880, Tusche auf Papier, höchstens zwei Zeilen, das gesprochene Wort in Tusche, die kommenden in Grau. Bildtext außerhalb der Untertitelzone höchstens drei Wörter.
 
 ## Bewegung
 Weiche Kurven (Ease in out, 0,4 bis 0,6 s). Je Szene höchstens eine Kamerabewegung, ein langsamer Push von 100 auf 106 %. Schnitt alle 3 bis 5 s als harter Schnitt auf das Wort oder als Formschnitt (Match Cut). Gestrichen: Glühen, Lichtlecks, Bewegungsunschärfe, Farbversatz, Wackeln, Partikel, Überblendungen zweier voller Bilder.
@@ -35,6 +35,19 @@ Musik legt der Nutzer in TikTok darunter: "SYNTHTOPIA" von YOUNG TEKI (ab 18.12.
 | 3 bis 6 s | Versprechen mit konkreter Zahl oder offenem Rätsel, die Zahl steht groß im Bild. |
 | 6 bis 10 s | Erster Ertappt-Moment, ein Alltagsbild, das jeder kennt. |
 Kein Logo, kein Titel, kein Intro. Serienzeichen "PSYCHO-FALLE #n" nur auf dem Cover.
+
+## Was der Zuschauer wirklich sieht (TikTok-Ansicht, gemessen 18.12.2026)
+Gemessen an Screenshots des Nutzers vom iPhone, in Video-Pixeln (1080 x 1920):
+| Bereich | Verdeckt durch | Regel |
+|---|---|---|
+| links und rechts je ca. 50 px | Beschnitt, weil das Handy schmaler als 9:16 ist | nichts Wichtiges außerhalb x 60 bis 1020 |
+| y 0 bis 260 | Statusleiste, Suchfeld | kein Text, kein Gesicht |
+| x ab 900, y 950 bis 1900 | Profilbild, Herz, Kommentare, Merken, Teilen, Sound | keine Wörter, keine Hände mit Aktion |
+| y 1640 bis 1920 | Name, Beschreibung, Hashtags, Sound, Fortschrittsbalken | kein Text, nur ruhiger Grund |
+Sichere Zone für Text und Blickpunkt: x 100 bis 880, y 260 bis 1640.
+
+## Profilraster und Cover
+Das Profil zeigt jedes Video als Kachel im Format 3:4, mittig beschnitten: sichtbar ist y 243 bis 1677. Fehlt ein Cover, zeigt die Kachel Frame 1, und das sah bei Paket 31 und 32 unruhig und anders als der Rest aus. Darum: Cover immer als eigenes Bild. Cover-Stil passend zu Profilbild und Banner: Tuschegrund, Überschrift in Papier, ein Schlüsselwort in Rot, Inter Tight 800, höchstens vier Wörter, mindestens 150 px, alles innerhalb y 300 bis 1600 und x 100 bis 980. Unten klein "PSYCHO-FALLE #n". Im Raster stehen so alle Kacheln dunkel und einheitlich, das Video selbst öffnet hell auf Papier.
 
 ## Wiedererkennung
 Papier und Tusche, der Rotstift, die Hausfigur im roten Pullover, die Umkehrung am Höhepunkt, der Rotkreis um die Antwortlücke am Ende. Diese fünf bleiben in jedem Video gleich, alles andere wechselt.
