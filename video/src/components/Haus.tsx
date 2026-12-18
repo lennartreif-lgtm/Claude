@@ -655,7 +655,11 @@ const rundRechteck = (x0: number, y0: number, w: number, h: number, r: number) =
   + `L ${x0 + r} ${y0 + h} Q ${x0} ${y0 + h} ${x0} ${y0 + h - r} L ${x0} ${y0 + r} Q ${x0} ${y0} ${x0 + r} ${y0 + 0.01}`;
 export const PovHandy: React.FC<{
   x?: number; y?: number; s?: number; nacht?: boolean; f?: number; wisch?: number; tipp?: number; rot?: number; glow?: number; aermel?: string; o?: number; children?: React.ReactNode;
-}> = ({x = 540, y = 1180, s = 1, nacht = true, f = 0, wisch = 0, tipp = 0, rot = 0, glow = 1, aermel, o = 1, children}) => {
+  /** Versatz der rechten Hand samt Ärmel in Bildpunkten (Daumen greift über das Gerät hinaus, z. B. Tipp auf einen Knopf außerhalb). Ohne: wie bisher. */
+  daumen?: Pt;
+  /** nur die versetzte rechte Hand samt Ärmel zeichnen (Ebene über Dingen, die vor dem Gerät schweben) */
+  nurRechts?: boolean;
+}> = ({x = 540, y = 1180, s = 1, nacht = true, f = 0, wisch = 0, tipp = 0, rot = 0, glow = 1, aermel, o = 1, children, daumen, nurRechts}) => {
   const cls = useUid('pov');
   const ink = nacht ? HAUS.kreide : HAUS.tusche;
   const rotA = aermel ?? (nacht ? HAUS.rot : HAUS.rotTag);
@@ -700,18 +704,48 @@ export const PovHandy: React.FC<{
       {/* Bildschirmlicht als Glow hinter dem Gerät */}
       <div style={{position: 'absolute', left: x - 380 * s, top: y - 560 * s, width: 760 * s, height: 1120 * s, borderRadius: '50%',
         background: `radial-gradient(ellipse, ${HAUS.licht} 0%, transparent 62%)`, opacity: 0.22 * glow}} />
-      <div className={cls} style={{position: 'absolute', inset: 0}}>
-        <GriffHaende x={x} y={y} s={s} objekt="handy" groesse="erwachsen" spreiz={40} armLaenge={1200} seed="povH" ink={ink} haut={HAUS.haut} f={fG} wisch={phase} rot={rot} glow={0}>
-          {geraet}
-        </GriffHaende>
-      </div>
-      <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0, transform: `scale(${s}) rotate(${n1(kipp)}deg)`}}>
+      {!daumen ? (
+        <div className={cls} style={{position: 'absolute', inset: 0}}>
+          <GriffHaende x={x} y={y} s={s} objekt="handy" groesse="erwachsen" spreiz={40} armLaenge={1200} seed="povH" ink={ink} haut={HAUS.haut} f={fG} wisch={phase} rot={rot} glow={0}>
+            {geraet}
+          </GriffHaende>
+        </div>
+      ) : (() => {
+        // Schichten: rechte hintere Finger (versetzt), Gerät, linke Hand, rechte Hand (versetzt). Teilung an der Gerätemitte.
+        const teil = (zeig: 'hinten' | 'geraet' | 'vorn', seite: 'L' | 'R' | 'LR', k: string) => {
+          const cut = x - 10;
+          const clip = seite === 'L' ? `polygon(-400px -400px, ${cut}px -400px, ${cut}px 2400px, -400px 2400px)`
+            : seite === 'R' ? `polygon(${cut}px -400px, 1500px -400px, 1500px 2400px, ${cut}px 2400px)` : undefined;
+          const versatz = seite === 'R' ? `translate(${n1(daumen[0])}px, ${n1(daumen[1])}px)` : undefined;
+          const css = zeig === 'hinten' ? `.${cls}${k} > div > div, .${cls}${k} > div > svg:last-of-type { display: none !important; }`
+            : zeig === 'geraet' ? `.${cls}${k} > div > svg { display: none !important; }`
+            : `.${cls}${k} > div > div, .${cls}${k} > div > svg:first-of-type { display: none !important; }`;
+          return (
+            <div key={k} style={{position: 'absolute', inset: 0, transform: versatz}}>
+              <style>{css}</style>
+              <div className={`${cls} ${cls}${k}`} style={{position: 'absolute', inset: 0, clipPath: clip}}>
+                <GriffHaende x={x} y={y} s={s} objekt="handy" groesse="erwachsen" spreiz={40} armLaenge={1200} seed="povH" ink={ink} haut={HAUS.haut} f={fG} wisch={phase} rot={rot} glow={0}>
+                  {zeig === 'geraet' ? geraet : null}
+                </GriffHaende>
+              </div>
+            </div>
+          );
+        };
+        if (nurRechts) return teil('vorn', 'R', 'vr');
+        return <>{teil('hinten', 'L', 'hl')}{teil('hinten', 'R', 'hr')}{teil('geraet', 'LR', 'g')}{teil('vorn', 'L', 'vl')}{!nurRechts && teil('vorn', 'R', 'vr')}</>;
+      })()}
+      {!(daumen && nurRechts) && <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0, transform: `scale(${s}) rotate(${n1(kipp)}deg)`}}>
         <svg {...svgProps}>
           {aermelG(1, 'L')}
-          {aermelG(-1, 'R')}
+          {!daumen && aermelG(-1, 'R')}
           {ring > 0 && ring < 1 && <circle cx={tip[0]} cy={tip[1] - 26} r={20 + 70 * ring} fill="none" stroke={HAUS.kreide} strokeWidth={6 * (1 - ring)} opacity={0.9 * (1 - ring)} />}
         </svg>
-      </div>
+      </div>}
+      {daumen && (
+        <div style={{position: 'absolute', left: x + daumen[0], top: y + daumen[1], width: 0, height: 0, transform: `scale(${s}) rotate(${n1(kipp)}deg)`}}>
+          <svg {...svgProps}>{aermelG(-1, 'R')}</svg>
+        </div>
+      )}
     </div>
   );
 };

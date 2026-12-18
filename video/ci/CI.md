@@ -130,3 +130,9 @@ Feste Eckpunkte: 8 bis 9 Szenen, mindestens 3 Anschlussschnitte (einer ist die S
 
 - Die Quellenzeile zählt nicht zu den höchstens fünf Bildtext-Wörtern pro Szene. Sie steht ohne Jahreszahl, damit keine zweite Zahl entsteht.
 - App-Beschriftungen wie „4:00“, „2x“, „1x“ zählen nicht als Zahl im Sinne der einen Anton-Zahl. Sie stehen in Tusche, nie in Gold, mindestens 60 px.
+
+## Ergänzungen aus Abnahme 3, Paket 32
+
+- Gefühlssatz in Inter Tight 300 oder 400; liegt er auf hellem Glow, dann 400.
+- Ein Glow reicht nie in die Untertitelzone (y 1250 bis 1420).
+- Die Stille kommt nie als Überblendung zweier voller Bilder, sondern als Abfolge: altes Bild raus, dann neues rein.

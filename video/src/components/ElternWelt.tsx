@@ -145,7 +145,8 @@ export type SprachProps = {
   tempo?: 1 | 2; /** 0..1 Druck auf den Tempo-Knopf (Knopf sinkt ein, Ring) */ tempoDruck?: number;
   /** >= 1: Wellenform ist so viel mal länger und läuft rechts aus der Blase hinaus (draußen in Tusche) */ laenge?: number;
   /** Zeilenumbruch der langen Wellenform (eigene Koordinaten): ab x "bis" geht es bei x "ab" eine Zeile tiefer (dy) weiter, wie "links zurückkommt" */
-  umbruch?: {bis: number; ab: number; dy: number};
+  umbruch?: {bis: number; ab: number; dy: number; schlange?: boolean};
+  /** 0..1 Puls der Laufzeit-Pille (1 -> 1,15 -> 1) */ zeitPuls?: number;
   /** 0..1 gestreckte Bannerform (Benachrichtigung oben im Handy) */ banner?: number;
   /** 0..1 Rosé-Glow für die Stille */ warm?: number;
   /** 0..1 Nachrichtenblase -> Papier-Sprechblase (Schwelle). morphText erscheint ab 0,7 */ morph?: number; morphText?: string;
@@ -156,7 +157,7 @@ export type SprachProps = {
 };
 export const Sprachnachricht: React.FC<SprachProps> = ({
   x = 70, y = 700, s = 1, f = 0, lt = 0, o = 1, fortschritt = 0, spielt = false, tempo = 1, tempoDruck = 0, laenge = 1, banner = 0, warm = 0,
-  morph = 0, morphText, mund, zeit = '4:00', name = 'Mama', seed = 'spr', balkenStil, ueberBalken, umbruch,
+  morph = 0, morphText, mund, zeit = '4:00', name = 'Mama', seed = 'spr', balkenStil, ueberBalken, umbruch, zeitPuls = 0,
 }) => {
   const L = sprachLayout(banner);
   const W0 = SPRACH.w;
@@ -178,7 +179,9 @@ export const Sprachnachricht: React.FC<SprachProps> = ({
     if (umbruch && cx0 > umbruch.bis) {
       const span = umbruch.bis - umbruch.ab;
       zeile = Math.floor((cx0 - umbruch.bis) / span) + 1;
-      cx = umbruch.ab + (cx0 - umbruch.bis) - (zeile - 1) * span;
+      const innen = (cx0 - umbruch.bis) - (zeile - 1) * span;
+      // schlange: ungerade Zeilen laufen von rechts nach links zurück (Bogen am rechten Rand)
+      cx = umbruch.schlange && zeile % 2 === 1 ? umbruch.bis - innen : umbruch.ab + innen;
       wy = L.wy + zeile * umbruch.dy;
     }
     const st = balkenStil?.(i);
@@ -187,11 +190,21 @@ export const Sprachnachricht: React.FC<SprachProps> = ({
     const hh = Math.max(8, L.wh * balkenHoehe(i) * huepf * (st?.h ?? 1));
     const draussen = zeile > 0 || cx > W0 - 26;
     const gespielt = cx0 <= kopf;
-    const col = st?.farbe ?? (draussen ? EL.tusche : EL.weiss);
-    const op = (st?.o ?? 1) * (gespielt ? 1 : draussen ? 0.42 : 0.5);
+    const col = st?.farbe ?? (draussen ? EL.rose : EL.weiss);
+    const op = (st?.o ?? 1) * (gespielt ? 1 : draussen ? 0.7 : 0.5);
     const bw = step * 0.6;
-    bars.push(<rect key={i} x={cx - bw / 2} y={wy - hh / 2} width={bw} height={hh} rx={bw / 2} fill={col} opacity={op} />);
+    bars.push(<rect key={i} x={cx - bw / 2} y={wy - hh / 2} width={bw} height={hh} rx={bw / 2} fill={col} opacity={op}
+      stroke={draussen ? EL.tusche : undefined} strokeWidth={draussen ? 1.6 : undefined} />);
     if (ueberBalken && i < SPRACH.balken) bars.push(<React.Fragment key={'u' + i}>{ueberBalken(i, {x: cx - bw / 2, y: wy - hh / 2, w: bw, h: hh})}</React.Fragment>);
+  }
+  // Bogen am rechten Rand: Welle aus der Blase läuft in die zweite Zeile (nur mit umbruch.schlange)
+  let bogen: string | null = null;
+  if (umbruch?.schlange) {
+    const nDraussen = N - Math.floor((umbruch.bis - L.wx0) / step);
+    if (nDraussen > 0) {
+      const r = umbruch.dy / 2, b0 = umbruch.bis, y0 = L.wy;
+      bogen = `M ${n1(b0 - step)} ${n1(y0)} C ${n1(b0 + r * 0.9)} ${n1(y0)} ${n1(b0 + r * 0.9)} ${n1(y0 + umbruch.dy)} ${n1(b0 - step)} ${n1(y0 + umbruch.dy)}`;
+    }
   }
   const [ax, ay, ar] = L.av;
   const [px, py, pv] = L.play;
@@ -220,13 +233,19 @@ export const Sprachnachricht: React.FC<SprachProps> = ({
           {pv > 0 && <g opacity={pv}>{spielt
             ? <><rect x={px - 18} y={py - 26} width={13} height={52} rx={5} fill={EL.weiss} /><rect x={px + 5} y={py - 26} width={13} height={52} rx={5} fill={EL.weiss} /></>
             : <path d={`M ${px - 16} ${py - 28} L ${px + 24} ${py} L ${px - 16} ${py + 28} Z`} fill={EL.weiss} stroke={EL.weiss} strokeWidth={8} strokeLinejoin="round" />}</g>}
+          {bogen && <>
+            <path d={bogen} fill="none" stroke={EL.rose} strokeWidth={step * 1.5} strokeLinecap="round" opacity={0.85} />
+            <Ink d={bogen} size={3} color={EL.tusche} f={f} wobble={WOB * 0.5} seed={seed + 'bg'} />
+          </>}
           {bars}
           {/* Abspielkopf */}
           <circle cx={kopf} cy={L.wy} r={banner > 0.5 ? 12 : 17} fill={kopf > W0 - 26 ? EL.tusche : EL.weiss} />
           <circle cx={kopf} cy={L.wy} r={banner > 0.5 ? 12 : 17} fill="none" stroke={EL.tusche} strokeWidth={4} />
           {/* Laufzeit als Papier-Chip, Tusche */}
-          <rect x={zx} y={zy} width={zw} height={zh} rx={zh / 2} fill={EL.weiss} />
-          <text x={zx + zw / 2} y={zy + zh * 0.76} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={zs} fill={EL.tusche}>{zeit}</text>
+          <g transform={zeitPuls > 0 ? `translate(${n1(zx + zw / 2)} ${n1(zy + zh / 2)}) scale(${(1 + 0.15 * Math.sin(Math.PI * cl(zeitPuls))).toFixed(3)}) translate(${n1(-zx - zw / 2)} ${n1(-zy - zh / 2)})` : undefined}>
+            <rect x={zx} y={zy} width={zw} height={zh} rx={zh / 2} fill={EL.weiss} />
+            <text x={zx + zw / 2} y={zy + zh * 0.76} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={zs} fill={EL.tusche}>{zeit}</text>
+          </g>
           {/* Tempo-Knopf */}
           {tv > 0 && <g opacity={tv} transform={`translate(${tx} ${ty}) scale(${1 - 0.12 * druck})`}>
             {druck > 0 && <circle cx={0} cy={0} r={84 + 50 * druck} fill="none" stroke={EL.weiss} strokeWidth={7} opacity={0.9 * (1 - druck)} />}
@@ -608,11 +627,11 @@ export const Kontaktkarte: React.FC<{w: number; h: number; f?: number; mund?: nu
         <circle cx={w / 2} cy={420} r={232} fill={EL.rose} />
         <MamaAvatar cx={w / 2} cy={420} r={210} mund={mund} f={f} seed="kka" randStaerke={9} />
         <text x={w / 2} y={775} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={120} fill={EL.tusche} letterSpacing={-2}>Mama</text>
-        <text x={b.x - 48} y={b.y + 78} textAnchor="end" fontFamily={F.sans} fontWeight={600} fontSize={72} fill={EL.tusche}>vor</text>
+        <text x={b.x - 88} y={b.y + 78} textAnchor="end" fontFamily={F.sans} fontWeight={600} fontSize={72} fill={EL.tusche}>vor</text>
         <path d={rrect(b.x, b.y, b.w, b.h, 18)} fill={EL.weiss} />
         <T d={rrect(b.x, b.y, b.w, b.h, 18)} s={5} c={EL.tuscheWeich} f={f} seed="kl" />
         <line x1={b.x + 26} y1={b.y + b.h - 24} x2={b.x + b.w - 26} y2={b.y + b.h - 24} stroke={EL.tusche} strokeWidth={5} strokeDasharray="16 12" />
-        <text x={b.x + b.w + 48} y={b.y + 78} fontFamily={F.sans} fontWeight={600} fontSize={72} fill={EL.tusche}>Tagen</text>
+        <text x={b.x + b.w + 88} y={b.y + 78} fontFamily={F.sans} fontWeight={600} fontSize={72} fill={EL.tusche}>Tagen</text>
       </svg>
       {luecke}
     </div>

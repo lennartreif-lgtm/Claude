@@ -4,12 +4,13 @@ import {noise2D} from '@remotion/noise';
 import {CameraMotionBlur} from '@remotion/motion-blur';
 import {F} from './theme';
 import {lerp, sp, Layer, BoilDefs, DrawOn} from './components/Kit';
+import {interpolateColors} from 'remotion';
 import {Ink} from './components/Zeichner';
 import {federEase, GriffHaende} from './components/KinderFiguren';
 import {Tag, Kacheln, Bildschirmlicht, rrect} from './components/KinderWelt';
 import {HAUS, HausFigur, Eingehakt, PovHandy, Rotstift, RotKreis, rotKreisPfad, stiftSpitze, zugP, Hand, Box} from './components/Haus';
 import {EL, Sprachnachricht, SprachProps, PapierBlase, Kassenzettel, ZettelEcke, zettelLaenge, ZETTEL, MiniBaum, MiniKuchen, ElternWohnzimmer, DECKE,
-  MamaChat, Kontaktkarte, kontaktLuecke, Lebenslinie, LEBEN, Bank, sprachBalkenBox, sprachGrundlinie, chatSprachLage, StilleFilter, SPRACH} from './components/ElternWelt';
+  MamaChat, Kontaktkarte, kontaktLuecke, Lebenslinie, LEBEN, Bank, sprachBalkenBox, sprachGrundlinie, chatSprachLage, StilleFilter, SPRACH, MamaAvatar, mixFarbe} from './components/ElternWelt';
 import tl from '../public/ep-eltern/timeline.json';
 
 // Paket 32 "Eltern", Psycho-Falle #5 (17.12.2026). Grundlage: abnahme2.md (geht vor) > storyboard.md, CI.md.
@@ -198,6 +199,9 @@ const ECKE: Pt = [920, 330];
 // S6: Zettel landet hier in deinen Händen
 const RY0 = 430;
 const ZET_LAND = [22.88, 23.3];
+// S6-Maßstab (Abnahme 3): Hände und Zettel 1,35-fach, Zettelkopf bei y 300. Bild = C6 + K6 * Welt (x um 540)
+const K6 = 1.35;
+const C6 = 300 - K6 * RY0;
 // Zettel-Ebene über den Szenen: Flug in die Ecke, wartet dort (offene Schleife), Flug in die Hände
 const ZettelEbene: React.FC<{t: number; f: number}> = ({t, f}) => {
   const len0 = zettelLaenge(0, false);
@@ -219,10 +223,10 @@ const ZettelEbene: React.FC<{t: number; f: number}> = ({t, f}) => {
   if (t >= ZET_LAND[0] && t < ZET_LAND[1]) {
     const p = (t - ZET_LAND[0]) / (ZET_LAND[1] - ZET_LAND[0]);
     const q = ease(p);
-    const ziel: Pt = [540 + ZET_DX, RY0 + len0 / 2];
+    const ziel: Pt = [540 + K6 * ZET_DX, C6 + K6 * (RY0 + len0 / 2)];
     const x = mix(ECKE[0], ziel[0], q), y = mix(ECKE[1], ziel[1], q) - 160 * Math.sin(Math.PI * p);
     if (p < 0.45) return <ZettelEcke x={x} y={y} s={1 + 1.6 * p} rot={8 - 50 * p} f={f} />;
-    const s = mix(0.55, 1, ease((p - 0.45) / 0.55));
+    const s = mix(0.55, K6, ease((p - 0.45) / 0.55));
     return <div style={{position: 'absolute', inset: 0, transform: `rotate(${-14 * (1 - ease((p - 0.45) / 0.55))}deg)`, transformOrigin: `${x}px ${y}px`}}>
       <Kassenzettel x={x} y={y - (len0 / 2) * s} s={s} f={f} zeilen={0} /></div>;
   }
@@ -245,15 +249,23 @@ const fortAt = (t: number) => {
   const a = 0.004 + 0.012 * Math.max(0, t - POP);
   return t < TEMPO ? a : 0.004 + 0.012 * (TEMPO - POP) + 0.26 * (t - TEMPO);
 };
-const UMBRUCH = {bis: (1040 - SP0.x) / SP0.s, ab: (40 - SP0.x) / SP0.s, dy: 250 / SP0.s};
+const UMBRUCH = {bis: (960 - SP0.x) / SP0.s, ab: (40 - SP0.x) / SP0.s, dy: 250 / SP0.s, schlange: true};
+// Der rechte Daumen fährt 0,2 s vor [doppelter] zum Tempo-Knopf der Blase, Auftreffen = Umschalten, dann zurück
+const DAUMEN_ZIEL: Pt = [262, -372];
+const daumenAt = (t: number): Pt | undefined => {
+  const hin = cl((t - (TEMPO - 0.2)) / 0.2), rueck = cl((t - (TEMPO + 0.08)) / 0.28);
+  if (hin <= 0 || rueck >= 1) return undefined;
+  const k = Easing.out(Easing.cubic)(hin) * (1 - Easing.inOut(Easing.cubic)(rueck));
+  return [DAUMEN_ZIEL[0] * k, DAUMEN_ZIEL[1] * k];
+};
 const S2Handy: React.FC<{t: number; f: number}> = ({t, f}) => {
   const a = cl((t - APP[0]) / (APP[1] - APP[0]));
   const e = Easing.bezier(0.55, 0, 0.25, 1)(a);
   const fl = flick(Math.min(t, APP[0] - 0.01));
-  const tipp = cl((t - (TEMPO - 0.12)) / 0.32);
+  const d = daumenAt(t);
   return (
     <div style={{position: 'absolute', inset: 0, filter: 'brightness(0.93)'}}>
-      <PovHandy x={PH0.x} y={PH0.y} s={PH0.s} nacht={false} f={f} wisch={a < 1 ? 0.12 + 0.4 * a : 0} tipp={tipp > 0 && tipp < 1 ? tipp : 0} glow={1.6}>
+      <PovHandy x={PH0.x} y={PH0.y} s={PH0.s} nacht={false} f={f} wisch={a < 1 ? 0.12 + 0.4 * a : 0} glow={1.6} daumen={d}>
         {a < 1 && <div style={{position: 'absolute', inset: 0, transform: `translateY(${-800 * e}px)`}}><Kacheln lt={fl.feed} w={380} h={800} wisch={1} unschaerfe={3} spalten={2} seed="ttk" /></div>}
         {a > 0 && <div style={{position: 'absolute', inset: 0, transform: `translateY(${800 * (1 - e)}px)`}}><Chat f={f} lt={t} ohneSprach sprach={{spielt: t > POP}} /></div>}
       </PovHandy>
@@ -276,7 +288,9 @@ const S2: SceneFC = ({t, f}) => {
       <KonterWelt f={f} />
       <S2Handy t={t} f={f} />
       {t >= POP && <Sprachnachricht x={g.x} y={g.y} s={g.s} o={g.o} f={f} lt={t} spielt tempo={tempo} tempoDruck={cl((t - TEMPO + 0.04) / 0.32)}
-        fortschritt={fortAt(t)} laenge={laengeAt(t)} umbruch={UMBRUCH} />}
+        fortschritt={fortAt(t)} laenge={laengeAt(t)} umbruch={UMBRUCH} zeitPuls={cl((t - E.vier3 + 0.02) / 0.25)} />}
+      {daumenAt(t) && <div style={{position: 'absolute', inset: 0, filter: 'brightness(0.93)'}}>
+        <PovHandy x={PH0.x} y={PH0.y} s={PH0.s} nacht={false} f={f} glow={0} daumen={daumenAt(t)} nurRechts /></div>}
     </Zoom>
   );
 };
@@ -293,7 +307,7 @@ const OLD_MID = {x: -50, y: 372, s: 0.5};
 const MORPH = [10.5, 10.86];
 const HEBT = [10.47, 10.9];
 const B2 = 11.2, B3 = E.dritten5;
-const ROLL = [13.28, 13.66, 13.78, 14.16];
+const ROLL = [13.22, 13.48, 13.56, 13.86];
 const blickAt = (t: number) => (t < ROLL[0] ? 0 : t < ROLL[1] ? ease((t - ROLL[0]) / (ROLL[1] - ROLL[0])) : t < ROLL[2] ? 1 : t < ROLL[3] ? 1 - ease((t - ROLL[2]) / (ROLL[3] - ROLL[2])) : 0);
 const Blasen: React.FC<{t: number; f: number}> = ({t, f}) => {
   const out: React.ReactNode[] = [];
@@ -320,12 +334,13 @@ const Blasen: React.FC<{t: number; f: number}> = ({t, f}) => {
   }
   return <>{out}</>;
 };
+const TRAURIG = ROLL[1] - 0.04;
 const S3Papa: React.FC<{t: number; f: number}> = ({t, f}) => {
-  const mt = cl((t - 13.62) / 0.35);
+  const mt = cl((t - TRAURIG) / 0.3);
   return (
     <HausFigur x={PAPA.x} y={PAPA.y} s={PAPA.s} nacht={false} variante="vater" f={f} seed="papa"
-      arme={t < 13.7 ? 'handy' : 'locker'} armeVon={t < 13.7 ? undefined : 'handy'} armeT={cl((t - 13.7) / 0.5)}
-      mimik={t < 13.62 ? 'laecheln' : 'traurig'} mimikVon={t < 13.62 ? undefined : 'laecheln'} mt={mt} licht={0} />
+      arme={t < TRAURIG + 0.06 ? 'handy' : 'locker'} armeVon={t < TRAURIG + 0.06 ? undefined : 'handy'} armeT={cl((t - TRAURIG - 0.06) / 0.5)}
+      mimik={t < TRAURIG ? 'laecheln' : 'traurig'} mimikVon={t < TRAURIG ? undefined : 'laecheln'} mt={mt} licht={0} />
   );
 };
 const LidSchatten: React.FC<{k: number}> = ({k}) => (k <= 0 ? null : (
@@ -364,7 +379,7 @@ const S3: SceneFC = ({t, f}) => {
         </div>
         {t < MORPH[1] + 0.02
           ? <Sprachnachricht {...gl} f={f} lt={t} spielt={mo < 0.3} tempo={2} fortschritt={fortAt(t)} morph={mo} morphText="WLAN?" />
-          : <Blasen t={t} f={f} />}
+          : <div style={{position: 'absolute', inset: 0, opacity: 1 - bl}}><Blasen t={t} f={f} /></div>}
       </div>
       <LidSchatten k={Math.sin(Math.PI * cl((t - ROLL[0] + 0.05) / (ROLL[3] - ROLL[0] + 0.1)))} />
     </Zoom>
@@ -377,7 +392,7 @@ const S3: SceneFC = ({t, f}) => {
 const PH4: Ph = {x: 540, y: 1060, s: 2.2};
 const LIEB = E.lieb6 - 0.5;
 const DAUMEN = E.daumen6 - 0.04;
-const FROM4 = 14.5;
+const FROM4 = 14.42;
 const FROM5 = 17.1;
 const S4: SceneFC = ({t, f}) => {
   const u = cl((t - FROM4) / (FROM5 - FROM4));
@@ -486,7 +501,8 @@ const SUM = [RATTER[1] + 0.02, E.treffen11 - 0.02];
 const zeilenAt = (t: number) => (t < ZEILE1 ? 0 : t < RATTER[0] ? lerp(t, ZEILE1, ZEILE1 + 0.34, 0, 1, lin) : 1 + 29 * lerp(t, RATTER[0], RATTER[1], 0, 1, lin));
 const RYat = (t: number) => RY0 + (RY1 - RY0) * lerp(t, RATTER[0] + 0.1, RATTER[1] + 0.1, 0, 1, ease);
 const SUM_FY = zettelLaenge(30, true) - ZETTEL.rand - ZETTEL.fuss;
-const CAMY_END = RY1 + SUM_FY + 60 - 645;
+const SUM_BILD_Y = 520; // Lage der Summenzeile im Bild am Ende der Kippfahrt
+const CAMY_END = RY1 + SUM_FY + 60 - (SUM_BILD_Y - C6) / K6;
 const camY6raw = (t: number) => Math.max(0, RYat(t) + zettelLaenge(zeilenAt(t), false) - 1480);
 const camY6 = (t: number) => (t < RATTER[1] ? camY6raw(t) : mix(camY6raw(RATTER[1]), CAMY_END, ease(cl((t - RATTER[1]) / 0.5))));
 // Hände der Ich-Sicht wie PovHandy (GriffHaende + rote Ärmel), das Handy ist unsichtbar und hält stattdessen den Zettel
@@ -494,7 +510,7 @@ const AERMEL = 'M -132 182 C -96 196 40 204 112 192 C 108 260 100 330 92 430 C 8
 const BUENDCHEN = 'M -136 214 C -96 228 40 236 108 224';
 const FALTEN = 'M -60 300 Q -40 340 -52 400 M 40 330 Q 56 380 44 440 M -120 520 Q -100 560 -110 620';
 const GS = 0.9, GW = 810 / GS, GH = 450 / GS;
-const ZET_DX = 30;
+const ZET_DX = 15;
 const ZettelGriff: React.FC<{x: number; y: number; f: number; children?: React.ReactNode}> = ({x, y, f, children}) => {
   const cls = 'zg' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const fG = Math.floor(f / 2) * 3;
@@ -522,21 +538,25 @@ const ZettelGriff: React.FC<{x: number; y: number; f: number; children?: React.R
     </div>
   );
 };
-const S6Welt: React.FC<{t: number; f: number}> = ({t, f}) => {
+const S6Welt: React.FC<{t: number; f: number; aus?: number; grundAus?: number}> = ({t, f, aus = 0, grundAus = 0}) => {
   const camY = camY6(t);
   const z = zeilenAt(t);
   const mitSumme = t >= RATTER[1];
   const sv = lerp(t, SUM[0], SUM[1], 0, 1, Easing.inOut(Easing.quad));
   const hand = lerp(t, ZET_LAND[0] + 0.02, ZET_LAND[1] + 0.05, 0, 1, soft);
   return (
+    <AbsoluteFill style={{opacity: 1 - grundAus}}>
     <Tag fenster={[540, 160]} band={0} abdunkeln={0.1 + 0.4 * lerp(t, RATTER[0], 26.9)}>
+      <div style={{position: 'absolute', inset: 0, opacity: 1 - aus, transform: `translate(0px, ${C6}px) scale(${K6})`, transformOrigin: '540px 0px'}}>
       <div style={{position: 'absolute', inset: 0, transform: `translateY(${-camY + (1 - hand) * 700}px)`}}>
         <ZettelGriff x={540} y={RY0 + (GH * GS) / 2} f={f}>
           {t >= ZET_LAND[1] && <Kassenzettel x={GW / 2 + ZET_DX / GS} y={(RYat(t) - RY0) / GS - (1 - hand) * 700 / GS} s={1 / GS} f={f} zeilen={z} summe={mitSumme ? sv : undefined} wackel={t - SUM[1]}
             ratter={z > 1 && z < 30 ? 1 : 0} />}
         </ZettelGriff>
       </div>
+      </div>
     </Tag>
+    </AbsoluteFill>
   );
 };
 const S6: SceneFC = ({t, f}) => <S6Welt t={t} f={f} />;
@@ -556,7 +576,7 @@ const SYM = (() => {
   return out.map((o, k) => {
     const b = sprachBalkenBox(k, SP0);
     const start = FROM7 + 0.16 * (1 - k / 59);
-    return {...o, sx: 540 + ZET_DX - ZETTEL.w / 2 + o.lx, sy: RY1 - CAMY_END + o.ly, dx: b.x + b.w / 2, dy: b.y + b.h / 2, start, an: start + 0.36};
+    return {...o, g: o.g * K6, sx: 540 + K6 * (ZET_DX - ZETTEL.w / 2 + o.lx), sy: C6 + K6 * (RY1 - CAMY_END + o.ly), dx: b.x + b.w / 2, dy: b.y + b.h / 2, start, an: start + 0.36};
   });
 })();
 const barO = (i: number, t: number) => cl((t - SYM[i].an + 0.04) / 0.16);
@@ -576,22 +596,23 @@ const Symbole: React.FC<{t: number}> = ({t}) => {
         const x = mix(s.sx, s.dx, q) + Math.sin(Math.PI * q) * 60 * (s.baum ? -1 : 1);
         const y = mix(s.sy, s.dy, q) - Math.sin(Math.PI * q) * 90;
         const g = mix(s.g, 26, q);
-        const c = q < 0.5 ? TUSCHE : '#FBE1D8';
-        return s.baum ? <MiniBaum key={k} cx={x} cy={y} g={g} c={c} o={o} /> : <MiniKuchen key={k} cx={x} cy={y} g={g} c={c} o={o} grund={q < 0.5 ? EL.weiss : '#5A4A44'} />;
+        const c = interpolateColors(t, [FROM7 + 0.02, FROM7 + 0.12], [TUSCHE, '#FBE1D8']);
+        return s.baum ? <MiniBaum key={k} cx={x} cy={y} g={g} c={c} o={o} /> : <MiniKuchen key={k} cx={x} cy={y} g={g} c={c} o={o} grund={interpolateColors(t, [FROM7 + 0.02, FROM7 + 0.12], [EL.weiss, '#5A4A44'])} />;
       })}
     </svg>
   );
 };
 const S7: SceneFC = ({t, f}) => {
-  const rein = lerp(t, FROM7, FROM7 + 0.38, 0, 1, lin);
-  const so = lerp(t, FROM7 + 0.02, FROM7 + 0.3);
+  // Abnahme 3: keine Doppelbelichtung. Erst Zahl und Zettel raus, dann der Grund, dann das Frame-1-Bild auf dunklem Grund rein.
+  const rein = lerp(t, FROM7 + 0.2, FROM7 + 0.5, 0, 1, lin);
+  const so = lerp(t, FROM7 + 0.2, FROM7 + 0.45);
   const warm = lerp(t, FROM7 + 0.25, STILL0 + 0.1);
   return (
-    <AbsoluteFill>
-      {rein < 1 && <S6Welt t={t} f={f} />}
+    <AbsoluteFill style={{background: '#17130F'}}>
+      {t < FROM7 + 0.15 && <S6Welt t={t} f={f} aus={lerp(t, FROM7, FROM7 + 0.09)} grundAus={lerp(t, FROM7 + 0.05, FROM7 + 0.15)} />}
       <AbsoluteFill style={{opacity: rein}}>
         <StilleFilter an={1} warm={<>
-          <AbsoluteFill style={{opacity: warm * 0.9, background: `radial-gradient(ellipse 62% 30% at ${SP0.x + 470 * SP0.s}px ${SP0.y + 200 * SP0.s}px, rgba(233,167,155,0.42) 0%, rgba(233,167,155,0.14) 55%, rgba(233,167,155,0) 100%)`}} />
+          <AbsoluteFill style={{opacity: warm * 0.9, background: `radial-gradient(ellipse 60% 15% at ${SP0.x + 470 * SP0.s}px ${SP0.y + 200 * SP0.s}px, rgba(233,167,155,0.42) 0%, rgba(233,167,155,0.14) 55%, rgba(233,167,155,0) 100%)`}} />
           <Sprachnachricht {...SP0} {...StillSprach(t, f, warm, so)} />
         </>}>
           <Frame1Bild f={f} lt={t} sprach={null} screen={<Chat f={f} lt={t} ohneSprach />} />
@@ -610,7 +631,9 @@ const S7: SceneFC = ({t, f}) => {
 const FROM8 = 32.55;
 const WELLE = [32.55, 33.08];
 const AV_TIPP = 32.96;
-const KARTE = [33.05, 33.42];
+const TAP = AV_TIPP + 0.04; // Auftreffen: Blase hart weg, Avatar wächst auf die Kontaktkarte
+const AV_FLUG = [TAP, TAP + 0.25];
+const KARTE = [AV_FLUG[1] - 0.02, AV_FLUG[1] + 0.2];
 const Z8 = {zu: [33.1, 33.6], auf: [37.3, 37.95], k: 0.32};
 const KREIS0 = E.tagen13 - 0.24; // [vielen]
 const HOCH = [37.2, 38.3];
@@ -624,16 +647,30 @@ const LUECKE: Box = (() => {
 })();
 const Z8F: Pt = [LUECKE.x + LUECKE.w / 2, LUECKE.y + LUECKE.h / 2 - 40];
 const AVATAR: Pt = [SP0.x + 130 * SP0.s, SP0.y + 196 * SP0.s];
+const AV_R0 = 102 * SP0.s;
+const KK_AV: Pt = imPhone(PH0, [kontaktLuecke(980).x + 145, 420]);
+const KK_R = 210 * CK * PH0.s;
+const AvatarFlug: React.FC<{t: number; f: number}> = ({t, f}) => {
+  if (t < TAP || t >= KARTE[1]) return null;
+  const u = Easing.inOut(Easing.cubic)(cl((t - AV_FLUG[0]) / (AV_FLUG[1] - AV_FLUG[0])));
+  const cx = mix(AVATAR[0], KK_AV[0], u), cy = mix(AVATAR[1], KK_AV[1], u), r = mix(AV_R0, KK_R, u);
+  return (
+    <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1080} height={1920}>
+      <circle cx={cx} cy={cy} r={r + mix(9 * SP0.s, 22 * CK * PH0.s, u)} fill={mixFarbe(EL.weiss, EL.rose, u)} />
+      <MamaAvatar cx={cx} cy={cy} r={r} f={f} seed="kka" randStaerke={mix(6, 9, u)} />
+    </svg>
+  );
+};
 const CHATLAGE = (() => {
   const l = chatSprachLage(980);
   const [x, y] = imPhone(PH0, [l.x, l.y]);
   return {x, y, s: l.s * CK * PH0.s};
 })();
-const KREIS_D = rotKreisPfad(LUECKE, 'luecke', 30);
+const KREIS_D = rotKreisPfad(LUECKE, 'luecke', 14);
 const HOVER_ROT = 22;
 const stiftS8 = (t: number): {x: number; y: number; schwebt: number; rot: number} => {
   const k0 = stiftSpitze(KREIS_D, 0), k1 = stiftSpitze(KREIS_D, 1);
-  const H: Pt = [LUECKE.x + LUECKE.w + 95, LUECKE.y + 30];
+  const H: Pt = [LUECKE.x + LUECKE.w + 190, LUECKE.y + 24];
   if (t < KREIS0) {
     const u = ease(cl((t - (KREIS0 - 0.42)) / 0.42));
     return {x: mix(1000, k0.x, u), y: mix(120, k0.y, u), schwebt: 1 - u, rot: STIFT.rot};
@@ -651,16 +688,14 @@ const S8: SceneFC = ({t, f}) => {
   const lt = t - TLAST;
   const welle = t >= WELLE[1] ? 1 : lerp(t, WELLE[0], WELLE[1], 0, 1, Easing.in(Easing.quad));
   const z = 1 + Z8.k * (ease(cl((t - Z8.zu[0]) / (Z8.zu[1] - Z8.zu[0]))) - ease(cl((t - Z8.auf[0]) / (Z8.auf[1] - Z8.auf[0]))));
-  const karte = lerp(t, KARTE[0], KARTE[1], 0, 1, Easing.in(Easing.quad));
+  const karte = lerp(t, KARTE[0], KARTE[1], 0, 1, Easing.out(Easing.quad));
   const zurueck = lerp(t, ZURUECK_TIPP + 0.08, ZURUECK_TIPP + 0.34, 0, 1, ease);
   const tipp1 = cl((t - (AV_TIPP - 0.1)) / 0.3), tipp2 = cl((t - (ZURUECK_TIPP - 0.1)) / 0.3);
   const tipp = tipp1 > 0 && tipp1 < 1 ? tipp1 : tipp2 > 0 && tipp2 < 1 ? tipp2 : 0;
   // Sprachnachricht: schrumpft in den Avatar (Tipp), später springt sie aus dem Chat wieder heraus
   let sprach: Partial<SprachProps> | null = null;
-  if (t < KARTE[0] + 0.3) {
-    const u = ease(cl((t - KARTE[0]) / 0.28));
-    const s = SP0.s * (1 - 0.8 * u);
-    sprach = {...StillSprach(t, fL, 0, 1 - u), x: AVATAR[0] - 130 * s, y: AVATAR[1] - 196 * s, s};
+  if (t < TAP) {
+    sprach = {...StillSprach(t, fL, 0, 1), x: SP0.x, y: SP0.y, s: SP0.s};
   } else if (t >= RAUS[0]) {
     const u = t >= RAUS[1] ? 1 : federEase(cl((t - RAUS[0]) / (RAUS[1] - RAUS[0])), 0.06);
     sprach = {x: mix(CHATLAGE.x, SP0.x, u), y: mix(CHATLAGE.y, SP0.y, u), s: mix(CHATLAGE.s, SP0.s, u), spielt: true, tempo: 2, fortschritt: f1Fort(lt)};
@@ -673,7 +708,7 @@ const S8: SceneFC = ({t, f}) => {
       </div>}
       {karte > 0 && zurueck < 1 && (
         <div style={{position: 'absolute', inset: 0, transform: `translateX(${380 * zurueck}px)`,
-          clipPath: karte < 1 ? `circle(${karte * 900}px at ${(AVATAR[0] - PH0.x) / PH0.s + 190}px ${(AVATAR[1] - PH0.y) / PH0.s + 400}px)` : undefined}}>
+          clipPath: karte < 1 ? `circle(${karte * 900}px at ${(KK_AV[0] - PH0.x) / PH0.s + 190}px ${(KK_AV[1] - PH0.y) / PH0.s + 400}px)` : undefined}}>
           <InPhone><Kontaktkarte w={980} h={2009} f={fL} /></InPhone>
         </div>
       )}
@@ -688,13 +723,14 @@ const S8: SceneFC = ({t, f}) => {
   return (
     <Zoom z={z} at={Z8F}>
       <StilleFilter an={welle < 1 ? 1 : 0} welle={welle < 1 ? welle : 0} zentrum={[SP0.x + 470 * SP0.s, SP0.y + 200 * SP0.s]}
-        warm={welle < 0.6 ? <Sprachnachricht {...SP0} {...StillSprach(t, fL, 1 - welle, 1)} /> : undefined}>
+        warm={t < TAP ? <Sprachnachricht {...SP0} {...StillSprach(t, fL, 1 - welle, 1)} /> : undefined}>
         {bild}
       </StilleFilter>
+      <AvatarFlug t={t} f={fL} />
       {ring > 0 && ring < 1 && <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={1080} height={1920}>
         <circle cx={AVATAR[0]} cy={AVATAR[1]} r={50 + 80 * ring} fill="none" stroke={EL.weiss} strokeWidth={8 * (1 - ring)} opacity={1 - ring} />
       </svg>}
-      <RotKreis box={LUECKE} p={kreisP} pad={30} f={fL} seed="luecke" dicke={14} o={1 - lerp(t, ZURUECK_TIPP + 0.05, ZURUECK_TIPP + 0.25)} />
+      <RotKreis box={LUECKE} p={kreisP} pad={14} f={fL} seed="luecke" dicke={14} o={1 - lerp(t, ZURUECK_TIPP + 0.05, ZURUECK_TIPP + 0.25)} />
       <Ausrede o={lerp(t, AUSREDE_IN[0], AUSREDE_IN[1], 0, 1, soft)} />
       {t > KREIS0 - 0.45 && <Rotstift x={st.x} y={st.y} s={STIFT.s} rot={st.rot} lt={lt} schwebt={st.schwebt} f={fL} />}
     </Zoom>
@@ -765,7 +801,7 @@ const chunk = (ws: Wd[], max: number): Wd[][] => {
   }
   return [...chunk(ws.slice(0, best), max), ...chunk(ws.slice(best), max)];
 };
-const BRUCH: Record<number, string> = {[GEFUEHL]: 'das'};
+const BRUCH: Record<number, string> = {[GEFUEHL]: 'das', 3: 'vier', 7: 'Menschen'};
 const CHUNKS = SEGS.flatMap((s, li) => {
   if (NO_CAP.has(li)) return [];
   const ws = WORDS.filter((w) => w.line === li);
@@ -775,14 +811,15 @@ const CHUNKS = SEGS.flatMap((s, li) => {
 });
 const GOLD_BLEIBT = new Set(['enge', 'Beziehungen.']);
 const Captions: React.FC<{t: number}> = ({t}) => {
-  const idx = CHUNKS.reduce((m, c, k) => (t >= c.ws[0].start - 0.1 ? k : m), -1);
+  const vor = (c: (typeof CHUNKS)[number]) => (c.li === GEFUEHL && c.ws[0].text === BRUCH[GEFUEHL] ? 0.02 : 0.1);
+  const idx = CHUNKS.reduce((m, c, k) => (t >= c.ws[0].start - vor(c) ? k : m), -1);
   if (idx < 0) return null;
   const c = CHUNKS[idx];
   const next = CHUNKS[idx + 1];
   const segEnd = SEGS[c.li].end;
   const sameNext = next && next.li === c.li;
   if (!sameNext && t > segEnd + 0.32) return null;
-  if (next && t >= next.ws[0].start - 0.1) return null;
+  if (next && t >= next.ws[0].start - vor(next)) return null;
   const o = lerp(t, c.ws[0].start - 0.1, c.ws[0].start + 0.06) * (sameNext ? 1 : 1 - lerp(t, segEnd + 0.12, segEnd + 0.32));
   const gef = c.li === GEFUEHL;
   return (
@@ -791,14 +828,14 @@ const Captions: React.FC<{t: number}> = ({t}) => {
       {c.ws.map((w, k) => {
         if (gef) {
           const a = cl((t - w.start + 0.02) / 0.3);
-          return <span key={k} style={{fontFamily: F.sans, fontWeight: 300, fontSize: 66, lineHeight: 1.18, color: '#E9A79B', opacity: a,
-            textShadow: '0 0 18px rgba(0,0,0,0.65), 0 0 4px rgba(0,0,0,0.5)'}}>{w.text}</span>;
+          return <span key={k} style={{fontFamily: F.sans, fontWeight: 400, fontSize: 72, lineHeight: 1.18, color: '#E9A79B', opacity: a,
+            textShadow: '0 0 22px rgba(14,14,17,0.85), 0 0 6px rgba(14,14,17,0.7)'}}>{w.text}</span>;
         }
         const aktiv = t >= w.start - 0.04 && (k === c.ws.length - 1 || t < c.ws[k + 1].start - 0.04);
         const gesagt = t >= w.start - 0.04;
         const gold = aktiv || (gesagt && GOLD_BLEIBT.has(w.text));
         return <span key={k} style={{fontFamily: F.sans, fontWeight: 800, fontSize: 54, lineHeight: 1.16, letterSpacing: -0.5, color: gold ? EL.goldDunkel : TUSCHE,
-          opacity: gesagt ? 1 : 0.32, textShadow: HALO}}>{w.text}</span>;
+          opacity: gesagt ? 1 : 0.45, textShadow: HALO}}>{w.text}</span>;
       })}
     </div>
   );
@@ -857,7 +894,7 @@ const Body: React.FC = () => {
 const FAST: [number, number][] = [
   [FLICKS[0], FLICKS[0] + 0.32], ...ZYKLEN.map(([a, b]): [number, number] => [b, b + 0.3]), [ZET_FLUG[0], ZET_FLUG[1]], [APP[0], APP[1]],
   [ZURUECK[0], HEBT[1]], [ROLL[0], ROLL[3]], [FROM4, FROM4 + TRDUR.senkt], [EIN1 + 0.4, HALT - 0.3], [ZET_LAND[0], ZET_LAND[1]],
-  [RATTER[0] + 0.2, RATTER[1] + 0.5], [FROM7, FROM7 + 0.5], [ZURUECK_TIPP, RAUS[1]],
+  [RATTER[0] + 0.2, RATTER[1] + 0.5], [FROM7, FROM7 + 0.5], [ZURUECK_TIPP, RAUS[1]], [TEMPO - 0.2, TEMPO + 0.36],
 ];
 
 export const Eltern32: React.FC = () => {
