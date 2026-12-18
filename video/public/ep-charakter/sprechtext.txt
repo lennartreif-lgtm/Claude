@@ -1,16 +1,21 @@
 [provokation] Halt deine Fresse mit „Ich bin halt so“.
-Du warst nicht immer so.
-[frage] Der Beweis hat dreiundsechzig Jahre gedauert.
-[ertappt] Du kommst zu spät und sagst: „Ich bin halt so.“
-Du wirst im Streit laut und sagst: „Ich bin halt so.“
-Du hörst nach drei Wochen mit dem Training auf. „Ich bin halt so.“
+Übersetzt heißt das: Ich hab keinen Bock, mich zu ändern.
+[frage] Und ich beweis dir gleich, dass du lügst.
+[ertappt] Sie sagt dir dreimal, dass es sie verletzt.
+Du sagst dreimal: „Ich bin halt so.“
+[gefuehl] Heute sagt sie gar nichts mehr.
+[spott] Du meldest dich zum fünften Mal im Gym an.
+Und hörst zum fünften Mal auf.
 [fakt] Schottland, neunzehnhundertfünfzig.
-Lehrer bewerten über tausend Vierzehnjährige: Selbstvertrauen, Ausdauer, Ehrgeiz.
-Dreiundsechzig Jahre später machen hundertvierundsiebzig von ihnen denselben Test noch einmal.
-[staunen] Kaum etwas davon passt noch zu dem Kind von damals.
-[gefuehl] Dieses Kind gibt es nicht mehr.
-Und den Menschen, der heute „Ich bin halt so“ sagt, gibt es bald auch nicht mehr.
-Die Frage ist nur, wer nach ihm kommt.
-[frage] Seit wie vielen Jahren sagst du diesen Satz schon?
+Lehrer bewerten über tausend Vierzehnjährige.
+Dreiundsechzig Jahre später werden hundertvierundsiebzig von ihnen noch einmal getestet.
+[staunen] Kaum etwas passt noch zu dem Kind von damals.
+Du veränderst dich also sowieso.
+Die Frage ist nur, wer das entscheidet: du oder deine Bequemlichkeit.
+[ertappt] Mit vierzehn wolltest du nie so werden wie die Erwachsenen, die sagen: „So bin ich halt.“
+Guck dich an.
+[gefuehl] Mit siebenundsiebzig zählst du keine Eigenschaften mehr.
+Du zählst die Menschen, die gegangen sind, weil du so warst.
+[frage] Wie viele hast du mit diesem Satz schon verloren?
 Zahl in die Kommentare.
-[provokation] Und ab heute gilt für diesen Satz:
+[provokation] Und bevor du jetzt wieder sagst:
