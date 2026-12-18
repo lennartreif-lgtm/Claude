@@ -332,11 +332,13 @@ const Zaehlwerk: React.FC<{wert: number; size: number; farbe: string}> = ({wert,
   );
   return <div style={{display: 'flex', justifyContent: 'center'}}><Spalte val={zehner} /><Spalte val={einer} /></div>;
 };
-export const Kassenzettel: React.FC<{x?: number; y?: number; s?: number; rot?: number; f?: number; o?: number; zeilen?: number; summe?: number; wackel?: number; aus?: number; ratter?: number; seed?: string}> =
-  ({x = 540, y = 300, s = 1, rot = 0, f = 0, o = 1, zeilen = 0, summe, wackel, aus = 1, ratter = 0, seed = 'kz'}) => {
+// minLaenge: Zettel hängt schon so lang (leere gestrichelte Zeilen im Raster, Tusche 25 %), gedruckt wird von oben hinein.
+export const Kassenzettel: React.FC<{x?: number; y?: number; s?: number; rot?: number; f?: number; o?: number; zeilen?: number; summe?: number; wackel?: number; aus?: number; ratter?: number; seed?: string; minLaenge?: number}> =
+  ({x = 540, y = 300, s = 1, rot = 0, f = 0, o = 1, zeilen = 0, summe, wackel, aus = 1, ratter = 0, seed = 'kz', minLaenge = 0}) => {
     const {w, kopf, wort, zeile, fuss} = ZETTEL;
     const mitSumme = summe !== undefined;
-    const len = zettelLaenge(zeilen, mitSumme);
+    const len = Math.max(zettelLaenge(zeilen, mitSumme), minLaenge);
+    const clipId = 'kzc' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
     const zack = 18;
     const unten = len - ZETTEL.rand;
     let rand = `M 0 0 L ${w} 0 L ${w} ${unten}`;
@@ -346,6 +348,13 @@ export const Kassenzettel: React.FC<{x?: number; y?: number; s?: number; rot?: n
     const zMax = Math.ceil(zeilen);
     const ys = (i: number) => kopf + 2 * wort + (i - 1) * zeile; // Oberkante der Zeile i (ab 1)
     const reihen: React.ReactNode[] = [];
+    // leere Zeilen (noch nicht gedruckt): gestrichelte Linie je Rasterzeile bis zur Abrisskante
+    const leerBis = len - ZETTEL.rand - (mitSumme ? fuss : 40);
+    const leer = (k: string, yLinie: number, op: number) => op > 0 && yLinie < leerBis
+      ? <line key={k} x1={36} y1={yLinie} x2={w - 36} y2={yLinie} stroke={EL.tusche} strokeWidth={3} strokeDasharray="10 12" opacity={0.25 * op} /> : null;
+    const q0 = cl(zeilen);
+    reihen.push(leer('lw0', kopf + wort - 8, 1 - q0), leer('lw1', kopf + 2 * wort - 8, 1 - q0));
+    for (let i = 1; ys(i) + zeile - 8 < leerBis; i++) reihen.push(leer('l' + i, ys(i) + zeile - 8, 1 - cl(zeilen - i)));
     for (let i = 1; i < Math.min(30, zMax); i++) {
       const q = cl(zeilen - i);
       const yy = ys(i) + zeile / 2;
@@ -371,13 +380,14 @@ export const Kassenzettel: React.FC<{x?: number; y?: number; s?: number; rot?: n
             <T d={rand.replace(/ Z$/, '')} s={7} f={f} seed={seed + 'r'} />
             <text x={w / 2} y={118} textAnchor="middle" fontFamily={F.sans} fontWeight={900} fontSize={64} letterSpacing={5} fill={EL.tusche}>RECHNUNG</text>
             <line x1={36} y1={kopf - 26} x2={w - 36} y2={kopf - 26} stroke={EL.tusche} strokeWidth={4} strokeDasharray="14 10" />
-            {q1 > 0 && <g opacity={q1}>
+            <clipPath id={clipId}><path d={rand} /></clipPath>
+            {q1 > 0 && <g opacity={q1} clipPath={`url(#${clipId})`}>
               <MiniBaum cx={92} cy={kopf + wort / 2} g={72} />
               <text x={150} y={kopf + wort / 2 + 20} fontFamily={F.sans} fontWeight={700} fontSize={56} fill={EL.tusche}>Weihnachten</text>
               <MiniKuchen cx={92} cy={kopf + wort * 1.5} g={72} />
               <text x={150} y={kopf + wort * 1.5 + 20} fontFamily={F.sans} fontWeight={700} fontSize={56} fill={EL.tusche}>Geburtstag</text>
             </g>}
-            {reihen}
+            <g clipPath={`url(#${clipId})`}>{reihen}</g>
             {mitSumme && <>
               <line x1={36} y1={fy + 20} x2={w - 36} y2={fy + 20} stroke={EL.tusche} strokeWidth={5} />
               <line x1={36} y1={fy + 34} x2={w - 36} y2={fy + 34} stroke={EL.tusche} strokeWidth={5} />

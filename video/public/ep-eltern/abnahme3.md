@@ -59,3 +59,55 @@ Nach der Nacharbeit: mp4 rendern und prüfen, ffprobe (1080 x 1920, 30 fps, ca. 
 ## Urteil
 
 NACHARBEIT (Runde 1). Punkte 1 bis 4 sind Pflicht, 5 bis 10 sind schnell gemacht und sollen mit in dieselbe Runde. Bekannte Schwächen, die bleiben: Beine rutschen in S5, Eckzettel über dem Handy in S4.
+
+---
+
+# Runde 2
+
+Regisseur, 18.12.2026. Grundlage: `e32/sheet2.png` und eigene Standbilder nach dem Code-Stand von 06:24 (`r2` bis `r6` im Scratchpad: 7,3 / 7,37 / 7,43 / 9,4 bis 10,0 / 11,0 / 13,3 bis 14,77 / 23,4 bis 28,7 / 30,5 bis 36,5 / 32,83 bis 33,27 s), Frame 0 und 38,8 s neu gerendert (Differenz 0 Pixel). `mix.wav` unverändert (22:56): -14,2 LUFS, LRA 2,2, Peak -4,0 dBFS. Eine mp4 von Eltern32 gibt es noch immer nicht (`out/` enthält keine).
+
+## Die 10 Punkte aus Runde 1
+
+| Nr. | Punkt | Befund | Status |
+|---|---|---|---|
+| 1 | Gefühlssatz lesbar | 30,5 / 31,5 / 32,3 s: hell auf Nacht, Glow bleibt an der Blase, kommende Wörter blass, aber da. | erledigt |
+| 2 | Keine Doppelbelichtung 27,95 s | 27,97 s blasst die 60 aus, 28,03 bis 28,10 s dunkler Grund mit fliegenden Symbolen, 28,2 s Frame-1-Bild kommt, 28,37 s laufen die Symbole in die Welle. Sauber nacheinander. | erledigt |
+| 3 | Papas Gesicht länger, Blasen weg | Trauriges Gesicht voll von 13,86 bis 14,45 s (ca. 0,6 s). 13,6 s keine Blase im Untertitel. | erledigt |
+| 4 | S6 füllen | Zettel größer (Weihnachten ca. 73 px), aber 23,3 bis 25,0 s ist unter y 1000 weiter nur Beige und Ärmel. | halb |
+| 5 | 2x mit Daumen | 9,57 s Daumen mit Ärmel, Ring, 9,67 s „2x“. Daumen deckt „2x“ ca. 0,1 s: natürlich, bleibt. | erledigt |
+| 6 | Wellenband als Mamas Welle | Rosé, Bogen am rechten Rand, liest sich als „läuft aus dem Handy“. | erledigt |
+| 7 | Stille zur Kontaktkarte | 33,0 s Blase hart weg, Avatar fliegt auf die Karte, 33,27 s Karte steht. Kein Einblenden. | erledigt |
+| 8 | Kommende Wörter 45 % | 11,0 s „dem WLAN.“ über Papa lesbar, 26,0 s über der Liste lesbar. | erledigt |
+| 9 | Kreis frei von Wörtern | Kreis 34,0 bis 36,5 s berührt weder „vor“ noch „Tagen“. Aber der Stift liegt 33,47 bis 34,05 s quer über „Mama“, das sind ca. 0,6 s, nicht 0,1 s. | halb |
+| 10 | „4:00“ pocht | `zeitPuls` auf `E.vier3`, Z. 291. | erledigt |
+
+## Bewertung Runde 2
+
+| Kategorie | R1 | R2 | Begründung |
+|---|---|---|---|
+| Sekunde 0 bis 3 | 9 | 10 | Frame 1 hell, Ausrede, Sprachnachricht in Bewegung, Strich auf „Fresse“, Match-Schnitt 1,3 s, Fenster wird dunkel bei 3,0 s. Nichts mehr zu tun. |
+| Figuren und Ausdruck | 8 | 9 | Papas gesunkene Brauen stehen jetzt. Rest: rutschende Beine in S5 (17,5 bis 20,6 s). |
+| Welt und Licht | 8 | 8 | S6 23,3 bis 25,0 s: obere Hälfte Zettel, untere Hälfte leer. Sonst drei klare Orte und eine Stille, die wirkt. |
+| Lesbarkeit auf dem Handy | 7 | 9 | Gefühlssatz gerettet. Rest: 3,3 bis 5,2 s Untertitel auf knallbunten Kacheln (Gold „du“ auf Pink, kommende Wörter auf Lila). |
+| Rhythmus | 8 | 9 | Wow 3 ist zu kurz: Die 60 rastet erst bei 27,62 s ein (0,28 s nach „sechzig“) und steht voll nur bis 27,95 s, ca. 0,33 s. Dazu 23,3 bis 25,0 s fast Standbild. |
+| Übergänge | 7 | 9 | Der Weg in die Stille ist jetzt Profi-Niveau. Rest: Bewegungsunschärfe in Stufen (6 sichtbare Kopien) bei 13,3 s (Augenrollen) und 25,6 s (Liste). |
+| Ton ohne Stocken | 8 | 10 (Mix) | Mix unverändert sauber, einzige Lücke 28,0 bis 28,7 s gewollt. Gilt erst nach mp4-Prüfung als abgenommen. |
+| Loop | 10 | 10 | Neu gerendert: Frame 0 gegen 38,8 s, 0 Pixel Differenz. |
+| Überschneidungen Text und Bild | 7 | 9 | Stift über „Mama“ 33,47 bis 34,05 s. 25,0 s Geisterzeile (Baum und Torte blass) unter der Abrisskante, außerhalb des Papiers. |
+
+## Fixliste Runde 2, nach Wirkung sortiert
+
+1. **27,34 s, die 60 auf „sechzig“ (Cutter).** `Eltern32.tsx` Z. 500: `SUM = [E.sechzig11 - 0.6, E.sechzig11 + 0.04]` (Zählwerk 0,6 s laut CI, rastet bei 27,38 s ein, Wackler dort). Dann steht die 60 voll 27,38 bis 27,95 s (0,57 s statt 0,33 s). Vor 26,74 s steht in der Summenzeile „0“. Ausblenden ab 27,95 s bleibt.
+2. **23,3 bis 25,0 s, S6 untere Hälfte füllen (Cutter, Zeichner).** Der Zettel hängt ab der Landung schon lang bis y ca. 1500 im Bild, mit leeren Zeilen im Raster `ZETTEL.zeile` (86 px), gestrichelte Linie in Tusche 25 %. „Weihnachten“ und „Geburtstag“ drucken in die ersten beiden Leerzeilen, beim Rattern füllen sich die vorhandenen Leerzeilen von oben. Sollwert im Bild bei 23,4 s: unter y 1000 mindestens 60 % Papier, Ärmel nur seitlich unten. Das ist zugleich die offene Schleife „da kommt noch was“. `Kassenzettel` in `components/ElternWelt.tsx` Z. 292 bis 361 (neue Eigenschaft für die Leerlänge), danach `camY6raw` (Z. 506), `CAMY_END` (Z. 505) und die Symbol-Startpunkte (Z. 579) nachrechnen und 27,9 bis 28,4 s erneut prüfen.
+3. **25,0 s, Geisterzeile (Cutter).** `Kassenzettel` Z. 346 bis 360: Zeilen, die gerade drucken (`q < 1`), auf die Papierfläche beschneiden. Keine Zeile darf unter der Abrisskante sichtbar sein. Mit Punkt 2 erledigt, falls die Leerzeilen schon Papier sind.
+4. **33,17 bis 34,05 s, Stift nie über „Mama“ (Cutter, Illustrator).** `stiftS8` Z. 671 bis 681: Anflug von rechts unten (Start x 1000, y 1150 statt y 120) und während des Kreisens so gedreht, dass der Schaft nach rechts unten zeigt (Spitze links oben, Schaft ca. 50° unter der Waagerechten). Dann liegt der Schaft unter der Zeile „vor ___ Tagen“. Sollwert: Bei 33,5, 33,7 und 34,0 s deckt der Stift kein Pixel von „Mama“, „Tagen“ höchstens am Rand des „T“. Danach wie bisher zur Ruheposition rechts.
+5. **3,3 bis 5,2 s, Untertitel auf den Kacheln (Cutter).** In S1 die Kacheln nur in der Untertitelzone (y 1230 bis 1440, 80 px weiche Kante) auf 55 % Sättigung und 85 % Helligkeit dämpfen. Der Feed bleibt bunt, nur die Textzeile bekommt ruhigen Grund. Prüfbild 4,0 s: „jeden Abend Zeit.“ bei 45 % klar lesbar.
+6. **13,2 bis 13,9 s und 25,5 bis 26,9 s, Bewegungsunschärfe ohne Stufen (Cutter).** Z. 909: `samples={6}` auf `samples={14}`, `shutterAngle` 180 bleibt. Prüfbilder 13,3 und 25,6 s: keine einzeln zählbaren Kopien von Papa, Blasen oder Listensymbolen. Rendert langsamer, aber nur in den `FAST`-Fenstern.
+7. **17,5 bis 20,6 s, Füße in S5 (Zeichner).** Die Füße stehen fest auf der Grundlinie, solange ein Bein trägt. Schrittzyklus an den Weg koppeln: Weg pro Schritt = Schrittweite der Figur. Wenn das in dieser Runde nicht sauber geht, bleibt es als bekannte Schwäche und wird dem Nutzer gemeldet (Figuren dann 9).
+8. **mp4 rendern und prüfen (Cutter), Pflicht vor der Freigabe.** `out/eltern32_v1.mp4`. ffprobe: 1080 x 1920, 30 fps, 1165 Frames, ca. 38,83 s, Tonspur vorhanden. Erster gegen letzten Frame aus der mp4. Lautheit -14 ± 1 LUFS, True Peak unter -1 dBTP. `silencedetect` (-50 dB, 0,3 s): nur die Lücke 28,0 bis 28,7 s.
+
+Nachgeprüft werden nur 3,3 bis 5,2 / 13,2 bis 13,9 / 23,3 bis 28,5 / 33,1 bis 34,4 s, dazu S5 und die mp4.
+
+## Urteil Runde 2
+
+NACHARBEIT. Die Punkte 1, 2, 4 und 8 sind Pflicht. 3, 5 und 6 sind klein und kommen in dieselbe Runde. Punkt 7 ist der einzige, der als bekannte Schwäche bleiben darf. Das ist die letzte Runde: Was danach unter 10 liegt, melde ich dem Nutzer als bekannte Schwäche.

@@ -114,12 +114,28 @@ const bannerY = (t: number): number | null => {
   }
   return null;
 };
+// Abnahme 3 R2: 3,3 bis 5,2 s Kacheln nur in der Untertitelzone (Bild-y 1230 bis 1440, 80 px weiche Kante) auf 55 % Sättigung, 85 % Helligkeit
+const daempf = (t: number) => cl((t - 3.15) / 0.15) * (1 - cl((t - 5.2) / 0.15));
+const KachelDaempfer: React.FC<{t: number; k: number; feed: number}> = ({t, k, feed}) => {
+  const z = zA(t);
+  const lokal = (Y: number) => (ZF[1] + (Y - ZF[1]) / z - (PH0.y - 400 * PH0.s)) / PH0.s;
+  const a = lokal(1230 - 80), b = lokal(1230), c = lokal(1440), d = lokal(1440 + 80);
+  const mask = `linear-gradient(to bottom, transparent ${a}px, black ${b}px, black ${c}px, transparent ${d}px)`;
+  return (
+    <div style={{position: 'absolute', inset: 0, opacity: k, filter: 'saturate(0.55) brightness(0.85)', WebkitMaskImage: mask, maskImage: mask}}>
+      <Kacheln lt={feed} w={380} h={800} wisch={1} unschaerfe={3} spalten={2} seed="ttk" />
+    </div>
+  );
+};
 const KonterHandy: React.FC<{t: number; f: number; screen?: React.ReactNode; tipp?: number}> = ({t, f, screen, tipp}) => {
   const fl = flick(t);
   return (
     <div style={{position: 'absolute', inset: 0, filter: 'brightness(0.93)'}}>
       <PovHandy x={PH0.x} y={PH0.y} s={PH0.s} nacht={false} f={f} wisch={fl.ph} tipp={tipp} glow={1.6}>
-        {screen ?? <Kacheln lt={fl.feed} w={380} h={800} wisch={1} unschaerfe={3} spalten={2} seed="ttk" />}
+        {screen ?? <>
+          <Kacheln lt={fl.feed} w={380} h={800} wisch={1} unschaerfe={3} spalten={2} seed="ttk" />
+          {daempf(t) > 0 && <KachelDaempfer t={t} k={daempf(t)} feed={fl.feed} />}
+        </>}
       </PovHandy>
     </div>
   );
@@ -497,13 +513,16 @@ const S5: SceneFC = ({t, f}) => {
 const RY1 = RY0 + 510;
 const ZEILE1 = ZET_LAND[1] + 0.18;
 const RATTER = [E.z10, 26.45];
-const SUM = [RATTER[1] + 0.02, E.treffen11 - 0.02];
+const SUM = [E.sechzig11 - 0.6, E.sechzig11 + 0.04];
 const zeilenAt = (t: number) => (t < ZEILE1 ? 0 : t < RATTER[0] ? lerp(t, ZEILE1, ZEILE1 + 0.34, 0, 1, lin) : 1 + 29 * lerp(t, RATTER[0], RATTER[1], 0, 1, lin));
 const RYat = (t: number) => RY0 + (RY1 - RY0) * lerp(t, RATTER[0] + 0.1, RATTER[1] + 0.1, 0, 1, ease);
 const SUM_FY = zettelLaenge(30, true) - ZETTEL.rand - ZETTEL.fuss;
 const SUM_BILD_Y = 520; // Lage der Summenzeile im Bild am Ende der Kippfahrt
 const CAMY_END = RY1 + SUM_FY + 60 - (SUM_BILD_Y - C6) / K6;
-const camY6raw = (t: number) => Math.max(0, RYat(t) + zettelLaenge(zeilenAt(t), false) - 1480);
+// Abnahme 3 R2: der Zettel hängt ab der Landung schon lang (bis Bild-y ca. 1650), leere Zeilen füllen sich beim Drucken
+const ZLANG = (1650 - 300) / K6;
+const minLAt = (t: number) => mix(zettelLaenge(0, false), ZLANG, Easing.out(Easing.cubic)(cl((t - ZET_LAND[1]) / 0.3)));
+const camY6raw = (t: number) => Math.max(0, RYat(t) + Math.max(zettelLaenge(zeilenAt(t), false), minLAt(t)) - 1480);
 const camY6 = (t: number) => (t < RATTER[1] ? camY6raw(t) : mix(camY6raw(RATTER[1]), CAMY_END, ease(cl((t - RATTER[1]) / 0.5))));
 // Hände der Ich-Sicht wie PovHandy (GriffHaende + rote Ärmel), das Handy ist unsichtbar und hält stattdessen den Zettel
 const AERMEL = 'M -132 182 C -96 196 40 204 112 192 C 108 260 100 330 92 430 C 84 560 74 900 58 1760 L -260 1760 C -220 1000 -196 640 -176 440 C -160 320 -144 250 -132 182 Z';
@@ -550,7 +569,7 @@ const S6Welt: React.FC<{t: number; f: number; aus?: number; grundAus?: number}> 
       <div style={{position: 'absolute', inset: 0, opacity: 1 - aus, transform: `translate(0px, ${C6}px) scale(${K6})`, transformOrigin: '540px 0px'}}>
       <div style={{position: 'absolute', inset: 0, transform: `translateY(${-camY + (1 - hand) * 700}px)`}}>
         <ZettelGriff x={540} y={RY0 + (GH * GS) / 2} f={f}>
-          {t >= ZET_LAND[1] && <Kassenzettel x={GW / 2 + ZET_DX / GS} y={(RYat(t) - RY0) / GS - (1 - hand) * 700 / GS} s={1 / GS} f={f} zeilen={z} summe={mitSumme ? sv : undefined} wackel={t - SUM[1]}
+          {t >= ZET_LAND[1] && <Kassenzettel x={GW / 2 + ZET_DX / GS} y={(RYat(t) - RY0) / GS - (1 - hand) * 700 / GS} s={1 / GS} f={f} zeilen={z} summe={mitSumme ? sv : undefined} wackel={t - SUM[1]} minLaenge={minLAt(t)}
             ratter={z > 1 && z < 30 ? 1 : 0} />}
         </ZettelGriff>
       </div>
@@ -668,17 +687,18 @@ const CHATLAGE = (() => {
 })();
 const KREIS_D = rotKreisPfad(LUECKE, 'luecke', 14);
 const HOVER_ROT = 22;
+const KREIS_ROT = 140; // Schaft beim Kreisen ca. 50° nach rechts unten, nie über "Mama"
 const stiftS8 = (t: number): {x: number; y: number; schwebt: number; rot: number} => {
   const k0 = stiftSpitze(KREIS_D, 0), k1 = stiftSpitze(KREIS_D, 1);
   const H: Pt = [LUECKE.x + LUECKE.w + 190, LUECKE.y + 24];
   if (t < KREIS0) {
     const u = ease(cl((t - (KREIS0 - 0.42)) / 0.42));
-    return {x: mix(1000, k0.x, u), y: mix(120, k0.y, u), schwebt: 1 - u, rot: STIFT.rot};
+    return {x: mix(1000, k0.x, u), y: mix(1150, k0.y, u), schwebt: 1 - u, rot: KREIS_ROT};
   }
-  if (t < KREIS0 + 0.42) return {...stiftSpitze(KREIS_D, zugP(t, KREIS0, 0.4)), schwebt: 0, rot: STIFT.rot};
+  if (t < KREIS0 + 0.42) return {...stiftSpitze(KREIS_D, zugP(t, KREIS0, 0.4)), schwebt: 0, rot: KREIS_ROT};
   if (t < HOCH[0]) {
     const u = ease(cl((t - KREIS0 - 0.42) / 0.36));
-    return {x: mix(k1.x, H[0], u), y: mix(k1.y, H[1], u), schwebt: u, rot: mix(STIFT.rot, HOVER_ROT, u)};
+    return {x: mix(k1.x, H[0], u), y: mix(k1.y, H[1], u), schwebt: u, rot: mix(KREIS_ROT, HOVER_ROT, u)};
   }
   const u = Easing.inOut(Easing.sin)(cl((t - HOCH[0]) / (HOCH[1] - HOCH[0])));
   return {x: mix(H[0], STIFT0.x, u), y: mix(H[1], STIFT0.y, u) - 120 * Math.sin(Math.PI * u), schwebt: 1, rot: mix(HOVER_ROT, STIFT.rot, u)};
@@ -906,7 +926,7 @@ export const Eltern32: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: EL.papier}}>
       {!tl.platzhalter && <Audio src={staticFile('ep-eltern/mix.wav')} />}
       <BoilDefs f={fb} scale={2.2} />
-      {blur ? <CameraMotionBlur shutterAngle={180} samples={6}><Body /></CameraMotionBlur> : <Body />}
+      {blur ? <CameraMotionBlur shutterAngle={180} samples={14}><Body /></CameraMotionBlur> : <Body />}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 62%, rgba(40,28,16,0.22) 100%)', pointerEvents: 'none'}} />
       <Captions t={t} />
     </AbsoluteFill>
