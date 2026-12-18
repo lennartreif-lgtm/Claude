@@ -247,7 +247,9 @@ export const Schon33: React.FC = () => {
   const a = S.von === 0 ? 0 : z(S.von) - 0.04;
   const b = i + 1 < SZ.length ? z(SZ[i + 1].von) - 0.04 : tl.duration;
   // je Szene ein langsamer Push 100 auf 104 %, Anfang und Ende des Loops ohne Push
-  const push = S.von === 0 || S.von === 12 ? 1 : interpolate(t, [a, b], [1, 1.04], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
+  // Push 100 auf 104 %; Anfang 100 auf 102 %, Ende 102 auf 100 %, damit der Loop nahtlos auf Frame 0 trifft
+  const ex = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)} as const;
+  const push = S.von === 0 ? interpolate(t, [0, b], [1, 1.02], ex) : S.von === 12 ? interpolate(t, [a, tl.duration - 1 / 30], [1.02, 1], ex) : interpolate(t, [a, b], [1, 1.04], ex);
   return (
     <AbsoluteFill style={{background: P}}>
       <AbsoluteFill style={{transform: `scale(${push})`, transformOrigin: '540px 800px'}}><S.C t={t} /></AbsoluteFill>
