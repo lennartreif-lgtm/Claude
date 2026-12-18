@@ -17,7 +17,7 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 - Keine Pausen mitten im Satz. Zögern der Stimme über 0,1 Sekunden im Satz per Lautstärke finden und auf 0,07 Sekunden kürzen, Pausen nur nach . ? ! :
 - Schnitte frühestens 0,15 Sekunden nach Wortende, 20 Millisekunden Blende an jedem Schnitt.
 - Tempo um 1.14, Satzpausen etwa 0,2 bis 0,26 Sekunden.
-- Geräusche leise und passend, keine eigene Musik (der Nutzer legt "Dreamers" in TikTok darunter).
+- Geräusche leise und passend, keine eigene Musik (der Nutzer legt ab 18.12.2026 "SYNTHTOPIA" von YOUNG TEKI in TikTok darunter, ein dunkler Synth-Track: Geräusche trocken und sparsam, nichts im Bassbereich, das mit dem Synth-Bass kollidiert).
 - Mittlere Lautheit um -17 dB, Spitze nicht über -3 dB.
 - Nach dem Bau die reine Stimmspur anhören lassen: `NUR_STIMME=<datei.npy>` und die Pausen messen.
 

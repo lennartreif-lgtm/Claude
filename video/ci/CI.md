@@ -25,7 +25,7 @@ Ein Blickpunkt je Bild. Mindestens 40 % Leerraum. Höchstens drei Elemente gleic
 Weiche Kurven (Ease in out, 0,4 bis 0,6 s). Je Szene höchstens eine Kamerabewegung, ein langsamer Push von 100 auf 106 %. Schnitt alle 3 bis 5 s als harter Schnitt auf das Wort oder als Formschnitt (Match Cut). Gestrichen: Glühen, Lichtlecks, Bewegungsunschärfe, Farbversatz, Wackeln, Partikel, Überblendungen zweier voller Bilder.
 
 ## Ton
-Stimme vorn, wenige trockene Geräusche (Stift, Papier, Tippen), höchstens eines gleichzeitig. Stille am Höhepunkt. Lautheit -14 LUFS, True Peak unter -1 dBTP.
+Musik legt der Nutzer in TikTok darunter: "SYNTHTOPIA" von YOUNG TEKI (ab 18.12.2026), keine eigene Musik im Video. Stimme vorn, wenige trockene Geräusche (Stift, Papier, Tippen), höchstens eines gleichzeitig. Stille am Höhepunkt. Lautheit -14 LUFS, True Peak unter -1 dBTP.
 
 ## Die ersten zehn Sekunden
 | Zeit | Inhalt |
