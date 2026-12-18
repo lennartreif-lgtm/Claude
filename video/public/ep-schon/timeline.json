@@ -1,0 +1,808 @@
+{
+ "duration": 37.76,
+ "platzhalter": true,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.06,
+   "end": 0.29,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.31,
+   "end": 0.58,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.6,
+   "end": 0.91,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.93,
+   "end": 1.12,
+   "line": 0
+  },
+  {
+   "text": "„Das",
+   "start": 1.14,
+   "end": 1.37,
+   "line": 0
+  },
+  {
+   "text": "war",
+   "start": 1.39,
+   "end": 1.58,
+   "line": 0
+  },
+  {
+   "text": "schon",
+   "start": 1.6,
+   "end": 1.87,
+   "line": 0
+  },
+  {
+   "text": "immer",
+   "start": 1.89,
+   "end": 2.16,
+   "line": 0
+  },
+  {
+   "text": "so.“",
+   "start": 2.18,
+   "end": 2.41,
+   "line": 0
+  },
+  {
+   "text": "Sagt",
+   "start": 2.65,
+   "end": 2.88,
+   "line": 1
+  },
+  {
+   "text": "deine",
+   "start": 2.9,
+   "end": 3.17,
+   "line": 1
+  },
+  {
+   "text": "Mutter,",
+   "start": 3.19,
+   "end": 3.54,
+   "line": 1
+  },
+  {
+   "text": "wenn",
+   "start": 3.66,
+   "end": 3.89,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 3.91,
+   "end": 4.06,
+   "line": 1
+  },
+  {
+   "text": "fragst,",
+   "start": 4.08,
+   "end": 4.43,
+   "line": 1
+  },
+  {
+   "text": "warum",
+   "start": 4.55,
+   "end": 4.82,
+   "line": 1
+  },
+  {
+   "text": "Papa",
+   "start": 4.84,
+   "end": 5.07,
+   "line": 1
+  },
+  {
+   "text": "nie",
+   "start": 5.09,
+   "end": 5.28,
+   "line": 1
+  },
+  {
+   "text": "kocht.",
+   "start": 5.3,
+   "end": 5.61,
+   "line": 1
+  },
+  {
+   "text": "Sagt",
+   "start": 5.95,
+   "end": 6.18,
+   "line": 2
+  },
+  {
+   "text": "dein",
+   "start": 6.2,
+   "end": 6.43,
+   "line": 2
+  },
+  {
+   "text": "Chef,",
+   "start": 6.45,
+   "end": 6.72,
+   "line": 2
+  },
+  {
+   "text": "wenn",
+   "start": 6.84,
+   "end": 7.07,
+   "line": 2
+  },
+  {
+   "text": "du",
+   "start": 7.09,
+   "end": 7.24,
+   "line": 2
+  },
+  {
+   "text": "fragst,",
+   "start": 7.26,
+   "end": 7.61,
+   "line": 2
+  },
+  {
+   "text": "warum",
+   "start": 7.73,
+   "end": 8.0,
+   "line": 2
+  },
+  {
+   "text": "deine",
+   "start": 8.02,
+   "end": 8.29,
+   "line": 2
+  },
+  {
+   "text": "Kollegin",
+   "start": 8.31,
+   "end": 8.7,
+   "line": 2
+  },
+  {
+   "text": "weniger",
+   "start": 8.72,
+   "end": 9.07,
+   "line": 2
+  },
+  {
+   "text": "verdient.",
+   "start": 9.09,
+   "end": 9.52,
+   "line": 2
+  },
+  {
+   "text": "Und",
+   "start": 9.86,
+   "end": 10.05,
+   "line": 3
+  },
+  {
+   "text": "dein",
+   "start": 10.07,
+   "end": 10.3,
+   "line": 3
+  },
+  {
+   "text": "Partner",
+   "start": 10.32,
+   "end": 10.67,
+   "line": 3
+  },
+  {
+   "text": "sagt:",
+   "start": 10.69,
+   "end": 10.96,
+   "line": 3
+  },
+  {
+   "text": "„Ich",
+   "start": 11.08,
+   "end": 11.31,
+   "line": 3
+  },
+  {
+   "text": "bin",
+   "start": 11.33,
+   "end": 11.52,
+   "line": 3
+  },
+  {
+   "text": "halt",
+   "start": 11.54,
+   "end": 11.77,
+   "line": 3
+  },
+  {
+   "text": "so.“",
+   "start": 11.79,
+   "end": 12.02,
+   "line": 3
+  },
+  {
+   "text": "Gleiche",
+   "start": 12.26,
+   "end": 12.61,
+   "line": 4
+  },
+  {
+   "text": "Ausrede.",
+   "start": 12.63,
+   "end": 13.02,
+   "line": 4
+  },
+  {
+   "text": "Kleinere",
+   "start": 13.14,
+   "end": 13.53,
+   "line": 4
+  },
+  {
+   "text": "Bühne.",
+   "start": 13.55,
+   "end": 13.86,
+   "line": 4
+  },
+  {
+   "text": "Kinder",
+   "start": 14.2,
+   "end": 14.51,
+   "line": 5
+  },
+  {
+   "text": "schlagen",
+   "start": 14.53,
+   "end": 14.92,
+   "line": 5
+  },
+  {
+   "text": "war",
+   "start": 14.94,
+   "end": 15.13,
+   "line": 5
+  },
+  {
+   "text": "auch",
+   "start": 15.15,
+   "end": 15.38,
+   "line": 5
+  },
+  {
+   "text": "schon",
+   "start": 15.4,
+   "end": 15.67,
+   "line": 5
+  },
+  {
+   "text": "immer",
+   "start": 15.69,
+   "end": 15.96,
+   "line": 5
+  },
+  {
+   "text": "so.",
+   "start": 15.98,
+   "end": 16.17,
+   "line": 5
+  },
+  {
+   "text": "Erst",
+   "start": 16.51,
+   "end": 16.74,
+   "line": 6
+  },
+  {
+   "text": "seit",
+   "start": 16.76,
+   "end": 16.99,
+   "line": 6
+  },
+  {
+   "text": "dem",
+   "start": 17.01,
+   "end": 17.2,
+   "line": 6
+  },
+  {
+   "text": "Jahr",
+   "start": 17.22,
+   "end": 17.45,
+   "line": 6
+  },
+  {
+   "text": "zweitausend",
+   "start": 17.47,
+   "end": 17.98,
+   "line": 6
+  },
+  {
+   "text": "steht",
+   "start": 18.0,
+   "end": 18.27,
+   "line": 6
+  },
+  {
+   "text": "im",
+   "start": 18.29,
+   "end": 18.44,
+   "line": 6
+  },
+  {
+   "text": "Gesetz:",
+   "start": 18.46,
+   "end": 18.81,
+   "line": 6
+  },
+  {
+   "text": "Kinder",
+   "start": 18.93,
+   "end": 19.24,
+   "line": 6
+  },
+  {
+   "text": "haben",
+   "start": 19.26,
+   "end": 19.53,
+   "line": 6
+  },
+  {
+   "text": "ein",
+   "start": 19.55,
+   "end": 19.74,
+   "line": 6
+  },
+  {
+   "text": "Recht",
+   "start": 19.76,
+   "end": 20.03,
+   "line": 6
+  },
+  {
+   "text": "auf",
+   "start": 20.05,
+   "end": 20.24,
+   "line": 6
+  },
+  {
+   "text": "gewaltfreie",
+   "start": 20.26,
+   "end": 20.77,
+   "line": 6
+  },
+  {
+   "text": "Erziehung.",
+   "start": 20.79,
+   "end": 21.26,
+   "line": 6
+  },
+  {
+   "text": "Vergewaltigung",
+   "start": 21.6,
+   "end": 22.23,
+   "line": 7
+  },
+  {
+   "text": "in",
+   "start": 22.25,
+   "end": 22.4,
+   "line": 7
+  },
+  {
+   "text": "der",
+   "start": 22.42,
+   "end": 22.61,
+   "line": 7
+  },
+  {
+   "text": "Ehe",
+   "start": 22.63,
+   "end": 22.82,
+   "line": 7
+  },
+  {
+   "text": "war",
+   "start": 22.84,
+   "end": 23.03,
+   "line": 7
+  },
+  {
+   "text": "bis",
+   "start": 23.05,
+   "end": 23.24,
+   "line": 7
+  },
+  {
+   "text": "neunzehnhundertsiebenundneunzig",
+   "start": 23.26,
+   "end": 24.57,
+   "line": 7
+  },
+  {
+   "text": "nicht",
+   "start": 24.59,
+   "end": 24.86,
+   "line": 7
+  },
+  {
+   "text": "strafbar.",
+   "start": 24.88,
+   "end": 25.31,
+   "line": 7
+  },
+  {
+   "text": "Auch",
+   "start": 25.65,
+   "end": 25.88,
+   "line": 8
+  },
+  {
+   "text": "das",
+   "start": 25.9,
+   "end": 26.09,
+   "line": 8
+  },
+  {
+   "text": "war",
+   "start": 26.11,
+   "end": 26.3,
+   "line": 8
+  },
+  {
+   "text": "schon",
+   "start": 26.32,
+   "end": 26.59,
+   "line": 8
+  },
+  {
+   "text": "immer",
+   "start": 26.61,
+   "end": 26.88,
+   "line": 8
+  },
+  {
+   "text": "so.",
+   "start": 26.9,
+   "end": 27.09,
+   "line": 8
+  },
+  {
+   "text": "„Schon",
+   "start": 27.43,
+   "end": 27.74,
+   "line": 9
+  },
+  {
+   "text": "immer“",
+   "start": 27.76,
+   "end": 28.07,
+   "line": 9
+  },
+  {
+   "text": "heißt",
+   "start": 28.09,
+   "end": 28.36,
+   "line": 9
+  },
+  {
+   "text": "nur:",
+   "start": 28.38,
+   "end": 28.61,
+   "line": 9
+  },
+  {
+   "text": "Keiner",
+   "start": 28.73,
+   "end": 29.04,
+   "line": 9
+  },
+  {
+   "text": "hat",
+   "start": 29.06,
+   "end": 29.25,
+   "line": 9
+  },
+  {
+   "text": "sich",
+   "start": 29.27,
+   "end": 29.5,
+   "line": 9
+  },
+  {
+   "text": "getraut.",
+   "start": 29.52,
+   "end": 29.91,
+   "line": 9
+  },
+  {
+   "text": "Wie",
+   "start": 30.25,
+   "end": 30.44,
+   "line": 10
+  },
+  {
+   "text": "alt",
+   "start": 30.46,
+   "end": 30.65,
+   "line": 10
+  },
+  {
+   "text": "warst",
+   "start": 30.67,
+   "end": 30.94,
+   "line": 10
+  },
+  {
+   "text": "du,",
+   "start": 30.96,
+   "end": 31.15,
+   "line": 10
+  },
+  {
+   "text": "als",
+   "start": 31.27,
+   "end": 31.46,
+   "line": 10
+  },
+  {
+   "text": "du",
+   "start": 31.48,
+   "end": 31.63,
+   "line": 10
+  },
+  {
+   "text": "den",
+   "start": 31.65,
+   "end": 31.84,
+   "line": 10
+  },
+  {
+   "text": "Satz",
+   "start": 31.86,
+   "end": 32.09,
+   "line": 10
+  },
+  {
+   "text": "zum",
+   "start": 32.11,
+   "end": 32.3,
+   "line": 10
+  },
+  {
+   "text": "ersten",
+   "start": 32.32,
+   "end": 32.63,
+   "line": 10
+  },
+  {
+   "text": "Mal",
+   "start": 32.65,
+   "end": 32.84,
+   "line": 10
+  },
+  {
+   "text": "gehört",
+   "start": 32.86,
+   "end": 33.17,
+   "line": 10
+  },
+  {
+   "text": "hast?",
+   "start": 33.19,
+   "end": 33.46,
+   "line": 10
+  },
+  {
+   "text": "Zahl",
+   "start": 33.8,
+   "end": 34.03,
+   "line": 11
+  },
+  {
+   "text": "in",
+   "start": 34.05,
+   "end": 34.2,
+   "line": 11
+  },
+  {
+   "text": "die",
+   "start": 34.22,
+   "end": 34.41,
+   "line": 11
+  },
+  {
+   "text": "Kommentare.",
+   "start": 34.43,
+   "end": 34.94,
+   "line": 11
+  },
+  {
+   "text": "Und",
+   "start": 35.28,
+   "end": 35.47,
+   "line": 12
+  },
+  {
+   "text": "wenn",
+   "start": 35.49,
+   "end": 35.72,
+   "line": 12
+  },
+  {
+   "text": "ihn",
+   "start": 35.74,
+   "end": 35.93,
+   "line": 12
+  },
+  {
+   "text": "das",
+   "start": 35.95,
+   "end": 36.14,
+   "line": 12
+  },
+  {
+   "text": "nächste",
+   "start": 36.16,
+   "end": 36.51,
+   "line": 12
+  },
+  {
+   "text": "Mal",
+   "start": 36.53,
+   "end": 36.72,
+   "line": 12
+  },
+  {
+   "text": "jemand",
+   "start": 36.74,
+   "end": 37.05,
+   "line": 12
+  },
+  {
+   "text": "sagt:",
+   "start": 37.07,
+   "end": 37.34,
+   "line": 12
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Das war schon immer so.“",
+   "start": 0.06,
+   "end": 2.41
+  },
+  {
+   "art": "ertappt",
+   "text": "Sagt deine Mutter, wenn du fragst, warum Papa nie kocht.",
+   "start": 2.65,
+   "end": 5.61
+  },
+  {
+   "art": "fakt",
+   "text": "Sagt dein Chef, wenn du fragst, warum deine Kollegin weniger verdient.",
+   "start": 5.95,
+   "end": 9.52
+  },
+  {
+   "art": "fakt",
+   "text": "Und dein Partner sagt: „Ich bin halt so.“",
+   "start": 9.86,
+   "end": 12.02
+  },
+  {
+   "art": "spott",
+   "text": "Gleiche Ausrede. Kleinere Bühne.",
+   "start": 12.26,
+   "end": 13.86
+  },
+  {
+   "art": "fakt",
+   "text": "Kinder schlagen war auch schon immer so.",
+   "start": 14.2,
+   "end": 16.17
+  },
+  {
+   "art": "fakt",
+   "text": "Erst seit dem Jahr zweitausend steht im Gesetz: Kinder haben ein Recht auf gewaltfreie Erziehung.",
+   "start": 16.51,
+   "end": 21.26
+  },
+  {
+   "art": "fakt",
+   "text": "Vergewaltigung in der Ehe war bis neunzehnhundertsiebenundneunzig nicht strafbar.",
+   "start": 21.6,
+   "end": 25.31
+  },
+  {
+   "art": "staunen",
+   "text": "Auch das war schon immer so.",
+   "start": 25.65,
+   "end": 27.09
+  },
+  {
+   "art": "ertappt",
+   "text": "„Schon immer“ heißt nur: Keiner hat sich getraut.",
+   "start": 27.43,
+   "end": 29.91
+  },
+  {
+   "art": "frage",
+   "text": "Wie alt warst du, als du den Satz zum ersten Mal gehört hast?",
+   "start": 30.25,
+   "end": 33.46
+  },
+  {
+   "art": "fakt",
+   "text": "Zahl in die Kommentare.",
+   "start": 33.8,
+   "end": 34.94
+  },
+  {
+   "art": "provokation",
+   "text": "Und wenn ihn das nächste Mal jemand sagt:",
+   "start": 35.28,
+   "end": 37.34
+  }
+ ],
+ "ev": {
+  "fresse0": 0.6,
+  "schon0": 1.6,
+  "mutter1": 3.19,
+  "papa1": 4.84,
+  "kocht1": 5.3,
+  "chef2": 6.45,
+  "kollegin2": 8.31,
+  "verdient2": 9.09,
+  "partner3": 10.32,
+  "halt3": 11.54,
+  "gleiche4": 12.26,
+  "kleinere4": 13.14,
+  "buehne4": 13.55,
+  "kinder5": 14.2,
+  "schlagen5": 14.53,
+  "zweitausend6": 17.47,
+  "gesetz6": 18.46,
+  "recht6": 19.76,
+  "gewaltfrei6": 20.26,
+  "vergewalt7": 21.6,
+  "ehe7": 22.63,
+  "neunzehn7": 23.26,
+  "strafbar7": 24.88,
+  "auch8": 25.65,
+  "schon9": 27.43,
+  "keiner9": 28.73,
+  "getraut9": 29.52,
+  "alt10": 30.46,
+  "satz10": 31.86,
+  "ersten10": 32.32,
+  "zahl11": 33.8,
+  "kommentare11": 34.43,
+  "naechste12": 36.16,
+  "sagt12": 37.07,
+  "end": 37.76,
+  "z0": 0.06,
+  "z1": 2.65,
+  "z2": 5.95,
+  "z3": 9.86,
+  "z4": 12.26,
+  "z5": 14.2,
+  "z6": 16.51,
+  "z7": 21.6,
+  "z8": 25.65,
+  "z9": 27.43,
+  "z10": 30.25,
+  "z11": 33.8,
+  "z12": 35.28
+ }
+}
