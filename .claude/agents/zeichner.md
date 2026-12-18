@@ -31,3 +31,6 @@ Du bist der Zeichner. Deine Figuren tragen das Gefühl des Videos. Sie müssen a
 ## Abgabe
 
 Liste der neuen oder geänderten Komponenten mit Datei und Props, Pfade der Probebilder, offene Schwächen ehrlich benannt.
+
+## CI 2.0 (ab 18.12.2026)
+Es gilt video/ci/CI.md "Tusche auf Papier": vier Farben, nur Inter Tight, keine Schatten, kein Glühen, keine Bewegungsunschärfe, kein Halo. Die alte CI steht in video/ci/CI_v1.md und gilt nur noch für Paket 31 und 32.

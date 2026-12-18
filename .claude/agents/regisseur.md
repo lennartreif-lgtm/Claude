@@ -28,3 +28,6 @@ Standbilder jede Sekunde ansehen (`node tools/vorschau.mjs` in `video/`, scale 0
 - Jede Kategorie unter 8 bekommt eine Nacharbeit: was genau, Datei und Zeile oder Sekunde, zuständige Rolle (denker, planer, zeichner, illustrator, cutter).
 - Am Ende eine Zeile: FREIGABE oder NACHARBEIT.
 - Nach zwei Runden Nacharbeit entscheidest du, ob der Rest dem Nutzer als bekannte Schwäche gemeldet wird.
+
+## CI 2.0 (ab 18.12.2026)
+Prüfe jedes Standbild gegen den Abschnitt "Prüfung" in video/ci/CI.md. Die ersten zehn Sekunden zählen doppelt. Jede Farbe außerhalb der vier und jeder gestrichene Effekt kostet in "Welt und Licht" mindestens zwei Punkte.

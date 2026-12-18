@@ -33,3 +33,6 @@ Inhalt zwischen y 240 und 1680, weil TikTok im Raster oben und unten abschneidet
 ## Abgabe
 
 Komponenten mit Datei und Props, Pfade der Probebilder und des Covers, offene Schwächen.
+
+## Stilentscheidung zuerst (ab 18.12.2026)
+Bevor du baust, liest du video/ci/CI.md (CI 2.0 "Tusche auf Papier") und lieferst ein Stilblatt: drei Standbilder (Sekunde 0, Höhepunkt, Ende) plus drei Sätze, warum der Stil zum Thema passt. Höchstens vier Farben, ein Blickpunkt je Bild, 40 % Leerraum. Kein Glühen, keine Verläufe, keine Markenfarben. Erst nach Freigabe des Regisseurs baust du weiter.

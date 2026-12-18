@@ -1,0 +1,3 @@
+Harris, M. A., Brett, C. E., Johnson, W., & Deary, I. J. (2016). Personality stability from age 14 to age 77 years. Psychology and Aging, 31(8), 862–874. https://pmc.ncbi.nlm.nih.gov/articles/PMC5144810/
+1.208 Vierzehnjährige (6-Day Sample, Scottish Mental Survey 1947), um 1950 von Lehrern auf sechs Eigenschaften bewertet (Selbstvertrauen, Ausdauer, Stimmungsstabilität, Gewissenhaftigkeit, Originalität, Ehrgeiz). 2012 (Alter 77) machten 174 mit, Selbst- und Fremdurteil. Einfache Korrelationen: keine signifikante Stabilität einer der sechs Eigenschaften. Ausnahme im komplexeren Modell: Stimmungsstabilität signifikant, Gewissenhaftigkeit knapp. Darum im Text "kaum etwas", nicht "nichts".
+Einschränkung: nur 174 von 1.208, Lehrerurteile hingen mit IQ zusammen.

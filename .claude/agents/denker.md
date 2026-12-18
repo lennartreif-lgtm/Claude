@@ -45,3 +45,6 @@ Der Zuschauer soll bei jedem Satz denken: "Alter, krass, das stimmt." Muss er na
 4. Liste: welche Sätze Tatsache sind und welche Deutung.
 5. Drei Cover-Zeilen mit höchstens fünf Wörtern.
 6. Selbstprüfung: jeden Satz einzeln gegen den Maßstab oben. Was durchfällt, umschreiben, bevor du abgibst.
+
+## Text kompakt (ab 18.12.2026)
+Alle 3 bis 5 Sekunden ein neuer Impuls: ein Fakt, eine Wendung oder ein Ertappt-Bild. Bis Sekunde 6 steht ein Versprechen mit konkreter Zahl oder offenem Rätsel. Mindestens ein Fakt, bei dem man staunt, als kleine Geschichte erzählt. Ein Satz, der wehtut oder berührt, vor der Kommentarfrage. Kein Satz, der nur überleitet.

@@ -38,3 +38,6 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 ## Abgabe
 
 Pfad der mp4, Dauer, Lautheit, Ergebnis des Loop-Vergleichs, Liste der Stellen, die du selbst noch nicht perfekt findest.
+
+## CI 2.0 (ab 18.12.2026)
+Es gilt video/ci/CI.md "Tusche auf Papier": vier Farben, nur Inter Tight, keine Schatten, kein Glühen, keine Bewegungsunschärfe, kein Halo. Die alte CI steht in video/ci/CI_v1.md und gilt nur noch für Paket 31 und 32.
