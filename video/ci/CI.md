@@ -3,7 +3,7 @@
 Anlass, Nutzer am 18.12.2026: zu viele Farben und Reize, der erste Eindruck wirkt wie ein Hobby. Ziel: ruhig, klar, hochwertig. Jedes Bild muss als Standbild wie eine Illustration aus einem guten Magazin aussehen.
 
 ## Stil
-Schwarze Tusche auf warmem Papier. Gleichmäßige Linie (6 px Figuren, 4 px Details), flache Flächen, keine Schatten, keine Verläufe. Figuren sind Linienzeichnungen mit Papierfüllung, Haut ohne eigene Farbe. Apps und Bildschirme sind Strichzeichnungen in Grau, keine echten Markenfarben. Eine feste, leichte Papierstruktur liegt über allem (Deckkraft 6 %), sie bewegt sich nicht.
+Schwarze Tusche auf warmem Papier. Gleichmäßige Linie (6 px Figuren, 4 px Details), flache Flächen, keine Schatten, keine Verläufe. Figuren sind Linienzeichnungen mit Papierfüllung, Haut ohne eigene Farbe. Apps und Bildschirme sehen echt aus (Nutzer, 19.12.2026): echte App-Zeichen aus simple-icons (Baustein Brand in src/components/Zeichner.tsx) und App-Oberflächen in ihren echten Farben (WhatsApp, TikTok, Instagram). Markenfarben gibt es nur innerhalb eines Bildschirms oder App-Zeichens, nie im übrigen Bild. Eine feste, leichte Papierstruktur liegt über allem (Deckkraft 6 %), sie bewegt sich nicht.
 
 ## Farben (vier, keine weiteren)
 | Name | Hex | Einsatz |
@@ -22,7 +22,7 @@ Nur Inter Tight. Hook und Schlüsselwort 800, Untertitel 600, Quelle 400. Die ei
 Ein Blickpunkt je Bild. Mindestens 40 % Leerraum. Höchstens drei Elemente gleichzeitig (Figur, Objekt, Text). Untertitel fest bei y 1250 bis 1420, x 100 bis 880, Tusche auf Papier, höchstens zwei Zeilen, das gesprochene Wort in Tusche, die kommenden in Grau. Bildtext außerhalb der Untertitelzone höchstens drei Wörter.
 
 ## Bewegung
-Weiche Kurven (Ease in out, 0,4 bis 0,6 s). Je Szene höchstens eine Kamerabewegung, ein langsamer Push von 100 auf 106 %. Schnitt alle 3 bis 5 s als harter Schnitt auf das Wort oder als Formschnitt (Match Cut). Gestrichen: Glühen, Lichtlecks, Bewegungsunschärfe, Farbversatz, Wackeln, Partikel, Überblendungen zweier voller Bilder.
+Weiche Kurven (Ease in out, 0,4 bis 0,6 s). Je Szene höchstens eine Kamerabewegung, ein langsamer Push von 100 auf 106 %. Schnitt alle 3 bis 5 s als harter Schnitt auf das Wort oder als Formschnitt (Match Cut). Kamera wie ein Profistudio (Nutzer, 19.12.2026): Zoom-Übergänge (in ein Detail hineinfahren, im nächsten Bild aus einem Detail herausfahren), Formschnitte, gleitende Kamerafahrten, alles mit weichen Federkurven. Bewegungsunschärfe nur während schneller Zoom- und Wischbewegungen (@remotion/motion-blur), nie auf stehenden Bildern. Gestrichen bleiben: Glühen, Lichtlecks, Farbversatz, Wackeln, Partikel, Überblendungen zweier voller Bilder.
 
 ## Ton
 Musik legt der Nutzer in TikTok darunter: "SYNTHTOPIA" von YOUNG TEKI (ab 18.12.2026), keine eigene Musik im Video. Stimme vorn, wenige trockene Geräusche (Stift, Papier, Tippen), höchstens eines gleichzeitig. Stille am Höhepunkt. Lautheit -14 LUFS, True Peak unter -1 dBTP.

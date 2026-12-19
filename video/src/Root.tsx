@@ -20,6 +20,8 @@ import {Schon33, SCHON_FRAMES, CoverSchon} from './Schon33';
 import {ZeichnerTest} from './ZeichnerTest';
 import {Test31Figuren} from './Test31Figuren';
 import {Test31Welt} from './Test31Welt';
+import {TestErwachsene} from './TestErwachsene';
+import {TestSchonWelt} from './TestSchonWelt';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
@@ -40,6 +42,8 @@ export const Root: React.FC = () => (
     <Composition id="Doom30" component={Doom30} durationInFrames={DOOM30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="ZeichnerTest" component={ZeichnerTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="Test31Figuren" component={Test31Figuren} durationInFrames={300} fps={FPS} width={W} height={H} />
+    <Composition id="TestErwachsene" component={TestErwachsene} durationInFrames={600} fps={FPS} width={W} height={H} />
+    <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={170} fps={FPS} width={W} height={H} />
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="Allein30" component={Allein30} durationInFrames={ALLEIN30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Kinder31" component={Kinder31} durationInFrames={KINDER31_DURATION} fps={FPS} width={W} height={H} />
