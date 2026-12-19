@@ -44,7 +44,7 @@ export const TestErwachsene: React.FC = () => {
       )}
       {teil === 4 && (
         <PovHandyLinks x={520} y={960} f={f} greif={lf < 40 ? lf / 40 : 1} wisch={lf >= 50 && lf < 80 ? (lf - 50) / 30 : 0}
-          tipp={lf >= 85 && lf < 115 ? (lf - 85) / 30 : 0} ziel={[200, 460]}><Bildschirm /></PovHandyLinks>
+          tipp={lf >= 85 && lf < 115 ? (lf - 85) / 30 : 0} ziel={[284, 604]}><Bildschirm /></PovHandyLinks>
       )}
     </AbsoluteFill>
   );

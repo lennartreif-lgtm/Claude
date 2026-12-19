@@ -511,7 +511,7 @@ export const ChefStuhl: React.FC<{x: number; y: number; s?: number; f: number; w
     const blink = blinzeln(f, 71);
     const mitte: Pt = [0, -420];
     const kiefer = spricht > 0 ? clamp01(spricht) * (0.5 + 0.5 * Math.sin(t * 16) * Math.sin(t * 6.1)) : 0;
-    const lid = Math.max(mimik === 'ertappt' ? 0 : 0.55, blink);
+    const lid = Math.max(mimik === 'ertappt' ? 0 : 0.3, blink);
     // Auge mit schwerem Oberlid, Lidfalte und Tränensack
     const auge = (cx: number, k: string) => {
       const oy = -906 + lid * 6;
@@ -520,8 +520,8 @@ export const ChefStuhl: React.FC<{x: number; y: number; s?: number; f: number; w
           {lid < 0.9 && <circle cx={cx + 1} cy={-903} r={3.6} fill={TU} />}
           <Fl d={`M ${cx - 13} -914 L ${cx + 13} -914 L ${cx + 13} ${n1(oy)} C ${cx + 6} ${n1(oy - 3)} ${cx - 6} ${n1(oy - 3)} ${cx - 13} ${n1(oy)} Z`} />
           <S d={`M ${cx - 13} ${n1(oy + 1)} C ${cx - 6} ${n1(oy - 3)} ${cx + 6} ${n1(oy - 3)} ${cx + 13} ${n1(oy + 1)}`} w={3.8} k={k + 'o'} />
-          <S d={`M ${cx - 11} -914 C ${cx - 4} -918 ${cx + 5} -918 ${cx + 11} -913`} w={2} k={k + 'f'} />
-          <S d={`M ${cx - 8} -896 C ${cx - 3} -893 ${cx + 4} -893 ${cx + 9} -896`} w={1.8} k={k + 'u'} />
+          <S d={`M ${cx - 11} -915 C ${cx - 4} -919 ${cx + 5} -919 ${cx + 11} -914`} w={2} k={k + 'f'} />
+          <S d={`M ${cx - 11} -900 C ${cx - 4} -896 ${cx + 4} -896 ${cx + 12} -901`} w={1.8} k={k + 'u'} />
         </g>
       );
     };
@@ -585,11 +585,11 @@ export const ChefStuhl: React.FC<{x: number; y: number; s?: number; f: number; w
               <Fl d="M -50 -912 C -58 -918 -64 -900 -58 -890 C -54 -882 -50 -884 -48 -886 Z M 50 -912 C 58 -918 64 -900 58 -890 C 54 -882 50 -884 48 -886 Z" />
               <S d="M -50 -912 C -60 -918 -64 -900 -58 -890 C -54 -882 -50 -884 -48 -886 M 50 -912 C 60 -918 64 -900 58 -890 C 54 -882 50 -884 48 -886" w={3.6} k="cohr" />
               <S d={`M -51 -930 C -52 -892 -46 -866 -32 ${n1(-850 + kiefer * 4)} C -22 ${n1(-838 + kiefer * 6)} -10 ${n1(-832 + kiefer * 6)} 2 ${n1(-832 + kiefer * 6)} C 14 ${n1(-832 + kiefer * 6)} 24 ${n1(-838 + kiefer * 6)} 34 ${n1(-850 + kiefer * 4)} C 48 -868 52 -890 51 -930`} w={6} k="ckinn" />
-              <Schraffur d="M 51 -930 C 52 -890 48 -868 34 -850 C 28 -844 24 -842 20 -840 C 34 -862 40 -890 38 -930 Z" box={[18, -934, 54, -838]} winkel={60} abstand={8} w={2} k="cwsch" />
-              {/* Haar in Strichgruppen, Seitenscheitel, graue Schläfen als Schraffur */}
+                            {/* Haar in Strichgruppen, Seitenscheitel, graue Schläfen als Schraffur */}
               <Fl d="M -52 -924 C -58 -976 -26 -1002 4 -1000 C 40 -998 62 -972 52 -922 C 48 -940 40 -952 28 -958 C 6 -964 -28 -960 -46 -940 Z" />
               <S d="M -52 -924 C -58 -976 -26 -1002 4 -1000 C 40 -998 62 -972 52 -922" w={6.5} k="chaar" />
-              <S d="M -46 -938 C -30 -956 -6 -962 14 -958 C 30 -954 44 -944 52 -926" w={3.2} k="chaar2" />
+              <S d="M -46 -936 C -38 -948 -26 -954 -16 -955 M -6 -958 C 12 -958 28 -952 40 -940 C 46 -934 50 -928 52 -922" w={2.6} k="chaar2" />
+              <S d="M 2 -960 C 8 -950 16 -947 24 -949" w={2.2} k="chlocke" />
               <S d="M -20 -998 C -22 -986 -20 -972 -16 -962" w={3} k="chscheitel" />
               <S d="M -14 -994 C 6 -992 30 -980 44 -958 M -10 -984 C 8 -980 26 -968 38 -952 M -6 -974 C 8 -970 20 -964 28 -956" w={2.4} k="chg1" />
               <S d="M -24 -994 C -38 -988 -48 -970 -50 -950 M -28 -982 C -40 -974 -46 -960 -47 -944" w={2.4} k="chg2" />
@@ -598,7 +598,7 @@ export const ChefStuhl: React.FC<{x: number; y: number; s?: number; f: number; w
               <S d={mimik === 'ertappt' ? 'M -33 -928 C -27 -936 -17 -937 -9 -932' : 'M -34 -922 C -27 -925 -17 -926 -8 -923'} w={4.4} k="cbl" />
               <S d={mimik === 'ertappt' ? 'M 9 -932 C 17 -937 27 -936 33 -928' : 'M 8 -925 C 16 -931 26 -933 34 -929'} w={4.4} k="cbr" />
               <S d="M -4 -912 C -5 -900 -7 -888 -6 -880 M -10 -878 C -6 -873 4 -872 8 -876 C 10 -878 10 -881 7 -883" w={3} k="cnase" />
-              <S d="M -14 -882 C -20 -874 -22 -866 -20 -858 M 16 -882 C 22 -874 24 -866 22 -858" w={2} k="cnaso" />
+              <S d="M -14 -880 C -19 -874 -20 -868 -19 -864 M 16 -880 C 21 -874 22 -868 21 -864" w={1.8} k="cnaso" />
               {kiefer > 0.15 && <Fl d={`M -12 -860 C -2 -858 8 -859 16 -862 C 10 ${n1(-856 + kiefer * 7)} -4 ${n1(-853 + kiefer * 7)} -12 -860 Z`} c={TU} />}
               <S d={mimik === 'ertappt' ? 'M -13 -858 C -4 -860 6 -860 14 -858' : 'M -13 -859 C -4 -857 6 -858 15 -863'} w={3.4} k="cmund" />
               <S d="M -6 -850 C -2 -849 3 -849 7 -850" w={1.8} k="clippe" />

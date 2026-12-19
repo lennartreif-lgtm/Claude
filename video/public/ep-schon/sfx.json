@@ -1,0 +1,28 @@
+{
+  "hinweis": "Geräuschliste Paket 33 aus der Spalte Ton im Storyboard (Cutter, 19.12.2026). t in Sekunden, synth = Funktion in tools/build_audio_schon.py, gain linear vor dem Summenfaktor. Nie zwei gleichzeitig, zwischen 26,22 und 29,13 nichts (Stille am Höhepunkt). Trocken, nichts unter 150 Hz (SYNTHTOPIA liegt in TikTok darunter). mix.wav ist noch nicht neu gebaut.",
+  "sfx": [
+    {"t": 0.38, "synth": "scratch", "dauer": 0.3, "gain": 0.3, "was": "Rotstift unter FRESSE"},
+    {"t": 1.46, "synth": "whoosh", "dauer": 0.5, "hi": 3200, "gain": 0.18, "was": "Luftzug, Kamera taucht in die Blase"},
+    {"t": 2.9, "synth": "klick", "gain": 0.22, "was": "Löffel am Topf"},
+    {"t": 4.7, "synth": "klick", "gain": 0.26, "was": "Tasse auf Untertasse"},
+    {"t": 5.02, "synth": "whoosh", "dauer": 0.3, "hi": 3600, "gain": 0.2, "was": "Reißschwenk ins Büro"},
+    {"t": 5.65, "synth": "knack", "gain": 0.22, "was": "Bürostuhl knarzt"},
+    {"t": 7.82, "synth": "scratch", "dauer": 0.4, "gain": 0.28, "was": "Rotstift schraffiert die Lücke"},
+    {"t": 8.7, "synth": "tipp", "n": 6, "dt": 0.09, "gain": 0.25, "was": "Tippen"},
+    {"t": 10.17, "synth": "plopp", "gain": 0.3, "was": "Antwort springt auf"},
+    {"t": 11.05, "synth": "whoosh", "dauer": 0.45, "hi": 2600, "gain": 0.18, "was": "Blase steigt zur Bühne"},
+    {"t": 12.21, "synth": "knack", "gain": 0.25, "was": "Holz knarzt, Portal zieht sich zusammen"},
+    {"t": 12.95, "synth": "whoosh", "dauer": 0.35, "hi": 2200, "gain": 0.16, "was": "Vorhangstoff"},
+    {"t": 13.39, "synth": "klick", "gain": 0.35, "was": "dumpfer Klopfer-Schlag (Tiefpass 1,2 kHz, kein Bass)"},
+    {"t": 15.77, "synth": "stempel", "gain": 0.4, "was": "Stempel 2000"},
+    {"t": 18.13, "synth": "scratch", "dauer": 0.45, "gain": 0.28, "was": "Rotstift unter gewaltfreie Erziehung"},
+    {"t": 19.75, "synth": "papier", "n": 3, "gain": 0.28, "was": "Seite blättert"},
+    {"t": 20.95, "synth": "ticks", "n": 5, "dt": 0.07, "f": 2600, "gain": 0.22, "was": "Zählwerk klackert, rastet bei 21,31 ein"},
+    {"t": 22.87, "synth": "scratch", "dauer": 0.4, "gain": 0.28, "was": "Rotstift unter 1997"},
+    {"t": 23.9, "synth": "papier", "n": 1, "gain": 0.18, "was": "leises Papier-Antippen, Blase senkt sich"},
+    {"t": 29.62, "synth": "wisch", "gain": 0.2, "was": "Kommentarfenster fährt hoch"},
+    {"t": 31.906, "synth": "scratch", "dauer": 0.5, "gain": 0.28, "was": "Rotkreis um das Eingabefeld"},
+    {"t": 33.3, "synth": "wisch", "gain": 0.2, "was": "Daumen wischt, App-Wechsel"},
+    {"t": 35.1, "synth": "plopp", "gain": 0.3, "was": "Mamas Antwort springt auf (Loop)"}
+  ]
+}
