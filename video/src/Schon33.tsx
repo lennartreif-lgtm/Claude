@@ -487,9 +487,9 @@ const UmkehrBild: React.FC<{t: number; statisch?: boolean}> = ({t, statisch}) =>
     <AbsoluteFill style={{background: K}}>
       {/* Buchstaben verschwinden an y 1240 und kreuzen die Untertitelzone nie */}
       <AbsoluteFill style={{clipPath: 'polygon(0 0, 1080px 0, 1080px 1240px, 0 1240px)'}}>
-        <Ausredeblase x={540} y={700} s={0.9} invers fall={statisch ? undefined : fall} leer={statisch} />
+        <Ausredeblase x={540} y={660} s={0.9} invers fall={statisch ? undefined : fall} leer={statisch} />
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 60, top: 925, width: 960, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: 190, lineHeight: 1, letterSpacing: -6, color: P, opacity: kn.o, transform: `scale(${kn.s})`}}>KEINER.</div>
+      <div style={{position: 'absolute', left: 60, top: 965, width: 960, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: 190, lineHeight: 1, letterSpacing: -6, color: P, opacity: kn.o, transform: `scale(${kn.s})`}}>KEINER.</div>
     </AbsoluteFill>
   );
 };

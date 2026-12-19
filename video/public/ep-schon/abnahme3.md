@@ -54,3 +54,43 @@ Gewichteter Schnitt (0 bis 3 s doppelt): 6,4 von 10.
 T1 (Fahrt in die Blase), T2 (Reißschwenk, die Blase steht still), Gehaltszettel mit roter Lückenschraffur, Morph vom Klopfer zum Paragrafen, Stempel 2000, Zählwerk 2000 auf 1997, Umkehrung mit KEINER., TikTok-Ansicht als Display und App-Wechsel. Das ist das Niveau, auf das der Rest gebracht werden muss.
 
 NACHARBEIT
+
+## Runde 2 (letzte), 19.12.2026
+
+Abgenommen wurde out/schon33_v2.mp4. Die Bilder habe ich mit ffmpeg direkt aus der mp4 gezogen, nicht aus Remotion: jede Sekunde, dazu alle Übergänge und 23,9 bis 24,5 s.
+
+Messwerte:
+- H.264 High, yuv420p, 1080 x 1920, 30 fps, 1065 Frames, 35,52 s, AAC 48 kHz mit 317 kbit/s. Für TikTok in Ordnung.
+- -14,3 LUFS, Spitze -3,9 dBFS.
+- Frame 0 gegen Frame 1064 in der mp4: mittlere Abweichung 0,88, das ist Kompression und mit dem Auge nicht sichtbar.
+- Ton am Loop: Die Stimme endet bei 35,18 s und beginnt wieder bei 0,07 s, die Pause dauert also 0,41 s. Anfang und Ende liegen auf null, es klickt nicht.
+
+| Kategorie | Runde 1 | Runde 2 | Begründung |
+|---|---|---|---|
+| Sekunde 0 bis 3 (zählt doppelt) | 7 | 9 | Frame 0 zeigt ein großes Handy, "Das war schon immer so." ist lesbar. HALT DEINE FRESSE steht im Display, der Rotstrich liegt sauber darunter. T1 ist das stärkste Bild des Videos. |
+| Figuren und Ausdruck | 7 | 9 | Papa hält die Tasse nach vorn, das Gesicht des Chefs ist frei, der Ärmel ist überall gleich. |
+| Welt und Licht (CI) | 6 | 8 | Der Hintergrund ist zurückgenommen, der Vorhang deckt. Der rote Ärmel nimmt bei 29,5 s 10,9 % der Bildfläche ein (gemessen, CI-Grenze 10 %). |
+| Lesbarkeit auf dem Handy | 5 | 9 | App-Texte, Kommentarzahlen 6, 9 und 12 und die Trennung "neunzehnhundert-" / "siebenundneunzig" sind in Daumennagelgröße lesbar. |
+| Rhythmus | 8 | 9 | KLEINERE BÜHNE. steht lange genug. Bei 7,0 s gibt es noch 2 bis 3 Frames Brei. |
+| Übergänge | 6 | 9 | Die T4-Pointe ist jetzt scharf zu sehen (11,2 bis 11,5 s). Bei T3 bleibt das Display etwa 5 Frames schwarz (8,4 bis 8,55 s). |
+| Ton ohne Stocken | 4 | 8 | Die Geräusche sind drin. Der Vorhang-Luftzug bei 12,95 s ist nicht hörbar (Spitze -47 dB). Die Schläge habe ich nur über die Pegelspitzen geprüft, nicht mit dem Ohr. |
+| Loop | 9 | 10 | Bild und Ton gehen nahtlos ineinander über. |
+| Überschneidungen Text und Bild | 5 | 8 | Zählwerk, Blase über 1997, fallende Buchstaben und FRESSE sind sauber. Neu entstanden ist die Spitze der leeren Blase, siehe Pflicht 1. |
+
+Gewichteter Schnitt: 8,8.
+
+### Muss vor der Auslieferung behoben werden (Zuschauer sieht es)
+1. **27,6 bis 31,0 s, Spitze der leeren Blase gegen KEINER.:** Die Spitze sticht von oben in das "E" von KEINER. Das sieht man in der Umkehrung (1,5 s) und noch einmal im TikTok-Display (29,4 bis 31 s). Soll: Die Spitze endet mindestens 24 px über der Oberkante der Großbuchstaben. Weg: KEINER. von top 925 auf 965 setzen (Schon33.tsx S8, Zeile mit fontSize 190, Unterkante bleibt über y 1250), oder die Spitze der Ausredeblase invers kürzen. Rolle: cutter. Danach nur die Bilder 27,8, 29,5 und 30,5 s aus der neuen mp4 prüfen, keine neue Runde.
+
+### Bekannte Schwächen (werden dem Nutzer gemeldet, kein Nachbau)
+- 29,5 bis 33 s: Der rote Ärmel nimmt 9,4 bis 10,9 % der Bildfläche ein, damit liegt er an oder knapp über der CI-Grenze von 10 %.
+- 33,9 bis 34,3 s: Die Plakette "nächste Mal jemand sagt:" sitzt während der Rückfahrt der Kamera etwa 8 px auf der grünen Blase.
+- 23,95 bis 24,1 s: Die obere Seitenkante läuft 3 bis 4 Frames vor statt hinter der herabsinkenden Blase durch "SCHON".
+- 11,1 bis 11,6 s: Die Seile laufen durch den Namen "Schatz" in der Kopfzeile.
+- 8,4 bis 8,55 s: Das Display bleibt etwa 5 Frames schwarz, bevor die WhatsApp-Oberfläche erscheint.
+- Etwa 9,5 bis 10 s: Die Tastatur springt weg, statt zu gleiten.
+- Um 7,0 s: 2 bis 3 Frames Kippfahrt ohne lesbares Bild.
+- 12,95 s: Der Vorhang-Luftzug ist nicht hörbar.
+- 29,6 bis 33 s: Die obere Hälfte des TikTok-Videos liegt außerhalb des Bildes. Das stört nicht, weil der Zusammenhang bei 29,4 s schon klar ist.
+
+FREIGABE, sobald Pflicht 1 erledigt ist. Danach geht die mp4 1:1 auf TikTok.
