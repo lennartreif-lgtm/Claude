@@ -8,6 +8,9 @@ Aufruf (im Qwen-venv mit faster-whisper, scipy, num2words):
     HF_HUB_DISABLE_XET=1 python build_audio_schon.py stimme.mp3 ../public/ep-schon/sprechtext.txt ../public/ep-schon
 Platzhalter ohne Stimme:
     python build_audio_schon.py - ../public/ep-schon/sprechtext.txt ../public/ep-schon
+Nur Geräusche neu (Stimme und Wortzeiten bleiben, 19.12.2026): fertige Stimmspur (NUR_STIMME-Datei) statt mp3,
+Wortzeiten aus der vorhandenen timeline.json, Geräusche aus sfx.json:
+    python build_audio_schon.py nur.npy ../public/ep-schon/sprechtext.txt ../public/ep-schon
 """
 import difflib
 import json
@@ -60,6 +63,11 @@ if VOICE == "-":
         t += d + (0.12 if w[-1] in ".?:!," else 0.02)
     total = t + TAIL
     voice = None
+elif VOICE.endswith(".npy"):
+    # ---------- fertige Stimmspur: kein Whisper, keine Pausenarbeit, Zeiten bleiben exakt ----------
+    voice = np.load(VOICE).astype(np.float32)
+    words = json.load(open(f"{OUT}/timeline.json", encoding="utf-8"))["words"]
+    total = len(voice) / SR
 else:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-af", f"atempo={TEMPO}", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
                          capture_output=True, check=True).stdout
@@ -551,17 +559,22 @@ if voice is not None:
         out[int(0.02 * SR): int(0.02 * SR) + len(r)] += r
         return out
 
-    # Unter dem Video liegt SYNTHTOPIA (Nutzer, 18.12.2026): kein Raum, keine Bässe, nur trockene Akzente
-    add(ev["fresse0"] - 0.05, riss(0.3), 0.35)
-    add(ev["kocht1"], klick(), 0.3)
-    add(ev["verdient2"], papier(3), 0.3)
-    add(ev["partner3"] - 0.1, ping(), 0.3)
-    add(ev["buehne4"], whoosh(0.3, 3200), 0.2)
-    add(ev["schlagen5"], klick(), 0.4)
-    add(ev["gesetz6"], stempel(), 0.4)
-    add(ev["strafbar7"], stempel(), 0.35)
-    add(ev["kommentare11"], plopp(), 0.35)
-    add(total - 0.45, whoosh(0.45, 2600), 0.3)
+    # Unter dem Video liegt SYNTHTOPIA (Nutzer, 18.12.2026): kein Raum, keine Bässe, nur trockene Akzente.
+    # Geräuschliste aus sfx.json (Cutter, 19.12.2026): nie zwei gleichzeitig, Stille am Höhepunkt.
+    liste = json.load(open(f"{OUT}/sfx.json", encoding="utf-8"))
+    belegt = []
+    for e in liste["sfx"]:
+        x = locals()[e["synth"]](**e.get("args", {}))
+        laut = np.where(np.abs(x) > 0.01 * (np.abs(x).max() + 1e-9))[0]
+        lo, hi_ = e["t"], e["t"] + (laut[-1] + 1 if len(laut) else len(x)) / SR
+        for a_, b_, n_ in belegt:
+            if lo < b_ - 0.01 and a_ < hi_ - 0.01:
+                print(f"WARNUNG: {e['was']} ({lo:.2f}) überlappt {n_} ({a_:.2f} bis {b_:.2f})")
+        if liste.get("stille") and lo < liste["stille"][1] and hi_ > liste["stille"][0]:
+            print(f"WARNUNG: {e['was']} liegt in der Stille")
+        belegt.append((lo, hi_, e["was"]))
+        add(e["t"], x, e["gain"])
+    sfx = sfx - onepole(sfx, 150)  # nichts unter 150 Hz, der Synth-Bass gehört dem Song
 
     import os
     if os.environ.get("NUR_STIMME"):

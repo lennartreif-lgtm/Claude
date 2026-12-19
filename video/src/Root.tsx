@@ -43,7 +43,7 @@ export const Root: React.FC = () => (
     <Composition id="ZeichnerTest" component={ZeichnerTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="Test31Figuren" component={Test31Figuren} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="TestErwachsene" component={TestErwachsene} durationInFrames={600} fps={FPS} width={W} height={H} />
-    <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={170} fps={FPS} width={W} height={H} />
+    <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={190} fps={FPS} width={W} height={H} />
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="Allein30" component={Allein30} durationInFrames={ALLEIN30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Kinder31" component={Kinder31} durationInFrames={KINDER31_DURATION} fps={FPS} width={W} height={H} />

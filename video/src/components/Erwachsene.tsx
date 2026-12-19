@@ -392,15 +392,18 @@ export const VaterSofa: React.FC<{
   const sm = smooth(heben);
   const mim: Mimik = mimik ?? (heben > 0.15 ? 'erwartend' : 'gelangweilt');
   const SH: Pt = [-122, -318 - br * 2];
-  const R0: Pt = [-10, -206], R1: Pt = [-262, -592];
+  const R0: Pt = [-10, -206], R1: Pt = [-392, -432];
   const bog = Math.sin(Math.PI * clamp01(g));
-  const W: Pt = add(mixP(R0, R1, g), [-60 * bog, -40 * bog]);
+  const W: Pt = add(mixP(R0, R1, g), [-20 * bog, -80 * bog]);
   const [E] = ikPol(SH, W, 176, 162, [-340, -190]);
   const fa = deg(sub(W, E));
   // Tasse: Griffpunkt vor dem Handgelenk, Tasse bleibt fast senkrecht, schwingt mit Verzögerung nach
   const Gp: Pt = add(W, rotP([30, 0], fa));
   const lag = (g - sm) * 40;
-  const tasseRot = -6 + lag;
+  const tasseRot = -6 + lag - 14 * clamp01(g);
+  // Tasse dreht sich mit, wenn der Unterarm nach links zeigt (wirkt wie eine Drehung um die Hochachse)
+  const tasseSx = Math.max(-1, Math.min(1, Math.cos((fa * Math.PI) / 180) * 2.5));
+  const randRy = 7 + 5 * clamp01(g);
   const bauch = br * 2.5;
   const BACK = 'M -132 -392 C -162 -370 -188 -330 -188 -290 C -188 -230 -160 -170 -120 -110 C -96 -72 -70 -40 -40 -14 C -30 -6 -14 0 4 0';
   const FRONT = `M -64 -382 C -60 -350 -62 -320 -56 -296 C -46 -266 -20 -240 ${n1(8 + bauch)} -214 C ${n1(40 + bauch)} -186 ${n1(62 + bauch)} -150 ${n1(64 + bauch)} -118 C ${n1(66 + bauch)} -96 58 -80 48 -68`;
@@ -466,11 +469,12 @@ export const VaterSofa: React.FC<{
         {/* vorderer Arm mit Tasse */}
         <Arm s={SH} e={E} h={W} w={[56, 44, 34]} k="vav" bauch={2} />
         {(() => { const ae = seg(SH, mixP(SH, E, 0.5), 66, 60, 3); return <><Fl d={ae.fill} /><S d={ae.L} w={6.5} k="varm1" /><S d={ae.R} w={6.5} k="varm2" /><S d={ae.kappeB} w={5} k="varm3" /></>; })()}
-        <g transform={`translate(${P(Gp)}) rotate(${n1(tasseRot)})`}>
+        <g transform={`translate(${P(Gp)}) rotate(${n1(tasseRot)}) scale(${n1(tasseSx)} 1)`}>
           <Fl d="M 16 -36 L 78 -36 C 78 0 76 24 66 32 L 28 32 C 18 24 16 0 16 -36 Z" />
           <S d="M 16 -36 C 16 0 18 24 28 32 L 66 32 C 76 24 78 0 78 -36" w={6} k="vt1" />
-          <Fl d={ellD(47, -36, 31, 7)} c={TU} />
-          <S d={ellD(47, -36, 31, 7)} w={4.5} k="vt2" />
+          <Fl d={ellD(47, -36, 31, randRy)} />
+          <Schraffur d={ellD(47, -36, 28, randRy - 2)} box={[18, -50, 76, -24]} winkel={70} abstand={7} w={1.8} k="vtsch" />
+          <S d={ellD(47, -36, 31, randRy)} w={4.5} k="vt2" />
           <S d="M 16 -22 C -6 -24 -8 12 18 10" w={6} k="vt3" />
         </g>
         <Faust at={Gp} rot={fa - 20} s={0.95} k="vfaust" />
@@ -749,8 +753,13 @@ export const PovHandyLinks: React.FC<{
   const {w: PW, h: PH, r: PR, rand: RD, screen: SC} = POV_LINKS;
   const br = atem(f, 4.6, 0.7);
   const L1 = 128, L2 = 112;
-  const B0: Pt = [-236, 352];
-  const ruhe: Pt = [-62, 214];
+  // Ruhe: Daumen liegt tief an der linken Kante (unteres Viertel, höchstens etwa 30 px ins Display).
+  // Beim Wischen und Tippen gleitet er in die Greifhaltung über dem Display und danach zurück.
+  let aktiv = 0;
+  if (wisch > 0 && wisch < 1) aktiv = Math.min(smooth(wisch / 0.22), smooth((1 - wisch) / 0.3));
+  else if (tipp > 0 && tipp < 1) aktiv = Math.min(smooth(tipp / 0.25), smooth((1 - tipp) / 0.3));
+  const B0: Pt = mixP([-322, 556], [-236, 352], aktiv);
+  const ruhe: Pt = mixP([-300, 346], [-62, 214], aktiv);
   const homeBar: Pt = [0, PH / 2 - 34];
   let tip: Pt = ruhe;
   let druck = 0, schub = 0, rutsch = 0;
@@ -770,25 +779,28 @@ export const PovHandyLinks: React.FC<{
     else tip = mixP(zielL, ruhe, geste((u - 0.6) / 0.4));
   }
   // Greifen: Hand fährt mit Ausholen und Überschwingen ein, dann schließen sich Daumen und Finger
-  const fahrt = geste(clamp01(greif / 0.7));
-  const zu1 = smooth((greif - 0.55) / 0.45);
+  // Greifen: schnell von unten links ans Gerät (bei greif 0,4 liegt die Hand an), kleines Überschwingen, dann schließen sich die Finger
+  const ug = clamp01(greif / 0.4);
+  const fahrt = ug >= 1 ? 1 : 1 - Math.pow(1 - ug, 3) + 0.05 * Math.sin(Math.PI * ug);
+  const zu1 = smooth((greif - 0.3) / 0.35);
   const aufF = 1 - zu1;
   if (aufF > 0) tip = mixP(tip, [-390, 150], aufF);
   // Die Hand rutscht am Gerät, wenn der Daumen weiter muss, als er reicht
-  let handV: Pt = mul([40, 96], rutsch);
+  let handV: Pt = mul([16, 24], rutsch);
   const reach = (L1 + L2) * 0.96;
   const bis = sub(tip, add(B0, handV));
   if (len(bis) > reach) {
     const zuviel = len(bis) - reach, nb = nrm(bis);
-    const r: Pt = mul(nrm([nb[0] * 0.45, nb[1]]), Math.min(200, zuviel * 1.08));
+    // nach oben: Hand rutscht an der Kante hoch; nach unten (Home-Leiste): Hand rückt eher seitlich, damit der Ärmel im Bild bleibt
+    const r: Pt = mul(nrm(nb[1] > 0 ? [nb[0], nb[1] * 0.3] : [nb[0] * 0.45, nb[1]]), Math.min(200, zuviel * 1.08));
     handV = add(handV, r);
   }
   const B = add(B0, handV);
-  const ein: Pt = mul([-900, 1100], 1 - fahrt);
-  const handRot = -22 * (1 - fahrt);
+  const ein: Pt = mul([-420, 900], 1 - fahrt);
+  const handRot = -14 * (1 - fahrt);
   // Gewicht: Handy sinkt beim Druck, kippt beim Flick, federt beim Zugreifen
-  const gz = clamp01((greif - 0.5) / 0.5);
-  const fang = greif > 0.5 && greif < 1 ? Math.sin(Math.PI * gz * 2) * Math.exp(-4 * gz) : 0;
+  const gz = clamp01((greif - 0.38) / 0.62);
+  const fang = greif > 0.38 && greif < 1 ? Math.sin(Math.PI * gz * 2) * Math.exp(-4 * gz) : 0;
   const dip = druck * 7 + fang * 14 - br * 2;
   const rot = kipp + schub * 1.8 - druck * 0.5 + fang * 1.5;
   // Daumen: Pol liegt oben links, so beugt sich das Gelenk immer zur Außenseite
@@ -800,9 +812,11 @@ export const PovHandyLinks: React.FC<{
   // Daumenballen: Außenkontur links neben dem Gerät, Innenfalte schräg über die untere linke Ecke
   const aussen = add(B, mul(perp(u1), -52));
   const innen = add(B, mul(perp(u1), 50));
-  const ballen = `M ${P(add(handV, [-340, 860]))} C ${P(add(handV, [-384, 720]))} ${P(add(handV, [-388, 560]))} ${P(add(handV, [-346, 470]))} C ${P(add(handV, [-322, 420]))} ${P(add(aussen, [-30, 20]))} ${P(aussen)}`;
-  const falte = `M ${P(innen)} C ${P(add(innen, [26, 60]))} ${P(add(handV, [-150, 540]))} ${P(add(handV, [-138, 640]))}`;
-  const ballenFl = `${ballen} L ${P(innen)} C ${P(add(innen, [26, 60]))} ${P(add(handV, [-150, 540]))} ${P(add(handV, [-138, 640]))} L ${P(add(handV, [-138, 900]))} Z`;
+  const P1 = add(handV, mixP([-384, 640], [-346, 470], aktiv));
+  const ballen = `M ${P(add(handV, [-364, 704]))} C ${P(add(handV, [-390, 660]))} ${P(add(handV, mixP([-392, 650], [-392, 550], aktiv)))} ${P(P1)} C ${P(add(P1, mul([24, -50], aktiv)))} ${P(add(aussen, [-30, 20]))} ${P(aussen)}`;
+  const fK = add(handV, mixP([-258, 610], [-150, 540], aktiv)), fE = add(handV, mixP([-256, 660], [-138, 640], aktiv)), fU = add(handV, mixP([-256, 712], [-138, 712], aktiv));
+  const falte = `M ${P(innen)} C ${P(add(innen, mul([26, 60], aktiv)))} ${P(fK)} ${P(fE)}`;
+  const ballenFl = `${ballen} L ${P(innen)} C ${P(add(innen, mul([26, 60], aktiv)))} ${P(fK)} ${P(fE)} L ${P(fU)} Z`;
   const kuppe = (yy: number, h: number, weit: number, k: string) => {
     const ox = aufF * 90, oy = aufF * 50;
     const a: Pt = [286, yy - h], b: Pt = [288, yy + h];
@@ -819,23 +833,33 @@ export const PovHandyLinks: React.FC<{
   const hinten = handG(
     <g transform={`translate(${P(handV)})`}>
       {/* Ärmel */}
-      <Fl d="M -440 1400 C -414 1140 -384 960 -350 840 L -40 900 C -56 1020 -70 1200 -80 1400 Z" c={ROT} />
-      <S d="M -440 1400 C -414 1140 -384 960 -350 840 M -40 900 C -56 1020 -70 1200 -80 1400" w={7} k="pa1" />
-      <S d="M -356 840 C -250 860 -140 884 -36 906 M -364 874 C -256 896 -146 918 -44 940" w={5} k="pa2" />
-      <S d={Array.from({length: 12}, (_, i) => { const xx = -344 + i * 26; return `M ${xx} ${n1(846 + (xx + 344) * 0.21)} L ${n1(xx - 2)} ${n1(876 + (xx + 344) * 0.21)}`; }).join(' ')} w={2.2} k="pa3" />
-      <S d="M -300 1000 C -282 1080 -286 1160 -302 1240 M -180 980 C -170 1040 -176 1100 -190 1160" w={3} k="pa4" />
-      {/* Handkante und Handgelenk unter dem Gerät */}
-      <Fl d="M -350 846 C -360 760 -350 680 -330 620 L -20 620 C -14 700 -22 800 -38 902 Z" />
-      <S d="M -18 600 C -10 690 -20 800 -38 902" w={7} k="pb2" />
-      <S d="M -250 760 C -200 790 -150 806 -96 812" w={2.8} k="pb3" />
+      {/* Ärmel: Pflicht, Bündchen direkt unter dem Gerät (lokal y 700 bis 780), damit Rot in jeder Ich-Sicht im Bild ist */}
+      <Fl d="M -480 1500 C -446 1160 -408 900 -370 702 L -48 752 C -62 920 -78 1200 -90 1500 Z" c={ROT} />
+      <Schraffur d="M -370 702 L -48 752 L -54 800 L -378 752 Z" box={[-380, 700, -46, 802]} winkel={70} abstand={11} k="pa5" />
+      <S d="M -480 1500 C -446 1160 -408 900 -370 702 M -48 752 C -62 920 -78 1200 -90 1500" w={7} k="pa1" />
+      <S d="M -376 704 C -262 720 -152 736 -44 754 M -384 742 C -268 758 -158 774 -52 792" w={5} k="pa2" />
+      <S d={Array.from({length: 12}, (_, i) => { const xx = -366 + i * 26; return `M ${xx} ${n1(710 + (xx + 366) * 0.155)} L ${n1(xx - 2)} ${n1(742 + (xx + 366) * 0.155)}`; }).join(' ')} w={2.2} k="pa3" />
+      <S d="M -320 860 C -302 940 -306 1020 -322 1100 M -190 840 C -180 900 -186 960 -200 1020" w={3} k="pa4" />
+      {/* Handkante unter dem Gerät */}
+      <Fl d="M -366 706 C -372 672 -370 648 -360 620 L -18 620 C -16 668 -26 712 -46 752 Z" />
+      <S d="M -16 600 C -12 660 -24 712 -46 752" w={7} k="pb2" />
+      <S d="M -250 668 C -200 684 -150 692 -96 696" w={2.8} k="pb3" />
     </g>,
+  );
+  // Fingerkuppen liegen hinter dem Gerät und erscheinen nur rechts der Kante (auch beim Greifen nie über dem Display)
+  const fingerClip = 'pf' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const finger = (
+    <g>
+      <defs><clipPath id={fingerClip}><rect x={PW / 2 - 16} y={-2000} width={2000} height={4000} /></clipPath></defs>
+      <g clipPath={`url(#${fingerClip})`}>{handG(
+        <g transform={`translate(${n1(handV[0] * 0.15)} ${n1(handV[1] * 0.6)})`}>
+          {kuppe(262, 26, 30, 'pk4')}{kuppe(190, 33, 44, 'pk3')}{kuppe(106, 36, 50, 'pk2')}{kuppe(20, 34, 44, 'pk1')}
+        </g>,
+      )}</g>
+    </g>
   );
   const vorn = handG(
     <g>
-      {/* Fingerkuppen rechts um die Kante, kleiner Finger unten */}
-      <g transform={`translate(${n1(handV[0] * 0.15)} ${n1(handV[1] * 0.6)})`}>
-        {kuppe(262, 26, 30, 'pk4')}{kuppe(190, 33, 44, 'pk3')}{kuppe(106, 36, 50, 'pk2')}{kuppe(20, 34, 44, 'pk1')}
-      </g>
       {/* Daumenballen */}
       <Fl d={ballenFl} />
       <S d={ballen} w={7} k="pb1" />
@@ -869,7 +893,7 @@ export const PovHandyLinks: React.FC<{
           </div>
         </>
       )}
-      {svg(vorn, 4)}
+      {svg(<>{finger}{vorn}</>, 4)}
     </div>
   );
 };

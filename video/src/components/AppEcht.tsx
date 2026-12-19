@@ -249,7 +249,8 @@ const WA = {
   dunkel: {kopf: '#121B22', linie: '#222E35', name: '#E9EDEF', sub: '#8696A0', ico: '#0A84FF', ich: '#005C4B', du: '#202C33', text: '#E9EDEF', zeit: '#8696A0', zeitIch: '#99BEB7',
     leiste: '#121B22', feld: '#1F2C34', feldRand: '#1F2C34', datum: '#182229', datumText: '#8696A0', schatten: 0.25},
 };
-const WA_PT = {kopf: 108, leiste: 84, text: 17, zeile: 22, padX: 10, padY: 7, maxB: 290, gruppe: 2, wechsel: 9, rand: 14, zeitText: 11};
+// Großschrift (Abnahme 3, Punkt 1): Kernsätze 28 pt, damit sie im fertigen Bild mindestens 44 px hoch stehen
+const WA_PT = {kopf: 108, leiste: 84, text: 28, zeile: 34, padX: 14, padY: 10, maxB: 344, gruppe: 3, wechsel: 12, rand: 12, zeitText: 13, r: 14};
 // Lage aller Blasen in Pixeln (relativ zur linken oberen Ecke des Chats). Box gilt ohne Pop-Skalierung.
 const waLeisteY = (H: number, tastatur: boolean) => (tastatur ? H - TASTATUR_H - 52 : H - WA_PT.leiste);
 export const waLayout = (w: number, h: number, nachrichten: WaNachricht[], tastatur = false) => {
@@ -259,13 +260,13 @@ export const waLayout = (w: number, h: number, nachrichten: WaNachricht[], tasta
   let y = waLeisteY(H, tastatur) - 10;
   for (let i = nachrichten.length - 1; i >= 0; i--) {
     const m = nachrichten[i];
-    const zeitW = textBreite(m.zeit, WA_PT.zeitText) + (m.von === 'ich' ? 19 : 0) + 8;
+    const zeitW = textBreite(m.zeit, WA_PT.zeitText) + (m.von === 'ich' ? 21 : 0) + 10;
     const zeilen = umbruch(m.text, WA_PT.text, WA_PT.maxB - 2 * WA_PT.padX);
     const letzte = textBreite(zeilen[zeilen.length - 1], WA_PT.text);
     const breitest = Math.max(...zeilen.map((z) => textBreite(z, WA_PT.text)));
     const zeitImText = letzte + zeitW <= WA_PT.maxB - 2 * WA_PT.padX;
     const bw = Math.min(WA_PT.maxB, Math.max(breitest, letzte + (zeitImText ? zeitW : 0), zeitW) + 2 * WA_PT.padX);
-    const bh = zeilen.length * WA_PT.zeile + (zeitImText ? 0 : 15) + 2 * WA_PT.padY;
+    const bh = zeilen.length * WA_PT.zeile + (zeitImText ? 0 : 18) + 2 * WA_PT.padY;
     const naechste = nachrichten[i + 1];
     if (naechste) y -= naechste.von === m.von ? WA_PT.gruppe : WA_PT.wechsel;
     y -= bh;
@@ -328,7 +329,7 @@ export const WhatsAppChat: React.FC<{
         const s = m.pop === undefined ? 1 : 0.55 + 0.45 * feder(m.pop, 10, 19);
         const o = m.pop === undefined ? 1 : cl(m.pop * 12);
         const ox = ich ? b.x + b.w : b.x, oy = b.y + b.h;
-        const d = waBlasePfad(b.w, b.h, ich ? 'rechts' : 'links', schwanz);
+        const d = waBlasePfad(b.w, b.h, ich ? 'rechts' : 'links', schwanz, WA_PT.r);
         const zx = b.x + b.w - WA_PT.padX;
         const zy = b.y + b.h - WA_PT.padY - 1.5;
         return (
@@ -336,10 +337,10 @@ export const WhatsAppChat: React.FC<{
             <path d={d} transform={`translate(${b.x} ${b.y + 1})`} fill="#0B141A" opacity={c.schatten} />
             <path d={d} transform={`translate(${b.x} ${b.y})`} fill={ich ? c.ich : c.du} />
             {lay[i].zeilen.map((z, j) => (
-              <text key={j} x={b.x + WA_PT.padX} y={b.y + WA_PT.padY + 16.5 + j * WA_PT.zeile} fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.text} letterSpacing={0.1} fill={c.text}>{z}</text>
+              <text key={j} x={b.x + WA_PT.padX} y={b.y + WA_PT.padY + 26 + j * WA_PT.zeile} fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.text} letterSpacing={0.1} fill={c.text}>{z}</text>
             ))}
-            <text x={ich ? zx - 19 : zx} y={zy} textAnchor="end" fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.zeitText} fill={ich ? c.zeitIch : c.zeit}>{m.zeit}</text>
-            {ich && <Haken x={zx - 14} y={zy - 3.6} farbe={m.gelesen === false ? c.zeitIch : '#53BDEB'} />}
+            <text x={ich ? zx - 21 : zx} y={zy} textAnchor="end" fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.zeitText} fill={ich ? c.zeitIch : c.zeit}>{m.zeit}</text>
+            {ich && <Haken x={zx - 15} y={zy - 4} farbe={m.gelesen === false ? c.zeitIch : '#53BDEB'} />}
           </g>
         );
       })}
@@ -386,7 +387,7 @@ export const TT_KOMMENTARE: TtKommentar[] = [
   {name: 'tom_k', avatar: 'tom', text: '9', zeit: 'vor 5 Min.', likes: 87},
   {name: 'aylin.y', avatar: 'aylin', text: '12', zeit: 'vor 9 Min.', likes: 41},
 ];
-const TT_PT = {videoOffen: 0.33, sheetR: 12, titel: 46, zeile: 78, feldH: 40};
+const TT_PT = {videoOffen: 0.33, sheetR: 12, titel: 46, zeile: 96, feldH: 40};
 const ttVo = (tastatur: boolean) => (tastatur ? 0.235 : TT_PT.videoOffen);
 const ttSheetY = (H: number, offen: number, tastatur = false) => H - (H * (1 - ttVo(tastatur))) * offen;
 // Eingabefeld "Kommentar hinzufügen …" in Pixeln, relativ zur Ecke des TikTok-Bilds (für den Rotkreis)
@@ -400,8 +401,8 @@ export const tiktokVideoBox = (w: number, h: number, offen: number, tastatur = f
   const k = w / 390;
   const H = h / k;
   const vh = Math.max(H * ttVo(tastatur), ttSheetY(H, offen, tastatur));
-  const s = vh / H;
-  return {x: ((390 - 390 * s) / 2) * k, y: 0, w: 390 * s * k, h: vh * k};
+  // Video füllt die ganze Breite (Abnahme 3, Punkt 18); video() schneidet selbst zu (cover)
+  return {x: 0, y: 0, w: 390 * k, h: vh * k};
 };
 export const TikTokKommentare: React.FC<{
   w: number; h: number; offen?: number; video?: (bw: number, bh: number) => React.ReactNode;
@@ -411,7 +412,8 @@ export const TikTokKommentare: React.FC<{
   const H = h / k;
   const vb = tiktokVideoBox(w, h, offen, tastatur);
   const sy = ttSheetY(H, offen, tastatur);
-  const zeileH = tastatur ? 62 : TT_PT.zeile;
+  const zeileH = tastatur ? 74 : TT_PT.zeile;
+  const ty = tastatur ? [12, 40, 60] : [14, 46, 70];
   const ui = 1 - cl(offen * 3);
   const sheetH = H * (1 - ttVo(tastatur));
   const fb = tiktokFeldBox(w, h, offen, tastatur);
@@ -465,10 +467,10 @@ export const TikTokKommentare: React.FC<{
             return (
               <g key={i}>
                 <Avatar art={c.avatar} cx={32} cy={y + 18} r={18} />
-                <text x={60} y={y + 12} fontFamily={F.sans} fontWeight={600} fontSize={13} fill="#8A8B91">{c.name}</text>
-                <text x={60} y={y + 33} fontFamily={F.sans} fontWeight={400} fontSize={15} fill="#161823">{c.text}</text>
-                <text x={60} y={y + 55} fontFamily={F.sans} fontWeight={400} fontSize={12.5} fill="#8A8B91">{c.zeit}</text>
-                <text x={60 + textBreite(c.zeit, 12.5) + 18} y={y + 55} fontFamily={F.sans} fontWeight={600} fontSize={12.5} fill="#8A8B91">Antworten</text>
+                <text x={60} y={y + ty[0]} fontFamily={F.sans} fontWeight={600} fontSize={13} fill="#8A8B91">{c.name}</text>
+                <text x={60} y={y + ty[1]} fontFamily={F.sans} fontWeight={700} fontSize={28} fill="#161823">{c.text}</text>
+                <text x={60} y={y + ty[2]} fontFamily={F.sans} fontWeight={400} fontSize={12.5} fill="#8A8B91">{c.zeit}</text>
+                <text x={60 + textBreite(c.zeit, 12.5) + 18} y={y + ty[2]} fontFamily={F.sans} fontWeight={600} fontSize={12.5} fill="#8A8B91">Antworten</text>
                 {Ico.herz(362, y + 24, '#8A8B91', 1)}
                 <text x={362} y={y + 46} textAnchor="middle" fontFamily={F.sans} fontWeight={400} fontSize={11.5} fill="#8A8B91">{c.likes}</text>
               </g>

@@ -35,7 +35,7 @@ export const TestErwachsene: React.FC = () => {
           <DuVonHinten x={150} y={1920} s={0.95} f={f} blick={0.3} />
         </>
       )}
-      {teil === 2 && <VaterSofa x={330} y={1200} s={1.0} f={f} heben={lf > 20 ? (lf - 20) / 45 : 0} moebel />}
+      {teil === 2 && <VaterSofa x={560} y={1200} s={1.0} f={f} heben={lf > 20 ? (lf - 20) / 45 : 0} moebel />}
       {teil === 3 && (
         <>
           <ChefStuhl x={620} y={1560} s={1.0} f={f} spricht={lf > 30 && lf < 80 ? 1 : 0} />
@@ -43,7 +43,7 @@ export const TestErwachsene: React.FC = () => {
         </>
       )}
       {teil === 4 && (
-        <PovHandyLinks x={520} y={960} f={f} greif={lf < 40 ? lf / 40 : 1} wisch={lf >= 50 && lf < 80 ? (lf - 50) / 30 : 0}
+        <PovHandyLinks x={540} y={1150} f={f} greif={lf < 40 ? lf / 40 : 1} wisch={lf >= 50 && lf < 80 ? (lf - 50) / 30 : 0}
           tipp={lf >= 85 && lf < 115 ? (lf - 85) / 30 : 0} ziel={[284, 604]}><Bildschirm /></PovHandyLinks>
       )}
     </AbsoluteFill>

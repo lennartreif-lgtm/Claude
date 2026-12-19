@@ -45,8 +45,12 @@ export const glatt = (pts: Pt[]) => {
 
 // ---------- Striche ----------
 // Tuschestrich mit Druck (perfect-freehand über Ink), ohne Boil, memoisiert
-const L = React.memo<{d: string; s?: number; c?: string; p?: number; seed?: string}>(({d, s = 6, c = K, p = 1, seed}) =>
-  <Ink d={d} size={s} color={c} p={p} seed={seed ?? 'sw' + (d.length % 89)} />);
+// Ton: im Hintergrund werden Tuschelinien grau und höchstens 4 px stark (Abnahme 3, Punkt 3)
+const Ton = React.createContext<{c: string; s: number} | null>(null);
+const L = React.memo<{d: string; s?: number; c?: string; p?: number; seed?: string}>(({d, s = 6, c = K, p = 1, seed}) => {
+  const t = React.useContext(Ton);
+  return <Ink d={d} size={t ? Math.min(s, t.s) : s} color={t && c === K ? t.c : c} p={p} seed={seed ?? 'sw' + (d.length % 89)} />;
+});
 // Graue Haarlinie (Nebensachen)
 const Gl: React.FC<{d: string; w?: number; c?: string; o?: number}> = ({d, w = 2.2, c = G, o = 1}) =>
   <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" opacity={o} />;
@@ -57,6 +61,8 @@ export const Schraffur: React.FC<{box: Box; clip?: string; abstand?: number; win
   ({box, clip, abstand = 12, winkel = 45, c = G, w = 2, o = 1}) => {
     const id = useUid('sf');
     const {x, y, w: bw, h: bh} = box;
+    const ton = React.useContext(Ton);
+    if (ton && c === K) c = ton.c;
     let d = '';
     if (winkel === 0) for (let yy = y + abstand / 2; yy < y + bh; yy += abstand) d += ` M ${x} ${n1(yy)} L ${x + bw} ${n1(yy)}`;
     else if (winkel === 90) for (let xx = x + abstand / 2; xx < x + bw; xx += abstand) d += ` M ${n1(xx)} ${y} L ${n1(xx)} ${y + bh}`;
@@ -115,7 +121,7 @@ const Dampf: React.FC<{x: number; y: number; lt: number}> = ({x, y, lt}) => (
       const dx = (k - 1) * 34;
       const d = `M ${n1(x + dx)} ${n1(yy)} C ${n1(x + dx - 22)} ${n1(yy - 40)} ${n1(x + dx + 22)} ${n1(yy - 70)} ${n1(x + dx)} ${n1(yy - 110)} C ${n1(x + dx - 18)} ${n1(yy - 140)} ${n1(x + dx + 10)} ${n1(yy - 160)} ${n1(x + dx + 4)} ${n1(yy - 175)}`;
       const o = Math.sin(Math.PI * ph);
-      return <g key={k} opacity={o}><Ink d={d} size={4.5} color={K} seed={'dpf' + k} /></g>;
+      return <g key={k} opacity={o}><L d={d} s={4} seed={'dpf' + k} /></g>;
     })}
   </g>
 );
@@ -132,8 +138,6 @@ const Kueche: React.FC<{lt: number}> = ({lt}) => (
     <L d={rect(166, 486, 248, 318)} s={3} />
     <Gl d="M 200 520 L 250 470 M 205 560 L 285 480" />
     <Fl d={rect(126, 820, 328, 22)} s={5} />
-    <Fl d="M 336 772 L 392 772 L 386 820 L 342 820 Z" s={4} />
-    <L d="M 364 772 C 360 740 340 728 322 724 M 364 772 C 368 735 392 722 410 724 M 364 772 C 364 744 366 720 372 700" s={3.5} />
     {/* Fliesenspiegel */}
     <g>
       {[0, 1, 2, 3, 4].map((r) => <Gl key={'fr' + r} d={linie(600, 680 + r * 50, 1110, 680 + r * 50)} />)}
@@ -143,15 +147,10 @@ const Kueche: React.FC<{lt: number}> = ({lt}) => (
     <Fl d={rect(752, 226, 76, 330)} s={5} />
     <Fl d="M 728 556 L 872 556 L 886 612 L 714 612 Z" s={6} />
     <Gl d="M 728 590 L 872 590" />
-    {/* Küchenleiste mit Schöpfkelle, Schneebesen, Pfannenwender */}
-    <L d={linie(930, 720, 1090, 720)} s={5} />
-    <L d="M 960 720 L 960 790 C 960 812 990 812 990 790 L 980 790" s={3.5} />
-    <L d="M 1018 720 L 1018 762 M 1018 762 C 1004 790 1008 822 1018 830 C 1028 822 1032 790 1018 762 M 1018 762 C 1012 795 1024 795 1018 830" s={3.5} />
-    <L d="M 1064 720 L 1064 770 M 1052 770 L 1076 770 L 1074 812 L 1054 812 Z" s={3.5} />
     {/* Schneidebrett angelehnt, Gewürzgläser */}
     <Fl d="M 1040 760 Q 1040 746 1054 746 L 1088 746 Q 1102 746 1102 760 L 1104 880 L 1038 880 Z" s={5} />
     <L d={ell(1071, 770, 8)} s={3} />
-    {[0, 1, 2].map((k) => <g key={k}><Fl d={rr(962 + k * 24, 842, 20, 38, 4)} s={3.5} /><path d={rect(962 + k * 24, 842, 20, 8)} fill={K} /></g>)}
+    {[0, 1, 2].map((k) => <g key={k}><Fl d={rr(962 + k * 24, 842, 20, 38, 4)} s={3.5} /><path d={rect(962 + k * 24, 842, 20, 8)} fill={G} /></g>)}
     {/* Arbeitsplatte und Unterschränke */}
     <Fl d={rect(588, 880, 534, 24)} s={6} />
     <Fl d={rect(598, 904, 514, 322)} s={6} />
@@ -237,15 +236,6 @@ const Buero: React.FC = () => (
     <L d={rect(2480, 390, 1040, 22)} s={4} />
     {[2740, 3000, 3260].map((x) => <L key={x} d={linie(x, 412, x, 980)} s={5} />)}
     <L d={linie(2480, 960, 3520, 960)} s={4} />
-    {/* Zimmerpflanze */}
-    <Fl d="M 2510 1060 L 2630 1060 L 2616 1236 L 2524 1236 Z" s={6} />
-    <L d={linie(2512, 1082, 2628, 1082)} s={3} />
-    <L d="M 2570 1060 C 2566 980 2560 900 2540 820 M 2570 1060 C 2580 960 2610 880 2650 820 M 2570 1060 C 2570 980 2580 860 2590 760" s={4} />
-    {[[2540, 820, -1], [2650, 820, 1], [2590, 760, 0]].map(([x, y, sx], k) => {
-      const lb = `M ${x} ${y} C ${x - 70 + sx * 30} ${y - 10} ${x - 70 + sx * 30} ${y - 110} ${x + sx * 30} ${y - 120} C ${x + 70 + sx * 30} ${y - 110} ${x + 70 + sx * 30} ${y - 10} ${x} ${y} Z`;
-      return <g key={k}><Fl d={lb} s={5} /><L d={`M ${x} ${y} L ${x + sx * 30} ${y - 112}`} s={3} />
-        <L d={`M ${x - 40 + sx * 20} ${y - 50} L ${x - 14 + sx * 22} ${y - 58} M ${x + 40 + sx * 30} ${y - 54} L ${x + 14 + sx * 26} ${y - 62}`} s={3} /></g>;
-    })}
   </g>
 );
 const Schreibtisch: React.FC = () => (
@@ -259,8 +249,6 @@ const Schreibtisch: React.FC = () => (
     <L d="M 3152 984 L 3266 980" s={3} />
     <Fl d="M 3300 942 L 3346 942 L 3342 998 L 3304 998 Z" s={5} />
     <L d="M 3346 956 C 3366 956 3366 984 3344 984" s={4} />
-    <Fl d="M 3220 950 L 3250 950 L 3248 998 L 3222 998 Z" s={4} />
-    <L d="M 3228 950 L 3222 912 M 3238 950 L 3242 906 M 3244 950 L 3256 918" s={3.5} />
     {/* Tischplatte, Sichtblende, Wangen */}
     <Fl d={rect(2800, 1000, 600, 26)} s={7} />
     <Fl d={rect(2830, 1026, 540, 140)} s={6} />
@@ -269,10 +257,12 @@ const Schreibtisch: React.FC = () => (
     <Fl d={rect(3336, 1026, 34, 212)} s={6} />
   </g>
 );
-export const KuecheWohnzimmerBuero: React.FC<{ebene?: 'hinten' | 'vorne' | 'alle'; lt?: number}> = ({ebene = 'alle', lt = 0}) => {
+// ton 'grau' (Standard): ganzer Hintergrund in Grau, Linien höchstens 4 px; Figuren darüber bleiben Tusche. 'tusche' = alte Fassung.
+export const KuecheWohnzimmerBuero: React.FC<{ebene?: 'hinten' | 'vorne' | 'alle'; lt?: number; ton?: 'grau' | 'tusche'}> = ({ebene = 'alle', lt = 0, ton = 'grau'}) => {
   const {w, decke, boden, tuer, wand2} = PANO;
   const hinten = ebene !== 'vorne', vorne = ebene !== 'hinten';
   return (
+    <Ton.Provider value={ton === 'grau' ? {c: G, s: 4} : null}>
     <svg width={w} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
       {hinten && <>
         <rect x={0} y={0} width={w} height={1920} fill={P} />
@@ -292,6 +282,7 @@ export const KuecheWohnzimmerBuero: React.FC<{ebene?: 'hinten' | 'vorne' | 'alle
       </>}
       {vorne && <><SofaWange /><Schreibtisch /></>}
     </svg>
+    </Ton.Provider>
   );
 };
 
@@ -367,9 +358,11 @@ const capsBreite = (s: string) => [...s].reduce((a, ch) => a + (ch === ' ' ? 0.2
 export const Ausredeblase: React.FC<{
   x: number; y: number; s?: number; b?: number; h?: number; text?: string; spitze?: Pt; seil?: number;
   fall?: number; leer?: boolean; invers?: boolean; wechsel?: {alt: string; t: number}; o?: number; rot?: number;
-}> = ({x, y, s = 1, b = BLASE.b, h = BLASE.h, text = 'SCHON\nIMMER SO.', spitze, seil, fall, leer, invers, wechsel, o = 1, rot = 0}) => {
+  /** ohne spitze und ohne seil bekommt die Blase eine Spitze nach unten links; ohneSpitze schaltet sie ab */
+  ohneSpitze?: boolean;
+}> = ({x, y, s = 1, b = BLASE.b, h = BLASE.h, text = 'SCHON\nIMMER SO.', spitze, seil, fall, leer, invers, wechsel, o = 1, rot = 0, ohneSpitze = false}) => {
   const fuell = invers ? K : P, strich = invers ? P : K;
-  const ziel: Pt | undefined = spitze ? [(spitze[0] - x) / s, (spitze[1] - y) / s] : undefined;
+  const ziel: Pt | undefined = spitze ? [(spitze[0] - x) / s, (spitze[1] - y) / s] : seil === undefined && !ohneSpitze ? [-b * 0.22, h / 2 + 150] : undefined;
   const d = blasePfad(b, h, BLASE.r, ziel);
   const zeilen = text.split('\n');
   const fs = Math.min(150, (b - 110) / Math.max(...zeilen.map(capsBreite)), (h - 70) / (zeilen.length * 0.98));
@@ -427,6 +420,8 @@ export const Ausredeblase: React.FC<{
           </g>
         ))}
         <path d={d} fill={fuell} />
+        {/* durchgehender Grundstrich schließt die Naht, darüber der Tuschestrich mit Druck */}
+        <path d={d} fill="none" stroke={strich} strokeWidth={5.5} strokeLinejoin="round" />
         <Ink d={d} size={8} color={strich} seed="blase" />
       </svg>
       {inhalt}
@@ -449,7 +444,7 @@ const vorhangInnen = (y: number, offen: number, links: boolean) => {
   const xi = mix(540, offenX, offen);
   return links ? xi : 1080 - xi;
 };
-const Vorhang: React.FC<{offen: number; links: boolean; sk: number}> = ({offen, links, sk}) => {
+const VorhangHaelfte: React.FC<{offen: number; links: boolean; strich: number}> = ({offen, links, strich}) => {
   const aussen = links ? 170 : 910;
   const ys = Array.from({length: 13}).map((_, k) => 520 + (k * 780) / 12);
   const innen = ys.map((y) => [vorhangInnen(y, offen, links), y] as Pt);
@@ -460,16 +455,42 @@ const Vorhang: React.FC<{offen: number; links: boolean; sk: number}> = ({offen, 
   return (
     <g>
       <path d={d} fill={P} />
-      {falten.map((f, k) => <L key={k} d={f} s={3.5 / sk} />)}
-      <L d={d} s={6 / sk} />
-      {offen > 0.5 && <L d={`M ${aussen} ${ys[binde] - 14} Q ${(aussen + innen[binde][0]) / 2} ${ys[binde] + 10} ${innen[binde][0]} ${ys[binde] - 4}`} s={7 / sk} />}
+      {falten.map((f, k) => <L key={k} d={f} s={3.5 * strich} seed={'vf' + k + links} />)}
+      <L d={d} s={6 * strich} seed={'vh' + links} />
+      {offen > 0.5 && <L d={`M ${aussen} ${ys[binde] - 14} Q ${(aussen + innen[binde][0]) / 2} ${ys[binde] + 10} ${innen[binde][0]} ${ys[binde] - 4}`} s={7 * strich} />}
     </g>
   );
 };
+// =====================================================================================================
+// VORHANG für T5 (Abnahme 3, Punkt 10): beide Hälften, voll deckend, Falten an festen Stellen.
+//   box = Lage der Vorhangfläche (x, y oben links, w Breite; Höhe = w * 788/740). Linien wachsen mit der Box.
+//   strich = Linienfaktor. Pixelgleicher Anschluss an die Bühne: box = vorhangBox(groesse) mit derselben Kamera
+//   umgerechnet, strich = vorhangStrich(groesse). Dann liegen Umriss und Falten exakt auf denen der Bühne.
+// =====================================================================================================
+export const VORHANG_REF = {x: 170, y: 520, w: 740, h: 788};
+const bueSk = (g: number) => Math.pow(Math.max(0.2, g), 0.6);
+export const vorhangStrich = (groesse: number) => 1 / bueSk(groesse);
+export const vorhangBox = (groesse: number): Box => {
+  const [cx, cy] = BUEHNE.mitte;
+  const r = VORHANG_REF;
+  return {x: cx + (r.x - cx) * groesse, y: cy + (r.y - cy) * groesse, w: r.w * groesse, h: r.h * groesse};
+};
+export const VorhangPaarG: React.FC<{box: {x: number; y: number; w: number}; offen?: number; strich?: number}> = ({box, offen = 0, strich = 1}) => {
+  const k = box.w / VORHANG_REF.w;
+  return (
+    <g transform={`translate(${n1(box.x)} ${n1(box.y)}) scale(${k}) translate(${-VORHANG_REF.x} ${-VORHANG_REF.y})`}>
+      <VorhangHaelfte offen={offen} links strich={strich} />
+      <VorhangHaelfte offen={offen} links={false} strich={strich} />
+    </g>
+  );
+};
+export const VorhangPaar: React.FC<{box: {x: number; y: number; w: number}; offen?: number; strich?: number}> = (p) => (
+  <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}><VorhangPaarG {...p} /></svg>
+);
 export const Buehne: React.FC<{groesse?: number; offen?: number; licht?: number}> = ({groesse = 1, offen = 1, licht = 1}) => {
   const g = groesse;
   const [cx, cy] = BUEHNE.mitte;
-  const sk = Math.pow(Math.max(0.2, g), 0.6);
+  const sk = bueSk(g);
   const sockel = (x: number) => <g key={x}>
     <Fl d={rect(x, 470, 100, 860)} s={7 / sk} />
     {[25, 50, 75].map((dx) => <L key={dx} d={linie(x + dx, 520, x + dx, 1280)} s={3 / sk} />)}
@@ -493,8 +514,7 @@ export const Buehne: React.FC<{groesse?: number; offen?: number; licht?: number}
         <Fl d={rect(90, 1420, 900, 70)} s={6 / sk} />
         {[0, 1, 2, 3, 4].map((k) => <g key={k}><path d={`M ${210 + k * 165} 1420 a 22 16 0 0 1 44 0 Z`} fill={K} /></g>)}
         {/* Vorhänge, Stange, Soffitte */}
-        <Vorhang offen={offen} links sk={sk} />
-        <Vorhang offen={offen} links={false} sk={sk} />
+        <VorhangPaarG box={VORHANG_REF} offen={offen} strich={1 / sk} />
         <L d={linie(170, BUEHNE.stange, 910, BUEHNE.stange)} s={6 / sk} />
         <Fl d={`M 170 470 L 910 470 L 910 548 ${[0, 1, 2, 3, 4].map((k) => `Q ${910 - k * 148 - 74} 600 ${910 - (k + 1) * 148} 548`).join(' ')} Z`} s={6 / sk} />
         {[0, 1, 2, 3].map((k) => <L key={k} d={`M ${318 + k * 148} 548 L ${318 + k * 148} 586`} s={5 / sk} />)}
@@ -602,7 +622,7 @@ export const Flurwand: React.FC<{winkel?: number; morph?: number}> = ({winkel = 
 //    stempel = Sekunden seit dem Aufschlag des Stempels "2000" (undefined = noch keiner). blatt 0..1 schlägt die Seite nach links um,
 //    darunter liegt naechste (Vollbild-Inhalt, wird auf die Seite zugeschnitten).
 // =====================================================================================================
-export const GESETZ = {seite: {x: 110, y: 290, w: 860, h: 1300}, paragraf: {x: 222, y: 470, hoehe: 150}, klar: {x: 180, y: 893, w: 560, h: 66} as Box, stempel: {x: 715, y: 600},
+export const GESETZ = {seite: {x: 80, y: 290, w: 920, h: 1300}, paragraf: {x: 222, y: 470, hoehe: 150}, klar: {x: 180, y: 893, w: 560, h: 66} as Box, stempel: {x: 715, y: 600},
   /** Box für rotStrichPfad: Unterstreichung unter der Klarzeile (nicht durch sie hindurch) */
   unterstrich: {x: 180, y: 948, w: 600, h: 36} as Box};
 const Stempel: React.FC<{x: number; y: number; sek: number}> = ({x, y, sek}) => {
@@ -726,11 +746,12 @@ export const Eheringe: React.FC<{x: number; y: number; s?: number}> = ({x, y, s 
 // 8. ZÄHLWERK: rollende Ziffern wie ein mechanisches Zählwerk. wert als Kommazahl (2000 -> 1997, Überschwingen erlaubt).
 //    x, y = Mitte, size = Schriftgröße (CI: 300 oder mehr, Inter Tight 800, Tusche). Rückgabe-Box: zaehlwerkBox.
 // =====================================================================================================
+// Gesamtbreite mit Gehäuse = box.w + 52. Auf der Gesetzesseite (920 breit, Mitte 540) mit 36 px Rand: size bis 316.
 export const zaehlwerkBox = (x: number, y: number, size = 340, stellen = 4): Box => {
-  const zw = size * 0.68, zh = size * 0.92;
+  const zw = size * 0.62, zh = size * 0.92;
   return {x: x - (zw * stellen) / 2, y: y - zh / 2, w: zw * stellen, h: zh};
 };
-export const Zaehlwerk: React.FC<{x: number; y: number; wert: number; size?: number; stellen?: number; gehaeuse?: boolean}> = ({x, y, wert, size = 340, stellen = 4, gehaeuse = true}) => {
+export const Zaehlwerk: React.FC<{x: number; y: number; wert: number; size?: number; stellen?: number; gehaeuse?: boolean; trenner?: boolean}> = ({x, y, wert, size = 340, stellen = 4, gehaeuse = true, trenner = false}) => {
   const box = zaehlwerkBox(x, y, size, stellen);
   const zw = box.w / stellen, zh = box.h;
   const spalten = Array.from({length: stellen}).map((_, i) => {
@@ -753,7 +774,7 @@ export const Zaehlwerk: React.FC<{x: number; y: number; wert: number; size?: num
       ))}
       {gehaeuse && <svg style={{position: 'absolute', left: -30, top: -30, overflow: 'visible'}} width={box.w + 60} height={box.h + 60}>
         <L d={rr(4, 4, box.w + 52, box.h + 52, 22)} s={7} seed="zwg" />
-        {spalten.slice(1).map((_, i) => <Gl key={i} d={linie(30 + (i + 1) * zw, 34, 30 + (i + 1) * zw, box.h + 26)} w={2.4} />)}
+        {trenner && spalten.slice(1).map((_, i) => <Gl key={i} d={linie(30 + (i + 1) * zw, 34, 30 + (i + 1) * zw, box.h + 26)} w={2.4} />)}
       </svg>}
     </div>
   );

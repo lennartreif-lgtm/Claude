@@ -6,7 +6,7 @@ import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {F} from './theme';
 import {Ink} from './components/Zeichner';
 import {rotStrichPfad, rotKreisPfad, Box} from './components/Haus';
-import {SW, PANO, SchreibtischOben, KuecheWohnzimmerBuero, Gehaltszettel, gehaltLuecke, Ausredeblase, Buehne, BUEHNE, buehnenBoden, Flurwand, GesetzSeite, GESETZ, Eheringe, Zaehlwerk, zaehlwerkBox} from './components/SchonWelt';
+import {VorhangPaar, vorhangBox, vorhangStrich, SW, PANO, SchreibtischOben, KuecheWohnzimmerBuero, Gehaltszettel, gehaltLuecke, Ausredeblase, Buehne, BUEHNE, buehnenBoden, Flurwand, GesetzSeite, GESETZ, Eheringe, Zaehlwerk, zaehlwerkBox} from './components/SchonWelt';
 import {WhatsAppChat, TikTokKommentare, tiktokFeldBox, AppUmschalter, WaNachricht} from './components/AppEcht';
 import {MutterHerd, VaterSofa, ChefStuhl, DuVonHinten, PovHandyLinks, POV_LINKS} from './components/Erwachsene';
 
@@ -22,7 +22,7 @@ const Hook: React.FC<{f: number; text?: boolean}> = ({f, text = true}) => {
   return (
     <AbsoluteFill style={{background: SW.papier}}>
       <PovHandyLinks x={540} y={1150} s={1} f={f} insel>
-        <WhatsAppChat w={sc.w} h={sc.h} name="Mama" avatar="mama" status="online" nachrichten={MAMA} insel={false} tastatur />
+        <WhatsAppChat w={sc.w} h={sc.h} name="Mama" avatar="mama" status="online" nachrichten={MAMA} insel={false} />
       </PovHandyLinks>
       {text && <>
         <div style={{position: 'absolute', left: 100, top: 270, width: 880, fontFamily: F.sans, fontWeight: 800, color: SW.tusche, lineHeight: 0.92, letterSpacing: -2}}>
@@ -76,7 +76,7 @@ export const TestSchonWelt: React.FC = () => {
       <AbsoluteFill style={{background: SW.papier}}>
         <PovHandyLinks x={540} y={1150} s={1} f={frame} insel>
           <WhatsAppChat w={sc.w} h={sc.h} thema="dunkel" name="Schatz" herz avatar="schatz" status="schreibt" uhr="23:12" datum="Heute"
-            nachrichten={[{von: 'ich', text: 'Du hast es schon wieder vergessen.', zeit: '23:10'}, {von: 'du', text: 'Ich bin halt so.', zeit: '23:12', pop: 0.5}]} insel={false} tastatur />
+            nachrichten={[{von: 'ich', text: 'Du hast es schon wieder vergessen.', zeit: '23:10'}, {von: 'du', text: 'Ich bin halt so.', zeit: '23:12', pop: 0.5}]} insel={false} />
         </PovHandyLinks>
       </AbsoluteFill>
     );
@@ -106,11 +106,11 @@ export const TestSchonWelt: React.FC = () => {
       </AbsoluteFill>
     );
     case 120: {
-      const zb = zaehlwerkBox(540, 640, 340);
+      const zb = zaehlwerkBox(540, 640, 310);
       return (
         <AbsoluteFill style={{background: SW.papier}}>
-          <svg width={1080} height={1920} style={{position: 'absolute'}}><Eheringe x={540} y={1060} s={0.95} /></svg>
-          <Zaehlwerk x={540} y={640} wert={f < 5 ? 1998.4 : 1997} size={340} />
+          <svg width={1080} height={1920} style={{position: 'absolute'}}><rect x={80} y={290} width={920} height={1300} fill="none" stroke={SW.tusche} strokeWidth={6} /><Eheringe x={540} y={1060} s={0.95} /></svg>
+          <Zaehlwerk x={540} y={640} wert={f < 5 ? 1998.4 : 1997} size={310} />
           <Rot d={rotStrichPfad({x: zb.x, y: zb.y + zb.h - 20, w: zb.w, h: 60}, 'zw', 0.03)} size={16} />
           <Ausredeblase x={540} y={230} s={0.6} seil={-200} />
         </AbsoluteFill>
@@ -123,12 +123,12 @@ export const TestSchonWelt: React.FC = () => {
       </AbsoluteFill>
     );
     case 140: {
-      const fb = tiktokFeldBox(sc.w, sc.h, 1, true);
+      const fb = tiktokFeldBox(sc.w, sc.h, 1);
       const ox = 540 - sc.w / 2, oy = 1150 - sc.h / 2;
       return (
         <AbsoluteFill style={{background: SW.papier}}>
           <PovHandyLinks x={540} y={1150} s={1} f={frame} insel>
-            <TikTokKommentare w={sc.w} h={sc.h} offen={1} cursor tastatur insel={false} video={(bw, bh) => (
+            <TikTokKommentare w={sc.w} h={sc.h} offen={1} cursor insel={false} video={(bw, bh) => (
               <div style={{width: bw, height: bh, background: SW.tusche, position: 'relative', overflow: 'hidden'}}>
                 <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${bw / 1080})`, transformOrigin: '0 0'}}>
                   <Ausredeblase x={540} y={760} s={0.9} invers leer />
@@ -151,6 +151,12 @@ export const TestSchonWelt: React.FC = () => {
         </PovHandyLinks>
       </AbsoluteFill>
     );
+    case 160: return <AbsoluteFill style={{background: SW.papier}}><Buehne groesse={0.42} offen={0} licht={0} /></AbsoluteFill>;
+    case 170: {
+      // Kamera zoomt den kleinen Vorhang auf Bildbreite: gleiche Box und Linien wie bei Frame 160, nur skaliert
+      const b = vorhangBox(0.42), z = 1080 / b.w;
+      return <AbsoluteFill style={{background: SW.papier}}><VorhangPaar box={{x: 540 + (b.x - 540) * z, y: 960 + (b.y - 960) * z, w: b.w * z}} offen={f / 12} strich={vorhangStrich(0.42)} /></AbsoluteFill>;
+    }
     default: return <Hook f={frame} text={false} />;
   }
 };
