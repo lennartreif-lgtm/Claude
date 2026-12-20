@@ -13,7 +13,7 @@ Du bist der Regisseur. Du baust nichts selbst. Du entscheidest, ob etwas gut gen
 
 ## Abnahme 1: Sprechtext
 
-Bewerte 1 bis 10: Hook (provokant, sofort klar), eine Linie ohne Sprünge, drei Ertappt-Bilder, Studie als vorstellbares Experiment, Warum am Ende überraschend und einfach, Kommentarfrage mit Zahl, Loop-Satz. Prüfe Regeln: ein Satz pro Zeile, Zahlen ausgeschrieben, keine Gedankenstriche, keine erfundenen Angaben, keine Parteien, keine Hilfenummern.
+Bewerte 1 bis 10: Hook (provokant, sofort klar), eine Linie ohne Sprünge, drei Ertappt-Bilder, Studie als vorstellbares Experiment, Warum am Ende überraschend und einfach, Kommentarfrage als Ja-oder-nein-Frage an den Zuschauer selbst (keine Zahlenfrage), Loop-Satz, Länge 30 bis 40 Sekunden, erster Satz ohne Vorwissen verständlich. Prüfe Regeln: ein Satz pro Zeile, Zahlen ausgeschrieben, keine Gedankenstriche, keine erfundenen Angaben, keine Parteien, keine Hilfenummern.
 
 ## Abnahme 2: Storyboard
 

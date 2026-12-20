@@ -41,13 +41,27 @@ Vor dem Sprechtext und vor dem Rendern jede Frage mit Ja beantworten können, so
 1. Hat das Thema eine gesellschaftliche Reibung oder einen provokanten Bezug?
 2. Ist der Hook eine direkte Frage oder Aussage an den Zuschauer und steht er ab Frame 1 im Bild?
 3. Bewegt sich Frame 1, ist ein Ton da und kommt der erste Schnitt bis 1,5 Sekunden?
-4. Gibt es vor dem Loop-Satz eine gesprochene, leicht beantwortbare und strittige Kommentarfrage?
+4. Gibt es vor dem Loop-Satz eine gesprochene Ja-oder-nein-Frage, bei der man sich selbst verteidigen oder widersprechen will (keine Zahlenfrage)?
+7. Ist das Video 30 bis 40 Sekunden lang?
+8. Versteht man den ersten Satz ohne Vorwissen, also ohne Bild, das man erst deuten muss?
 5. Passt das Video ins bestehende Design, sodass man den Kanal sofort erkennt?
 6. Steht im Notion-Paket bei den Kennzahlen, woran diese Punkte gemessen werden (Anteil bei 0:03, Kommentare je 1000 Aufrufe, Follows je 1000 Aufrufe)?
 
 ## Bilder
 
 Seit Paket 21 Test mit realistischen Bildern: kurze KI-Clips aus Canva (create-video, Engine h3max, Download sofort, der Link läuft nach etwa einer Stunde ab; Host media.canva.com) und freie Fotos von Wikimedia Commons (Suche über commons.wikimedia.org, Download über upload.wikimedia.org, Lizenz und Urheber in CREDITS.txt, bei CC BY Namensnennung in die Caption). Keine erkennbaren Politiker oder Prominenten. Ob die Aufrufe damit steigen, mit Paket 14, 19 und 21 vergleichen.
+
+## Regeln aus der Analyse vom 20.12.2026
+
+Grundlage: Einzelanalysen der Videos vom 11. bis 19.12.2026 und Kontoanalyse 12. bis 18.12.2026 (Zahlen in der Gedächtnisnotiz kanal-zahlen). Vom Nutzer am 20.12.2026 für alle künftigen Videos übernommen.
+
+1. Länge 30 bis 40 Sekunden. Videos über 60 Sekunden sahen höchstens 1,8 % bis zum Ende, Videos um 35 Sekunden 4 bis 10 %. Niemand schaute im Schnitt länger als 21,5 Sekunden.
+2. Thema bringt Reichweite: moralische Du-Anklage (wegschauen, lügen, Kind kaputt machen) plus eine nachprüfbare Zahl, die ungerecht wirkt. Selbsthilfe-Themen (Optimismus) liefen am schwächsten.
+3. Stil wie "Schon immer so" (CI 2.0): bestes Video bei Abschlussrate (9,9 %), Anteil gesehen (34 %) und Likes je 100 Aufrufe (4,1).
+4. Erster Satz sofort verständlich. "Du bist die Taube" verlor fast alle in den ersten 5 Sekunden (5,1 s im Schnitt, 0,1 % bis zum Ende).
+5. Kommentarfrage als Ja-oder-nein-Frage, die den Zuschauer selbst betrifft ("Ehrlich: Hast du den Satz selbst schon gesagt? Ja oder nein."). "Zahl in die Kommentare" brachte 0 Kommentare. Dazu ein vorbereiteter angepinnter Kommentar des Kanals, der klar Stellung bezieht; er steht im Notion-Paket.
+6. Teilen entsteht bei Themen, bei denen man eine bestimmte Person markieren kann (Lügner und Taube je 10 Mal geteilt). Wo es passt, im Text eine Person nennen, an die man das Video schickt.
+7. Follower: 821 Profilbesuche, etwa 3 neue Follower. Jedes Cover nur noch im Stil B Papier mit "PSYCHO-FALLE #n", damit das Profilraster als Serie erkennbar ist. Zu jedem Paket gehören Caption als ein anklagender Satz plus Hashtags und der angepinnte Kommentar.
 
 ## Auswerten
 

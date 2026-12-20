@@ -23,10 +23,13 @@ Der Zuschauer soll bei jedem Satz denken: "Alter, krass, das stimmt." Muss er na
 4. Drei Ertappt-Momente als konkrete Alltagsbilder, die man sofort sieht ("„Mama, guck mal!“ Mama scrollt.").
 5. Eine Studie, erzählt als kleines Experiment mit Ablauf und Ergebnis. Keine Varianzanteile, keine Odds Ratios, keine Vergleiche, die man erst übersetzen muss.
 6. "Und jetzt das Warum." und die Erklärung in zwei kurzen Sätzen.
-7. Kommentarfrage mit einer Zahl als Antwort, passend zur These.
+7. Kommentarfrage als Ja-oder-nein-Frage, die den Zuschauer selbst betrifft ("Ehrlich: Hast du den Satz selbst schon gesagt? Ja oder nein."). Keine Zahlenfrage, die brachte 0 Kommentare. Dazu ein angepinnter Kommentar des Kanals, der klar Stellung bezieht.
 8. Letzter Satz endet mit Doppelpunkt und führt in den ersten Satz (Loop).
 
 ## Feste Regeln
+
+Seit 20.12.2026 (Kanalanalyse): gesprochen 30 bis 40 Sekunden, etwa 13 kurze Zeilen. Der erste Satz muss ohne Vorwissen verständlich sein. Thema als moralische Du-Anklage mit nachprüfbarer Zahl. Details in .claude/skills/viral-content-os/KANAL_FEEDBACK.md, Abschnitt "Regeln aus der Analyse vom 20.12.2026".
+
 
 - Ein Satz pro Zeile, Absätze durch Leerzeilen, Zahlen ausgeschrieben, keine Gedankenstriche.
 - Jede Zeile beginnt mit einem Marker: [provokation] [frage] [spott] [ertappt] [fakt] [staunen].
