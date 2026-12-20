@@ -748,8 +748,8 @@ export const DuVonHinten: React.FC<{x: number; y: number; s?: number; f: number;
 export const POV_LINKS = {w: 600, h: 1240, r: 92, rand: 16, screen: {w: 568, h: 1208, r: 78}};
 export const PovHandyLinks: React.FC<{
   x?: number; y?: number; s?: number; f?: number; wisch?: number; tipp?: number; ziel?: Pt; greif?: number; kipp?: number;
-  geraet?: boolean; insel?: boolean; o?: number; children?: React.ReactNode;
-}> = ({x = 520, y = 980, s = 1, f = 0, wisch = 0, tipp = 0, ziel, greif = 1, kipp = 0, geraet = true, insel = true, o = 1, children}) => {
+  geraet?: boolean; insel?: boolean; o?: number; children?: React.ReactNode; rutschMax?: number;
+}> = ({x = 520, y = 980, s = 1, f = 0, wisch = 0, tipp = 0, ziel, greif = 1, kipp = 0, geraet = true, insel = true, o = 1, children, rutschMax = 200}) => {
   const {w: PW, h: PH, r: PR, rand: RD, screen: SC} = POV_LINKS;
   const br = atem(f, 4.6, 0.7);
   const L1 = 128, L2 = 112;
@@ -792,7 +792,7 @@ export const PovHandyLinks: React.FC<{
   if (len(bis) > reach) {
     const zuviel = len(bis) - reach, nb = nrm(bis);
     // nach oben: Hand rutscht an der Kante hoch; nach unten (Home-Leiste): Hand rückt eher seitlich, damit der Ärmel im Bild bleibt
-    const r: Pt = mul(nrm(nb[1] > 0 ? [nb[0], nb[1] * 0.3] : [nb[0] * 0.45, nb[1]]), Math.min(200, zuviel * 1.08));
+    const r: Pt = mul(nrm(nb[1] > 0 ? [nb[0], nb[1] * 0.3] : [nb[0] * 0.45, nb[1]]), Math.min(rutschMax, zuviel * 1.08));
     handV = add(handV, r);
   }
   const B = add(B0, handV);

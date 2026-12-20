@@ -381,6 +381,70 @@ export const WhatsAppChat: React.FC<{
 // TIKTOK: Video im Vollbild (offen 0) oder Kommentarfenster offen (offen 1, Video schrumpft nach oben).
 // video(bw, bh) zeichnet den Videoinhalt in eine Fläche bw x bh Pixel.
 // =====================================================================================================
+
+// =====================================================================================================
+// EIGENER KANAL (20.12.2026): echtes Profilbild von @haltdeinefresse.psyche als Zeichnung und der TikTok-Folgen-Knopf
+// mit der echten Animation (rotes Plus, Druck, wird weiß mit rotem Haken, schrumpft und verschwindet).
+// Beides in iOS-Punkten, (cx, cy) Mitte. Folgen-Knopf: t = Sekunden seit dem Tippen, undefined = noch nicht getippt.
+// =====================================================================================================
+export const KANAL = {name: 'haltdeinefresse.psyche', titel: 'Halt deine Fresse| Psychologie'};
+export const TT_ROT = '#FE2C55';
+export const KanalAvatar: React.FC<{cx: number; cy: number; r: number}> = ({cx, cy, r}) => {
+  const id = useUid('kav');
+  const strahlen = Array.from({length: 12}, (_, i) => (i * Math.PI) / 6);
+  const sy = -0.42 * r, fr = 0.2 * r;
+  return (
+    <g transform={`translate(${n1(cx)} ${n1(cy)})`}>
+      <defs>
+        <radialGradient id={id + 'g'} cx="50%" cy="38%" r="65%"><stop offset="0%" stopColor="#2E2722" /><stop offset="100%" stopColor="#111010" /></radialGradient>
+        <clipPath id={id + 'c'}><circle cx={0} cy={0} r={r} /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}c)`}>
+        <circle cx={0} cy={0} r={r} fill={`url(#${id}g)`} />
+        {strahlen.map((a, i) => (
+          <line key={i} x1={n1(Math.cos(a) * fr * 1.5)} y1={n1(sy + Math.sin(a) * fr * 1.5)} x2={n1(Math.cos(a) * fr * 1.9)} y2={n1(sy + Math.sin(a) * fr * 1.9)} stroke="#D9A84E" strokeWidth={n1(r * 0.03)} strokeLinecap="round" />
+        ))}
+        <circle cx={0} cy={n1(sy)} r={n1(fr * 1.28)} fill="none" stroke="#D9A84E" strokeWidth={n1(r * 0.008)} opacity={0.7} />
+        <circle cx={0} cy={n1(sy)} r={n1(fr)} fill="#23201D" stroke="#F3EEE4" strokeWidth={n1(r * 0.03)} />
+        {[-1, 1].map((sx) => <path key={sx} d={`M ${n1(sx * fr * 0.55 - fr * 0.2)} ${n1(sy - fr * 0.12)} Q ${n1(sx * fr * 0.55)} ${n1(sy - fr * 0.42)} ${n1(sx * fr * 0.55 + fr * 0.2)} ${n1(sy - fr * 0.12)}`} fill="none" stroke="#F3EEE4" strokeWidth={n1(r * 0.022)} strokeLinecap="round" />)}
+        <line x1={n1(-fr * 0.62)} y1={n1(sy + fr * 0.38)} x2={n1(fr * 0.62)} y2={n1(sy + fr * 0.38)} stroke="#D9473A" strokeWidth={n1(r * 0.04)} strokeLinecap="round" />
+        {Array.from({length: 9}, (_, i) => <line key={i} x1={n1(-fr * 0.5 + i * fr * 0.125)} y1={n1(sy + fr * 0.28)} x2={n1(-fr * 0.5 + i * fr * 0.125)} y2={n1(sy + fr * 0.48)} stroke="#D9473A" strokeWidth={n1(r * 0.012)} />)}
+        <text x={0} y={n1(0.2 * r)} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={n1(0.25 * r)} letterSpacing={n1(-0.008 * r)} fill="#F3EEE4">HALT DEINE</text>
+        <text x={0} y={n1(0.5 * r)} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={n1(0.3 * r)} letterSpacing={n1(-0.008 * r)} fill="#D9473A">FRESSE</text>
+      </g>
+    </g>
+  );
+};
+const rgbMix = (a: string, b: string, u: number) => {
+  const h = (c: string, i: number) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16);
+  return `rgb(${[0, 1, 2].map((i) => Math.round(h(a, i) + (h(b, i) - h(a, i)) * cl(u))).join(',')})`;
+};
+// Zeitplan des Knopfs in Sekunden ab dem Tippen
+export const FOLGEN_ZEIT = {druck: 0.1, wechsel: 0.28, weg: 1.0, ende: 1.25};
+export const FolgenKnopf: React.FC<{cx: number; cy: number; t?: number; r?: number}> = ({cx, cy, t, r = 9}) => {
+  const Z = FOLGEN_ZEIT;
+  const tt = t === undefined ? -1 : t;
+  if (tt >= Z.ende) return null;
+  let s = 1;
+  if (tt >= 0 && tt < Z.druck) s = 1 - 0.14 * Math.sin((Math.PI * tt) / Z.druck);
+  const u = tt < 0 ? 0 : cl((tt - 0.05) / (Z.wechsel - 0.05));
+  if (tt >= Z.wechsel) s = 1 + 0.18 * (1 - feder(tt - Z.wechsel, 8, 22)) * Math.exp(-3 * (tt - Z.wechsel));
+  let o = 1;
+  if (tt >= Z.weg) { const v = cl((tt - Z.weg) / (Z.ende - Z.weg)); const e = v * v * (3 - 2 * v); s *= 1 - e; o = 1 - e; }
+  const haken = cl((u - 0.35) / 0.65);
+  const L = 12.6;
+  const k = r / 9;
+  return (
+    <g transform={`translate(${n1(cx)} ${n1(cy)}) scale(${n1(Math.max(0.001, s * k))})`} opacity={n1(o)}>
+      <circle cx={0} cy={0} r={9} fill={rgbMix(TT_ROT, '#FFFFFF', u)} />
+      <g transform={`rotate(${n1(90 * u)})`} opacity={n1(cl(1 - u * 1.6))}>
+        <path d="M -4.6 0 L 4.6 0 M 0 -4.6 L 0 4.6" stroke="#FFFFFF" strokeWidth={2.1} strokeLinecap="round" />
+      </g>
+      {haken > 0 && <path d="M -4.2 0.2 L -1.3 3.1 L 4.4 -2.9" fill="none" stroke={TT_ROT} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={n1(L * (1 - haken))} />}
+    </g>
+  );
+};
+
 export type TtKommentar = {name: string; avatar: AvatarArt; text: string; zeit: string; likes: number};
 export const TT_KOMMENTARE: TtKommentar[] = [
   {name: 'lena.mnh', avatar: 'lena', text: '6', zeit: 'vor 2 Min.', likes: 214},
@@ -407,7 +471,8 @@ export const tiktokVideoBox = (w: number, h: number, offen: number, tastatur = f
 export const TikTokKommentare: React.FC<{
   w: number; h: number; offen?: number; video?: (bw: number, bh: number) => React.ReactNode;
   kommentare?: TtKommentar[]; anzahl?: string; cursor?: boolean; kanal?: string; beschreibung?: string; uhr?: string; insel?: boolean; tastatur?: boolean;
-}> = ({w, h, offen = 1, tastatur = false, video, kommentare = TT_KOMMENTARE, anzahl = '3 Kommentare', cursor = false, kanal = 'geschichtenzumdenken', beschreibung = 'Das war schon immer so.', uhr = '21:52', insel = true}) => {
+  eigen?: boolean; folgen?: number;
+}> = ({w, h, offen = 1, tastatur = false, eigen = false, folgen, video, kommentare = TT_KOMMENTARE, anzahl = '3 Kommentare', cursor = false, kanal = 'geschichtenzumdenken', beschreibung = 'Das war schon immer so.', uhr = '21:52', insel = true}) => {
   const k = w / 390;
   const H = h / k;
   const vb = tiktokVideoBox(w, h, offen, tastatur);
@@ -430,9 +495,8 @@ export const TikTokKommentare: React.FC<{
           <g fill="none" stroke="#FFFFFF" strokeWidth={2.2}><circle cx={358} cy={73} r={7.5} /><path d="M 363.5 78.5 L 369 84" strokeLinecap="round" /></g>
           <g transform={`translate(358 ${H - 330})`}>
             <circle cx={0} cy={0} r={22} fill="#D9D9D9" stroke="#FFFFFF" strokeWidth={1.5} />
-            <Avatar art="ich" cx={0} cy={0} r={21} />
-            <circle cx={0} cy={22} r={9} fill="#FE2C55" />
-            {Ico.plus(0, 22, '#FFFFFF')}
+            {eigen ? <KanalAvatar cx={0} cy={0} r={21} /> : <Avatar art="ich" cx={0} cy={0} r={21} />}
+            {eigen ? <FolgenKnopf cx={0} cy={22} t={folgen} /> : <><circle cx={0} cy={22} r={9} fill="#FE2C55" />{Ico.plus(0, 22, '#FFFFFF')}</>}
             {[['herz', '12,4K', 68], ['blase', '2.318', 126], ['merken', '1.902', 184], ['teilen', '856', 242]].map(([art, z, dy]) => (
               <g key={art as string} transform={`translate(0 ${dy})`}>
                 {art === 'herz' && <path d="M 0 11 C -18 0 -17 -13 -8.5 -13.6 C -4.3 -14 -1.4 -11.6 0 -8.8 C 1.4 -11.6 4.3 -14 8.5 -13.6 C 17 -13 18 0 0 11 Z" fill="#FFFFFF" />}

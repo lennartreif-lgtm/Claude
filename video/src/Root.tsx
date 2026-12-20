@@ -16,12 +16,13 @@ import {Lisa30, LISA30_DURATION} from './Lisa30';
 import {Allein30, ALLEIN30_DURATION} from './Allein30';
 import {Kinder31, KINDER31_DURATION} from './Kinder31';
 import {Eltern32, ELTERN32_DURATION} from './Eltern32';
-import {Schon33, SCHON_FRAMES, CoverSchon} from './Schon33';
+import {Schon33, SCHON_FRAMES, CoverSchon, CoverLuegner, CoverWegschauen} from './Schon33';
 import {ZeichnerTest} from './ZeichnerTest';
 import {Test31Figuren} from './Test31Figuren';
 import {Test31Welt} from './Test31Welt';
 import {TestErwachsene} from './TestErwachsene';
 import {TestSchonWelt} from './TestSchonWelt';
+import {TestFolgen} from './components/Folgen';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
@@ -43,6 +44,7 @@ export const Root: React.FC = () => (
     <Composition id="ZeichnerTest" component={ZeichnerTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="Test31Figuren" component={Test31Figuren} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="TestErwachsene" component={TestErwachsene} durationInFrames={600} fps={FPS} width={W} height={H} />
+    <Composition id="TestFolgen" component={TestFolgen} durationInFrames={66} fps={FPS} width={W} height={H} />
     <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={190} fps={FPS} width={W} height={H} />
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="Allein30" component={Allein30} durationInFrames={ALLEIN30_DURATION} fps={FPS} width={W} height={H} />
@@ -50,6 +52,8 @@ export const Root: React.FC = () => (
     <Composition id="Eltern32" component={Eltern32} durationInFrames={ELTERN32_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Schon33" component={Schon33} durationInFrames={SCHON_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverSchon" component={CoverSchon} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="CoverLuegner" component={CoverLuegner} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="CoverWegschauen" component={CoverWegschauen} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CoverEltern" component={CoverEltern} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Lisa30" component={Lisa30} durationInFrames={LISA30_DURATION} fps={FPS} width={W} height={H} />
     <Composition id="CoverAllein" component={CoverAllein} durationInFrames={1} fps={FPS} width={W} height={H} />

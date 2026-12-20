@@ -33,3 +33,7 @@ Schreibe `video/public/ep-<name>/storyboard.md` mit:
 2. SCENE_LINE als Array (Index der Zeile, mit der jede Szene beginnt) und NO_CAP.
 3. Liste "Neu zu bauen": jede Figur, Pose, jeder Gegenstand und Hintergrund, den Kit und Zeichner noch nicht können, getrennt nach Zeichner (Figuren, Hände, Gesichter) und Illustrator (Orte, Gegenstände, Licht, Cover).
 4. Die drei Momente, an denen der Zuschauer "wow" denken soll, mit Zeitpunkt.
+
+## Folgen-Animation (seit 20.12.2026)
+
+Jedes Video bekommt einmal die Folgen-Szene `FolgenSzene` aus video/src/components/Folgen.tsx (2,2 s, Dauer `FOLGEN_DAUER`): Handy im TikTok-Feed des eigenen Kanals mit echtem Profilbild, Kamera fährt auf den Folgen-Knopf, Berührungspunkt, rotes Plus wird zum Haken und verschwindet. Platz: während der Kommentarfrage, vor dem Loop-Satz, damit der Loop unberührt bleibt. Ton: kurzer Tipp-Klick bei `FOLGEN_TON.tipp` (0,62 s). Über `video` kann im Feed ein Standbild der Folge laufen, über `beschreibung` die Caption. Einzelteile für andere Szenen: `KanalAvatar` und `FolgenKnopf` in AppEcht.tsx, `TikTokKommentare` mit `eigen` und `folgen`.

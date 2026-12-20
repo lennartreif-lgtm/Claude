@@ -679,3 +679,30 @@ export const CoverSchon: React.FC = () => (
     </Svg>
   </AbsoluteFill>
 );
+
+// Titelbilder B Papier für die angepinnten älteren Videos (Nutzerwunsch 20.12.2026), gleicher Aufbau wie CoverSchon.
+export const CoverLuegner: React.FC = () => (
+  <AbsoluteFill style={{background: P}}>
+    <Txt y={420} s={34} wt={600} c={G} ls={10}>LÜGEN</Txt>
+    <Txt y={560} s={176} ls={-6}><span style={{color: R}}>DU</span><br />LÜGST<br />AUCH.</Txt>
+    <Svg>
+      <g transform="translate(540 1330) rotate(-4)">
+        <Strich d="M -230 -62 Q -230 -92 -200 -92 L 200 -92 Q 230 -92 230 -62 L 230 22 Q 230 52 200 52 L -40 52 L -92 104 L -84 52 L -200 52 Q -230 52 -230 22 Z" w={7} />
+      </g>
+    </Svg>
+    <div style={{position: 'absolute', left: 0, top: 1274, width: 1080, textAlign: 'center', fontFamily: F.sans, fontWeight: 700, fontSize: 52, color: K, transform: 'rotate(-4deg)'}}>Mir geht's gut.</div>
+  </AbsoluteFill>
+);
+export const CoverWegschauen: React.FC = () => (
+  <AbsoluteFill style={{background: P}}>
+    <Txt y={420} s={34} wt={600} c={G} ls={10}>WEGSCHAUEN</Txt>
+    <Txt y={560} s={176} ls={-6}><span style={{color: R}}>DU</span><br />FILMST<br />NUR.</Txt>
+    <Svg>
+      <g transform="translate(540 1360) rotate(-12)">
+        <Strich d="M -72 -130 Q -72 -150 -52 -150 L 52 -150 Q 72 -150 72 -130 L 72 130 Q 72 150 52 150 L -52 150 Q -72 150 -72 130 Z" w={7} />
+        <Strich d="M -20 -132 L 20 -132" w={6} />
+        <circle cx={0} cy={112} r={14} fill="none" stroke={G} strokeWidth={6} />
+      </g>
+    </Svg>
+  </AbsoluteFill>
+);
