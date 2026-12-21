@@ -751,7 +751,7 @@ export const zaehlwerkBox = (x: number, y: number, size = 340, stellen = 4): Box
   const zw = size * 0.62, zh = size * 0.92;
   return {x: x - (zw * stellen) / 2, y: y - zh / 2, w: zw * stellen, h: zh};
 };
-export const Zaehlwerk: React.FC<{x: number; y: number; wert: number; size?: number; stellen?: number; gehaeuse?: boolean; trenner?: boolean}> = ({x, y, wert, size = 340, stellen = 4, gehaeuse = true, trenner = false}) => {
+export const Zaehlwerk: React.FC<{x: number; y: number; wert: number; size?: number; stellen?: number; gehaeuse?: boolean; trenner?: boolean; farbe?: string}> = ({x, y, wert, size = 340, stellen = 4, gehaeuse = true, trenner = false, farbe = K}) => {
   const box = zaehlwerkBox(x, y, size, stellen);
   const zw = box.w / stellen, zh = box.h;
   const spalten = Array.from({length: stellen}).map((_, i) => {
@@ -768,12 +768,12 @@ export const Zaehlwerk: React.FC<{x: number; y: number; wert: number; size?: num
         <div key={i} style={{position: 'absolute', left: i * zw, top: 0, width: zw, height: zh, overflow: 'hidden'}}>
           {[0, 1].map((j) => (
             <div key={j} style={{position: 'absolute', left: 0, width: zw, top: (j - frac) * zh, height: zh, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: F.sans, fontWeight: 800, fontSize: size, lineHeight: 1, color: K, letterSpacing: -size * 0.02}}>{(ziffer + j) % 10}</div>
+              fontFamily: F.sans, fontWeight: 800, fontSize: size, lineHeight: 1, color: farbe, letterSpacing: -size * 0.02}}>{(ziffer + j) % 10}</div>
           ))}
         </div>
       ))}
       {gehaeuse && <svg style={{position: 'absolute', left: -30, top: -30, overflow: 'visible'}} width={box.w + 60} height={box.h + 60}>
-        <L d={rr(4, 4, box.w + 52, box.h + 52, 22)} s={7} seed="zwg" />
+        <L d={rr(4, 4, box.w + 52, box.h + 52, 22)} s={farbe === K ? 7 : 4} c={farbe} seed="zwg" />
         {trenner && spalten.slice(1).map((_, i) => <Gl key={i} d={linie(30 + (i + 1) * zw, 34, 30 + (i + 1) * zw, box.h + 26)} w={2.4} />)}
       </svg>}
     </div>

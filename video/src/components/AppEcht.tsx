@@ -195,7 +195,12 @@ const Haken: React.FC<{x: number; y: number; farbe: string}> = ({x, y, farbe}) =
 // =====================================================================================================
 export const TASTATUR_H = 300;
 const REIHEN = ['qwertzuiopü', 'asdfghjklöä', 'yxcvbnm'];
-export const IosTastatur: React.FC<{y: number; hell: boolean; vorschlaege?: string[]; breite?: number}> = ({y, hell, vorschlaege = ['ich', 'das', 'ja'], breite = 390}) => {
+// Mitte des Wortvorschlags i (0..2) relativ zur Oberkante der Tastatur, in pt. Für das Tipp-Ziel der Hand.
+export const vorschlagPunkt = (i: number, breite = 390) => ({x: breite / 6 + (i * breite) / 3, y: 22});
+export const IosTastatur: React.FC<{y: number; hell: boolean; vorschlaege?: string[]; breite?: number;
+  /** Schriftgröße der Vorschläge in pt (iOS 16; 24 ergibt bei 761 px Displaybreite 47 px) */ vorschlagPt?: number;
+  /** Index des angetippten Vorschlags, tippP 0..1 = Stärke der grauen Hinterlegung */ tipp?: number; tippP?: number}> =
+  ({y, hell, vorschlaege = ['ich', 'das', 'ja'], breite = 390, vorschlagPt = 16, tipp, tippP = 1}) => {
   const bg = hell ? '#D3D5DB' : '#2C2C2E', taste = hell ? '#FFFFFF' : '#6B6B6E', sonder = hell ? '#ADB2BC' : '#47474A', schrift = hell ? '#000000' : '#FFFFFF';
   const schatten = hell ? '#898A8D' : '#000000';
   const kw = (breite - 6 - 10 * 5) / 11, kh = 42, gap = 5;
@@ -211,7 +216,8 @@ export const IosTastatur: React.FC<{y: number; hell: boolean; vorschlaege?: stri
   return (
     <g>
       <rect x={0} y={y} width={breite} height={TASTATUR_H + 40} fill={bg} />
-      {vorschlaege.map((v, i) => <text key={i} x={breite / 6 + (i * breite) / 3} y={y + 28} textAnchor="middle" fontFamily={F.sans} fontWeight={400} fontSize={16} fill={schrift}>{v}</text>)}
+      {tipp !== undefined && tippP > 0 && <rect x={(tipp * breite) / 3 + 5} y={y + 4} width={breite / 3 - 10} height={36} rx={8} fill={hell ? '#B4B8C0' : '#505055'} opacity={cl(tippP)} />}
+      {vorschlaege.map((v, i) => <text key={i} x={breite / 6 + (i * breite) / 3} y={y + 22 + vorschlagPt * 0.36} textAnchor="middle" fontFamily={F.sans} fontWeight={400} fontSize={vorschlagPt} fill={schrift}>{v}</text>)}
       {[1, 2].map((i) => <rect key={i} x={(i * breite) / 3} y={y + 12} width={0.8} height={22} fill={hell ? '#AEB1B8' : '#4A4A4D'} />)}
       {REIHEN[0].split('').map((ch, i) => <Taste key={ch} x={3 + i * (kw + gap)} yy={r0} w={kw} t={ch} />)}
       {REIHEN[1].split('').map((ch, i) => <Taste key={ch} x={3 + i * (kw + gap)} yy={r0 + kh + 12} w={kw} t={ch} />)}
@@ -455,16 +461,31 @@ const TT_PT = {videoOffen: 0.33, sheetR: 12, titel: 46, zeile: 96, feldH: 40};
 const ttVo = (tastatur: boolean) => (tastatur ? 0.235 : TT_PT.videoOffen);
 const ttSheetY = (H: number, offen: number, tastatur = false) => H - (H * (1 - ttVo(tastatur))) * offen;
 // Eingabefeld "Kommentar hinzufügen …" in Pixeln, relativ zur Ecke des TikTok-Bilds (für den Rotkreis)
-export const tiktokFeldBox = (w: number, h: number, offen = 1, tastatur = false): Box => {
+// Getippter Text im Feld: 24 pt (bei 761 px Displaybreite 47 px), mehrzeilig, Feld wächst nach oben
+const TT_EIN = {pt: 24, zeile: 30, breite: 236};
+const ttFeldH = (eingabe: string) => (eingabe ? Math.max(TT_PT.feldH, umbruch(eingabe, TT_EIN.pt, TT_EIN.breite).length * TT_EIN.zeile + 14) : TT_PT.feldH);
+export const tiktokFeldBox = (w: number, h: number, offen = 1, tastatur: boolean | number = false, eingabe = ''): Box => {
   const k = w / 390;
   const H = h / k;
-  const y = tastatur ? ttSheetY(H, offen, true) - ttSheetY(H, 1, true) + H - TASTATUR_H - 10 - TT_PT.feldH : ttSheetY(H, offen) + H * (1 - TT_PT.videoOffen) - 34 - 12 - TT_PT.feldH;
-  return {x: 58 * k, y: y * k, w: 318 * k, h: TT_PT.feldH * k};
+  const fh = ttFeldH(eingabe);
+  // tastatur als Zahl 0..1 (Cutter, 21.12.2026): Tastatur fährt hoch, das Feld reitet auf ihrer Oberkante
+  if (typeof tastatur === 'number' && tastatur > 0 && tastatur < 1) {
+    const zu = ttSheetY(H, offen) + H * (1 - TT_PT.videoOffen) - 34 - 12;
+    const oben = H - TASTATUR_H + (1 - tastatur) * (TASTATUR_H + 40);
+    const unten = Math.min(zu, oben - 10);
+    return {x: 58 * k, y: (unten - fh) * k, w: 318 * k, h: fh * k};
+  }
+  const tb = typeof tastatur === 'number' ? tastatur >= 1 : tastatur;
+  const unten = tb ? ttSheetY(H, offen, true) - ttSheetY(H, 1, true) + H - TASTATUR_H - 10 : ttSheetY(H, offen) + H * (1 - TT_PT.videoOffen) - 34 - 12;
+  return {x: 58 * k, y: (unten - fh) * k, w: 318 * k, h: fh * k};
 };
-export const tiktokVideoBox = (w: number, h: number, offen: number, tastatur = false): Box => {
+// Anteil des Videos bei offenem Fenster, mit Tastatur als Zahl 0..1 stufenlos
+const ttVoP = (p: number) => TT_PT.videoOffen + (0.235 - TT_PT.videoOffen) * p;
+export const tiktokVideoBox = (w: number, h: number, offen: number, tastatur: boolean | number = false): Box => {
   const k = w / 390;
   const H = h / k;
-  const vh = Math.max(H * ttVo(tastatur), ttSheetY(H, offen, tastatur));
+  const p = typeof tastatur === 'number' ? cl(tastatur) : tastatur ? 1 : 0;
+  const vh = Math.max(H * ttVoP(p), H - H * (1 - ttVoP(p)) * offen);
   // Video füllt die ganze Breite (Abnahme 3, Punkt 18); video() schneidet selbst zu (cover)
   return {x: 0, y: 0, w: 390 * k, h: vh * k};
 };
@@ -472,16 +493,28 @@ export const TikTokKommentare: React.FC<{
   w: number; h: number; offen?: number; video?: (bw: number, bh: number) => React.ReactNode;
   kommentare?: TtKommentar[]; anzahl?: string; cursor?: boolean; kanal?: string; beschreibung?: string; uhr?: string; insel?: boolean; tastatur?: boolean;
   eigen?: boolean; folgen?: number;
-}> = ({w, h, offen = 1, tastatur = false, eigen = false, folgen, video, kommentare = TT_KOMMENTARE, anzahl = '3 Kommentare', cursor = false, kanal = 'geschichtenzumdenken', beschreibung = 'Das war schon immer so.', uhr = '21:52', insel = true}) => {
+  /** getippter Text im Eingabefeld (24 pt, mehrzeilig); cursor steht dann am Textende */
+  eingabe?: string;
+  /** Oberfläche dunkel (Kommentarfenster und Tastatur) */
+  thema?: 'hell' | 'dunkel';
+  /** Wortvorschläge der Tastatur (dann 24 pt) und angetippter Vorschlag */
+  vorschlaege?: string[]; tipp?: number; tippP?: number;
+  /** Tastatur stufenlos 0..1 (überschreibt tastatur): Fenster und Feld rücken mit, die Tastatur fährt von unten ein */
+  tastaturP?: number;
+}> = ({w, h, offen = 1, tastatur: tastaturB = false, tastaturP, eigen = false, folgen, eingabe = '', thema = 'hell', vorschlaege, tipp, tippP, video, kommentare = TT_KOMMENTARE, anzahl = '3 Kommentare', cursor = false, kanal = 'geschichtenzumdenken', beschreibung = 'Das war schon immer so.', uhr = '21:52', insel = true}) => {
   const k = w / 390;
   const H = h / k;
-  const vb = tiktokVideoBox(w, h, offen, tastatur);
-  const sy = ttSheetY(H, offen, tastatur);
-  const zeileH = tastatur ? 74 : TT_PT.zeile;
-  const ty = tastatur ? [12, 40, 60] : [14, 46, 70];
+  const tp = tastaturP !== undefined ? cl(tastaturP) : tastaturB ? 1 : 0;
+  const tastatur = tp > 0;
+  const vb = tiktokVideoBox(w, h, offen, tp);
+  const sy = H - H * (1 - ttVoP(tp)) * offen;
+  const zeileH = TT_PT.zeile + (74 - TT_PT.zeile) * tp;
+  const ty = [14 - 2 * tp, 46 - 6 * tp, 70 - 10 * tp];
   const ui = 1 - cl(offen * 3);
-  const sheetH = H * (1 - ttVo(tastatur));
-  const fb = tiktokFeldBox(w, h, offen, tastatur);
+  const sheetH = H * (1 - ttVoP(tp));
+  const fb = tiktokFeldBox(w, h, offen, tastaturP !== undefined ? tp : tastaturB, eingabe);
+  const hellT = thema === 'hell';
+  const tc = hellT ? {grund: '#FFFFFF', text: '#161823', grau: '#8A8B91', feld: '#F1F1F2', linie: '#E3E3E4'} : {grund: '#1C1C1E', text: '#FFFFFF', grau: '#8A8B91', feld: '#2C2C2E', linie: '#2F2F33'};
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, overflow: 'hidden', background: '#000000'}}>
       <div style={{position: 'absolute', left: vb.x, top: vb.y, width: vb.w, height: vb.h, overflow: 'hidden'}}>{video?.(vb.w, vb.h)}</div>
@@ -523,16 +556,16 @@ export const TikTokKommentare: React.FC<{
         </g>}
         {/* Kommentarfenster */}
         {offen > 0 && <g transform={`translate(0 ${n1(sy)})`}>
-          <path d={`M 0 ${TT_PT.sheetR} Q 0 0 ${TT_PT.sheetR} 0 L ${390 - TT_PT.sheetR} 0 Q 390 0 390 ${TT_PT.sheetR} L 390 ${sheetH + 40} L 0 ${sheetH + 40} Z`} fill="#FFFFFF" />
-          <text x={195} y={29} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={14} fill="#161823">{anzahl}</text>
-          <path d="M 356 18 L 368 30 M 368 18 L 356 30" stroke="#161823" strokeWidth={1.8} strokeLinecap="round" />
+          <path d={`M 0 ${TT_PT.sheetR} Q 0 0 ${TT_PT.sheetR} 0 L ${390 - TT_PT.sheetR} 0 Q 390 0 390 ${TT_PT.sheetR} L 390 ${sheetH + 40} L 0 ${sheetH + 40} Z`} fill={tc.grund} />
+          <text x={195} y={29} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={14} fill={tc.text}>{anzahl}</text>
+          <path d="M 356 18 L 368 30 M 368 18 L 356 30" stroke={tc.text} strokeWidth={1.8} strokeLinecap="round" />
           {kommentare.map((c, i) => {
             const y = TT_PT.titel + 8 + i * zeileH;
             return (
               <g key={i}>
                 <Avatar art={c.avatar} cx={32} cy={y + 18} r={18} />
                 <text x={60} y={y + ty[0]} fontFamily={F.sans} fontWeight={600} fontSize={13} fill="#8A8B91">{c.name}</text>
-                <text x={60} y={y + ty[1]} fontFamily={F.sans} fontWeight={700} fontSize={28} fill="#161823">{c.text}</text>
+                <text x={60} y={y + ty[1]} fontFamily={F.sans} fontWeight={700} fontSize={textBreite(c.text, 28, 700) <= 285 ? 28 : 24} fill={tc.text}>{c.text}</text>
                 <text x={60} y={y + ty[2]} fontFamily={F.sans} fontWeight={400} fontSize={12.5} fill="#8A8B91">{c.zeit}</text>
                 <text x={60 + textBreite(c.zeit, 12.5) + 18} y={y + ty[2]} fontFamily={F.sans} fontWeight={600} fontSize={12.5} fill="#8A8B91">Antworten</text>
                 {Ico.herz(362, y + 24, '#8A8B91', 1)}
@@ -543,20 +576,32 @@ export const TikTokKommentare: React.FC<{
           {/* Eingabe: eigenes Profilbild, Feld, @ und Smiley */}
           {(() => {
             const fy = fb.y / k - sy;
+            const fh = fb.h / k;
+            const zeilen = eingabe ? umbruch(eingabe, TT_EIN.pt, TT_EIN.breite) : [];
+            const letzte = zeilen.length ? textBreite(zeilen[zeilen.length - 1], TT_EIN.pt) : 0;
             return <g>
-              <rect x={0} y={fy - 12} width={390} height={0.6} fill="#E3E3E4" />
-              <Avatar art="ich" cx={32} cy={fy + TT_PT.feldH / 2} r={16} />
-              <rect x={58} y={fy} width={318} height={TT_PT.feldH} rx={TT_PT.feldH / 2} fill="#F1F1F2" />
-              {cursor && <rect x={73} y={fy + 10} width={2} height={20} rx={1} fill="#FE2C55" />}
-              <text x={78} y={fy + 25.5} fontFamily={F.sans} fontWeight={400} fontSize={15} fill="#8A8B91">Kommentar hinzufügen {'\u2026'}</text>
-              <text x={330} y={fy + 26} textAnchor="middle" fontFamily={F.sans} fontWeight={500} fontSize={19} fill="#161823">@</text>
-              <g fill="none" stroke="#161823" strokeWidth={1.7} strokeLinecap="round"><circle cx={357} cy={fy + 20} r={9} /><path d={`M 352.5 ${fy + 22.5} Q 357 ${fy + 27} 361.5 ${fy + 22.5}`} /></g>
-              <circle cx={354} cy={fy + 17.5} r={1.2} fill="#161823" /><circle cx={360} cy={fy + 17.5} r={1.2} fill="#161823" />
-              {!tastatur && <HomeLeiste y={H - sy - 13} hell />}
+              <rect x={0} y={fy - 12} width={390} height={H} fill={tc.grund} />
+              <rect x={0} y={fy - 12} width={390} height={0.6} fill={tc.linie} />
+              <Avatar art="ich" cx={32} cy={fy + fh - TT_PT.feldH / 2} r={16} />
+              <rect x={58} y={fy} width={318} height={fh} rx={Math.min(fh / 2, 20)} fill={tc.feld} />
+              {zeilen.map((z, zi) => <text key={zi} x={72} y={fy + 7 + TT_EIN.pt * 0.9 + zi * TT_EIN.zeile} fontFamily={F.sans} fontWeight={400} fontSize={TT_EIN.pt} fill={tc.text}>{z}</text>)}
+              {!eingabe && <text x={78} y={fy + 25.5} fontFamily={F.sans} fontWeight={400} fontSize={15} fill={tc.grau}>Kommentar hinzufügen {'\u2026'}</text>}
+              {cursor && (eingabe
+                ? <rect x={72 + letzte + 2} y={fy + 9 + (zeilen.length - 1) * TT_EIN.zeile} width={2.4} height={27} rx={1.2} fill="#FE2C55" />
+                : <rect x={73} y={fy + 10} width={2} height={20} rx={1} fill="#FE2C55" />)}
+              {eingabe ? <g transform={`translate(357 ${fy + fh - 20})`}>
+                <circle cx={0} cy={0} r={15} fill="#FE2C55" />
+                <path d="M 0 7 L 0 -7 M -6 -1 L 0 -7 L 6 -1" fill="none" stroke="#FFFFFF" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+              </g> : <>
+                <text x={330} y={fy + 26} textAnchor="middle" fontFamily={F.sans} fontWeight={500} fontSize={19} fill={tc.text}>@</text>
+                <g fill="none" stroke={tc.text} strokeWidth={1.7} strokeLinecap="round"><circle cx={357} cy={fy + 20} r={9} /><path d={`M 352.5 ${fy + 22.5} Q 357 ${fy + 27} 361.5 ${fy + 22.5}`} /></g>
+                <circle cx={354} cy={fy + 17.5} r={1.2} fill={tc.text} /><circle cx={360} cy={fy + 17.5} r={1.2} fill={tc.text} />
+              </>}
+              {!tastatur && <HomeLeiste y={H - sy - 13} hell={hellT} />}
             </g>;
           })()}
         </g>}
-        {tastatur && offen > 0 && <g transform={`translate(0 ${n1((1 - cl(offen)) * TASTATUR_H)})`}><IosTastatur y={H - TASTATUR_H} hell /><HomeLeiste y={H - 13} hell /></g>}
+        {tastatur && offen > 0 && <g transform={`translate(0 ${n1((1 - cl(offen)) * TASTATUR_H + (1 - tp) * (TASTATUR_H + 40))})`}><IosTastatur y={H - TASTATUR_H} hell={hellT} vorschlaege={vorschlaege} vorschlagPt={vorschlaege ? 24 : 16} tipp={tipp} tippP={tippP} /><HomeLeiste y={H - 13} hell={hellT} /></g>}
       </svg>
     </div>
   );

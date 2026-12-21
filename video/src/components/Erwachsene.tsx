@@ -1,5 +1,6 @@
 import React from 'react';
 import {Ink} from './Zeichner';
+import {LEITER_MASS} from './StartWelt';
 
 // Erwachsener Figurenstil für CI 2.0 "Tusche auf Papier" (video/ci/CI.md), Zeichner, 19.12.2026.
 // Etwa 7 Kopflängen, editoriale Tuschelinie (Ink, perfect-freehand: Druck in der Mitte, spitze Enden),
@@ -62,8 +63,8 @@ const ellD = (cx: number, cy: number, rx: number, ry = rx) =>
 const S: React.FC<{d: string; w?: number; c?: string; k: string}> = ({d, w = 7, c = TU, k}) => <Ink d={d} size={w >= 5.9 ? w * 1.22 : w} color={c} seed={k} />;
 // Tusche-Schraffur nur in Schattenzonen: parallele Striche (2 bis 3 px, Abstand 10 bis 14 px), auf die Fläche d beschnitten.
 // box = [x0, y0, x1, y1] der Zone. Einzelne Striche enden früher, damit es nach Hand aussieht.
-export const Schraffur: React.FC<{d: string; box: [number, number, number, number]; winkel?: number; abstand?: number; w?: number; k: string}> =
-  ({d, box, winkel = 52, abstand = 12, w = 2.5, k}) => {
+export const Schraffur: React.FC<{d: string; box: [number, number, number, number]; winkel?: number; abstand?: number; w?: number; k: string; c?: string}> =
+  ({d, box, winkel = 52, abstand = 12, w = 2.5, k, c: farbe = TU}) => {
     const id = 'sch' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
     const [x0, y0, x1, y1] = box;
     const c: Pt = [(x0 + x1) / 2, (y0 + y1) / 2];
@@ -81,7 +82,7 @@ export const Schraffur: React.FC<{d: string; box: [number, number, number, numbe
     return (
       <g>
         <defs><clipPath id={id}><path d={d} /></clipPath></defs>
-        <g clipPath={`url(#${id})`}><S d={teile.join(' ')} w={w} k={k} /></g>
+        <g clipPath={`url(#${id})`}><S d={teile.join(' ')} w={w} c={farbe} k={k} /></g>
       </g>
     );
   };
@@ -897,3 +898,541 @@ export const PovHandyLinks: React.FC<{
     </div>
   );
 };
+
+// =====================================================================================================
+// PAKET 34 "JEDER KANN ES SCHAFFEN": Figuren an der Leiter (Zeichner, 21.12.2026).
+// Einheiten: Figur lokal etwa 1000 hoch, eine Sprosse = 150 lokal; k = sprosse / 150 rechnet auf Bildpunkte um.
+// Anker (x, y) aller Leiterfiguren = Leiterfuß Mitte auf dem Boden (Bildpunkte).
+// Sprosse n (ab 1) liegt erste + (n - 1) * sprosse über dem Boden (erste ohne Angabe = sprosse).
+// Maße aus StartWelt.LEITER_MASS (Illustrator). Standard = empfohlener Maßstab 0,7.
+// =====================================================================================================
+export const LEITER_ANNAHME = {sprosse: LEITER_MASS.sprosse * LEITER_MASS.massstab, breite: LEITER_MASS.breite * LEITER_MASS.massstab, erste: LEITER_MASS.ersteSprosse * LEITER_MASS.massstab};
+/** Leitermaße in Pixeln für Maßstab s, passend zu StartWelt.LeiterG mit demselben s. */
+export const leiterMassBei = (s: number = LEITER_MASS.massstab): Required<LeiterMass> => ({sprosse: LEITER_MASS.sprosse * s, breite: LEITER_MASS.breite * s, erste: LEITER_MASS.ersteSprosse * s});
+export type LeiterMass = {sprosse?: number; breite?: number; erste?: number};
+const SPL = 160; // = StartWelt.LEITER_MASS.sprosse: bei Maßstab 1 sind lokale Einheiten = Pixel
+const leiterLokal = (m: LeiterMass) => {
+  const sp = m.sprosse ?? LEITER_ANNAHME.sprosse, br = m.breite ?? LEITER_ANNAHME.breite;
+  const ersteStd = m.sprosse === undefined ? LEITER_ANNAHME.erste : sp * (LEITER_MASS.ersteSprosse / LEITER_MASS.sprosse);
+  const k = sp / SPL;
+  return {k, ersteL: (m.erste ?? ersteStd) / k, holm: br / k / 2};
+};
+const sprossenH = (n: number, ersteL: number) => (n <= 0 ? 0 : ersteL + (n - 1) * SPL);
+const hoeheAuf = (q: number, ersteL: number) => (q <= 0 ? 0 : q < 1 ? q * ersteL : ersteL + (q - 1) * SPL);
+
+export type Gelenke = {
+  becken: Pt; huefteL: Pt; huefteR: Pt; knieL: Pt; knieR: Pt; fussL: Pt; fussR: Pt;
+  schulterL: Pt; schulterR: Pt; ellL: Pt; ellR: Pt; handL: Pt; handR: Pt; kopf: Pt;
+  /** Hand umgreift gerade eine Sprosse (Faust), sonst offene Hand */ griffL: number; griffR: number;
+};
+const mixG = (a: Gelenke, b: Gelenke, t: number): Gelenke => {
+  const o = {} as Record<string, Pt | number>;
+  (Object.keys(a) as (keyof Gelenke)[]).forEach((key) => {
+    const va = a[key], vb = b[key];
+    o[key] = typeof va === 'number' ? mix(va, vb as number, t) : mixP(va as Pt, vb as Pt, t);
+  });
+  return o as unknown as Gelenke;
+};
+const knie = (h: Pt, fuss: Pt, seite: number) => {
+  // Knie beugt sich zur Leiter (in die Tiefe): im Bild nur leicht nach außen, Oberschenkel verkürzt
+  const d = len(sub(fuss, h)), fold = Math.sqrt(Math.max(0, 240 * 240 - (d / 2) * (d / 2)));
+  return add(mixP(h, fuss, 0.5), [seite * fold * 0.2, -fold * 0.1]) as Pt;
+};
+const ellbogen = (sch: Pt, hand: Pt, seite: number) => ikPol(sch, hand, 176, 166, add(sch, [seite * 120, 240]))[0];
+const koerper = (becken: Pt, hoeheSchulter: number) => {
+  const sL: Pt = [becken[0] - 118, becken[1] - hoeheSchulter], sR: Pt = [becken[0] + 118, becken[1] - hoeheSchulter];
+  return {sL, sR, kopf: [becken[0], becken[1] - hoeheSchulter - 118] as Pt, hL: add(becken, [-52, 0]) as Pt, hR: add(becken, [52, 0]) as Pt};
+};
+
+// Fußfolge: linker Fuß steigt in [2k, 2k+1] um zwei Sprossen, rechter in [2k-1, 2k] (stufe -1..0 = erster Schritt auf Sprosse 1)
+const tritt = (q: number, versatz: number) => {
+  const qq = q + versatz;
+  if (qq < 0) return {von: 0, nach: 0, u: 1};
+  const kk = Math.floor(qq / 2), u = qq - 2 * kk;
+  const von = Math.max(0, 2 * kk - versatz), nach = 2 * kk + 2 - versatz;
+  return u < 1 ? {von, nach, u} : {von: nach, nach, u: 1};
+};
+const HAND_VOR = 7; // Hände greifen sieben Sprossen über dem Standfuß
+
+/**
+ * Gemeinsame Kletterbewegung aller Figuren ("gleicher Wille"): stufe = Fortschritt in Sprossen.
+ * stufe -1: steht unten, beide Hände an der Leiter; -1..0: Fuß auf die erste Sprosse; ab 0 klettert die Figur,
+ * je ganze Stufe eine Sprosse höher. Gegengleich: rechte Hand mit linkem Fuß, linke Hand mit rechtem Fuß.
+ * Rückgabe in lokalen Einheiten (Leiterfuß = 0 0, oben negativ).
+ */
+export const kletterPose = (stufe: number, mass: LeiterMass = {}): Gelenke => {
+  const {ersteL, holm} = leiterLokal(mass);
+  const q = Math.max(-1, stufe);
+  const hip = q >= 0 ? hoeheAuf(q, ersteL) + 440 : mix(470, 440, q + 1);
+  const bx = 10 * Math.sin(Math.PI * q);
+  const becken: Pt = [bx, -hip];
+  const kp = koerper(becken, 310);
+  const glied = (t: {von: number; nach: number; u: number}, off: number, x: number, hub: number, aus: number): [Pt, number] => {
+    const sm = smooth(t.u), bog = t.u < 1 ? Math.sin(Math.PI * t.u) : 0;
+    const y = mix(sprossenH(t.von + off, ersteL), sprossenH(t.nach + off, ersteL), sm) + hub * bog;
+    return [[x + Math.sign(x) * aus * bog, -y], t.u < 1 ? smooth(Math.abs(t.u - 0.5) * 2 - 0.4) : 1];
+  };
+  const tL = tritt(q, 0), tR = tritt(q, 1);
+  const [fussL] = glied(tL, 0, -82, 60, 10), [fussR] = glied(tR, 0, 82, 60, 10);
+  const hx = Math.min(100, holm - 60);
+  const [handR, gR] = glied(tL, HAND_VOR, hx, 50, 30), [handL, gL] = glied(tR, HAND_VOR - 1, -hx, 50, 30);
+  return {
+    becken, huefteL: kp.hL, huefteR: kp.hR, fussL, fussR, knieL: knie(kp.hL, fussL, -1), knieR: knie(kp.hR, fussR, 1),
+    schulterL: kp.sL, schulterR: kp.sR, handL, handR, ellL: ellbogen(kp.sL, handL, -1), ellR: ellbogen(kp.sR, handR, 1),
+    kopf: kp.kopf, griffL: gL, griffR: gR,
+  };
+};
+// Freie Pose aus Becken, Füßen und Händen (Ellbogen und Knie werden berechnet)
+const posiere = (becken: Pt, fussL: Pt, fussR: Pt, handL: Pt, handR: Pt, griffL = 0, griffR = 0, schulterH = 310): Gelenke => {
+  const kp = koerper(becken, schulterH);
+  return {
+    becken, huefteL: kp.hL, huefteR: kp.hR, fussL, fussR, knieL: knie(kp.hL, fussL, -1), knieR: knie(kp.hR, fussR, 1),
+    schulterL: kp.sL, schulterR: kp.sR, handL, handR, ellL: ellbogen(kp.sL, handL, -1), ellR: ellbogen(kp.sR, handR, 1),
+    kopf: kp.kopf, griffL, griffR,
+  };
+};
+
+// ---------- Aussehen ----------
+type Haar = 'dutt' | 'kurz' | 'zopf' | 'lang' | 'locken' | 'bob' | 'muetze' | 'kapuze' | 'wuschel';
+type Oberteil = 'kittel' | 'kapuzenpulli' | 'pulli' | 'jacke' | 'strick' | 'streifen' | 'blazer' | 'hemd' | 'jeansjacke';
+export type Aussehen = {haar: Haar; oberteil: Oberteil; farbe: string; hose: string; schuh: string; haarFarbe?: string};
+const LOOKS = {
+  kassiererin: {haar: 'dutt', oberteil: 'kittel', farbe: PAP, hose: GR, schuh: TU, haarFarbe: GR},
+  typ: {haar: 'kapuze', oberteil: 'kapuzenpulli', farbe: GR, hose: PAP, schuh: PAP, haarFarbe: TU},
+  du: {haar: 'wuschel', oberteil: 'pulli', farbe: ROT, hose: GR, schuh: PAP, haarFarbe: GR},
+} satisfies Record<string, Aussehen>;
+// Sechs Generationen über der Kassiererin: nur Frisur und Kleidung unterscheiden sie
+export const GENERATIONEN: Aussehen[] = [
+  {haar: 'muetze', oberteil: 'jacke', farbe: GR, hose: PAP, schuh: TU, haarFarbe: TU},
+  {haar: 'zopf', oberteil: 'strick', farbe: PAP, hose: GR, schuh: TU, haarFarbe: GR},
+  {haar: 'locken', oberteil: 'streifen', farbe: PAP, hose: GR, schuh: PAP, haarFarbe: GR},
+  {haar: 'bob', oberteil: 'blazer', farbe: GR, hose: PAP, schuh: TU, haarFarbe: PAP},
+  {haar: 'kurz', oberteil: 'hemd', farbe: PAP, hose: GR, schuh: TU, haarFarbe: GR},
+  {haar: 'lang', oberteil: 'jeansjacke', farbe: GR, hose: PAP, schuh: PAP, haarFarbe: TU},
+];
+
+// ---------- Zeichnung von hinten (Rücken zum Betrachter, Gesicht zur Leiter) ----------
+type Stift = {li: string; fl: (c: string) => string; papier: boolean};
+const stift = (papier: boolean): Stift => ({li: papier ? PAP : TU, fl: (c: string) => (papier ? ROT : c), papier});
+const Glied: React.FC<{a: Pt; b: Pt; c: Pt; w: [number, number, number]; fill: string; st: Stift; k: string}> = ({a, b, c, w, fill, st, k}) => {
+  const o = seg(a, b, w[0], w[1], 3), u = seg(b, c, w[1] * 0.94, w[2], 2);
+  return (
+    <g>
+      <Fl d={o.fill} c={fill} /><S d={o.L} w={6} c={st.li} k={k + '1'} /><S d={o.R} w={6} c={st.li} k={k + '2'} /><S d={o.kappeB} w={6} c={st.li} k={k + '3'} />
+      <Fl d={u.fill} c={fill} /><S d={u.L} w={6} c={st.li} k={k + '4'} /><S d={u.R} w={6} c={st.li} k={k + '5'} />
+    </g>
+  );
+};
+// Hand von hinten: Faust um eine Sprosse (griff 1) oder offene Hand (griff 0)
+const RueckHand: React.FC<{at: Pt; griff: number; seite: number; st: Stift; k: string}> = ({at, griff, seite, st, k}) => {
+  const g = clamp01(griff);
+  const finger = mix(26, 6, g);
+  return (
+    <g transform={`translate(${P(at)}) scale(${seite} 1)`}>
+      <Fl d={`M -22 4 C -26 -16 -12 -24 4 -24 C 20 -24 26 -12 24 2 C 24 ${n1(10 + finger)} 10 ${n1(16 + finger)} -6 ${n1(14 + finger)} C -18 ${n1(12 + finger * 0.6)} -22 10 -22 4 Z`} c={st.fl(PAP)} />
+      <S d={`M -22 4 C -26 -16 -12 -24 4 -24 C 20 -24 26 -12 24 2 C 24 ${n1(10 + finger)} 10 ${n1(16 + finger)} -6 ${n1(14 + finger)} C -18 ${n1(12 + finger * 0.6)} -22 10 -22 4`} w={5} c={st.li} k={k + 'h'} />
+      <S d={`M -8 ${n1(-2 + g * 4)} L -8 ${n1(12 + finger)} M 4 ${n1(-2 + g * 4)} L 5 ${n1(13 + finger)} M 15 ${n1(-4 + g * 4)} L 16 ${n1(10 + finger)}`} w={2.4} c={st.li} k={k + 'f'} />
+    </g>
+  );
+};
+const Rumpf: React.FC<{j: Gelenke; look: Aussehen; st: Stift; k: string}> = ({j, look, st, k}) => {
+  const {schulterL: sL, schulterR: sR, huefteL: hL, huefteR: hR} = j;
+  const lang = look.oberteil === 'kittel' ? 190 : look.oberteil === 'blazer' || look.oberteil === 'jacke' ? 90 : 46;
+  const halsL = add(mixP(sL, sR, 0.5), [-36, -26]), halsR = add(mixP(sL, sR, 0.5), [36, -26]);
+  const tL = add(sL, [-8, 6]), tR = add(sR, [8, 6]);
+  const wL = add(mixP(sL, hL, 0.6), [18, 0]), wR = add(mixP(sR, hR, 0.6), [-18, 0]);
+  const bL = add(hL, [-22 - lang * 0.06, lang]), bR = add(hR, [22 + lang * 0.06, lang]);
+  const umriss = `M ${P(halsL)} Q ${P(add(sL, [18, -20]))} ${P(tL)} Q ${P(add(mixP(tL, wL, 0.5), [-12, 0]))} ${P(wL)} Q ${P(add(mixP(wL, bL, 0.5), [-8, 0]))} ${P(bL)} `
+    + `L ${P(bR)} Q ${P(add(mixP(wR, bR, 0.5), [8, 0]))} ${P(wR)} Q ${P(add(mixP(tR, wR, 0.5), [12, 0]))} ${P(tR)} Q ${P(add(sR, [-18, -20]))} ${P(halsR)} Z`;
+  const fill = st.fl(look.farbe);
+  const mitte = mixP(sL, sR, 0.5), unten = mixP(bL, bR, 0.5);
+  return (
+    <g>
+      <Fl d={umriss} c={fill} />
+      <S d={umriss.replace(/ Z$/, '')} w={6.5} c={st.li} k={k + 'u'} />
+      {/* Schatten an der Seite unter dem Arm */}
+      {!st.papier && <Schraffur d={`M ${P(tR)} Q ${P(add(mixP(tR, wR, 0.5), [12, 0]))} ${P(wR)} Q ${P(add(mixP(wR, bR, 0.5), [8, 0]))} ${P(bR)} L ${P(add(bR, [-40, 0]))} L ${P(add(wR, [-34, 0]))} L ${P(add(tR, [-40, 20]))} Z`}
+        box={[tR[0] - 60, tR[1] - 10, bR[0] + 20, bR[1] + 10]} winkel={62} abstand={12} c={look.farbe === TU ? PAP : TU} k={k + 'sch'} />}
+      {look.oberteil === 'kittel' && <>
+        <S d={`M ${P(add(mitte, [0, 30]))} L ${P(unten)}`} w={2.6} c={st.li} k={k + 'naht'} />
+        <S d={`M ${P(add(wL, [-6, 30]))} C ${P(add(mixP(wL, wR, 0.3), [0, 40]))} ${P(add(mixP(wL, wR, 0.7), [0, 40]))} ${P(add(wR, [6, 30]))}`} w={3.4} c={st.li} k={k + 'gurt'} />
+        <S d={`M ${P(add(mixP(wL, wR, 0.5), [0, 38]))} C ${P(add(mixP(wL, wR, 0.5), [-40, 10]))} ${P(add(mixP(wL, wR, 0.5), [-44, 60]))} ${P(add(mixP(wL, wR, 0.5), [0, 38]))} C ${P(add(mixP(wL, wR, 0.5), [40, 10]))} ${P(add(mixP(wL, wR, 0.5), [44, 60]))} ${P(add(mixP(wL, wR, 0.5), [0, 38]))} M ${P(add(mixP(wL, wR, 0.5), [-4, 40]))} L ${P(add(mixP(wL, wR, 0.5), [-18, 110]))} M ${P(add(mixP(wL, wR, 0.5), [4, 40]))} L ${P(add(mixP(wL, wR, 0.5), [20, 104]))}`} w={3} c={st.li} k={k + 'schleife'} />
+        <S d={`M ${P(add(halsL, [-10, 4]))} L ${P(add(mitte, [0, 24]))} L ${P(add(halsR, [10, 4]))}`} w={3.4} c={st.li} k={k + 'kragen'} />
+      </>}
+      {look.oberteil === 'kapuzenpulli' && <>
+        <Fl d={`M ${P(add(halsL, [-34, 6]))} C ${P(add(halsL, [-40, 80]))} ${P(add(mitte, [-30, 150]))} ${P(add(mitte, [0, 150]))} C ${P(add(mitte, [30, 150]))} ${P(add(halsR, [40, 80]))} ${P(add(halsR, [34, 6]))} Z`} c={st.fl(look.farbe)} />
+        <S d={`M ${P(add(halsL, [-34, 6]))} C ${P(add(halsL, [-40, 80]))} ${P(add(mitte, [-30, 150]))} ${P(add(mitte, [0, 150]))} C ${P(add(mitte, [30, 150]))} ${P(add(halsR, [40, 80]))} ${P(add(halsR, [34, 6]))}`} w={5} c={st.li} k={k + 'kap'} />
+        <S d={`M ${P(add(halsL, [-14, 10]))} C ${P(add(mitte, [-20, 100]))} ${P(add(mitte, [20, 100]))} ${P(add(halsR, [14, 10]))}`} w={2.6} c={st.li} k={k + 'kap2'} />
+        <S d={`M ${P(add(bL, [6, -26]))} L ${P(add(bR, [-6, -26]))}`} w={3} c={st.li} k={k + 'bund'} />
+      </>}
+      {(look.oberteil === 'pulli' || look.oberteil === 'strick') && <>
+        <S d={`M ${P(add(bL, [6, -24]))} L ${P(add(bR, [-6, -24]))}`} w={3} c={st.li} k={k + 'bund'} />
+        <S d={`M ${P(halsL)} C ${P(add(halsL, [16, 14]))} ${P(add(halsR, [-16, 14]))} ${P(halsR)}`} w={3.6} c={st.li} k={k + 'krag'} />
+        <S d={`M ${P(add(mitte, [-60, 90]))} C ${P(add(mitte, [-40, 110]))} ${P(add(mitte, [-20, 118]))} ${P(add(mitte, [0, 116]))} M ${P(add(mitte, [60, 96]))} C ${P(add(mitte, [44, 116]))} ${P(add(mitte, [28, 124]))} ${P(add(mitte, [14, 124]))}`} w={2.6} c={st.li} k={k + 'falt'} />
+      </>}
+      {look.oberteil === 'streifen' && <S d={[0.3, 0.45, 0.6, 0.75, 0.9].map((tt) => `M ${P(add(mixP(tL, bL, tt), [10, 0]))} L ${P(add(mixP(tR, bR, tt), [-10, 0]))}`).join(' ')} w={3.4} c={st.li} k={k + 'str'} />}
+      {(look.oberteil === 'jacke' || look.oberteil === 'jeansjacke' || look.oberteil === 'blazer') && <>
+        <S d={`M ${P(add(mitte, [0, 20]))} L ${P(unten)}`} w={2.6} c={st.papier ? PAP : look.farbe === GR ? TU : TU} k={k + 'naht'} />
+        <S d={`M ${P(add(halsL, [-20, 2]))} L ${P(add(halsL, [-6, 40]))} L ${P(add(halsR, [6, 40]))} L ${P(add(halsR, [20, 2]))}`} w={3.4} c={st.li} k={k + 'krag'} />
+        {look.oberteil === 'jeansjacke' && <S d={`M ${P(add(tL, [26, 70]))} C ${P(add(mitte, [-30, 90]))} ${P(add(mitte, [30, 90]))} ${P(add(tR, [-26, 70]))} M ${P(add(wL, [6, 40]))} L ${P(add(wR, [-6, 40]))}`} w={2.4} c={st.li} k={k + 'jn'} />}
+      </>}
+      {look.oberteil === 'hemd' && <S d={`M ${P(add(halsL, [-12, 2]))} L ${P(add(mitte, [0, 30]))} L ${P(add(halsR, [12, 2]))} M ${P(add(tL, [30, 70]))} L ${P(add(tR, [-30, 70]))}`} w={2.8} c={st.li} k={k + 'passe'} />}
+    </g>
+  );
+};
+const HinterKopf: React.FC<{at: Pt; look: Aussehen; st: Stift; neig?: number; k: string}> = ({at, look, st, neig = 0, k}) => {
+  const hf = st.fl(look.haarFarbe ?? GR);
+  const haarUmriss: Record<Haar, string> = {
+    dutt: 'M -60 4 C -66 -50 -36 -72 0 -72 C 36 -72 66 -50 60 4 C 54 30 40 40 24 40 C 10 34 -10 34 -24 40 C -40 40 -54 30 -60 4 Z',
+    kurz: 'M -60 4 C -66 -52 -36 -74 0 -74 C 36 -74 66 -52 60 4 C 58 26 50 36 40 40 C 20 32 -20 32 -40 40 C -50 36 -58 26 -60 4 Z',
+    zopf: 'M -60 4 C -66 -50 -36 -72 0 -72 C 36 -72 66 -50 60 4 C 56 28 42 38 26 42 C 10 36 -10 36 -26 42 C -42 38 -56 28 -60 4 Z',
+    lang: 'M -62 0 C -68 -52 -36 -74 0 -74 C 36 -74 68 -52 62 0 C 66 60 70 110 60 150 C 30 160 -30 160 -60 150 C -70 110 -66 60 -62 0 Z',
+    locken: 'M -66 0 C -80 -30 -64 -66 -34 -74 C -16 -86 16 -86 34 -74 C 64 -66 80 -30 66 0 C 72 22 60 40 44 42 C 30 52 -30 52 -44 42 C -60 40 -72 22 -66 0 Z',
+    bob: 'M -64 2 C -70 -52 -36 -76 0 -76 C 36 -76 70 -52 64 2 C 66 30 66 50 60 62 C 30 56 -30 56 -60 62 C -66 50 -66 30 -64 2 Z',
+    muetze: 'M -62 -8 C -64 -56 -34 -80 0 -80 C 34 -80 64 -56 62 -8 C 40 -14 -40 -14 -62 -8 Z',
+    kapuze: 'M -70 10 C -78 -56 -40 -86 0 -86 C 40 -86 78 -56 70 10 C 66 50 50 70 30 76 C 10 80 -10 80 -30 76 C -50 70 -66 50 -70 10 Z',
+    wuschel: 'M -62 4 C -70 -40 -54 -70 -20 -76 C -10 -84 10 -84 22 -76 C 52 -72 70 -42 62 4 C 60 24 52 34 42 38 C 30 30 18 40 4 34 C -10 40 -24 30 -38 38 C -50 34 -60 24 -62 4 Z',
+  };
+  const strich: Record<Haar, string> = {
+    dutt: 'M -40 -40 C -20 -20 -10 0 -6 24 M 40 -40 C 20 -20 10 0 6 24 M 0 -66 L 0 -20',
+    kurz: 'M -30 -60 C -36 -30 -40 0 -44 30 M 0 -70 C 0 -40 0 0 0 30 M 30 -60 C 36 -30 40 0 44 30',
+    zopf: 'M -40 -50 C -20 -30 -6 -10 0 30 M 40 -50 C 20 -30 6 -10 0 30',
+    lang: 'M -40 -40 C -46 20 -44 80 -40 140 M 0 -60 C 2 20 0 80 2 150 M 40 -40 C 46 20 44 80 40 140',
+    locken: 'M -40 -50 C -50 -40 -46 -28 -36 -30 M 10 -64 C 0 -56 6 -44 16 -48 M -20 -10 C -30 0 -26 12 -16 10 M 30 -16 C 20 -6 26 6 36 4 M 0 20 C -10 30 -4 40 6 36',
+    bob: 'M -40 -50 C -50 0 -52 30 -48 56 M 0 -70 L 0 50 M 40 -50 C 50 0 52 30 48 56',
+    muetze: 'M -62 -8 C -40 -14 40 -14 62 -8 M -50 -30 C -20 -36 20 -36 50 -30',
+    kapuze: 'M -40 -60 C -46 -10 -36 40 -20 70 M 40 -60 C 46 -10 36 40 20 70',
+    wuschel: 'M 6 -60 C -10 -50 -30 -30 -40 0 M 10 -56 C 24 -40 34 -20 40 6 M 0 -40 C -4 -20 -6 0 -8 26 M 20 -36 C 22 -16 20 4 18 26',
+  };
+  return (
+    <g transform={`translate(${P(at)}) rotate(${n1(neig)})`}>
+      {/* Hals */}
+      <Fl d="M -30 30 L 30 30 L 34 80 L -34 80 Z" c={st.fl(PAP)} />
+      <S d="M -30 30 L -33 80 M 30 30 L 33 80" w={5} c={st.li} k={k + 'hals'} />
+      <Fl d={ellD(0, 0, 58, 68)} c={st.fl(PAP)} />
+      <S d="M -56 10 C -52 34 -38 52 -24 58 M 56 10 C 52 34 38 52 24 58" w={5.5} c={st.li} k={k + 'kiefer'} />
+      {look.haar === 'zopf' && <><Fl d="M -10 34 C -20 70 -14 110 0 140 C 14 110 20 70 10 34 Z" c={hf} /><S d="M -10 34 C -20 70 -14 110 0 140 C 14 110 20 70 10 34 M -12 70 L 12 74 M -10 100 L 10 104" w={4} c={st.li} k={k + 'zopf'} /></>}
+      <Fl d={haarUmriss[look.haar]} c={look.haar === 'kapuze' ? st.fl(look.farbe) : hf} />
+      <S d={haarUmriss[look.haar].replace(/ Z$/, '')} w={6.5} c={st.li} k={k + 'haar'} />
+      <S d={strich[look.haar]} w={2.6} c={st.li} k={k + 'str'} />
+      {look.haar === 'dutt' && <><Fl d={ellD(0, -60, 24)} c={hf} /><S d={ellD(0, -60, 24)} w={5} c={st.li} k={k + 'dutt'} /><S d="M -12 -66 C -4 -76 12 -70 10 -58 C 8 -50 -2 -50 -4 -58" w={2.6} c={st.li} k={k + 'dutt2'} /></>}
+      {look.haar === 'muetze' && <S d="M -8 -80 C -4 -92 8 -92 10 -80" w={5} c={st.li} k={k + 'bommel'} />}
+      {look.haar !== 'kapuze' && look.haar !== 'lang' && look.haar !== 'bob' && <>
+        <Fl d="M -56 -6 C -70 -14 -74 12 -60 22 Z M 56 -6 C 70 -14 74 12 60 22 Z" c={st.fl(PAP)} />
+        <S d="M -56 -6 C -70 -14 -74 12 -60 22 M 56 -6 C 70 -14 74 12 60 22" w={4} c={st.li} k={k + 'ohr'} />
+      </>}
+    </g>
+  );
+};
+const Schuh: React.FC<{at: Pt; fill: string; st: Stift; k: string}> = ({at, fill, st, k}) => (
+  <g transform={`translate(${P(at)})`}>
+    <Fl d="M -34 0 C -38 -22 -26 -34 0 -34 C 26 -34 38 -22 34 0 Z" c={st.fl(fill)} />
+    <S d="M -34 0 C -38 -22 -26 -34 0 -34 C 26 -34 38 -22 34 0 Z" w={5} c={st.li} k={k} />
+    <S d="M -30 -8 L 30 -8" w={2.4} c={st.li} k={k + 's'} />
+  </g>
+);
+// Eimer mit Mopp, Henkel bei (0, 0)
+const EimerMopp: React.FC<{at: Pt; rot?: number; st: Stift; k: string}> = ({at, rot = 0, st, k}) => (
+  <g transform={`translate(${P(at)}) rotate(${n1(rot)})`}>
+    <S d="M 18 60 L 70 -220" w={7} c={st.li} k={k + 'stiel'} />
+    <S d="M -46 50 C -40 0 40 0 46 50" w={4} c={st.li} k={k + 'henkel'} />
+    <Fl d="M -54 50 L 54 50 L 44 150 L -44 150 Z" c={st.fl(GR)} />
+    <Fl d={ellD(0, 50, 54, 12)} c={st.fl(TU)} />
+    <S d={'M -54 50 L -44 150 L 44 150 L 54 50 ' + ellD(0, 50, 54, 12)} w={5.5} c={st.li} k={k + 'eimer'} />
+    <S d="M 4 46 C 0 30 -6 20 -14 14 M 14 46 C 14 28 10 18 6 10 M 24 46 C 30 30 34 22 40 18" w={3.4} c={st.li} k={k + 'mopp'} />
+    <S d="M -48 96 L 48 96" w={2.4} c={st.li} k={k + 'rille'} />
+  </g>
+);
+const Mappen: React.FC<{at: Pt; weg: number; st: Stift; k: string; nurOben?: boolean}> = ({at, weg, st, k, nurOben}) => {
+  const w = clamp01(weg);
+  const lage = (dy: number, i: number, extra = '') => (
+    <g key={i} transform={`translate(0 ${dy}) ${extra}`}>
+      <Fl d="M -70 -14 L 70 -14 L 70 14 L -70 14 Z" c={st.fl(i % 2 ? PAP : GR)} />
+      <S d="M -70 -14 L 70 -14 L 70 14 L -70 14 Z" w={4.5} c={st.li} k={k + i} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${P(at)})`}>
+      {!nurOben && lage(28, 0)}{!nurOben && lage(0, 1)}
+      {(nurOben || w === 0) && lage(-28, 2, `translate(${n1(w * 260)} ${n1(w * w * 420)}) rotate(${n1(w * 70)})`)}
+    </g>
+  );
+};
+const RueckenFigur: React.FC<{j: Gelenke; look: Aussehen; papier?: boolean; k: string; kopf?: React.ReactNode; vorArm?: React.ReactNode}> =
+  ({j, look, papier = false, k, kopf, vorArm}) => {
+    const st = stift(papier);
+    const hose = st.fl(look.hose), arm = st.fl(look.farbe);
+    return (
+      <g>
+        <Glied a={j.huefteL} b={j.knieL} c={add(j.fussL, [0, -30])} w={[86, 64, 46]} fill={hose} st={st} k={k + 'bl'} />
+        <Glied a={j.huefteR} b={j.knieR} c={add(j.fussR, [0, -30])} w={[86, 64, 46]} fill={hose} st={st} k={k + 'br'} />
+        <Schuh at={j.fussL} fill={look.schuh} st={st} k={k + 'sl'} />
+        <Schuh at={j.fussR} fill={look.schuh} st={st} k={k + 'sr'} />
+        <Rumpf j={j} look={look} st={st} k={k + 'r'} />
+        {kopf ?? <HinterKopf at={j.kopf} look={look} st={st} k={k + 'k'} />}
+        <Glied a={j.schulterL} b={j.ellL} c={j.handL} w={[60, 48, 38]} fill={arm} st={st} k={k + 'al'} />
+        <Glied a={j.schulterR} b={j.ellR} c={j.handR} w={[60, 48, 38]} fill={arm} st={st} k={k + 'ar'} />
+        {vorArm}
+        <RueckHand at={j.handL} griff={j.griffL} seite={-1} st={st} k={k + 'hl'} />
+        <RueckHand at={j.handR} griff={j.griffR} seite={1} st={st} k={k + 'hr'} />
+      </g>
+    );
+  };
+const Buehne: React.FC<{x: number; y: number; k: number; o?: number; children: React.ReactNode}> = ({x, y, k, o = 1, children}) => (
+  <svg style={{position: 'absolute', left: x, top: y, overflow: 'visible', opacity: o}} width={1} height={1}>
+    <g transform={`scale(${(Math.round(k * 1000) / 1000).toString()})`}>{children}</g>
+  </svg>
+);
+
+/** Kletterbewegung als ganze Figur: gleiche Bewegung für alle, Aussehen frei (look). Für eigene Figuren an der Leiter. */
+export const Kletterbewegung: React.FC<{x: number; y: number; stufe: number; look?: Aussehen; papier?: boolean; o?: number} & LeiterMass> =
+  ({x, y, stufe, look = GENERATIONEN[0], papier, o, ...mass}) => {
+    const {k} = leiterLokal(mass);
+    return <Buehne x={x} y={y} k={k} o={o}><RueckenFigur j={kletterPose(stufe, mass)} look={look} papier={papier} k="kb" /></Buehne>;
+  };
+
+/**
+ * Kassiererin: Kassenkittel, Dutt, Eimer mit Mopp. stufe <= -2: steht in der Grube, hält mit rechts den Holm, Eimer links;
+ * -2..-1: greift mit beiden Händen an; -1..0: Fuß auf die erste Sprosse; ab 0 klettert sie (Eimer hängt am linken Unterarm).
+ * blickHoch 0..1 dreht den Kopf ins Profil und hebt den Blick zur Leiter.
+ */
+export const Kassiererin: React.FC<{x: number; y: number; f: number; stufe?: number; blickHoch?: number; papier?: boolean; o?: number} & LeiterMass> =
+  ({x, y, f, stufe = -2, blickHoch = 0, papier, o, ...mass}) => {
+    const {k, holm} = leiterLokal(mass);
+    const br = atem(f, 3.9, 0.8);
+    const stehen = posiere([0, -470 - br * 2], [-70, 0], [70, 0], [-150, -430], [holm - 4, -790], 0, 1);
+    const j = stufe <= -2 ? stehen : stufe < -1 ? mixG(stehen, kletterPose(-1, mass), smooth(stufe + 2)) : kletterPose(stufe, mass);
+    const st = stift(!!papier);
+    const amHenkel = stufe <= -1.6;
+    const eimerAt: Pt = amHenkel ? add(j.handL, [0, 6]) : add(mixP(j.ellL, j.handL, 0.12), [-6, 4]);
+    const kopf = blickHoch > 0.02 ? (
+      <g transform={`translate(${P(add(j.kopf, [6, 0]))}) rotate(${n1(-32 * blickHoch)}) scale(${n1(mix(0.94, 1, blickHoch))})`}>
+        {!papier ? <ProfilKopf typ="mutter" mimik="erwartend" blink={blinzeln(f, 29)} k="kaK" /> : <HinterKopf at={[0, 0]} look={LOOKS.kassiererin} st={st} k="kaK2" />}
+      </g>
+    ) : undefined;
+    return (
+      <Buehne x={x} y={y} k={k} o={o}>
+        <RueckenFigur j={j} look={LOOKS.kassiererin} papier={papier} k="ka" kopf={kopf}
+          vorArm={<EimerMopp at={eimerAt} rot={amHenkel ? 0 : -6} st={st} k="kaE" />} />
+      </Buehne>
+    );
+  };
+
+/**
+ * Typ ohne Ausbildungsplatz: grauer Kapuzenpulli, Bewerbungsmappen unter dem linken Arm.
+ * sprung 0..1: in die Knie (Ausholen), Sprung, rechte Hand greift an der höchsten Stelle ins Leere
+ * (Handhöhe lokal ca. 1330 über dem Boden, in Bildpunkten 1330 * sprosse / 150), Landung mit Nachfedern.
+ * mappeWeg 0..1: oberste Mappe rutscht nach rechts unten weg. stufe (optional, ab -1) klettert stattdessen.
+ */
+export const TypOhneAusbildung: React.FC<{x: number; y: number; f: number; sprung?: number; mappeWeg?: number; stufe?: number; papier?: boolean; o?: number;
+  /** Cutter (21.12.2026): oberste Mappe nicht zeichnen, sie fliegt als eigenes Objekt weiter (T3) */ mappeOhne?: boolean} & LeiterMass> =
+  ({x, y, f, sprung = 0, mappeWeg = 0, stufe, papier, o, mappeOhne = false, ...mass}) => {
+    const {k} = leiterLokal(mass);
+    const br = atem(f, 4.1, 1.7);
+    const t = clamp01(sprung);
+    // Hüfthöhe, Fußhöhe, Armhöhe über die Sprungphasen
+    const key = (a: number, b: number, u: number) => mix(a, b, smooth(u));
+    let hip = 470, fussY = 0, arm = 0, faust = 0;
+    if (t < 0.2) { hip = key(470, 360, t / 0.2); arm = -0.3 * smooth(t / 0.2); }
+    else if (t < 0.45) { const u = (t - 0.2) / 0.25; hip = mix(360, 790, 1 - Math.pow(1 - u, 2)); fussY = Math.max(0, hip - 450); arm = mix(-0.3, 1, smooth(u)); }
+    else if (t < 0.55) { hip = 790 + 12 * Math.sin(Math.PI * (t - 0.45) / 0.1); fussY = 340; arm = 1; faust = smooth((t - 0.45) / 0.07); }
+    else if (t < 0.78) { const u = (t - 0.55) / 0.23; hip = mix(790, 400, u * u); fussY = Math.max(0, hip - 450); arm = mix(1, 0.3, u); faust = 1; }
+    else if (t < 0.9) { const u = (t - 0.78) / 0.12; hip = mix(400, 350, Math.sin((Math.PI * u) / 2)); arm = mix(0.3, 0, u); faust = 1 - u; }
+    else { const u = (t - 0.9) / 0.1; hip = mix(350, 470, smooth(u)) + 8 * Math.sin(Math.PI * u); }
+    const b: Pt = [0, -hip - (t === 0 ? br * 2 : 0)];
+    const sch = -hip - 310;
+    const handR: Pt = arm >= 0 ? mixP([150, -hip + 40], [120, sch - 330], arm) : mixP([150, -hip + 40], [190, -hip + 120], -arm / 0.3);
+    const springen = posiere(b, [-70, -fussY], [70, -fussY], [-132, -hip - 84], handR, 1, faust);
+    const j = stufe !== undefined && t === 0 ? kletterPose(stufe, mass) : springen;
+    const st = stift(!!papier);
+    const mappeAt: Pt = add(mixP(j.schulterL, j.huefteL, 0.62), [-74, 0]);
+    return (
+      <Buehne x={x} y={y} k={k} o={o}>
+        {stufe === undefined || t > 0 ? <Mappen at={mappeAt} weg={mappeWeg} st={st} k="tyM0" /> : null}
+        <RueckenFigur j={j} look={LOOKS.typ} papier={papier} k="ty" />
+        {(stufe === undefined || t > 0) && mappeWeg > 0 && !mappeOhne ? <Mappen at={mappeAt} weg={mappeWeg} st={st} k="tyM" nurOben /> : null}
+      </Buehne>
+    );
+  };
+
+/**
+ * "du" als ganze Figur im roten Pullover. pose 'steht': steht entspannt auf Sprosse `stufe` (Rücken zur Leiter, Gesicht zu uns),
+ * rechte Hand am Holm, linke in der Hosentasche; 'verschraenkt': Arme verschränkt; 'klettert': von hinten mit der Kletterbewegung.
+ * papier = Papierlinien auf Rot (für das rote Bild).
+ */
+export const DuGanz: React.FC<{x: number; y: number; f: number; pose?: 'steht' | 'verschraenkt' | 'klettert'; stufe?: number; papier?: boolean; o?: number} & LeiterMass> =
+  ({x, y, f, pose = 'steht', stufe = 0, papier = false, o, ...mass}) => {
+    const {k, ersteL, holm} = leiterLokal(mass);
+    if (pose === 'klettert') return <Buehne x={x} y={y} k={k} o={o}><RueckenFigur j={kletterPose(stufe, mass)} look={LOOKS.du} papier={papier} k="dk" /></Buehne>;
+    const st = stift(papier);
+    const br = atem(f, 4.2, 0.3);
+    const F = -sprossenH(Math.round(stufe), ersteL);
+    const hip = F - 480 - br * 1.5, sch = hip - 312, kopfY = sch - 116;
+    const sL: Pt = [-118, sch], sR: Pt = [118, sch];
+    const blink = blinzeln(f, 41);
+    const lid = Math.max(0.35, blink);
+    const pul = st.fl(ROT), hose = st.fl(GR);
+    // Beine gerade, leicht gekreuzt im Stand (entspannt)
+    const beine = (
+      <g>
+        <Glied a={[-50, hip]} b={[-46, hip + 240]} c={[-40, F - 30]} w={[88, 64, 48]} fill={hose} st={st} k="dgbl" />
+        <Glied a={[50, hip]} b={[38, hip + 240]} c={[20, F - 30]} w={[88, 64, 48]} fill={hose} st={st} k="dgbr" />
+        <Fl d={`M -80 ${F} C -84 ${F - 26} -60 ${F - 36} -30 ${F - 34} C -8 ${F - 32} -4 ${F - 10} -6 ${F} Z`} c={st.fl(PAP)} />
+        <S d={`M -80 ${F} C -84 ${F - 26} -60 ${F - 36} -30 ${F - 34} C -8 ${F - 32} -4 ${F - 10} -6 ${F} Z`} w={5} c={st.li} k="dgsl" />
+        <Fl d={`M 60 ${F} C 64 ${F - 26} 40 ${F - 36} 10 ${F - 34} C -12 ${F - 32} -14 ${F - 10} -10 ${F} Z`} c={st.fl(PAP)} />
+        <S d={`M 60 ${F} C 64 ${F - 26} 40 ${F - 36} 10 ${F - 34} C -12 ${F - 32} -14 ${F - 10} -10 ${F} Z`} w={5} c={st.li} k="dgsr" />
+      </g>
+    );
+    const rumpf = `M -34 ${sch - 26} Q -100 ${sch - 18} -124 ${sch + 8} Q -112 ${sch + 120} -100 ${sch + 200} Q -110 ${hip - 10} -112 ${hip + 40} L 112 ${hip + 40} Q 110 ${hip - 10} 100 ${sch + 200} Q 112 ${sch + 120} 124 ${sch + 8} Q 100 ${sch - 18} 34 ${sch - 26} Z`;
+    const armeSteht = (
+      <g>
+        {/* rechte Hand am Holm, linke in der Hosentasche */}
+        <Glied a={sR} b={[190, sch + 120]} c={[holm - 6, sch + 40]} w={[62, 50, 40]} fill={pul} st={st} k="dgar" />
+        <RueckHand at={[holm - 2, sch + 40]} griff={1} seite={1} st={st} k="dghr" />
+        <Glied a={sL} b={[-158, sch + 170]} c={[-82, hip + 10]} w={[62, 50, 42]} fill={pul} st={st} k="dgal" />
+        <S d={`M -110 ${hip + 2} C -94 ${hip + 10} -76 ${hip + 12} -60 ${hip + 6}`} w={3} c={st.li} k="dgtasche" />
+      </g>
+    );
+    const armeVerschr = (
+      <g>
+        <Glied a={sL} b={[-132, sch + 190]} c={[70, sch + 150]} w={[62, 52, 46]} fill={pul} st={st} k="dgvl" />
+        <Glied a={sR} b={[132, sch + 196]} c={[-74, sch + 132]} w={[62, 52, 46]} fill={pul} st={st} k="dgvr" />
+        <S d={`M -100 ${sch + 128} C -96 ${sch + 118} -84 ${sch + 116} -78 ${sch + 124} M -94 ${sch + 136} C -90 ${sch + 128} -80 ${sch + 126} -74 ${sch + 134}`} w={3} c={st.li} k="dgfing" />
+        <Fl d={`M 66 ${sch + 128} C 86 ${sch + 118} 104 ${sch + 132} 96 ${sch + 150} L 70 ${sch + 160} Z`} c={st.fl(PAP)} />
+        <S d={`M 66 ${sch + 128} C 86 ${sch + 118} 104 ${sch + 132} 96 ${sch + 150} L 72 ${sch + 160}`} w={4} c={st.li} k="dghand" />
+        <S d={`M -40 ${sch + 160} C -10 ${sch + 150} 20 ${sch + 150} 50 ${sch + 158}`} w={2.6} c={st.li} k="dgvf" />
+      </g>
+    );
+    return (
+      <Buehne x={x} y={y} k={k} o={o}>
+        {beine}
+        <Fl d={rumpf} c={pul} />
+        {!papier && <Schraffur d={`M 124 ${sch + 8} Q 112 ${sch + 120} 100 ${sch + 200} Q 110 ${hip - 10} 112 ${hip + 40} L 84 ${hip + 40} L 80 ${sch + 30} Z`} box={[78, sch, 126, hip + 42]} winkel={62} c={TU} k="dgsch" />}
+        <S d={rumpf.replace(/ Z$/, '')} w={6.5} c={st.li} k="dgrumpf" />
+        <S d={`M -112 ${hip + 12} L 112 ${hip + 12} M -36 ${sch - 24} C -20 ${sch - 4} 20 ${sch - 4} 36 ${sch - 24}`} w={3.4} c={st.li} k="dgbund" />
+        <S d={`M -60 ${sch + 110} C -40 ${sch + 130} -20 ${sch + 136} 0 ${sch + 134} M 70 ${sch + 220} C 50 ${sch + 236} 30 ${sch + 240} 10 ${sch + 236}`} w={2.6} c={st.li} k="dgfalte" />
+        {/* Kopf von vorn */}
+        <g transform={`translate(0 ${kopfY}) rotate(${n1(-3 + 2 * Math.sin(f / 40))})`}>
+          <Fl d="M -28 40 L 28 40 L 32 90 L -32 90 Z" c={st.fl(PAP)} />
+          <S d="M -26 40 L -30 88 M 26 40 L 30 88" w={5} c={st.li} k="dghals" />
+          <Fl d="M -54 -20 C -56 24 -40 56 0 64 C 40 56 56 24 54 -20 C 54 -60 30 -72 0 -72 C -30 -72 -54 -60 -54 -20 Z" c={st.fl(PAP)} />
+          <S d="M -54 -20 C -56 24 -40 56 0 64 C 40 56 56 24 54 -20" w={6} c={st.li} k="dggesicht" />
+          <Fl d="M -60 -4 C -70 -50 -46 -84 -6 -84 C 30 -90 66 -60 60 -6 C 54 -30 40 -44 20 -46 C 0 -38 -24 -44 -40 -38 C -52 -30 -56 -18 -60 -4 Z" c={st.fl(GR)} />
+          <S d="M -60 -4 C -70 -50 -46 -84 -6 -84 C 30 -90 66 -60 60 -6 M 60 -6 C 54 -30 40 -44 20 -46 C 0 -38 -24 -44 -40 -38 C -52 -30 -56 -18 -60 -4" w={5} c={st.li} k="dghaar" />
+          <S d="M -30 -70 C -24 -60 -20 -52 -22 -42 M 0 -80 C 6 -66 6 -56 2 -44 M 26 -74 C 34 -62 38 -54 36 -46" w={2.4} c={st.li} k="dghs" />
+          <Fl d="M -54 -10 C -66 -16 -68 8 -56 14 Z M 54 -10 C 66 -16 68 8 56 14 Z" c={st.fl(PAP)} />
+          <S d="M -54 -10 C -66 -16 -68 8 -56 14 M 54 -10 C 66 -16 68 8 56 14" w={3.6} c={st.li} k="dgohr" />
+          {[-20, 20].map((cx) => (
+            <g key={cx}>
+              {lid < 0.9 && <circle cx={cx + 1} cy={-4} r={3.4} fill={st.li} />}
+              <S d={`M ${cx - 11} ${n1(-6 + lid * 4)} C ${cx - 4} ${n1(-10 + lid * 4)} ${cx + 4} ${n1(-10 + lid * 4)} ${cx + 11} ${n1(-6 + lid * 4)}`} w={3.4} c={st.li} k={'dgau' + cx} />
+            </g>
+          ))}
+          <S d="M -32 -20 C -24 -24 -14 -24 -8 -21 M 8 -22 C 16 -27 26 -27 32 -22" w={4} c={st.li} k="dgbrauen" />
+          <S d="M -2 -4 C -4 6 -6 14 -2 18 C 2 20 6 19 8 17" w={2.8} c={st.li} k="dgnase" />
+          <S d="M -12 34 C -4 36 6 35 14 30" w={3.2} c={st.li} k="dgmund" />
+        </g>
+        {pose === 'verschraenkt' ? armeVerschr : armeSteht}
+      </Buehne>
+    );
+  };
+
+/**
+ * Papas Hand mit Hemdmanschette und Sakkoärmel, kommt von rechts. (x, y) = Fingerspitzen (Kontakt zum Umschlag).
+ * schieben 0: fängt (Hand offen, Finger leicht hoch), 1: schiebt flach nach links. s = Maßstab (ohne Angabe wie die Leiterfiguren).
+ */
+export const PapaHand: React.FC<{x: number; y: number; f: number; schieben?: number; s?: number; papier?: boolean; o?: number}> =
+  ({x, y, f, schieben = 1, s, papier = false, o = 1}) => {
+    const st = stift(papier);
+    const kk = s ?? (LEITER_ANNAHME.sprosse / SPL) * 0.75;
+    const sb = clamp01(schieben);
+    const kipp = mix(-18, 4, sb) + Math.sin(f / 18) * 0.6;
+    const finger = mix(-14, 0, sb);
+    return (
+      <svg style={{position: 'absolute', left: x, top: y, overflow: 'visible', opacity: o}} width={1} height={1}>
+        <g transform={`scale(${(Math.round(kk * 1000) / 1000).toString()}) rotate(${n1(kipp)} 120 0)`}>
+          {/* Sakkoärmel und Manschette */}
+          <Fl d="M 228 -52 L 900 -66 L 900 64 L 228 50 Z" c={st.fl(GR)} />
+          <S d="M 900 -66 L 228 -52 M 228 50 L 900 64" w={6.5} c={st.li} k="phs" />
+          <Fl d="M 164 -46 L 234 -50 L 234 48 L 164 40 Z" c={st.fl(PAP)} />
+          <S d="M 164 -46 L 234 -50 L 234 48 L 164 40 Z" w={5} c={st.li} k="phm" />
+          <circle cx={198} cy={0} r={6} fill={st.li} />
+          {/* Hand von der Daumenseite: Zeigefinger vorn (Nagel, zwei Gelenkfalten), Mittelfinger dahinter, Daumen unten */}
+          <g transform={`translate(18 ${n1(finger * 0.3)}) rotate(${n1(finger * 0.6)} 150 0)`}>
+            <Fl d="M 20 -18 C 22 -32 36 -36 66 -36 L 150 -42 L 150 -20 Z" c={st.fl(PAP)} />
+            <S d="M 20 -18 C 22 -32 36 -36 66 -36 L 110 -38" w={4.4} c={st.li} k="phmf" />
+            <Fl d="M 150 -40 C 120 -42 96 -36 80 -30 C 60 -26 30 -24 14 -20 C 2 -18 -4 -8 0 2 C 4 10 14 12 26 10 C 44 8 60 10 74 14 C 64 22 56 30 50 38 C 46 46 52 52 62 48 C 80 40 100 34 118 34 C 132 34 144 30 150 26 Z" c={st.fl(PAP)} />
+            <S d="M 150 -40 C 120 -42 96 -36 80 -30 C 60 -26 30 -24 14 -20 C 2 -18 -4 -8 0 2 C 4 10 14 12 26 10 C 44 8 60 10 74 14 C 64 22 56 30 50 38 C 46 46 52 52 62 48 C 80 40 100 34 118 34 C 132 34 144 30 150 26" w={6} c={st.li} k="phh" />
+            <S d="M 4 -14 C 10 -17 17 -15 19 -9 M 36 -22 C 38 -16 38 -10 36 -4 M 60 -26 C 62 -20 62 -14 60 -8 M 52 41 C 54 45 58 46 61 43 M 96 -34 C 92 -26 92 -18 96 -12" w={2.4} c={st.li} k="phf" />
+          </g>
+        </g>
+      </svg>
+    );
+  };
+
+/**
+ * Zwei Paar Hände halten die Leiter unten an den Holmen: links Mama (Strickärmel, Ring), rechts Papa (Hemd, Armbanduhr).
+ * (x, y) = Leiterfuß Mitte; Hände greifen bei Sprosse 1 und 2. papier (Standard) = Papierlinien auf Rot.
+ */
+export const HaltendeHaende: React.FC<{x: number; y: number; f: number; papier?: boolean; o?: number} & LeiterMass> =
+  ({x, y, f, papier = true, o, ...mass}) => {
+    const {k, holm} = leiterLokal(mass);
+    const st = stift(papier);
+    const druck = 1 + 0.015 * Math.sin(f / 9);
+    // Faust um einen senkrechten Holm (Holm bei x 0): Handrücken außen, vier Fingerglieder quer über dem Holm, Daumen oben.
+    // Unterarm kommt schräg von unten außen. seite -1 = linker Holm (Arm nach links unten), 1 = rechter Holm.
+    const faust = (hx: number, hy: number, seite: number, aermel: string, kk: string, extra?: React.ReactNode) => (
+      <g key={kk} transform={`translate(${hx} ${hy}) scale(${-seite * druck} ${druck})`}>
+        <Fl d="M -40 44 L -230 400 L -130 430 L 20 60 Z" c={st.fl(aermel === 'strick' ? GR : PAP)} />
+        <S d="M -40 44 L -230 400 M 20 60 L -130 430" w={6} c={st.li} k={kk + 'a'} />
+        {aermel === 'strick'
+          ? <S d="M -70 120 L -10 140 M -78 138 L -18 158 M -86 156 L -26 176" w={2.4} c={st.li} k={kk + 'rib'} />
+          : <><S d="M -64 116 L 2 138 M -72 140 L -6 162" w={3.4} c={st.li} k={kk + 'man'} /><circle cx={-30} cy={140} r={4} fill={st.li} /></>}
+        <Fl d="M -54 52 C -64 10 -56 -36 -32 -54 C -22 -60 -10 -58 -4 -50 L -4 50 C -18 62 -42 64 -54 52 Z" c={st.fl(PAP)} />
+        <S d="M -54 52 C -64 10 -56 -36 -32 -54 C -22 -60 -10 -58 -4 -50" w={6} c={st.li} k={kk + 'h'} />
+        {[-46, -22, 2, 26].map((y0, i) => (
+          <g key={i}>
+            <Fl d={`M -8 ${y0} L 16 ${y0} C 30 ${y0} 30 ${y0 + 22} 16 ${y0 + 22} L -8 ${y0 + 22} Z`} c={st.fl(PAP)} />
+            <S d={`M -8 ${y0} L 16 ${y0} C 30 ${y0} 30 ${y0 + 22} 16 ${y0 + 22} L -8 ${y0 + 22}`} w={4.2} c={st.li} k={kk + 'f' + i} />
+          </g>
+        ))}
+        <Fl d="M -36 -48 C -22 -72 10 -70 22 -56 C 26 -50 20 -44 12 -46 C 0 -50 -14 -46 -24 -38 Z" c={st.fl(PAP)} />
+        <S d="M -36 -48 C -22 -72 10 -70 22 -56 C 26 -50 20 -44 12 -46 C 0 -50 -14 -46 -24 -38" w={4.6} c={st.li} k={kk + 'd'} />
+        <S d="M 8 -62 C 14 -62 18 -58 18 -54" w={2.2} c={st.li} k={kk + 'dn'} />
+        {extra}
+      </g>
+    );
+    const ring = <><Fl d="M 4 -24 L 16 -24 L 16 0 L 4 0 Z" c={st.li} /><Fl d="M 10 -30 L 18 -38 L 26 -30 L 18 -22 Z" c={st.li} /><S d="M 10 -30 L 18 -38 L 26 -30 L 18 -22 Z" w={2.4} c={st.papier ? ROT : TU} k="hhrs" /></>;
+    const uhr = <g><Fl d="M -54 72 L 8 92 L 0 118 L -62 98 Z" c={st.li} /><Fl d={ellD(-26, 94, 17)} c={st.fl(PAP)} /><S d={ellD(-26, 94, 17)} w={3.4} c={st.li} k="hhuhr" /><S d="M -26 94 L -26 84 M -26 94 L -18 98" w={2.2} c={st.li} k="hhuhr2" /></g>;
+    const y1 = -sprossenH(1, leiterLokal(mass).ersteL) + 20, y2 = -sprossenH(2, leiterLokal(mass).ersteL) - 30;
+    return (
+      <Buehne x={x} y={y} k={k} o={o}>
+        {faust(-holm, y2, -1, 'strick', 'hhm1', ring)}
+        {faust(-holm, y1, -1, 'strick', 'hhm2')}
+        {faust(holm, y2 + 26, 1, 'hemd', 'hhp1')}
+        {faust(holm, y1 + 14, 1, 'hemd', 'hhp2', uhr)}
+      </Buehne>
+    );
+  };
+
+/**
+ * Sechs Generationen über der Kassiererin (nr 1 bis 6, die Kassiererin zählt nicht mit), alle mit der Kletterbewegung.
+ * nr 6 (Ururururenkelin) zieht sich mit ueber 0..1 über die Linie: linie = Höhe der Linie über dem Leiterfuß in Bildpunkten.
+ */
+export const Generationen: React.FC<{x: number; y: number; f: number; nr: number; stufe?: number; ueber?: number; linie?: number; papier?: boolean; o?: number} & LeiterMass> =
+  ({x, y, f, nr, stufe = 2, ueber = 0, linie, papier, o, ...mass}) => {
+    const {k, ersteL} = leiterLokal(mass);
+    const look = GENERATIONEN[Math.max(0, Math.min(5, Math.round(nr) - 1))];
+    let j = kletterPose(stufe, mass);
+    if (nr >= 6 && ueber > 0) {
+      const L = linie !== undefined ? linie / k : sprossenH(9, ersteL);
+      const br = atem(f, 3.6, 0.2);
+      const u0 = posiere([0, -(L - 640)], [-82, -(L - 1000)], [82, -(L - 1060)], [-150, -L], [150, -L], 1, 1);
+      const u1 = posiere([0, -(L - 300)], [-70, -(L - 560)], [90, -(L - 620)], [-190, -L], [190, -L], 1, 1);
+      const u2 = {...posiere([0, -(L + 60) - br], [-150, -L], [80, -(L - 250)], [-210, -L], [210, -L], 1, 1)};
+      u2.knieL = [-130, -(L + 40)];
+      const start = mixG(j, u0, smooth(ueber / 0.2));
+      j = ueber < 0.2 ? start : ueber < 0.6 ? mixG(u0, u1, geste((ueber - 0.2) / 0.4)) : mixG(u1, u2, smooth((ueber - 0.6) / 0.4));
+    }
+    return <Buehne x={x} y={y} k={k} o={o}><RueckenFigur j={j} look={look} papier={papier} k={'gen' + nr} /></Buehne>;
+  };
