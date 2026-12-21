@@ -199,6 +199,11 @@ const Hook: React.FC<{t: number; f: number}> = ({t, f}) => {
     <AbsoluteFill style={{background: P}}>
       <Kamera k={k}>
         <Pov f={f} tz={tz}><TikTokEnde tz={tz} offen={1} /></Pov>
+        {t > T1A && <div style={{position: 'absolute', left: VBC[0] - 540 * SV, top: VB.y, width: 1080 * SV, height: VB.h, overflow: 'hidden', background: P, opacity: seg(t, T1A, T1A + 0.2, io)}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${SV})`, transformOrigin: '0 0', overflow: 'hidden'}}>
+            <Kamera k={VK}><PanoWelt t={0} f={0} /></Kamera>
+          </div>
+        </div>}
       </Kamera>
       {f >= 1 && <Kamera k={hk}>
         <div style={{position: 'absolute', left: PLAKETTE_H.x, top: PLAKETTE_H.y, width: PLAKETTE_H.w, height: PLAKETTE_H.h, background: P, borderRadius: 18}} />
@@ -228,7 +233,7 @@ const SPRUNG_A = wa('ohne', 2), SPRUNG_B = SPRUNG_A + 0.86;
 const T3A = 7.3, T3B = 7.95;
 const FLUG_A = SPRUNG_A + 0.78, FLUG_B = 8.0;
 const PUSH1 = [8.98, 9.2], PUSH2 = [9.4, 9.62];
-const T4A = 9.7, T4B = fr(E.gleicher4);
+const T4A = PUSH2[1], T4B = fr(E.gleicher4); // mindestens 0,5 s, weich
 const T5A = fr(12.0), T5B = hit(wa('hundert', 5));
 const GLEICH = [E.gleicher4, E.wille4]; // zwei Sprossen im Gleichtakt
 // Hebung durch die Umschläge (Feder, landet auf genau einer Umschlaghöhe)
@@ -242,7 +247,9 @@ const panoKamera = (t: number): Kam => {
   if (t < T3A) return kamMix(s2Kamera(T2A), S3K, seg(t, T2A, T2B, io));
   if (t < T3B) return kamMix(S3K, s4Kamera(t), seg(t, T3A, T3B, io));
   if (t < T4A) return s4Kamera(t);
-  return kamMix(s4Kamera(T4A), TK, seg(t, T4A, T4B, io));
+  // "du" bleibt am selben Weltpunkt und gleitet stetig an seinen Platz in der Totalen
+  const u = seg(t, T4A, T4B, io), a = s4Kamera(t), pd: Pt = [DU.x, BODEN - 200];
+  return umPunkt(pd, mixP(insBild(a, pd), insBild(TK, pd), u), mixZ(a.z, TK.z, u));
 };
 // Umschlag mit Strich-Morph: u 0 = Bewerbungsmappe (flache Platte aus dem Stapel), 1 = Umschlag KAUTION
 const UmschlagG: React.FC<{x: number; y: number; u?: number; rot?: number; s?: number; o?: number}> = ({x, y, u = 1, rot = 0, s = ENV_S, o = 1}) => {
@@ -299,7 +306,7 @@ const umschlag2 = (t: number): Pt | null => {
 };
 // Gleichtakt: alle drei greifen im selben Moment die nächste Sprosse
 const takt = (t: number) => GLEICH.reduce((s, a) => s + seg(t, a, a + 0.42, io), 0);
-const duPose = (t: number) => (t < 9.95 ? 'steht' : 'klettert') as 'steht' | 'klettert';
+const duPose = (t: number) => (t < T4B ? 'steht' : 'klettert') as 'steht' | 'klettert';
 const PanoWelt: React.FC<{t: number; f: number; glatt?: number; rest?: number; ohneLeitern?: boolean}> = ({t, f, glatt = 0, rest = 1, ohneLeitern}) => {
   const nU = nUmschlag(t);
   const duFuss = BODEN - ENV_H * nU;
@@ -403,6 +410,7 @@ const ankunft = (oben: number, tt: number) => {
 };
 const T79 = (t: number) => 0.865 * seg(t, KLIMB79[0], KLIMB79[1], (x) => x);
 const T27 = (t: number) => 0.428 * seg(t, KLIMB27[0], KLIMB27[1], (x) => x);
+const Z27_AB = KLIMB27[0] + (0.16 / 0.428) * (KLIMB27[1] - KLIMB27[0]); // erstes Kind erreicht die Leiterspitze, Zählwerk startet bei 01
 const KIND: Pt = [MX(VERSUCH.seiten[1].raster + 3 * VERSUCH.abstand + VERSUCH.abstand / 2), V_LINIE - 12 - 4]; // Kopf eines der 73, die unten bleiben
 const P6: Pt = [540, 760];
 const versuchKamera = (t: number): Kam => {
@@ -454,7 +462,7 @@ const Versuchsszene: React.FC<{t: number; f: number}> = ({t, f}) => {
           </g>}
         </Svg>
         {t >= KLIMB79[0] - 0.3 && <Zaehlwerk x={mix(ZW79[0], ZW79[0] + 40, klein)} y={mix(ZW79[1], ZW79[1] - 30, klein)} wert={n79} size={mix(300, 200, klein)} stellen={2} />}
-        {t >= E.z6 + 0.2 && <Zaehlwerk x={ZW27[0]} y={ZW27[1]} wert={n27} size={300 * pop(t, E.z6 + 0.2)} stellen={2} />}
+        {t >= Z27_AB && <Zaehlwerk x={ZW27[0]} y={ZW27[1]} wert={Math.max(1, n27)} size={300 * pop(t, Z27_AB)} stellen={2} />}
         </div>
         {t >= T6A && <Svg><g transform={`translate(${KIND[0]} ${KIND[1] + 4})`}><circle cx={0} cy={-4} r={5} fill={K} /><path d="M -5.5 9 Q -5.5 2 0 2 Q 5.5 2 5.5 9 Z" fill={K} /></g></Svg>}
       </Kamera>
@@ -620,9 +628,11 @@ const Zusammenzug: React.FC<{t: number; f: number}> = ({t, f}) => {
 // =====================================================================================================
 const KOMM_A = T9B + FOLGEN_DAUER; // Kommentarfenster fährt hoch
 const FELD0 = imBild(tiktokFeldBox(SC.w, SC.h, 1, false, ''));
+const HOCH = 130;
 const endKamera = (t: number): Kam => {
-  const u = seg(t, 35.95, LT, io);
-  return umPunkt(F0, F0, mix(1, Z0, u));
+  // Kommentarfenster und Rotkreis über y 1600 (TikTok-Beschreibung), danach weich in die Lage der Zeile 11 und in K0
+  const hoch = HOCH * seg(t, KOMM_A, KOMM_A + 0.4, io);
+  return kamMix({cx: 540, cy: 960 + hoch, z: 1}, K0, seg(t, 35.95, LT, io));
 };
 const Ende: React.FC<{t: number; f: number}> = ({t, f}) => {
   if (t < KOMM_A) return <FolgenSzene t={t - T9B} f={fAtem(f)} video={VideoBild} beschreibung={BESCHREIBUNG} />;
@@ -705,9 +715,10 @@ const Untertitel: React.FC<{t: number; rot: boolean}> = ({t, rot}) => {
   return (
     <div style={{position: 'absolute', left: 100, width: 780, top: 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: EINZEILIG.has(c.li) ? 'flex-start' : 'center', opacity: o}}>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0 14px', maxWidth: 780,
-        padding: plakette ? '12px 26px' : 0, boxSizing: 'border-box', background: plakette ? (rot ? R : P) : undefined, borderRadius: 18}}>
+        padding: plakette ? (MASKE.has(c.li) ? '16px 30px' : '12px 26px') : 0, boxSizing: 'border-box', background: plakette ? (rot ? R : P) : undefined, borderRadius: 18,
+        border: MASKE.has(c.li) && !rot ? `2px solid ${G}` : undefined}}>
         {c.ws.map((w, k) => (
-          <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? (rot ? P : K) : (rot ? K : G)}}>{w.text}</span>
+          <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: rot ? P : t >= w.start - 0.04 ? K : G}}>{w.text}</span>
         ))}
       </div>
     </div>
