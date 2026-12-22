@@ -93,14 +93,14 @@
    "was": "Glocke klonkt kurz auf"
   },
   {
-   "t": 13.063,
+   "t": 12.9,
    "synth": "whoosh",
    "args": {
     "dur": 0.4,
     "hi": 3000
    },
-   "gain": 0.14,
-   "was": "Zoom ins Blatt"
+   "gain": 0.11,
+   "was": "Blatt kommt auf die Kamera zu"
   },
   {
    "t": 14.78,
@@ -167,10 +167,10 @@
    "was": "Piktogramme rieseln"
   },
   {
-   "t": 26.62,
+   "t": 26.97,
    "synth": "ticks",
    "args": {
-    "n": 10,
+    "n": 7,
     "dt": 0.07,
     "f": 2400
    },
@@ -198,14 +198,14 @@
    "was": "Rotkreis um das leere Schild"
   },
   {
-   "t": 33.12,
+   "t": 33.22,
    "synth": "klick",
    "args": {},
    "gain": 0.26,
    "was": "Tipp auf Folgen (FOLGEN_TON.tipp)"
   },
   {
-   "t": 34.85,
+   "t": 34.95,
    "synth": "wisch",
    "args": {},
    "gain": 0.2,
@@ -241,7 +241,7 @@
    "was": "Vorschlag 1"
   },
   {
-   "t": 37.947,
+   "t": 37.88,
    "synth": "tipp",
    "args": {
     "n": 1,
@@ -251,7 +251,7 @@
    "was": "Vorschlag 2"
   },
   {
-   "t": 38.613,
+   "t": 38.48,
    "synth": "tipp",
    "args": {
     "n": 1,

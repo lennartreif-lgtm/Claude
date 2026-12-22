@@ -3,6 +3,7 @@ import {getLength, getPointAtLength} from '@remotion/paths';
 import {Ink} from './Zeichner';
 import {ERW, Schraffur, geste} from './Erwachsene';
 import {F} from '../theme';
+import {BratwurstG} from './TiereWelt';
 
 // =====================================================================================================
 // Paket 35 "Ich liebe Tiere" (22.12.2026): Figuren des Zeichners. Stil wie Erwachsene.tsx (CI 2.0, Tusche auf Papier).
@@ -122,29 +123,10 @@ const Faust: React.FC<{at: Pt; rot: number; s?: number; spiegel?: boolean; k: st
 //   Lokal: Griff bei (0, 0), Wurst zeigt nach +x, Spitze bei x 168. bissen = Zahl der Bisse an der Spitze.
 // =====================================================================================================
 export const WURST = {laenge: 186, bissTiefe: 34};
-const WurstInHand: React.FC<{bissen?: number; k: string}> = ({bissen = 0, k}) => {
-  const id = 'wu' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const T = WURST.laenge - WURST.bissTiefe * Math.max(0, bissen);
-  const kante = `M ${n1(T + 8)} -34 Q ${n1(T - 14)} -22 ${n1(T)} -6 Q ${n1(T - 16)} 8 ${n1(T + 6)} 28`;
-  const clip = `M -80 -70 L ${n1(T + 8)} -70 L ${n1(T + 8)} -34 Q ${n1(T - 14)} -22 ${n1(T)} -6 Q ${n1(T - 16)} 8 ${n1(T + 6)} 28 L ${n1(T + 6)} 70 L -80 70 Z`;
-  // Brötchen (hinten), Wurst ragt an beiden Enden heraus, Senf als Wellenlinie, Brötchen (vorn)
-  const BROT_H = 'M -24 -2 C -22 -26 20 -34 76 -34 C 132 -34 156 -26 158 -2 Z';
-  const WURST_F = 'M -44 -14 C -58 -14 -58 10 -44 10 L 186 10 C 200 10 200 -14 186 -14 Z';
-  const BROT_V = 'M -24 0 C -24 26 20 32 76 32 C 132 32 158 26 158 0 C 120 10 20 10 -24 0 Z';
-  return (
-    <g>
-      {bissen > 0 && <defs><clipPath id={id}><path d={clip} /></clipPath></defs>}
-      <g clipPath={bissen > 0 ? `url(#${id})` : undefined}>
-        <Fl d={BROT_H} /><S d={offen(BROT_H)} w={5} k={k + 'b1'} />
-        <Fl d={WURST_F} c={GR} /><S d={offen(WURST_F)} w={5} k={k + 'w'} />
-        <S d="M -30 -6 Q -20 -16 -10 -6 T 10 -6 T 30 -6 T 50 -6 T 70 -6 T 90 -6 T 110 -6 T 130 -6 T 150 -6 T 170 -6" w={3} k={k + 'senf'} />
-        <Fl d={BROT_V} /><S d={offen(BROT_V)} w={5} k={k + 'b2'} />
-        <S d="M 20 20 C 50 24 90 24 120 20" w={2.4} k={k + 'bk'} />
-      </g>
-      {bissen > 0 && <S d={kante} w={4} k={k + 'biss'} />}
-    </g>
-  );
-};
+// seit 22.12.2026 dieselbe Bratwurst wie im Bild (TiereWelt.BratwurstG), Griff bei 0, Mitte 93 vor dem Griff
+const WurstInHand: React.FC<{bissen?: number; k: string}> = ({bissen = 0}) => (
+  <BratwurstG x={93} y={0} s={WURST.laenge / 230} biss={bissen > 0 ? Math.min(0.45, 0.15 * bissen) : 0} />
+);
 
 // =====================================================================================================
 // TIER. Hund, Schwein und Kuh mit genau demselben Körper und derselben Haltung, Blick nach rechts.
@@ -198,20 +180,21 @@ const KOEPFE: Record<TierArt, KopfDef> = {
     </>,
   },
   kuh: {
-    umriss: SCHAEDEL + '60 -62 72 -42 C 92 -32 112 -26 126 -18 C 150 -6 150 30 132 40 C 112 48 82 46 56 40 C 30 44 -22 50 -55 30 Z',
-    ohr: 'M -28 -46 C -60 -70 -100 -64 -110 -46 C -98 -28 -60 -26 -30 -32 Z', ohrDreh: [-28, -38], ohrFill: PAP,
-    ohrInnen: 'M -38 -42 C -62 -50 -84 -50 -98 -46', flach: -38, haengen: -24, wimpern: true,
-    hinten: (st, k) => <g transform="translate(-26 8)">
-      <Fl d="M -8 -72 C -18 -98 -6 -120 18 -126 C 12 -108 12 -90 16 -74 Z" c={st.fl(PAP)} />
-      <S d="M -8 -72 C -18 -98 -6 -120 18 -126 C 12 -108 12 -90 16 -74" w={4.5} c={st.li} k={k + 'horn2'} />
+    // Kuh deutlich (Abnahme 22.12.2026): langer Kopf, breites Maul mit Nasenloch, große Hörner, Ohr waagrecht
+    umriss: SCHAEDEL + '60 -62 72 -42 C 98 -34 126 -30 142 -20 C 170 -2 168 42 142 52 C 116 60 84 54 56 44 C 30 46 -22 50 -55 30 Z',
+    ohr: 'M -22 -40 C -62 -64 -118 -62 -132 -40 C -116 -20 -62 -18 -24 -28 Z', ohrDreh: [-24, -34], ohrFill: PAP,
+    ohrInnen: 'M -36 -38 C -64 -46 -96 -46 -116 -40', flach: -30, haengen: -24, wimpern: true,
+    hinten: (st, k) => <g transform="translate(-30 6)">
+      <Fl d="M -10 -70 C -26 -100 -14 -136 22 -150 C 12 -126 10 -96 16 -72 Z" c={st.fl(PAP)} />
+      <S d="M -10 -70 C -26 -100 -14 -136 22 -150 C 12 -126 10 -96 16 -72" w={4.5} c={st.li} k={k + 'horn2'} />
     </g>,
     vorne: (st, aus, k) => <>
-      <g opacity={0.25 + 0.75 * aus(0.5)}><Fl d="M 108 -24 C 140 -18 152 26 132 40 C 114 48 96 42 92 22 C 88 2 94 -22 108 -24 Z" c={st.fl(GR)} /></g>
-      <S d="M 108 -24 C 96 -22 88 2 92 22 C 96 42 114 48 132 40" w={4.5} c={st.li} k={k + 'maul'} />
-      <g opacity={aus(0.75)}><Fl d={ellD(133, 2, 4, 7.5)} c={st.li} /></g>
-      <S d="M 128 42 C 118 47 106 47 97 43" w={3} c={st.li} k={k + 'mund'} p={aus(0.7)} />
-      <Fl d="M -8 -72 C -18 -98 -6 -120 18 -126 C 12 -108 12 -90 16 -74 Z" c={st.fl(PAP)} />
-      <S d="M -8 -72 C -18 -98 -6 -120 18 -126 C 12 -108 12 -90 16 -74" w={4.5} c={st.li} k={k + 'horn'} />
+      <g opacity={0.35 + 0.65 * aus(0.5)}><Fl d="M 112 -26 C 152 -24 174 10 162 40 C 152 60 118 62 100 46 C 86 32 90 -22 112 -26 Z" c={st.fl(GR)} /></g>
+      <S d="M 112 -26 C 90 -22 86 32 100 46 C 118 62 152 60 162 40" w={4.5} c={st.li} k={k + 'maul'} />
+      <g opacity={aus(0.75)}><Fl d={ellD(150, 6, 6, 10)} c={st.li} /></g>
+      <S d="M 156 48 C 142 56 122 56 108 50" w={3} c={st.li} k={k + 'mund'} p={aus(0.7)} />
+      <Fl d="M -6 -70 C -22 -102 -8 -140 30 -154 C 20 -128 18 -98 24 -72 Z" c={st.fl(PAP)} />
+      <S d="M -6 -70 C -22 -102 -8 -140 30 -154 C 20 -128 18 -98 24 -72" w={4.5} c={st.li} k={k + 'horn'} />
     </>,
   },
 };
@@ -316,17 +299,21 @@ export const TierG: React.FC<TierPose & {f: number; k?: string}> = (pose) => {
       <Fl d={B.pfoteH} c={st.fl(PAP)} /><S d={offen(B.pfoteH)} c={st.li} k={k + 'pf'} />
       <Fl d={B.keule + B.keuleZu} c={st.fl(PAP)} /><S d={B.keule} c={st.li} k={k + 'keule'} />
       <Fl d={B.bein} c={st.fl(PAP)} /><S d={offen(B.bein)} c={st.li} k={k + 'b1'} />
-      {art === 'kuh' && <g opacity={aus(0.45)}><Fl d={B.flecken} c={st.fl(GR)} /><S d={offen(B.flecken)} w={3} c={st.li} k={k + 'fleck'} /></g>}
+      {art === 'kuh' && <g opacity={aus(0.45)}><Fl d={B.flecken} c={st.li} /><S d={offen(B.flecken)} w={3} c={st.li} k={k + 'fleck'} /></g>}
+      {art === 'kuh' && haltung === 'sitzt' && <g opacity={aus(0.55)}>
+        <Fl d="M 58 -20 L 58 -26 C 58 -8 66 -2 84 -2 L 118 -2 C 132 -2 138 -12 134 -20 Z" c={st.li} />
+        <Fl d="M -40 -4 L 34 -4 C 46 -4 54 -10 54 -18 L -40 -18 Z" c={st.li} />
+      </g>}
       <S d={B.fell} w={2.8} c={st.li} k={k + 'fell'} p={aus(0)} />
       <S d={huf} w={2.8} c={st.li} k={k + 'zeh'} p={aus(0.5)} />
-      {haltung === 'sitzt' && metzger > 0.01 && <S d={SITZ.metzger.map((d) => strichel(d)).join(' ')} w={4} c={papier ? PAP : GR} k={k + 'metz'} p={metzger} />}
+      {haltung === 'sitzt' && metzger > 0.01 && <S d={SITZ.metzger.map((d) => strichel(d, 24, 9)).join(' ')} w={5.5} c={papier ? PAP : GR} k={k + 'metz'} p={metzger} />}
       {an > 0.3 && <S d={B.zitter} w={3} c={st.li} k={k + 'zit'} p={smooth((an - 0.3) / 0.3)} />}
       {/* Kopf mit Halsband */}
       <g transform={`rotate(${n1(kopfDreh)} ${P(piv)}) translate(${P(add(c, [0, z * 8]))}) scale(${KS})`}><SK.Provider value={KS}>
         {K.hinten?.(st, k)}
         <Fl d={K.umriss} c={st.fl(PAP)} />
         <S d={offen(K.umriss)} c={st.li} k={k + 'kopf'} />
-        {haltung === 'sitzt' && metzger > 0.01 && <S d={strichel('M -40 -74 C -56 -30 -56 10 -40 46')} w={4} c={papier ? PAP : GR} k={k + 'metzK'} p={clamp01(metzger * 1.3)} />}
+        {haltung === 'sitzt' && metzger > 0.01 && <S d={strichel('M -40 -74 C -56 -30 -56 10 -40 46', 24, 9)} w={5} c={papier ? PAP : GR} k={k + 'metzK'} p={clamp01(metzger * 1.3)} />}
         {K.vorne(st, aus, k)}
         {/* Auge */}
         <defs><clipPath id={augeId}><path d={ellD(30, -30, 12, 14)} /></clipPath></defs>

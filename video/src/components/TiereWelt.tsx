@@ -109,61 +109,72 @@ export const Sofa: React.FC<React.ComponentProps<typeof SofaG>> = (p) => <Vollbi
 //    Umriss des Zeichner-Schweins hat, gibt ihn als ziel mit (gleiche Mitte), dann sitzt der letzte Morph-Frame genau darauf.
 //    Ab morph 1 übernimmt Tier art "schwein" des Zeichners im selben Frame.
 // =====================================================================================================
-export const BRATWURST = {laenge: 230, dicke: 36};
-export const BRATWURST_UMRISS = `M -115 -18 Q -116 -36 -96 -36 L 96 -36 Q 116 -36 115 -18 Q 116 0 96 0 L -96 0 Q -116 0 -115 -18 Z`;
+export const BRATWURST = {laenge: 230, dicke: 34};
+// Neu gezeichnet (Cutter, 22.12.2026, Abnahme 3 Punkt 1): deutlich gebogene Wurst, glatte graue Haut, Enden abgebunden,
+// ragt je etwa 25 % über das Brötchen, drei schräge Grillstreifen, Bissstelle als Bogen am rechten Ende.
+const wurstMitte = (x: number) => 26 * (x / 115) ** 2 - 16; // Bogen nach oben
+const WURST_N = 24;
+const wurstSeite = (sgn: 1 | -1, bis = 115): Pt[] => {
+  const pts: Pt[] = [];
+  for (let i = 0; i <= WURST_N; i++) {
+    const x = -115 + ((bis + 115) * i) / WURST_N;
+    const dy = (52 * x) / (115 * 115); // Steigung
+    const l = Math.hypot(1, dy);
+    pts.push([x - (sgn * 17 * -dy) / l, wurstMitte(x) + (sgn * 17) / l]);
+  }
+  return pts;
+};
+const pp = (p: Pt) => `${n1(p[0])} ${n1(p[1])}`;
+const wurstPfad = (bx = 115) => {
+  const oben = wurstSeite(-1, bx), unten = wurstSeite(1, bx).reverse();
+  const r = bx >= 115
+    ? `Q ${pp([131, wurstMitte(115)])} ${pp(unten[0])}` // runde Kappe
+    : `Q ${pp([bx - 22, wurstMitte(bx)])} ${pp(unten[0])}`; // Bissbogen nach innen
+  return `M ${pp(oben[0])} ` + oben.slice(1).map((q) => `L ${pp(q)}`).join(' ') + ` ${r} ` + unten.slice(1).map((q) => `L ${pp(q)}`).join(' ') + ` Q ${pp([-131, wurstMitte(-115)])} ${pp(oben[0])} Z`;
+};
+export const BRATWURST_UMRISS = wurstPfad();
+const knoten = (x: number, sgn: 1 | -1) => {
+  const y = wurstMitte(x);
+  return `M ${n1(x + sgn * 13)} ${n1(y - 5)} L ${n1(x + sgn * 22)} ${n1(y - 10)} M ${n1(x + sgn * 13)} ${n1(y + 5)} L ${n1(x + sgn * 22)} ${n1(y + 10)}`;
+};
 // sitzendes Schwein im Profil nach rechts (Rumpf links, Schnauze rechts), Mitte (0, 0), Füße bei y = +200
 export const SCHWEIN_FUSS = 200;
 export const SCHWEIN_UMRISS = 'M -40 200 L -140 200 C -192 200 -192 92 -150 30 C -122 -16 -82 -66 -40 -100 L -12 -196 L 34 -130 C 70 -138 108 -124 130 -102 L 158 -102 Q 172 -80 158 -56 L 128 -56 C 110 -40 92 -30 78 -20 C 70 10 66 60 70 196 L 34 200 L 34 84 C 18 116 0 164 -40 200 Z';
 const SCHWEIN_DETAIL = 'M 100 -100 L 100 -100 M 150 -88 L 150 -72 M 160 -88 L 160 -72 M -6 -150 L 20 -136 M -176 120 C -206 108 -206 144 -188 140 C -174 136 -182 120 -194 128';
-const bissClip = (bx: number) => {
-  // gezackter Bissrand: drei Zahnbögen von oben nach unten, alles rechts davon fehlt
-  let d = `M -200 -80 L ${bx} -80 L ${bx} -40`;
-  const ys = [-40, -12, 16, 44];
-  for (let i = 0; i < 3; i++) d += ` Q ${bx - 26} ${(ys[i] + ys[i + 1]) / 2} ${bx} ${ys[i + 1]}`;
-  return d + ` L ${bx} 90 L -200 90 Z`;
-};
-const bissRand = (bx: number) => {
-  let d = `M ${bx} -36`;
-  const ys = [-36, -12, 16, 40];
-  for (let i = 0; i < 3; i++) d += ` Q ${bx - 26} ${(ys[i] + ys[i + 1]) / 2} ${bx} ${ys[i + 1]}`;
-  return d;
-};
-export const BratwurstG: React.FC<{x: number; y: number; s?: number; rot?: number; biss?: number; morph?: number; ziel?: string}> =
-  ({x, y, s = 1, rot = 0, biss = 0, morph = 0, ziel = SCHWEIN_UMRISS}) => {
+export const BratwurstG: React.FC<{x: number; y: number; s?: number; rot?: number; biss?: number; morph?: number; ziel?: string; bissLinks?: boolean}> =
+  ({x, y, s = 1, rot = 0, biss = 0, morph = 0, ziel = SCHWEIN_UMRISS, bissLinks = false}) => {
     const id = 'bw' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
     const m = cl(morph);
-    const bx = 116 - 115 * cl(biss);
+    const bx = 115 - 115 * cl(biss);
     const gebissen = biss > 0.02 && m <= 0;
     const brot = 1 - cl(m * 3);
-    const wurst = m <= 0 ? BRATWURST_UMRISS : m >= 1 ? ziel : strichMorph(BRATWURST_UMRISS, ziel, ease(m), 180);
-    const broetchen = `M -100 -14 Q -104 34 -70 40 L 70 40 Q 104 34 100 -14 Q 0 6 -100 -14 Z`;
-    const broetchenHinten = `M -92 -20 Q -96 -44 -70 -46 L 70 -46 Q 96 -44 92 -20`;
+    const wurst = m <= 0 ? wurstPfad(gebissen ? bx : 115) : m >= 1 ? ziel : strichMorph(BRATWURST_UMRISS, ziel, ease(m), 180);
+    const hinten = 'M -70 4 C -76 -30 -52 -44 -30 -44 L 30 -44 C 52 -44 76 -30 70 4 Z';
+    const vorne = 'M -74 -2 C -78 30 -56 40 -36 40 L 36 40 C 56 40 78 30 74 -2 C 40 16 -40 16 -74 -2 Z';
+    // Biss geht auch durchs Brötchen: Klammer rechts der Bisskante
+    const clip = `M -200 -90 L ${n1(bx)} -90 L ${n1(bx)} ${n1(wurstMitte(bx) - 17)} Q ${n1(bx - 22)} ${n1(wurstMitte(bx))} ${n1(bx)} ${n1(wurstMitte(bx) + 17)} L ${n1(bx)} 90 L -200 90 Z`;
+    const streifen = [-58, -14, 30].filter((gx) => !gebissen || gx + 18 < bx - 20);
     return (
-      <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s}) rotate(${n1(rot * (1 - m))})`}>
-        {gebissen && <clipPath id={id}><path d={bissClip(bx)} /></clipPath>}
-        <g clipPath={gebissen ? `url(#${id})` : undefined}>
-          {brot > 0 && <g opacity={brot} transform={`translate(0 ${n1(m * 60)})`}>
-            <path d={`${broetchenHinten} L 92 0 L -92 0 Z`} fill={P} />
-            <L d={broetchenHinten} s={5} seed="bh" />
-          </g>}
-          <path d={wurst} fill={P} />
-          <L d={wurst} s={6} seed="bw" />
-          {brot > 0 && <g opacity={brot}>
-            {/* Grillstreifen und Senf als graue Linien */}
-            {[-70, -30, 10, 50].map((gx) => <Gl key={gx} d={linie(gx, -31, gx + 14, -6)} w={4} c={K} />)}
-            <Gl d="M -86 -20 Q -74 -30 -62 -20 Q -50 -10 -38 -20 Q -26 -30 -14 -20 Q -2 -10 10 -20 Q 22 -30 34 -20 Q 46 -10 58 -20 Q 70 -30 82 -20" w={5} c={G} />
-            <g transform={`translate(0 ${n1(m * 60)})`}>
-              <path d={broetchen} fill={P} />
-              <L d={broetchen} s={6} seed="bb" />
-              <Gl d="M -60 24 L -40 24 M 10 28 L 30 28" w={3} />
-            </g>
-          </g>}
-        </g>
-        {gebissen && <L d={bissRand(bx)} s={5} seed="br" />}
+      <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s}) rotate(${n1(rot * (1 - m))})`}><g transform={gebissen && bissLinks ? 'scale(-1 1)' : undefined}>
+        {gebissen && <clipPath id={id}><path d={clip} /></clipPath>}
+        {brot > 0 && <g opacity={brot} transform={`translate(0 ${n1(m * 60)})`} clipPath={gebissen ? `url(#${id})` : undefined}>
+          <path d={hinten} fill={P} /><L d={hinten} s={5} seed="bh" />
+        </g>}
+        <path d={wurst} fill={m < 0.5 ? G : P} />
+        <L d={wurst} s={6} seed="bw" />
+        {brot > 0 && <g opacity={brot}>
+          {streifen.map((gx) => <Gl key={gx} d={linie(gx, wurstMitte(gx) - 9, gx + 16, wurstMitte(gx + 16) + 9)} w={4} c={K} />)}
+          <L d={knoten(-115, -1)} s={4} seed="k1" />
+          {!gebissen && <L d={knoten(115, 1)} s={4} seed="k2" />}
+          <g transform={`translate(0 ${n1(m * 60)})`} clipPath={gebissen ? `url(#${id})` : undefined}>
+            <path d={vorne} fill={P} />
+            <L d={vorne} s={6} seed="bb" />
+          </g>
+        </g>}
         {m > 0.8 && <g opacity={(m - 0.8) / 0.2}>
           <path d={SCHWEIN_DETAIL} fill="none" stroke={K} strokeWidth={7} strokeLinecap="round" />
         </g>}
-      </g>
+      </g></g>
     );
   };
 export const Bratwurst: React.FC<React.ComponentProps<typeof BratwurstG>> = (p) => <Vollbild><BratwurstG {...p} /></Vollbild>;
@@ -448,12 +459,12 @@ export const karteInfo = (x: number, y: number, hoehe: number, abstand = 19) => 
   return res;
 };
 export const DKARTE = {x: 540, y: 300, hoehe: 760};
-export const DeutschlandKarteG: React.FC<{x?: number; y?: number; hoehe?: number; abstand?: number; anteil?: number; leer?: number; strom?: number; ziel?: Pt; umriss?: number; farbe?: 'tusche' | 'papier'}> =
-  ({x = DKARTE.x, y = DKARTE.y, hoehe = DKARTE.hoehe, abstand = 19, anteil = 1, leer = 0, strom = 0, ziel = [540, 960], umriss = 1, farbe = 'tusche'}) => {
+export const DeutschlandKarteG: React.FC<{x?: number; y?: number; hoehe?: number; abstand?: number; anteil?: number; leer?: number; strom?: number; ziel?: Pt; umriss?: number; farbe?: 'tusche' | 'papier'; pikto?: number}> =
+  ({x = DKARTE.x, y = DKARTE.y, hoehe = DKARTE.hoehe, abstand = 19, anteil = 1, leer = 0, strom = 0, ziel = [540, 960], umriss = 1, farbe = 'tusche', pikto = 1}) => {
     const {poly, zellen} = karteInfo(x, y, hoehe, abstand);
     const ink = farbe === 'tusche' ? K : P, fill = farbe === 'tusche' ? P : R;
     const d = 'M ' + poly.map((p) => `${n1(p[0])} ${n1(p[1])}`).join(' L ') + ' Z';
-    const k = abstand / 22;
+    const k = (abstand / 22) * pikto; // pikto < 1: lichteres Raster (Abnahme 22.12.2026)
     const maxD = Math.max(...zellen.map((z) => Math.hypot(z.x - ziel[0], z.y - ziel[1])));
     return (
       <g>
