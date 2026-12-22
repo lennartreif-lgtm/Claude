@@ -1,0 +1,13 @@
+[provokation] Halt deine Fresse mit „Ich liebe Tiere.“
+[ertappt] Sagst du mit dem Hund auf dem Schoß und der Bratwurst in der Hand.
+Den Hund würdest du nie essen. Das Schwein schon.
+Beide spüren Schmerz und Angst.
+[fakt] Forscher in Australien sagen Leuten: Gleich gibt es Fleisch.
+Dann sollen sie einschätzen, was eine Kuh fühlt.
+[staunen] Wer gleich Fleisch isst, traut der Kuh plötzlich weniger Gefühle zu.
+[ertappt] Dein Kopf macht das Tier dumm, damit dir das Essen schmeckt.
+[fakt] In Deutschland wurden letztes Jahr fast fünfundvierzig Millionen Schweine geschlachtet.
+[staunen] Das sind über hundertzwanzigtausend jeden Tag.
+[ertappt] Du liebst Tiere. Aber nur die mit Namen.
+[frage] Ehrlich: Könntest du das Schwein selbst töten, das du isst? Ja oder nein.
+[provokation] Und bevor du das nächste Mal sagst:
