@@ -1,6 +1,6 @@
 # Paket 35 "Ich liebe Tiere" (Psycho-Falle #8), Text freigegeben 22.12.2026
 
-- Bastian, Loughnan, Haslam & Radke 2012, PSPB, DOI 10.1177/0146167211424291, Studie 3: Erwartung, gleich Fleisch zu essen, senkt zugeschriebenen Geist/Gefühl bei Kuh und Schaf. Volltext: https://www.psy.uq.edu.au/~uqbbast1/Bastian%20et%20al%20PSPB%202012.pdf. Vor dem Bau genaue Versuchsanweisung im Volltext prüfen. Replikation Jacobs u. a.: https://pmc.ncbi.nlm.nih.gov/articles/PMC12372778/ (Ergebnis noch nicht gelesen).
+- Bastian, Loughnan, Haslam & Radke 2012, PSPB, DOI 10.1177/0146167211424291, Studie 3: Erwartung, gleich Fleisch zu essen, senkt zugeschriebenen Geist/Gefühl bei Kuh und Schaf. Volltext: https://www.psy.uq.edu.au/~uqbbast1/Bastian%20et%20al%20PSPB%202012.pdf. Laut Psychology Today (Feb. 2012) und Scientific American: eine Gruppe erwartete Rind- und Lammfleisch, die andere Obst; die Fleischgruppe bewertete die geistigen Fähigkeiten von Kühen und Schafen deutlich niedriger. Volltext von psy.uq.edu.au ist in der Cloud gesperrt. Studie 3 ist nicht unabhängig wiederholt (Jacobs u. a. prüfen nur Studien 1 und 2). Replikation Jacobs u. a.: https://pmc.ncbi.nlm.nih.gov/articles/PMC12372778/ (Ergebnis noch nicht gelesen).
 - Destatis PM 049 vom Feb. 2026: 44,9 Mio. geschlachtete Schweine 2025 (vorläufig). 123.000 pro Tag = eigene Umrechnung.
 - "Dein Kopf macht das Tier dumm" = zugespitzte Deutung, kein Messwert.
 
