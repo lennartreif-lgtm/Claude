@@ -9,3 +9,5 @@ Fixierter Kommentar: "Iss, was du willst. Aber sag dann nicht, du liebst Tiere."
 Caption: "Du sagst „Ich liebe Tiere“ und hältst dabei die Bratwurst in der Hand. #psychologie #tierliebe #fleisch #doppelmoral #psychofalle"
 Cover: "PSYCHO-FALLE #8 / DU (rot) / LIEBST NUR / DIE MIT NAMEN."
 Ablauf wie Paket 34: planer, illustrator + zeichner, cutter, regisseur Abnahme 3, FolgenSzene, 30 bis 40 s.
+
+Stand 22.12.2026 nachts: stimme.mp3 (Qwen E, alle Absätze im 1. Versuch), timeline.json und mix.wav (nur Stimme, 38,8 s) gebaut. Nicht gefundene Ereignisse wegen Umlauten/Ziffern: schoß 1, fühlt 5, plötzlich 6, gefühle 6, fünfundvierzig 8; Schlüssel in build_audio_tiere.py beim Schnitt anpassen. Nächster Schritt: Zeichner + Illustrator nach storyboard.md, dann Cutter (sfx.json), Regisseur.

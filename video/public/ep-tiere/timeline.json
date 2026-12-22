@@ -1,0 +1,850 @@
+{
+ "duration": 38.771,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.4,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.4,
+   "end": 0.8,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.8,
+   "end": 0.98,
+   "line": 0
+  },
+  {
+   "text": "„Ich",
+   "start": 1.05,
+   "end": 1.23,
+   "line": 0
+  },
+  {
+   "text": "liebe",
+   "start": 1.23,
+   "end": 1.59,
+   "line": 0
+  },
+  {
+   "text": "Tiere.“",
+   "start": 1.59,
+   "end": 1.93,
+   "line": 0
+  },
+  {
+   "text": "Sagst",
+   "start": 2.27,
+   "end": 2.777,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 2.777,
+   "end": 2.837,
+   "line": 1
+  },
+  {
+   "text": "mit",
+   "start": 2.837,
+   "end": 2.957,
+   "line": 1
+  },
+  {
+   "text": "dem",
+   "start": 2.957,
+   "end": 3.077,
+   "line": 1
+  },
+  {
+   "text": "Hund",
+   "start": 3.077,
+   "end": 3.257,
+   "line": 1
+  },
+  {
+   "text": "auf",
+   "start": 3.257,
+   "end": 3.417,
+   "line": 1
+  },
+  {
+   "text": "dem",
+   "start": 3.417,
+   "end": 3.557,
+   "line": 1
+  },
+  {
+   "text": "Schoß",
+   "start": 3.557,
+   "end": 3.897,
+   "line": 1
+  },
+  {
+   "text": "und",
+   "start": 3.897,
+   "end": 4.077,
+   "line": 1
+  },
+  {
+   "text": "der",
+   "start": 4.077,
+   "end": 4.197,
+   "line": 1
+  },
+  {
+   "text": "Bratwurst",
+   "start": 4.197,
+   "end": 4.697,
+   "line": 1
+  },
+  {
+   "text": "in",
+   "start": 4.697,
+   "end": 4.837,
+   "line": 1
+  },
+  {
+   "text": "der",
+   "start": 4.837,
+   "end": 4.937,
+   "line": 1
+  },
+  {
+   "text": "Hand.",
+   "start": 4.937,
+   "end": 5.157,
+   "line": 1
+  },
+  {
+   "text": "Den",
+   "start": 5.377,
+   "end": 5.614,
+   "line": 2
+  },
+  {
+   "text": "Hund",
+   "start": 5.614,
+   "end": 5.854,
+   "line": 2
+  },
+  {
+   "text": "würdest",
+   "start": 5.854,
+   "end": 6.134,
+   "line": 2
+  },
+  {
+   "text": "du",
+   "start": 6.134,
+   "end": 6.254,
+   "line": 2
+  },
+  {
+   "text": "nie",
+   "start": 6.254,
+   "end": 6.394,
+   "line": 2
+  },
+  {
+   "text": "essen.",
+   "start": 6.394,
+   "end": 6.734,
+   "line": 2
+  },
+  {
+   "text": "Das",
+   "start": 6.994,
+   "end": 7.294,
+   "line": 2
+  },
+  {
+   "text": "Schwein",
+   "start": 7.294,
+   "end": 7.614,
+   "line": 2
+  },
+  {
+   "text": "schon.",
+   "start": 7.614,
+   "end": 7.814,
+   "line": 2
+  },
+  {
+   "text": "Beide",
+   "start": 8.154,
+   "end": 8.49,
+   "line": 3
+  },
+  {
+   "text": "spüren",
+   "start": 8.49,
+   "end": 8.79,
+   "line": 3
+  },
+  {
+   "text": "Schmerz",
+   "start": 8.79,
+   "end": 9.19,
+   "line": 3
+  },
+  {
+   "text": "und",
+   "start": 9.19,
+   "end": 9.31,
+   "line": 3
+  },
+  {
+   "text": "Angst.",
+   "start": 9.31,
+   "end": 9.63,
+   "line": 3
+  },
+  {
+   "text": "Forscher",
+   "start": 10.02,
+   "end": 10.3,
+   "line": 4
+  },
+  {
+   "text": "in",
+   "start": 10.3,
+   "end": 10.42,
+   "line": 4
+  },
+  {
+   "text": "Australien",
+   "start": 10.42,
+   "end": 10.96,
+   "line": 4
+  },
+  {
+   "text": "sagen",
+   "start": 10.96,
+   "end": 11.2,
+   "line": 4
+  },
+  {
+   "text": "Leuten:",
+   "start": 11.2,
+   "end": 11.5,
+   "line": 4
+  },
+  {
+   "text": "Gleich",
+   "start": 11.76,
+   "end": 12.04,
+   "line": 4
+  },
+  {
+   "text": "gibt",
+   "start": 12.04,
+   "end": 12.26,
+   "line": 4
+  },
+  {
+   "text": "es",
+   "start": 12.26,
+   "end": 12.44,
+   "line": 4
+  },
+  {
+   "text": "Fleisch.",
+   "start": 12.44,
+   "end": 12.82,
+   "line": 4
+  },
+  {
+   "text": "Dann",
+   "start": 13.12,
+   "end": 13.34,
+   "line": 5
+  },
+  {
+   "text": "sollen",
+   "start": 13.34,
+   "end": 13.58,
+   "line": 5
+  },
+  {
+   "text": "sie",
+   "start": 13.58,
+   "end": 13.72,
+   "line": 5
+  },
+  {
+   "text": "einschätzen,",
+   "start": 13.72,
+   "end": 14.24,
+   "line": 5
+  },
+  {
+   "text": "was",
+   "start": 14.32,
+   "end": 14.42,
+   "line": 5
+  },
+  {
+   "text": "eine",
+   "start": 14.42,
+   "end": 14.6,
+   "line": 5
+  },
+  {
+   "text": "Kuh",
+   "start": 14.6,
+   "end": 14.78,
+   "line": 5
+  },
+  {
+   "text": "fühlt.",
+   "start": 14.78,
+   "end": 15.06,
+   "line": 5
+  },
+  {
+   "text": "Wer",
+   "start": 15.56,
+   "end": 15.8,
+   "line": 6
+  },
+  {
+   "text": "gleich",
+   "start": 15.8,
+   "end": 16.08,
+   "line": 6
+  },
+  {
+   "text": "Fleisch",
+   "start": 16.08,
+   "end": 16.4,
+   "line": 6
+  },
+  {
+   "text": "isst,",
+   "start": 16.4,
+   "end": 16.72,
+   "line": 6
+  },
+  {
+   "text": "traut",
+   "start": 16.828,
+   "end": 17.068,
+   "line": 6
+  },
+  {
+   "text": "der",
+   "start": 17.068,
+   "end": 17.188,
+   "line": 6
+  },
+  {
+   "text": "Kuh",
+   "start": 17.188,
+   "end": 17.408,
+   "line": 6
+  },
+  {
+   "text": "plötzlich",
+   "start": 17.408,
+   "end": 17.788,
+   "line": 6
+  },
+  {
+   "text": "weniger",
+   "start": 17.788,
+   "end": 18.188,
+   "line": 6
+  },
+  {
+   "text": "Gefühle",
+   "start": 18.188,
+   "end": 18.588,
+   "line": 6
+  },
+  {
+   "text": "zu.",
+   "start": 18.588,
+   "end": 18.788,
+   "line": 6
+  },
+  {
+   "text": "Dein",
+   "start": 19.128,
+   "end": 19.472,
+   "line": 7
+  },
+  {
+   "text": "Kopf",
+   "start": 19.472,
+   "end": 19.732,
+   "line": 7
+  },
+  {
+   "text": "macht",
+   "start": 19.732,
+   "end": 19.972,
+   "line": 7
+  },
+  {
+   "text": "das",
+   "start": 19.972,
+   "end": 20.152,
+   "line": 7
+  },
+  {
+   "text": "Tier",
+   "start": 20.152,
+   "end": 20.332,
+   "line": 7
+  },
+  {
+   "text": "dumm,",
+   "start": 20.332,
+   "end": 20.692,
+   "line": 7
+  },
+  {
+   "text": "damit",
+   "start": 20.795,
+   "end": 20.995,
+   "line": 7
+  },
+  {
+   "text": "dir",
+   "start": 20.995,
+   "end": 21.155,
+   "line": 7
+  },
+  {
+   "text": "das",
+   "start": 21.155,
+   "end": 21.315,
+   "line": 7
+  },
+  {
+   "text": "Essen",
+   "start": 21.315,
+   "end": 21.555,
+   "line": 7
+  },
+  {
+   "text": "schmeckt.",
+   "start": 21.555,
+   "end": 21.855,
+   "line": 7
+  },
+  {
+   "text": "In",
+   "start": 22.135,
+   "end": 22.381,
+   "line": 8
+  },
+  {
+   "text": "Deutschland",
+   "start": 22.381,
+   "end": 22.761,
+   "line": 8
+  },
+  {
+   "text": "wurden",
+   "start": 22.761,
+   "end": 23.081,
+   "line": 8
+  },
+  {
+   "text": "letztes",
+   "start": 23.081,
+   "end": 23.501,
+   "line": 8
+  },
+  {
+   "text": "Jahr",
+   "start": 23.501,
+   "end": 23.661,
+   "line": 8
+  },
+  {
+   "text": "fast",
+   "start": 23.661,
+   "end": 23.981,
+   "line": 8
+  },
+  {
+   "text": "fünfundvierzig",
+   "start": 23.981,
+   "end": 24.621,
+   "line": 8
+  },
+  {
+   "text": "Millionen",
+   "start": 24.621,
+   "end": 25.101,
+   "line": 8
+  },
+  {
+   "text": "Schweine",
+   "start": 25.101,
+   "end": 25.541,
+   "line": 8
+  },
+  {
+   "text": "geschlachtet.",
+   "start": 25.541,
+   "end": 26.551,
+   "line": 8
+  },
+  {
+   "text": "Das",
+   "start": 26.551,
+   "end": 26.795,
+   "line": 9
+  },
+  {
+   "text": "sind",
+   "start": 26.795,
+   "end": 27.035,
+   "line": 9
+  },
+  {
+   "text": "über",
+   "start": 27.035,
+   "end": 27.355,
+   "line": 9
+  },
+  {
+   "text": "hundertzwanzigtausend",
+   "start": 27.61,
+   "end": 28.018,
+   "line": 9
+  },
+  {
+   "text": "jeden",
+   "start": 28.375,
+   "end": 28.695,
+   "line": 9
+  },
+  {
+   "text": "Tag.",
+   "start": 28.695,
+   "end": 28.995,
+   "line": 9
+  },
+  {
+   "text": "Du",
+   "start": 29.595,
+   "end": 29.793,
+   "line": 10
+  },
+  {
+   "text": "liebst",
+   "start": 29.793,
+   "end": 30.093,
+   "line": 10
+  },
+  {
+   "text": "Tiere.",
+   "start": 30.093,
+   "end": 30.413,
+   "line": 10
+  },
+  {
+   "text": "Aber",
+   "start": 30.613,
+   "end": 30.953,
+   "line": 10
+  },
+  {
+   "text": "nur",
+   "start": 30.953,
+   "end": 31.133,
+   "line": 10
+  },
+  {
+   "text": "die",
+   "start": 31.133,
+   "end": 31.333,
+   "line": 10
+  },
+  {
+   "text": "mit",
+   "start": 31.333,
+   "end": 31.553,
+   "line": 10
+  },
+  {
+   "text": "Namen.",
+   "start": 31.553,
+   "end": 31.833,
+   "line": 10
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 32.515,
+   "end": 32.808,
+   "line": 11
+  },
+  {
+   "text": "Könntest",
+   "start": 33.068,
+   "end": 33.488,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 33.488,
+   "end": 33.588,
+   "line": 11
+  },
+  {
+   "text": "das",
+   "start": 33.588,
+   "end": 33.768,
+   "line": 11
+  },
+  {
+   "text": "Schwein",
+   "start": 33.768,
+   "end": 34.068,
+   "line": 11
+  },
+  {
+   "text": "selbst",
+   "start": 34.068,
+   "end": 34.368,
+   "line": 11
+  },
+  {
+   "text": "töten,",
+   "start": 34.368,
+   "end": 34.668,
+   "line": 11
+  },
+  {
+   "text": "das",
+   "start": 34.748,
+   "end": 34.848,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 34.848,
+   "end": 34.988,
+   "line": 11
+  },
+  {
+   "text": "isst?",
+   "start": 34.988,
+   "end": 35.268,
+   "line": 11
+  },
+  {
+   "text": "Ja",
+   "start": 35.428,
+   "end": 35.848,
+   "line": 11
+  },
+  {
+   "text": "oder",
+   "start": 35.848,
+   "end": 36.108,
+   "line": 11
+  },
+  {
+   "text": "nein.",
+   "start": 36.108,
+   "end": 36.388,
+   "line": 11
+  },
+  {
+   "text": "Und",
+   "start": 36.728,
+   "end": 36.988,
+   "line": 12
+  },
+  {
+   "text": "bevor",
+   "start": 36.988,
+   "end": 37.208,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 37.208,
+   "end": 37.348,
+   "line": 12
+  },
+  {
+   "text": "das",
+   "start": 37.348,
+   "end": 37.528,
+   "line": 12
+  },
+  {
+   "text": "nächste",
+   "start": 37.528,
+   "end": 37.768,
+   "line": 12
+  },
+  {
+   "text": "Mal",
+   "start": 37.768,
+   "end": 37.988,
+   "line": 12
+  },
+  {
+   "text": "sagst:",
+   "start": 37.988,
+   "end": 38.368,
+   "line": 12
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Ich liebe Tiere.“",
+   "start": 0.0,
+   "end": 1.93
+  },
+  {
+   "art": "ertappt",
+   "text": "Sagst du mit dem Hund auf dem Schoß und der Bratwurst in der Hand.",
+   "start": 2.27,
+   "end": 5.157
+  },
+  {
+   "art": "fakt",
+   "text": "Den Hund würdest du nie essen. Das Schwein schon.",
+   "start": 5.377,
+   "end": 7.814
+  },
+  {
+   "art": "fakt",
+   "text": "Beide spüren Schmerz und Angst.",
+   "start": 8.154,
+   "end": 9.63
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher in Australien sagen Leuten: Gleich gibt es Fleisch.",
+   "start": 10.02,
+   "end": 12.82
+  },
+  {
+   "art": "fakt",
+   "text": "Dann sollen sie einschätzen, was eine Kuh fühlt.",
+   "start": 13.12,
+   "end": 15.06
+  },
+  {
+   "art": "staunen",
+   "text": "Wer gleich Fleisch isst, traut der Kuh plötzlich weniger Gefühle zu.",
+   "start": 15.56,
+   "end": 18.788
+  },
+  {
+   "art": "ertappt",
+   "text": "Dein Kopf macht das Tier dumm, damit dir das Essen schmeckt.",
+   "start": 19.128,
+   "end": 21.855
+  },
+  {
+   "art": "fakt",
+   "text": "In Deutschland wurden letztes Jahr fast fünfundvierzig Millionen Schweine geschlachtet.",
+   "start": 22.135,
+   "end": 26.551
+  },
+  {
+   "art": "staunen",
+   "text": "Das sind über hundertzwanzigtausend jeden Tag.",
+   "start": 26.551,
+   "end": 28.995
+  },
+  {
+   "art": "ertappt",
+   "text": "Du liebst Tiere. Aber nur die mit Namen.",
+   "start": 29.595,
+   "end": 31.833
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Könntest du das Schwein selbst töten, das du isst? Ja oder nein.",
+   "start": 32.515,
+   "end": 36.388
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 36.728,
+   "end": 38.368
+  }
+ ],
+ "ev": {
+  "end": 38.771,
+  "fresse0": 0.4,
+  "liebe0": 1.23,
+  "tiere0": 1.59,
+  "hund1": 3.077,
+  "bratwurst1": 4.197,
+  "hand1": 4.937,
+  "hund2": 5.614,
+  "nie2": 6.254,
+  "schwein2": 7.294,
+  "schon2": 7.614,
+  "beide3": 8.154,
+  "schmerz3": 8.79,
+  "angst3": 9.31,
+  "forscher4": 10.02,
+  "australien4": 10.42,
+  "gleich4": 11.76,
+  "fleisch4": 12.44,
+  "kuh5": 14.6,
+  "fleisch6": 16.08,
+  "kuh6": 17.188,
+  "weniger6": 17.788,
+  "kopf7": 19.472,
+  "dumm7": 20.332,
+  "schmeckt7": 21.555,
+  "deutschland8": 22.381,
+  "millionen8": 24.621,
+  "schweine8": 25.101,
+  "geschlachtet8": 25.541,
+  "hundertzwanzigtausend9": 27.61,
+  "tag9": 28.695,
+  "liebst10": 29.793,
+  "tiere10": 30.093,
+  "aber10": 30.613,
+  "namen10": 31.553,
+  "ehrlich11": 32.515,
+  "schwein11": 33.768,
+  "ja11": 35.428,
+  "nein11": 36.108,
+  "bevor12": 36.988,
+  "sagst12": 37.988,
+  "z0": 0.0,
+  "z1": 2.27,
+  "z2": 5.377,
+  "z3": 8.154,
+  "z4": 10.02,
+  "z5": 13.12,
+  "z6": 15.56,
+  "z7": 19.128,
+  "z8": 22.135,
+  "z9": 26.551,
+  "z10": 29.595,
+  "z11": 32.515,
+  "z12": 36.728
+ }
+}
