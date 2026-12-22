@@ -45,3 +45,34 @@ export const Story35: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Story als Einzelbild: Speisekarte mit Doppelmoral
+const Gericht: React.FC<{y: number; name: string; zusatz: string; preis: string; rot?: boolean}> = ({y, name, zusatz, preis, rot}) => (
+  <div style={{position: 'absolute', left: 190, top: y, width: 700, display: 'flex', alignItems: 'baseline', whiteSpace: 'nowrap', fontFamily: F.sans, color: K}}>
+    <div style={{fontSize: 50, fontWeight: 800, letterSpacing: -1}}>{name}<span style={{fontSize: 32, fontWeight: 500, color: G}}>{'  '}{zusatz}</span></div>
+    <div style={{flex: 1, margin: '0 16px', borderBottom: `5px dotted ${G}`, transform: 'translateY(-10px)'}} />
+    <div style={{fontSize: 50, fontWeight: 800, color: rot ? R : K}}>{preis}</div>
+  </div>
+);
+
+export const StoryBild35: React.FC = () => (
+  <AbsoluteFill style={{background: P}}>
+    <Zeile y={300} s={34} p={1} wt={600} c={G} ls={10}>MORGEN · PSYCHO-FALLE #8</Zeile>
+    <div style={{position: 'absolute', left: 130, top: 420, width: 820, height: 760, transform: 'rotate(-2deg)'}}>
+      <svg width={820} height={760} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <rect x={0} y={0} width={820} height={760} rx={18} fill="#FBF8F1" stroke={K} strokeWidth={7} />
+        <rect x={22} y={22} width={776} height={716} rx={10} fill="none" stroke={K} strokeWidth={2.5} />
+      </svg>
+      <div style={{position: 'absolute', left: 0, top: 70, width: 820, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: 64, letterSpacing: 14, color: K}}>SPEISEKARTE</div>
+      <div style={{position: 'absolute', left: 300, top: 168, width: 220, borderBottom: `4px solid ${K}`}} />
+    </div>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: 'rotate(-2deg)', transformOrigin: '540px 800px'}}>
+      <Gericht y={680} name="Bello" zusatz="Hund" preis="niemals" />
+      <Gericht y={800} name="Mimi" zusatz="Katze" preis="niemals" />
+      <Gericht y={920} name="Bratwurst" zusatz="vom Schwein" preis="3,90 €" />
+      <div style={{position: 'absolute', left: 190, top: 1060, width: 700, textAlign: 'center', fontFamily: F.sans, fontWeight: 500, fontSize: 32, color: G}}>Alle drei spüren Schmerz und Angst.</div>
+    </div>
+    <Zeile y={1270} s={128} p={1} ls={-5}><span style={{color: R}}>DU</span> LIEBST<br />TIERE?</Zeile>
+    <Zeile y={1560} s={44} p={1} wt={700} ls={-1}>Folg mir. Morgen wird's unangenehm.</Zeile>
+  </AbsoluteFill>
+);
