@@ -132,3 +132,20 @@ export const StoryMarke: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+// Story 4: Pfeil auf den echten Folgen-Knopf der TikTok-Story (oben rechts, Mitte etwa x 863, y 120 im 1080x1920-Bild)
+export const StoryFolgen: React.FC = () => (
+  <AbsoluteFill style={{background: K}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      <ellipse cx={863} cy={121} rx={128} ry={66} fill="none" stroke={R} strokeWidth={9} transform="rotate(-4 863 121)" />
+      <path d="M 560 470 C 700 440, 820 360, 850 215" stroke={P} strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M 812 248 L 852 205 L 884 255" stroke={P} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    <L y={440} s={64} wt={800} ls={-2}>Da oben.<br />Einmal tippen.</L>
+    <L y={760} s={96} ls={-5}>Jeder lügt.</L>
+    <L y={872} s={96} ls={-5}>Jeder schaut weg.</L>
+    <L y={984} s={96} ls={-5}>Jeder isst,<br />was er liebt.</L>
+    <L y={1280} s={110} ls={-6} c={G}>Nur <span style={{color: R}}>du</span><br />natürlich nicht.</L>
+    <L y={1560} s={40} wt={600} c={G} ls={0}>Psychologie, die dich ertappt.</L>
+  </AbsoluteFill>
+);
