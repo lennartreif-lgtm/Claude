@@ -261,13 +261,13 @@ def ev_of(key, line, last=False):
     return hits[-1] if last else hits[0]
 
 
-SCHLUESSEL = [("fresse", 0), ("liebe", 0), ("tiere", 0), ("hund", 1), ("schoß", 1), ("bratwurst", 1), ("hand", 1),
+SCHLUESSEL = [("fresse", 0), ("liebe", 0), ("tiere", 0), ("hund", 1), ("schoss", 1), ("bratwurst", 1), ("hand", 1),
               ("hund", 2), ("nie", 2), ("schwein", 2), ("schon", 2), ("beide", 3), ("schmerz", 3), ("angst", 3),
-              ("forscher", 4), ("australien", 4), ("gleich", 4), ("fleisch", 4), ("kuh", 5), ("fühlt", 5),
-              ("fleisch", 6), ("kuh", 6), ("plötzlich", 6), ("weniger", 6), ("gefühle", 6), ("kopf", 7), ("dumm", 7), ("schmeckt", 7),
-              ("deutschland", 8), ("fünfundvierzig", 8), ("millionen", 8), ("schweine", 8), ("geschlachtet", 8),
+              ("forscher", 4), ("australien", 4), ("gleich", 4), ("fleisch", 4), ("kuh", 5), ("fuehlt", 5),
+              ("fleisch", 6), ("kuh", 6), ("ploetzlich", 6), ("weniger", 6), ("gefuehle", 6), ("kopf", 7), ("dumm", 7), ("schmeckt", 7),
+              ("deutschland", 8), ("fuenfundvierzig", 8), ("millionen", 8), ("schweine", 8), ("geschlachtet", 8),
               ("hundertzwanzigtausend", 9), ("tag", 9), ("liebst", 10), ("tiere", 10), ("aber", 10), ("namen", 10),
-              ("ehrlich", 11), ("schwein", 11), ("töten", 11), ("ja", 11), ("nein", 11), ("bevor", 12), ("sagst", 12)]
+              ("ehrlich", 11), ("schwein", 11), ("toeten", 11), ("ja", 11), ("nein", 11), ("bevor", 12), ("sagst", 12)]
 ev = {"end": total}
 for k_, l_ in SCHLUESSEL:
     v_ = ev_of(k_, l_)
