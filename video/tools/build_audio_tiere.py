@@ -14,6 +14,7 @@ Wortzeiten aus der vorhandenen timeline.json, Geräusche aus sfx.json:
 """
 import difflib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -532,7 +533,7 @@ if voice is not None:
 
     # Unter dem Video liegt SYNTHTOPIA (Nutzer, 18.12.2026): kein Raum, keine Bässe, nur trockene Akzente.
     # Geräuschliste aus sfx.json (Cutter, 19.12.2026): nie zwei gleichzeitig, Stille am Höhepunkt.
-    liste = json.load(open(f"{OUT}/sfx.json", encoding="utf-8"))
+    liste = json.load(open(f"{OUT}/sfx.json", encoding="utf-8")) if os.path.exists(f"{OUT}/sfx.json") else {"sfx": []}  # vor dem Cutter: nur Stimme
     belegt = []
     for e in liste["sfx"]:
         x = locals()[e["synth"]](**e.get("args", {}))
