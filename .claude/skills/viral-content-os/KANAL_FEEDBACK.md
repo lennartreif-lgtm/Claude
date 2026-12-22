@@ -66,3 +66,9 @@ Grundlage: Einzelanalysen der Videos vom 11. bis 19.12.2026 und Kontoanalyse 12.
 ## Auswerten
 
 Wenn der Nutzer neue Zahlen schickt, vergleichen: Steigen Anteil bei 0:03, Kommentare und Follows bei Videos, die diese Regeln erfüllen? Wenn eine Regel nach drei Videos nichts bewirkt, das dem Nutzer sagen und eine Änderung vorschlagen.
+
+## Regel aus Paket 35 (22.12.2026)
+
+"Ich liebe Tiere" kam nach 7,5 Stunden auf 18,7K Aufrufe, 305 Kommentare, 129-mal geteilt, 52 Follower und 13,8 % ganz gesehen. Paket 34 hatte nach 5 Stunden 3,7K Aufrufe. Das Video war genauso gebaut wie Paket 34, nur das Thema war anders. Der Nutzer hat festgelegt: Die Struktur bleibt, das Thema wechselt, und es muss polarisieren.
+Themenprüfung vor jedem Text: (1) Das Thema trifft fast jeden Zuschauer selbst, im Alltag. (2) Es gibt zwei Lager, die sich in den Kommentaren streiten. (3) Die Ja-oder-nein-Frage zwingt jeden, sich für ein Lager zu entscheiden. Ist eine davon nicht erfüllt, wird ein anderes Thema gesucht.
+Like-Kurve: Zwei Ertappt-Sätze gleich am Anfang (0 bis 10 s) bringen die meisten Likes. Experiment und Zahl halten die Zuschauer im Video.
