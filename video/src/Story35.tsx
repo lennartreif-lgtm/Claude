@@ -122,13 +122,11 @@ export const StoryMarke: React.FC = () => (
       <KanalAvatar cx={146} cy={330} r={46} />
     </svg>
     <div style={{position: 'absolute', left: 212, top: 310, fontFamily: F.sans, fontWeight: 700, fontSize: 34, color: P}}>{KANAL.name}</div>
-    <L y={470} s={40} wt={600} c={G} ls={8}>PSYCHO-FALLE #8</L>
-    <L y={540} s={250} ls={-14}>18.700</L>
-    <L y={800} s={64} wt={700} ls={-1.5}>Aufrufe in 8 Stunden.</L>
-    <div style={{position: 'absolute', left: 100, top: 1000, width: 880, height: 3, background: '#3A3631'}} />
-    <L y={1060} s={150} ls={-8}>305</L>
-    <L y={1225} s={64} wt={700} ls={-1.5}>Kommentare. Ja gegen Nein.</L>
-    <L y={1380} s={64} wt={700} ls={-1.5}>Die nächste Falle<br />wartet schon auf <span style={{color: R}}>dich.</span></L>
+    <L y={560} s={96} ls={-5}>Jeder lügt.</L>
+    <L y={672} s={96} ls={-5}>Jeder schaut weg.</L>
+    <L y={784} s={96} ls={-5}>Jeder isst,<br />was er liebt.</L>
+    <L y={1080} s={110} ls={-6} c={G}>Nur <span style={{color: R}}>du</span><br />natürlich nicht.</L>
+    <L y={1460} s={40} wt={600} c={G} ls={0}>Psychologie, die dich ertappt.</L>
     <div style={{position: 'absolute', left: 100, top: 1560, height: 96, padding: '0 44px', borderRadius: 48, background: P, display: 'flex', alignItems: 'center', gap: 18, fontFamily: F.sans, fontWeight: 800, fontSize: 44, color: K}}>
       <span style={{fontSize: 56, lineHeight: 1, marginTop: -6}}>+</span> Folgen
     </div>
