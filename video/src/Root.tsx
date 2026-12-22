@@ -31,7 +31,7 @@ import {CoverTiere} from './components/TiereWelt';
 import {Start34, START_FRAMES} from './Start34';
 import {Tiere35, TIERE_FRAMES} from './Tiere35';
 import {TestFolgen} from './components/Folgen';
-import {Story35, STORY35_FRAMES, StoryBild35, StoryBeipack} from './Story35';
+import {Story35, STORY35_FRAMES, StoryBild35, StoryBeipack, StoryMarke} from './Story35';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
@@ -54,6 +54,7 @@ export const Root: React.FC = () => (
     <Composition id="Test31Figuren" component={Test31Figuren} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="TestStartFiguren" component={TestStartFiguren} durationInFrames={600} fps={FPS} width={W} height={H} />
     <Composition id="TestErwachsene" component={TestErwachsene} durationInFrames={600} fps={FPS} width={W} height={H} />
+    <Composition id="StoryMarke" component={StoryMarke} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StoryBeipack" component={StoryBeipack} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StoryBild35" component={StoryBild35} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Story35" component={Story35} durationInFrames={STORY35_FRAMES} fps={FPS} width={W} height={H} />

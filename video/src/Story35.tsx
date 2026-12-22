@@ -3,6 +3,7 @@ import React from 'react';
 import {AbsoluteFill, interpolate, Easing, useCurrentFrame} from 'remotion';
 import {F} from './theme';
 import {FolgenSzene, FOLGEN_DAUER} from './components/Folgen';
+import {KanalAvatar, KANAL} from './components/AppEcht';
 
 const P = '#F3EEE4', K = '#1B1916', G = '#8E877C', R = '#C8372D';
 const FPS = 30;
@@ -108,5 +109,28 @@ export const StoryBeipack: React.FC = () => (
       </div>
     </div>
     <Zeile y={1620} s={40} p={1} wt={700} ls={-1}><span style={{color: R}}>Du</span> bist gemeint. @haltdeinefresse.psyche</Zeile>
+  </AbsoluteFill>
+);
+
+// Story 3: Eigenwerbung im Stil einer Marken-Story (dunkel, große Zahlen, linksbündig)
+const L: React.FC<{y: number; s: number; c?: string; wt?: number; ls?: number; children: React.ReactNode}> = ({y, s, c = P, wt = 800, ls = -2, children}) => (
+  <div style={{position: 'absolute', left: 100, top: y, width: 860, fontFamily: F.sans, fontWeight: wt, fontSize: s, lineHeight: 1.0, letterSpacing: ls, color: c}}>{children}</div>
+);
+export const StoryMarke: React.FC = () => (
+  <AbsoluteFill style={{background: K}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+      <KanalAvatar cx={146} cy={330} r={46} />
+    </svg>
+    <div style={{position: 'absolute', left: 212, top: 310, fontFamily: F.sans, fontWeight: 700, fontSize: 34, color: P}}>{KANAL.name}</div>
+    <L y={470} s={40} wt={600} c={G} ls={8}>PSYCHO-FALLE #8</L>
+    <L y={540} s={250} ls={-14}>18.700</L>
+    <L y={800} s={64} wt={700} ls={-1.5}>Aufrufe in 8 Stunden.</L>
+    <div style={{position: 'absolute', left: 100, top: 1000, width: 880, height: 3, background: '#3A3631'}} />
+    <L y={1060} s={150} ls={-8}>305</L>
+    <L y={1225} s={64} wt={700} ls={-1.5}>Kommentare. Ja gegen Nein.</L>
+    <L y={1380} s={64} wt={700} ls={-1.5}>Die nächste Falle<br />wartet schon auf <span style={{color: R}}>dich.</span></L>
+    <div style={{position: 'absolute', left: 100, top: 1560, height: 96, padding: '0 44px', borderRadius: 48, background: P, display: 'flex', alignItems: 'center', gap: 18, fontFamily: F.sans, fontWeight: 800, fontSize: 44, color: K}}>
+      <span style={{fontSize: 56, lineHeight: 1, marginTop: -6}}>+</span> Folgen
+    </div>
   </AbsoluteFill>
 );
