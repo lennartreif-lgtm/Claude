@@ -76,3 +76,37 @@ export const StoryBild35: React.FC = () => (
     <Zeile y={1560} s={44} p={1} wt={700} ls={-1}>Folg mir. Morgen wird's unangenehm.</Zeile>
   </AbsoluteFill>
 );
+
+// Story 2: Eigenwerbung als Beipackzettel
+const Abschnitt: React.FC<{y: number; titel: string; children: React.ReactNode}> = ({y, titel, children}) => (
+  <div style={{position: 'absolute', left: 190, top: y, width: 700, fontFamily: F.sans, color: K}}>
+    <div style={{fontSize: 30, fontWeight: 700, letterSpacing: 6, color: G}}>{titel}</div>
+    <div style={{fontSize: 41, fontWeight: 700, lineHeight: 1.22, letterSpacing: -0.5, marginTop: 8}}>{children}</div>
+  </div>
+);
+
+export const StoryBeipack: React.FC = () => (
+  <AbsoluteFill style={{background: P}}>
+    <div style={{position: 'absolute', left: 130, top: 300, width: 820, height: 1250, transform: 'rotate(1.5deg)'}}>
+      <svg width={820} height={1250} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <rect x={0} y={0} width={820} height={1250} rx={10} fill="#FBF8F1" stroke={K} strokeWidth={6} />
+        <path d="M 0 150 L 820 150" stroke={K} strokeWidth={3} />
+        <path d="M 60 1110 L 760 1110" stroke={K} strokeWidth={2.5} strokeDasharray="14 12" />
+      </svg>
+      <div style={{position: 'absolute', left: 0, top: 30, width: 820, textAlign: 'center', fontFamily: F.sans}}>
+        <div style={{fontSize: 30, fontWeight: 600, letterSpacing: 10, color: G}}>GEBRAUCHSINFORMATION</div>
+        <div style={{fontSize: 62, fontWeight: 800, letterSpacing: -2, color: K, marginTop: 6}}>PSYCHO-FALLE</div>
+      </div>
+      <div style={{position: 'absolute', left: -60, top: 0, width: 940, height: 1250}}>
+        <Abschnitt y={200} titel="WIRKSTOFF">Echte Studien. Keine Ausreden.</Abschnitt>
+        <Abschnitt y={380} titel="DOSIERUNG">Ein Video. Unter vierzig Sekunden.</Abschnitt>
+        <Abschnitt y={560} titel="NEBENWIRKUNGEN">Du fühlst dich ertappt.<br />Du kommentierst wütend.<br />Du schickst es jemandem, der es nötig hat.</Abschnitt>
+        <Abschnitt y={900} titel="BISHER EINGENOMMEN">Von über 18.000 Menschen.</Abschnitt>
+      </div>
+      <div style={{position: 'absolute', left: 0, top: 1140, width: 820, textAlign: 'center', fontFamily: F.sans, fontSize: 40, fontWeight: 800, color: K}}>
+        Folgen auf eigene Gefahr.
+      </div>
+    </div>
+    <Zeile y={1620} s={40} p={1} wt={700} ls={-1}><span style={{color: R}}>Du</span> bist gemeint. @haltdeinefresse.psyche</Zeile>
+  </AbsoluteFill>
+);
