@@ -27,6 +27,7 @@ import {TestStartWelt} from './TestStartWelt';
 import {CoverStart} from './components/StartWelt';
 import {Start34, START_FRAMES} from './Start34';
 import {TestFolgen} from './components/Folgen';
+import {Story35, STORY35_FRAMES} from './Story35';
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
@@ -49,6 +50,7 @@ export const Root: React.FC = () => (
     <Composition id="Test31Figuren" component={Test31Figuren} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="TestStartFiguren" component={TestStartFiguren} durationInFrames={600} fps={FPS} width={W} height={H} />
     <Composition id="TestErwachsene" component={TestErwachsene} durationInFrames={600} fps={FPS} width={W} height={H} />
+    <Composition id="Story35" component={Story35} durationInFrames={STORY35_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="TestFolgen" component={TestFolgen} durationInFrames={66} fps={FPS} width={W} height={H} />
     <Composition id="TestStartWelt" component={TestStartWelt} durationInFrames={130} fps={FPS} width={W} height={H} />
     <Composition id="Start34" component={Start34} durationInFrames={START_FRAMES} fps={FPS} width={W} height={H} />
