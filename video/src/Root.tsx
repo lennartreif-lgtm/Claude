@@ -24,7 +24,10 @@ import {TestErwachsene} from './TestErwachsene';
 import {TestStartFiguren} from './TestStartFiguren';
 import {TestSchonWelt} from './TestSchonWelt';
 import {TestStartWelt} from './TestStartWelt';
+import {TestTiereFiguren, TEST_TIERE_FRAMES} from './TestTiereFiguren';
 import {CoverStart} from './components/StartWelt';
+import {TestTiereWelt} from './TestTiereWelt';
+import {CoverTiere} from './components/TiereWelt';
 import {Start34, START_FRAMES} from './Start34';
 import {TestFolgen} from './components/Folgen';
 import {Story35, STORY35_FRAMES, StoryBild35} from './Story35';
@@ -53,9 +56,12 @@ export const Root: React.FC = () => (
     <Composition id="StoryBild35" component={StoryBild35} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Story35" component={Story35} durationInFrames={STORY35_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="TestFolgen" component={TestFolgen} durationInFrames={66} fps={FPS} width={W} height={H} />
+    <Composition id="TestTiereFiguren" component={TestTiereFiguren} durationInFrames={TEST_TIERE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="TestStartWelt" component={TestStartWelt} durationInFrames={130} fps={FPS} width={W} height={H} />
     <Composition id="Start34" component={Start34} durationInFrames={START_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverStart" component={CoverStart} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="TestTiereWelt" component={TestTiereWelt} durationInFrames={130} fps={FPS} width={W} height={H} />
+    <Composition id="CoverTiere" component={CoverTiere} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={190} fps={FPS} width={W} height={H} />
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="Allein30" component={Allein30} durationInFrames={ALLEIN30_DURATION} fps={FPS} width={W} height={H} />
