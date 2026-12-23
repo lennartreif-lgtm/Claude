@@ -1,0 +1,300 @@
+{
+ "hinweis": "Geräuschliste Paket 37 (Cutter, 23.12.2026), gelesen von tools/build_audio_teller.py. t in Sekunden, synth = Funktion im Skript, gain linear vor dem Summenfaktor 0,36, ziel = angestrebter Pegel zur Stimme in dB. Von \"Sieh\" bis \"Ehrlich\" und nach \"sagst\" nur Stille.",
+ "stille": [
+  29.401,
+  30.667
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "synth": "teller",
+   "args": {
+    "var": 0,
+    "nach": 2,
+    "aus": 0.34
+   },
+   "gain": 0.7449,
+   "was": "Knall 1 auf Frame 0",
+   "ziel": -8
+  },
+  {
+   "t": 0.4,
+   "synth": "teller",
+   "args": {
+    "var": 1,
+    "nach": 2,
+    "aus": 0.34
+   },
+   "gain": 0.7982,
+   "was": "Knall 2 auf FRESSE",
+   "ziel": -8
+  },
+  {
+   "t": 3.3,
+   "synth": "teller",
+   "args": {
+    "var": 2,
+    "nach": 2,
+    "aus": 0.36
+   },
+   "gain": 0.8263,
+   "was": "Knall 3 auf klapperst",
+   "ziel": -8
+  },
+  {
+   "t": 3.767,
+   "synth": "teller",
+   "args": {
+    "var": 0,
+    "nach": 3,
+    "aus": 0.42,
+    "holz_": 0.7
+   },
+   "gain": 0.7623,
+   "was": "Knall 4 auf laut",
+   "ziel": -8
+  },
+  {
+   "t": 4.376,
+   "synth": "kreisel",
+   "args": {},
+   "gain": 0.5651,
+   "was": "oberster Teller eiert aus",
+   "ziel": -15
+  },
+  {
+   "t": 5.293,
+   "synth": "klang",
+   "args": {
+    "f0": 1760,
+    "aus": 0.45
+   },
+   "gain": 0.2276,
+   "was": "Nachklingen, Schallbögen",
+   "ziel": -18
+  },
+  {
+   "t": 6.757,
+   "synth": "schleif",
+   "args": {},
+   "gain": 0.4141,
+   "was": "Stapel gleitet auf den Tisch (T1)",
+   "ziel": -17
+  },
+  {
+   "t": 7.967,
+   "synth": "holz",
+   "args": {
+    "f0": 310
+   },
+   "gain": 0.5716,
+   "was": "Trennwand schlägt auf",
+   "ziel": -13
+  },
+  {
+   "t": 9.312,
+   "synth": "ticks",
+   "args": {
+    "n": 2,
+    "dt": 0.05
+   },
+   "gain": 2.1484,
+   "was": "zwei Fähnchen stecken",
+   "ziel": -18
+  },
+  {
+   "t": 10.633,
+   "synth": "holz",
+   "args": {
+    "f0": 420
+   },
+   "gain": 0.4336,
+   "was": "Schild klappt als Deckel zu (T2)",
+   "ziel": -17
+  },
+  {
+   "t": 11.4,
+   "synth": "holz",
+   "args": {
+    "f0": 240,
+    "dumpf": 1
+   },
+   "gain": 0.5716,
+   "was": "Teller stoßen an den Deckel",
+   "ziel": -12
+  },
+  {
+   "t": 14.159,
+   "synth": "strichliste",
+   "args": {},
+   "gain": 0.28,
+   "was": "sieben Striche",
+   "ziel": -16
+  },
+  {
+   "t": 15.379,
+   "synth": "teller",
+   "args": {
+    "var": 2,
+    "nach": 1,
+    "aus": 0.15,
+    "holz_": 0.4
+   },
+   "gain": 0.3777,
+   "was": "zweiter Stapel setzt auf",
+   "ziel": -15
+  },
+  {
+   "t": 16.109,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1829,
+   "was": "Soße",
+   "ziel": -17
+  },
+  {
+   "t": 18.804,
+   "synth": "kante",
+   "args": {
+    "dur": 0.66
+   },
+   "gain": 0.4141,
+   "was": "Kante läuft durch dich",
+   "ziel": -17
+  },
+  {
+   "t": 23.204,
+   "synth": "rascheln",
+   "args": {},
+   "gain": 0.7196,
+   "was": "Müllbeutel hoch",
+   "ziel": -13
+  },
+  {
+   "t": 24.353,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.36,
+    "hi": 3000
+   },
+   "gain": 0.4141,
+   "was": "Wand fährt vorbei (T5)",
+   "ziel": -17
+  },
+  {
+   "t": 25.2,
+   "synth": "kante",
+   "args": {
+    "dur": 0.58
+   },
+   "gain": 0.4001,
+   "was": "Kante läuft durch den anderen",
+   "ziel": -17
+  },
+  {
+   "t": 26.64,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.42,
+    "hi": 3400
+   },
+   "gain": 0.4387,
+   "was": "durch die Küchentür (T6)",
+   "ziel": -17
+  },
+  {
+   "t": 27.81,
+   "synth": "klang",
+   "args": {
+    "f0": 1560,
+    "aus": 0.35
+   },
+   "gain": 0.2052,
+   "was": "HILF auf dem Teller",
+   "ziel": -18
+  },
+  {
+   "t": 29.02,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.26,
+    "hi": 4200
+   },
+   "gain": 0.481,
+   "was": "Teller dreht sich (T7)",
+   "ziel": -17
+  },
+  {
+   "t": 30.847,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.4,
+    "hi": 3000
+   },
+   "gain": 0.4489,
+   "was": "Teller wird Handy (T8)",
+   "ziel": -17
+  },
+  {
+   "t": 31.867,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.7982,
+   "was": "Kommentar 1",
+   "ziel": -18
+  },
+  {
+   "t": 32.187,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.7982,
+   "was": "Kommentar 2",
+   "ziel": -18
+  },
+  {
+   "t": 32.467,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.8075,
+   "was": "Kommentar 3",
+   "ziel": -18
+  },
+  {
+   "t": 33.767,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.25
+   },
+   "gain": 0.2411,
+   "was": "Rotkreis",
+   "ziel": -17
+  },
+  {
+   "t": 35.3,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.7623,
+   "was": "Tipp auf Folgen",
+   "ziel": -18
+  },
+  {
+   "t": 37.893,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.42,
+    "hi": 3000
+   },
+   "gain": 0.391,
+   "was": "Video öffnet sich (T9)",
+   "ziel": -17
+  }
+ ]
+}

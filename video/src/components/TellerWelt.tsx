@@ -254,7 +254,7 @@ export const KUECHE = {
   andere: {x: 860, s: 0.34}, theke: 1120, vorderkante: 1176,
 };
 const X0 = -420, X1 = 1500, Y0 = -320, Y1 = 2240;
-type KuecheProps = {ebene?: 'hinten' | 'vorne' | 'alle'; inTuer?: React.ReactNode; kante?: number; unten?: number; kanteStrich?: number; zeichnen?: number};
+type KuecheProps = {ebene?: 'hinten' | 'vorne' | 'alle'; inTuer?: React.ReactNode; kante?: number; unten?: number; kanteStrich?: number; zeichnen?: number; tassen?: boolean; becken?: boolean}; // tassen, becken: false lässt Tassen und Wasserhahn weg (Cutter)
 const Kante: React.FC<{unten: number; strich: number; id: string; linie: boolean; deckt?: boolean; children: React.ReactNode}> = ({unten, strich, id, linie, deckt, children}) => {
   const p = useZug(0);
   return <g>
@@ -290,7 +290,7 @@ const Tasse: React.FC<{x: number; y: number; m: number}> = ({x, y, m}) => (
     </g>
   </g>
 );
-const Moebel: React.FC = React.memo(() => (
+const Moebel: React.FC<{tassen?: boolean}> = React.memo(({tassen = true}) => (
     <g>
       {/* Hängeschränke: Unterkante y 250, Griffe, Schattenfuge, daran drei Tassen */}
       <Fl d={re(X0, Y0, 706 - X0, 250 - Y0)} s={4} c={G} ab={0.1} />
@@ -301,7 +301,7 @@ const Moebel: React.FC = React.memo(() => (
       </React.Fragment>)}
       <Gl d={li(X0, 236, 706, 236)} w={3} c={G} ab={0.2} />
       <Wisch x={X0} w={706 - X0}><Feder box={[X0, 252, 702 - X0, 14]} winkel={118} abstand={9} w={2.4} c={G} seed="ks" /></Wisch>
-      <Tasse x={518} y={272} m={0} /><Tasse x={600} y={272} m={1} /><Tasse x={676} y={272} m={2} />
+      {tassen && <><Tasse x={518} y={272} m={0} /><Tasse x={600} y={272} m={1} /><Tasse x={676} y={272} m={2} /></>}
       {/* Kühlschrank rechts neben der Tür mit Zettel und Magnet */}
       <Fl d={rr(1040, 440, 420, 900, 20)} s={4} c={G} ab={0.3} />
       <Gl d={li(1040, 664, 1460, 664) + ' ' + li(1040, 676, 1460, 676)} w={3} c={G} ab={0.4} />
@@ -309,13 +309,13 @@ const Moebel: React.FC = React.memo(() => (
       <g transform="rotate(-4 1140 780)"><Fl d={re(1096, 730, 90, 112)} s={3.5} c={G} ab={0.5} /><Gl d="M 1110 764 h 60 M 1110 784 h 48 M 1110 804 h 56" w={3} c={G} ab={0.6} /><Wisch x={1120} w={40}><circle cx={1140} cy={734} r={9} fill={G} /></Wisch></g>
     </g>
 ));
-const KuecheHinten: React.FC<{inTuer?: React.ReactNode}> = ({inTuer}) => {
+const KuecheHinten: React.FC<{inTuer?: React.ReactNode; tassen?: boolean}> = ({inTuer, tassen}) => {
   const id = useUid('kt'), t = KUECHE.tuer, tr = t.x + t.w;
   return (
     <g>
       <rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill={P} />
       <Fliesen />
-      <Moebel />
+      <Moebel tassen={tassen} />
       {/* Türöffnung: Flur dahinter, rechts die Laibung (Kamera steht links davon) */}
       <path d={re(t.x, t.y, t.w, 760)} fill={P} />
       <clipPath id={id}><path d={re(t.x, t.y, t.w, t.h + 60)} /></clipPath>
@@ -333,7 +333,7 @@ const KuecheHinten: React.FC<{inTuer?: React.ReactNode}> = ({inTuer}) => {
   );
 };
 // Theke: Platte in Aufsicht (y 1120 bis 1176), Vorderkante mit Schatten, Front mit Schranktüren bis unten, Hahn links, Geschirrtuch rechts
-const KuecheVorne: React.FC = React.memo(() => {
+const KuecheVorne: React.FC<{becken?: boolean}> = React.memo(({becken = true}) => {
   const o = KUECHE.theke, v = KUECHE.vorderkante;
   const hahn = `M 62 1136 L 62 962 C 62 900 142 900 142 962 L 142 984`;
   return (
@@ -353,7 +353,7 @@ const KuecheVorne: React.FC = React.memo(() => {
       <L d={li(X0, v, X1, v)} s={6} seed="th2" ab={0.1} />
       <L d={li(X0, v + 32, X1, v + 32)} s={5} seed="th3" ab={0.15} />
       <Wisch x={X0} w={X1 - X0}><Feder box={[X0, v + 36, X1 - X0, 24]} winkel={118} abstand={9} w={2.8} locker={0.25} seed="thk" /></Wisch>
-      <g transform="translate(-22 0)">
+      {becken && <g transform="translate(-22 0)">
       {/* Becken und Schwanenhals */}
       <Gl d="M 20 1158 C 60 1146 150 1146 196 1158" w={3.5} ab={0.5} />
       <Gl d={hahn} w={25} ab={0.3} />
@@ -362,7 +362,7 @@ const KuecheVorne: React.FC = React.memo(() => {
       <Fl d={rr(127, 978, 30, 14, 4)} s={4} ab={0.5} />
       <Fl d={rr(40, 1124, 46, 16, 5)} s={5} ab={0.4} />
       <Fl d={poly([78, 1040], [112, 1022], [118, 1034], [82, 1056])} s={4} ab={0.5} />
-      </g>
+      </g>}
       {/* Geschirrtuch über der Kante */}
       <g>
         <Fl d="M 846 1166 C 880 1160 930 1160 962 1166 L 968 1330 C 940 1340 920 1326 900 1336 C 880 1344 862 1330 842 1336 Z" s={5} seed="gt" ab={0.4} />
@@ -373,12 +373,12 @@ const KuecheVorne: React.FC = React.memo(() => {
     </g>
   );
 });
-export const KuecheTellerG: React.FC<KuecheProps> = ({ebene = 'alle', inTuer, kante, unten = kante ?? 1236, kanteStrich = 6, zeichnen = 1}) => {
+export const KuecheTellerG: React.FC<KuecheProps> = ({ebene = 'alle', inTuer, kante, unten = kante ?? 1236, kanteStrich = 6, zeichnen = 1, tassen = true, becken = true}) => {
   const a = useUid('ka'), b = useUid('kb');
   return (
     <Zug.Provider value={zeichnen}>
-      {ebene !== 'vorne' && <Kante id={a} unten={unten} strich={kanteStrich} linie={false}><KuecheHinten inTuer={inTuer} /></Kante>}
-      {ebene !== 'hinten' && <Kante id={b} unten={unten} strich={kanteStrich} linie deckt><KuecheVorne /></Kante>}
+      {ebene !== 'vorne' && <Kante id={a} unten={unten} strich={kanteStrich} linie={false}><KuecheHinten inTuer={inTuer} tassen={tassen} /></Kante>}
+      {ebene !== 'hinten' && <Kante id={b} unten={unten} strich={kanteStrich} linie deckt><KuecheVorne becken={becken} /></Kante>}
     </Zug.Provider>
   );
 };

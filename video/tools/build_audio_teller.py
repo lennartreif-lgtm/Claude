@@ -563,6 +563,120 @@ if voice is not None:
     def herzton():
         return (tone(1046, 0.11, 14) * np.minimum(1, np.arange(int(0.11 * SR)) / (0.004 * SR))[: len(tone(1046, 0.11, 14))]).astype(np.float32)
 
+    # ---------- Paket 37: Porzellan, Holz, Müllbeutel (Cutter, 23.12.2026), eigene Klangsynthese ----------
+    # Teiltöne einer freien runden Platte sind unharmonisch. Hohe klingen schneller aus, gestapelte Teller dämpfen sich gegenseitig.
+    PORZ = [(1.0, 1.0, 1.0), (1.73, 0.75, 1.15), (2.33, 0.62, 1.35), (3.27, 0.42, 1.7), (3.91, 0.34, 2.0), (4.72, 0.22, 2.5)]
+
+    def scherbe(f0, aus=0.3, hart=1.0, dauer=None, r=None):
+        # ein Teller wird angeschlagen. aus = Sekunden bis -60 dB beim Grundton
+        r = r or rng
+        n = int((dauer or aus) * SR)
+        x = np.arange(n) / SR
+        y = np.zeros(n)
+        for k, (v, a, d) in enumerate(PORZ):
+            f = f0 * v * (1 + 0.012 * (r.random() - 0.5))
+            if f > 9200:
+                continue
+            # zwei dicht benachbarte Töne je Teilton: kein Teller ist ganz rund, das gibt das typische Schwirren
+            y += a * hart ** k * np.exp(-x * 6.9 * d / aus) * (np.sin(2 * pi * f * x + r.random() * 6) + 0.6 * np.sin(2 * pi * f * 1.006 * x + r.random() * 6))
+        rausch = r.standard_normal(n) * np.exp(-x * 700)
+        rausch = rausch - onepole(rausch.astype(np.float32), 2500)
+        y = (y + 1.5 * rausch) * np.minimum(1, x / 0.0004) * np.minimum(1, (n / SR - x) / 0.01)
+        return (y / (np.abs(y).max() + 1e-9)).astype(np.float32)
+
+    def teller(var=0, nach=2, holz_=0.5, aus=0.26):
+        # Knall auf den Stapel: drei Teller schlagen im Abstand weniger Millisekunden an, darunter kurz die Theke, danach klappert es nach
+        r = np.random.default_rng(370 + var)
+        f = [(1740, 2130, 2790), (1590, 2310, 2520), (1860, 2040, 3010)][var % 3]
+        y = np.zeros(int(0.62 * SR), np.float32)
+
+        def leg(at, x, g):
+            i = int(at * SR)
+            m = min(len(x), len(y) - i)
+            y[i:i + m] += g * x[:m]
+        for k, (at, g) in enumerate([(0.0, 1.0), (0.005 + 0.003 * var, 0.7), (0.013 + 0.004 * r.random(), 0.45)]):
+            leg(at, scherbe(f[k], aus * (1 - 0.15 * k), 0.95, r=r), g)
+        x = np.arange(int(0.14 * SR)) / SR
+        h = np.sin(2 * pi * np.cumsum(235 + 90 * np.exp(-x * 70)) / SR) * np.exp(-x * 42) + 0.5 * np.sin(2 * pi * 520 * x) * np.exp(-x * 70)
+        h = h + 1.4 * onepole((r.standard_normal(len(x)) * np.exp(-x * 90)).astype(np.float32), 1100)
+        leg(0, (h * np.minimum(1, x / 0.001)).astype(np.float32), holz_)
+        at, g = 0.15 + 0.02 * var, 0.42
+        for k in range(nach):  # die hüpfenden Teller landen: leiser, dichter, heller
+            leg(at, scherbe(f[k % 3] * (1.12 + 0.07 * k), 0.13, 0.8, r=r), g)
+            leg(at + 0.012, scherbe(f[(k + 1) % 3] * 1.05, 0.1, 0.7, r=r), g * 0.5)
+            at += 0.085 * 0.72 ** k
+            g *= 0.62
+        return y / np.abs(y).max()
+
+    def kreisel(dur=0.76):
+        # der oberste Teller eiert aus: Takt wie im Bild (TellerStapelG), wird schneller und leiser
+        r = np.random.default_rng(377)
+        y = np.zeros(int((dur + 0.12) * SR), np.float32)
+        for n_ in range(12):
+            z = (n_ + 0.5) / 2  # 1,6 k + 4,2 k^2 = z
+            k = (-1.6 + (1.6 ** 2 + 4 * 4.2 * z) ** 0.5) / (2 * 4.2)
+            if k >= 0.97:
+                break
+            c = scherbe(1980 + 60 * (n_ % 2), 0.09, 0.7, r=r)
+            i = int(k * dur * SR)
+            y[i:i + len(c)] += c[: len(y) - i] * (1 - k) ** 0.9
+        return y / np.abs(y).max()
+
+    def klang(f0=1760, aus=0.4):
+        # ein einzelner Teller klingt leise nach
+        y = scherbe(f0, aus, 0.55, r=np.random.default_rng(379))
+        return onepole(y, 6000)
+
+    def schleif(dur=0.42):
+        # Porzellan schleift über Holz
+        n = int(dur * SR)
+        x = np.arange(n) / SR
+        y = rng.standard_normal(n).astype(np.float32)
+        y = onepole(y, 4200) - onepole(y, 1100)
+        y = y * (0.65 + 0.35 * np.sin(2 * pi * 41 * x + 3 * np.sin(2 * pi * 5 * x))) + 0.1 * np.sin(2 * pi * 1930 * x) * y
+        return (y * np.sin(np.linspace(0, pi, n)) ** 1.1 / (np.abs(y).max() + 1e-6)).astype(np.float32)
+
+    def holz(f0=310, dumpf=0.0):
+        # Brett trifft Holz: kurzer Schlag mit zwei Teiltönen
+        x = np.arange(int(0.2 * SR)) / SR
+        y = np.sin(2 * pi * np.cumsum(f0 * (1 + 0.25 * np.exp(-x * 90))) / SR) * np.exp(-x * 34) + 0.55 * (1 - 0.6 * dumpf) * np.sin(2 * pi * f0 * 2.31 * x) * np.exp(-x * 58)
+        y = y + 1.6 * onepole((rng.standard_normal(len(x)) * np.exp(-x * 120)).astype(np.float32), 2400 - 1500 * dumpf)
+        return (y * np.minimum(1, x / 0.0008) / np.abs(y).max()).astype(np.float32)
+
+    def strichliste(n=7, dt=0.105):
+        # sieben kurze Stiftstriche auf Fliesen
+        y = np.zeros(int((n * dt + 0.1) * SR), np.float32)
+        for k in range(n):
+            m = int((0.075 if k != 4 else 0.095) * SR)
+            c = rng.standard_normal(m).astype(np.float32)
+            c = (onepole(c, 5200) - onepole(c, 1500)) * np.sin(np.linspace(0, pi, m)) ** 0.7
+            i = int(k * dt * SR)
+            y[i:i + m] += c / np.abs(c).max() * (0.85 + 0.15 * rng.random())
+        return y
+
+    def kante(dur=0.62):
+        # die Kante läuft durch die Figur: ein Strich auf Papier, gleichmäßig, am Ende weg
+        n = int(dur * SR)
+        y = rng.standard_normal(n).astype(np.float32)
+        y = onepole(y, 5000) - onepole(y, 1600)
+        e = np.minimum(1, np.arange(n) / (0.05 * SR)) * np.linspace(1, 0, n) ** 0.7
+        return (y * e * (0.75 + 0.25 * np.sin(2 * pi * 23 * np.arange(n) / SR)) / np.abs(y).max()).astype(np.float32)
+
+    def rascheln(dur=0.4):
+        # Müllbeutel: viele kleine Knicke in dünner Folie, dicht beim Anheben, danach vereinzelt
+        n = int(dur * SR)
+        y = np.zeros(n, np.float32)
+        r = np.random.default_rng(383)
+        for _ in range(95):
+            i = int(min(0.97, r.random() ** 1.5) * n)
+            m = int((0.003 + 0.011 * r.random()) * SR)
+            c = r.standard_normal(m) * np.exp(-np.linspace(0, 5, m))
+            c = onepole(c.astype(np.float32), 3000 + 5000 * r.random())
+            c = c - onepole(c, 900)
+            m = min(m, n - i)
+            y[i:i + m] += (c[:m] / (np.abs(c).max() + 1e-6)) * (0.25 + 0.75 * r.random() ** 2)
+        return y / np.abs(y).max()
+
     # Unter dem Video liegt SYNTHTOPIA (Nutzer, 18.12.2026): kein Raum, keine Bässe, nur trockene Akzente.
     # Geräuschliste aus sfx.json (Cutter, 19.12.2026): nie zwei gleichzeitig, Stille am Höhepunkt.
     liste = json.load(open(f"{OUT}/sfx.json", encoding="utf-8")) if os.path.exists(f"{OUT}/sfx.json") else {"sfx": []}  # vor dem Cutter: nur Stimme
