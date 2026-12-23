@@ -1,0 +1,871 @@
+{
+ "duration": 39.923,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.42,
+   "end": 0.84,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.84,
+   "end": 1.04,
+   "line": 0
+  },
+  {
+   "text": "„Ich",
+   "start": 0.986,
+   "end": 1.266,
+   "line": 0
+  },
+  {
+   "text": "mach",
+   "start": 1.266,
+   "end": 1.466,
+   "line": 0
+  },
+  {
+   "text": "hier",
+   "start": 1.466,
+   "end": 1.606,
+   "line": 0
+  },
+  {
+   "text": "alles",
+   "start": 1.606,
+   "end": 1.906,
+   "line": 0
+  },
+  {
+   "text": "allein.“",
+   "start": 1.906,
+   "end": 2.246,
+   "line": 0
+  },
+  {
+   "text": "Sagst",
+   "start": 2.586,
+   "end": 3.046,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 3.046,
+   "end": 3.146,
+   "line": 1
+  },
+  {
+   "text": "und",
+   "start": 3.146,
+   "end": 3.306,
+   "line": 1
+  },
+  {
+   "text": "klapperst",
+   "start": 3.306,
+   "end": 3.786,
+   "line": 1
+  },
+  {
+   "text": "laut",
+   "start": 3.786,
+   "end": 4.006,
+   "line": 1
+  },
+  {
+   "text": "mit",
+   "start": 4.006,
+   "end": 4.186,
+   "line": 1
+  },
+  {
+   "text": "den",
+   "start": 4.186,
+   "end": 4.326,
+   "line": 1
+  },
+  {
+   "text": "Tellern.",
+   "start": 4.326,
+   "end": 4.666,
+   "line": 1
+  },
+  {
+   "text": "Soll",
+   "start": 5.066,
+   "end": 5.293,
+   "line": 2
+  },
+  {
+   "text": "ruhig",
+   "start": 5.293,
+   "end": 5.613,
+   "line": 2
+  },
+  {
+   "text": "jeder",
+   "start": 5.613,
+   "end": 5.813,
+   "line": 2
+  },
+  {
+   "text": "hören.",
+   "start": 5.813,
+   "end": 6.193,
+   "line": 2
+  },
+  {
+   "text": "Forscher",
+   "start": 6.722,
+   "end": 7.042,
+   "line": 3
+  },
+  {
+   "text": "fragen",
+   "start": 7.042,
+   "end": 7.322,
+   "line": 3
+  },
+  {
+   "text": "Ehepaare",
+   "start": 7.322,
+   "end": 7.862,
+   "line": 3
+  },
+  {
+   "text": "einzeln:",
+   "start": 7.862,
+   "end": 8.282,
+   "line": 3
+  },
+  {
+   "text": "Wie",
+   "start": 8.542,
+   "end": 8.802,
+   "line": 3
+  },
+  {
+   "text": "viel",
+   "start": 8.802,
+   "end": 9.002,
+   "line": 3
+  },
+  {
+   "text": "machst",
+   "start": 9.002,
+   "end": 9.182,
+   "line": 3
+  },
+  {
+   "text": "du",
+   "start": 9.182,
+   "end": 9.282,
+   "line": 3
+  },
+  {
+   "text": "daheim?",
+   "start": 9.282,
+   "end": 9.582,
+   "line": 3
+  },
+  {
+   "text": "Zusammengezählt",
+   "start": 10.332,
+   "end": 10.852,
+   "line": 4
+  },
+  {
+   "text": "haben",
+   "start": 10.852,
+   "end": 11.072,
+   "line": 4
+  },
+  {
+   "text": "beide",
+   "start": 11.072,
+   "end": 11.392,
+   "line": 4
+  },
+  {
+   "text": "mehr",
+   "start": 11.392,
+   "end": 11.652,
+   "line": 4
+  },
+  {
+   "text": "getan,",
+   "start": 11.652,
+   "end": 12.012,
+   "line": 4
+  },
+  {
+   "text": "als",
+   "start": 12.152,
+   "end": 12.272,
+   "line": 4
+  },
+  {
+   "text": "zu",
+   "start": 12.272,
+   "end": 12.452,
+   "line": 4
+  },
+  {
+   "text": "tun",
+   "start": 12.452,
+   "end": 12.632,
+   "line": 4
+  },
+  {
+   "text": "war.",
+   "start": 12.632,
+   "end": 12.792,
+   "line": 4
+  },
+  {
+   "text": "Deine",
+   "start": 13.199,
+   "end": 13.539,
+   "line": 5
+  },
+  {
+   "text": "sauberen",
+   "start": 13.539,
+   "end": 13.959,
+   "line": 5
+  },
+  {
+   "text": "Teller",
+   "start": 13.959,
+   "end": 14.179,
+   "line": 5
+  },
+  {
+   "text": "zählst",
+   "start": 14.179,
+   "end": 14.519,
+   "line": 5
+  },
+  {
+   "text": "du.",
+   "start": 14.519,
+   "end": 14.679,
+   "line": 5
+  },
+  {
+   "text": "Vom",
+   "start": 14.939,
+   "end": 15.159,
+   "line": 5
+  },
+  {
+   "text": "anderen",
+   "start": 15.159,
+   "end": 15.419,
+   "line": 5
+  },
+  {
+   "text": "siehst",
+   "start": 15.419,
+   "end": 15.759,
+   "line": 5
+  },
+  {
+   "text": "du",
+   "start": 15.759,
+   "end": 15.839,
+   "line": 5
+  },
+  {
+   "text": "nur",
+   "start": 15.839,
+   "end": 15.959,
+   "line": 5
+  },
+  {
+   "text": "die",
+   "start": 15.959,
+   "end": 16.079,
+   "line": 5
+  },
+  {
+   "text": "dreckigen.",
+   "start": 16.079,
+   "end": 16.499,
+   "line": 5
+  },
+  {
+   "text": "Warum",
+   "start": 17.014,
+   "end": 17.294,
+   "line": 6
+  },
+  {
+   "text": "tust",
+   "start": 17.294,
+   "end": 17.554,
+   "line": 6
+  },
+  {
+   "text": "du",
+   "start": 17.554,
+   "end": 17.634,
+   "line": 6
+  },
+  {
+   "text": "das?",
+   "start": 17.634,
+   "end": 17.834,
+   "line": 6
+  },
+  {
+   "text": "Weil",
+   "start": 18.284,
+   "end": 18.544,
+   "line": 7
+  },
+  {
+   "text": "du",
+   "start": 18.544,
+   "end": 18.644,
+   "line": 7
+  },
+  {
+   "text": "dich",
+   "start": 18.644,
+   "end": 18.804,
+   "line": 7
+  },
+  {
+   "text": "unsichtbar",
+   "start": 18.804,
+   "end": 19.324,
+   "line": 7
+  },
+  {
+   "text": "fühlst.",
+   "start": 19.324,
+   "end": 19.704,
+   "line": 7
+  },
+  {
+   "text": "Keiner",
+   "start": 20.204,
+   "end": 20.544,
+   "line": 8
+  },
+  {
+   "text": "sagt",
+   "start": 20.544,
+   "end": 20.784,
+   "line": 8
+  },
+  {
+   "text": "Danke.",
+   "start": 20.784,
+   "end": 21.044,
+   "line": 8
+  },
+  {
+   "text": "Also",
+   "start": 21.304,
+   "end": 21.484,
+   "line": 8
+  },
+  {
+   "text": "macht",
+   "start": 21.534,
+   "end": 21.614,
+   "line": 8
+  },
+  {
+   "text": "dein",
+   "start": 21.684,
+   "end": 21.804,
+   "line": 8
+  },
+  {
+   "text": "Kopf",
+   "start": 21.804,
+   "end": 22.084,
+   "line": 8
+  },
+  {
+   "text": "daraus:",
+   "start": 22.084,
+   "end": 22.424,
+   "line": 8
+  },
+  {
+   "text": "Keiner",
+   "start": 22.924,
+   "end": 23.204,
+   "line": 8
+  },
+  {
+   "text": "hilft.",
+   "start": 23.204,
+   "end": 23.504,
+   "line": 8
+  },
+  {
+   "text": "Dabei",
+   "start": 24.32,
+   "end": 24.52,
+   "line": 9
+  },
+  {
+   "text": "wartet",
+   "start": 24.52,
+   "end": 24.86,
+   "line": 9
+  },
+  {
+   "text": "der",
+   "start": 24.86,
+   "end": 25.0,
+   "line": 9
+  },
+  {
+   "text": "andere",
+   "start": 25.0,
+   "end": 25.2,
+   "line": 9
+  },
+  {
+   "text": "genauso",
+   "start": 25.2,
+   "end": 25.56,
+   "line": 9
+  },
+  {
+   "text": "auf",
+   "start": 25.56,
+   "end": 25.78,
+   "line": 9
+  },
+  {
+   "text": "ein",
+   "start": 25.78,
+   "end": 25.9,
+   "line": 9
+  },
+  {
+   "text": "Danke.",
+   "start": 25.9,
+   "end": 26.12,
+   "line": 9
+  },
+  {
+   "text": "Dein",
+   "start": 26.611,
+   "end": 26.93,
+   "line": 10
+  },
+  {
+   "text": "Klappern",
+   "start": 26.93,
+   "end": 27.29,
+   "line": 10
+  },
+  {
+   "text": "sagt:",
+   "start": 27.29,
+   "end": 27.59,
+   "line": 10
+  },
+  {
+   "text": "Hilf",
+   "start": 27.81,
+   "end": 28.09,
+   "line": 10
+  },
+  {
+   "text": "mir.",
+   "start": 28.09,
+   "end": 28.31,
+   "line": 10
+  },
+  {
+   "text": "Gemeint",
+   "start": 28.31,
+   "end": 28.821,
+   "line": 10
+  },
+  {
+   "text": "ist:",
+   "start": 28.821,
+   "end": 29.081,
+   "line": 10
+  },
+  {
+   "text": "Sieh",
+   "start": 29.381,
+   "end": 29.621,
+   "line": 10
+  },
+  {
+   "text": "mich.",
+   "start": 29.621,
+   "end": 29.801,
+   "line": 10
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 30.687,
+   "end": 31.147,
+   "line": 11
+  },
+  {
+   "text": "Hast",
+   "start": 31.347,
+   "end": 31.587,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 31.587,
+   "end": 31.707,
+   "line": 11
+  },
+  {
+   "text": "schon",
+   "start": 31.707,
+   "end": 31.867,
+   "line": 11
+  },
+  {
+   "text": "extra",
+   "start": 31.867,
+   "end": 32.187,
+   "line": 11
+  },
+  {
+   "text": "laut",
+   "start": 32.187,
+   "end": 32.467,
+   "line": 11
+  },
+  {
+   "text": "geklappert?",
+   "start": 32.467,
+   "end": 32.927,
+   "line": 11
+  },
+  {
+   "text": "Ja",
+   "start": 33.147,
+   "end": 33.547,
+   "line": 11
+  },
+  {
+   "text": "oder",
+   "start": 33.547,
+   "end": 33.787,
+   "line": 11
+  },
+  {
+   "text": "nein.",
+   "start": 33.787,
+   "end": 34.651,
+   "line": 11
+  },
+  {
+   "text": "Folg",
+   "start": 34.911,
+   "end": 35.305,
+   "line": 12
+  },
+  {
+   "text": "mir,",
+   "start": 35.305,
+   "end": 35.445,
+   "line": 12
+  },
+  {
+   "text": "wenn",
+   "start": 35.545,
+   "end": 35.605,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 35.605,
+   "end": 35.725,
+   "line": 12
+  },
+  {
+   "text": "wissen",
+   "start": 35.725,
+   "end": 35.985,
+   "line": 12
+  },
+  {
+   "text": "willst,",
+   "start": 35.985,
+   "end": 36.245,
+   "line": 12
+  },
+  {
+   "text": "warum",
+   "start": 36.385,
+   "end": 36.485,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 36.485,
+   "end": 36.665,
+   "line": 12
+  },
+  {
+   "text": "tust,",
+   "start": 36.665,
+   "end": 36.965,
+   "line": 12
+  },
+  {
+   "text": "was",
+   "start": 37.065,
+   "end": 37.145,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 37.145,
+   "end": 37.285,
+   "line": 12
+  },
+  {
+   "text": "tust.",
+   "start": 37.285,
+   "end": 37.605,
+   "line": 12
+  },
+  {
+   "text": "Und",
+   "start": 37.845,
+   "end": 38.092,
+   "line": 13
+  },
+  {
+   "text": "bevor",
+   "start": 38.092,
+   "end": 38.372,
+   "line": 13
+  },
+  {
+   "text": "du",
+   "start": 38.372,
+   "end": 38.512,
+   "line": 13
+  },
+  {
+   "text": "das",
+   "start": 38.512,
+   "end": 38.692,
+   "line": 13
+  },
+  {
+   "text": "nächste",
+   "start": 38.692,
+   "end": 38.932,
+   "line": 13
+  },
+  {
+   "text": "Mal",
+   "start": 38.932,
+   "end": 39.132,
+   "line": 13
+  },
+  {
+   "text": "sagst:",
+   "start": 39.132,
+   "end": 39.512,
+   "line": 13
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Ich mach hier alles allein.“",
+   "start": 0.0,
+   "end": 2.246
+  },
+  {
+   "art": "ertappt",
+   "text": "Sagst du und klapperst laut mit den Tellern.",
+   "start": 2.586,
+   "end": 4.666
+  },
+  {
+   "art": "fakt",
+   "text": "Soll ruhig jeder hören.",
+   "start": 5.066,
+   "end": 6.193
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher fragen Ehepaare einzeln: Wie viel machst du daheim?",
+   "start": 6.722,
+   "end": 9.582
+  },
+  {
+   "art": "staunen",
+   "text": "Zusammengezählt haben beide mehr getan, als zu tun war.",
+   "start": 10.332,
+   "end": 12.792
+  },
+  {
+   "art": "ertappt",
+   "text": "Deine sauberen Teller zählst du. Vom anderen siehst du nur die dreckigen.",
+   "start": 13.199,
+   "end": 16.499
+  },
+  {
+   "art": "frage",
+   "text": "Warum tust du das?",
+   "start": 17.014,
+   "end": 17.834
+  },
+  {
+   "art": "fakt",
+   "text": "Weil du dich unsichtbar fühlst.",
+   "start": 18.284,
+   "end": 19.704
+  },
+  {
+   "art": "fakt",
+   "text": "Keiner sagt Danke. Also macht dein Kopf daraus: Keiner hilft.",
+   "start": 20.204,
+   "end": 23.504
+  },
+  {
+   "art": "fakt",
+   "text": "Dabei wartet der andere genauso auf ein Danke.",
+   "start": 24.32,
+   "end": 26.12
+  },
+  {
+   "art": "ertappt",
+   "text": "Dein Klappern sagt: Hilf mir. Gemeint ist: Sieh mich.",
+   "start": 26.611,
+   "end": 29.801
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Hast du schon extra laut geklappert? Ja oder nein.",
+   "start": 30.687,
+   "end": 34.651
+  },
+  {
+   "art": "fakt",
+   "text": "Folg mir, wenn du wissen willst, warum du tust, was du tust.",
+   "start": 34.911,
+   "end": 37.605
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 37.845,
+   "end": 39.512
+  }
+ ],
+ "ev": {
+  "end": 39.923,
+  "fresse0": 0.42,
+  "ich0": 0.986,
+  "alles0": 1.606,
+  "allein0": 1.906,
+  "sagst1": 2.586,
+  "klapperst1": 3.306,
+  "laut1": 3.786,
+  "tellern1": 4.326,
+  "soll2": 5.066,
+  "ruhig2": 5.293,
+  "hoeren2": 5.813,
+  "forscher3": 6.722,
+  "ehepaare3": 7.322,
+  "einzeln3": 7.862,
+  "wie3": 8.542,
+  "machst3": 9.002,
+  "daheim3": 9.282,
+  "zusammengezaehlt4": 10.332,
+  "beide4": 11.072,
+  "mehr4": 11.392,
+  "getan4": 11.652,
+  "als4": 12.152,
+  "war4": 12.632,
+  "deine5": 13.199,
+  "sauberen5": 13.539,
+  "zaehlst5": 14.179,
+  "vom5": 14.939,
+  "anderen5": 15.159,
+  "siehst5": 15.419,
+  "dreckigen5": 16.079,
+  "warum6": 17.014,
+  "weil7": 18.284,
+  "unsichtbar7": 18.804,
+  "fuehlst7": 19.324,
+  "keiner8": 20.204,
+  "sagt8": 20.544,
+  "danke8": 20.784,
+  "also8": 21.304,
+  "kopf8": 21.804,
+  "daraus8": 22.084,
+  "hilft8": 23.204,
+  "dabei9": 24.32,
+  "wartet9": 24.52,
+  "genauso9": 25.2,
+  "danke9": 25.9,
+  "dein10": 26.611,
+  "klappern10": 26.93,
+  "hilf10": 27.81,
+  "gemeint10": 28.31,
+  "ist10": 28.821,
+  "sieh10": 29.381,
+  "mich10": 29.621,
+  "ehrlich11": 30.687,
+  "extra11": 31.867,
+  "laut11": 32.187,
+  "geklappert11": 32.467,
+  "ja11": 33.147,
+  "nein11": 33.787,
+  "folg12": 34.911,
+  "mir12": 35.305,
+  "warum12": 36.385,
+  "was12": 37.065,
+  "und13": 37.845,
+  "bevor13": 38.092,
+  "naechste13": 38.692,
+  "sagst13": 39.132,
+  "z0": 0.0,
+  "z1": 2.586,
+  "z2": 5.066,
+  "z3": 6.722,
+  "z4": 10.332,
+  "z5": 13.199,
+  "z6": 17.014,
+  "z7": 18.284,
+  "z8": 20.204,
+  "z9": 24.32,
+  "z10": 26.611,
+  "z11": 30.687,
+  "z12": 34.911,
+  "z13": 37.845
+ }
+}
