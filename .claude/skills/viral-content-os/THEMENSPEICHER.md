@@ -11,7 +11,7 @@ So ist es gemeint:
 ## Rangliste: die 8 stärksten
 
 1. „Selber schuld.“ (Nr. 1) Jeder hat es schon gesagt, das Motiv ist dieselbe Angst wie im Auto-Text, und niemand fühlt sich als Lager angegriffen.
-2. „Ich mach hier alles allein.“ (Nr. 16) Jedes Paar und jede WG streitet darüber, und man schickt es genau einer Person.
+2. ~~„Ich mach hier alles allein.“~~ benutzt in Paket 37 (Nr. 16) Jedes Paar und jede WG streitet darüber, und man schickt es genau einer Person.
 3. „Ich urteile nicht nach dem Äußeren.“ (Nr. 2) Alle halten sich für fair, und die Studie widerlegt es in einer Zehntelsekunde.
 4. „Ich vertraue dir.“ (Nr. 21) Das Handy des Partners liegt auf jedem Nachttisch, und beide Antworten auf die Frage lösen Gespräche aus.
 5. „Ich habe nichts zu verbergen.“ (Nr. 24) Die Pizza-Studie ist als Szene sofort verständlich und endet mit einem Verrat an Freunden.
@@ -111,7 +111,7 @@ So ist es gemeint:
 - Hinweis: Platz neun der Liste. Abstand zu Paket 26 (Lügen) halten: hier geht es ums Schweigen.
 
 ## Beziehung und Familie
-### 16. „Ich mach hier alles allein.“ | Reibung hoch
+### 16. ~~„Ich mach hier alles allein.“~~ benutzt in Paket 37 | Reibung hoch
 - Szene: Du räumst laut die Spülmaschine aus, damit man es hört. Auf dem Balkon bringt der andere gerade den Müll weg.
 - Warum: Bei deiner Arbeit warst du dabei, bei seiner nicht. Und wer mehr gibt, kann nicht der Schuldige sein. Also zählt dein Kopf nur deine Teller.
 - Studie: Ehepaare kreuzen getrennt an, wer wie viel im Haushalt macht. Zusammengezählt kommt oft mehr heraus, als es Arbeit gibt. Ross und Sicoly 1979, JPSP, doi 10.1037/0022-3514.37.3.322 (37 Paare, genaues Ergebnis prüfen). In Gruppen von Autoren und Studenten bestätigt: Schroeder, Caruso und Epley 2016, doi 10.1037/xap0000080.

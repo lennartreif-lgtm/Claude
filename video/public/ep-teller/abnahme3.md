@@ -47,3 +47,34 @@ Frame 0 mit Satz, Auflösung 564 bis 585, Müllbeutel auf "hilft", Wand und Flur
 
 ## Für Runde 2
 Punkt 1 bis 7 müssen erledigt sein, dann rechne ich mit 8,8. Standbilder: 10, 20, 57, 176, 440, 485, 620, 680, 700, 905, 931, 935, 1048, 1185.
+
+# Fassung 2 (teller37_v2.mp4), Endabnahme Regisseur, 23.12.2026: 8,7, FREIGABE
+
+Geprüft: alle zehn Stellen in Schritten von 1 bis 6 Frames, dazu 396 bis 412, 665 bis 700, 925 bis 947, 1160 bis 1193, elf Bilder groß, der Rest als Übersicht alle 20 Frames. Ton gemessen, nicht gehört.
+
+| Kategorie | Fassung 1 | Fassung 2 |
+|---|---|---|
+| Sekunde 0 bis 3 (doppelt) | 8 | 9 |
+| Figuren und Ausdruck | 8 | 9 |
+| Welt und Licht (CI) | 9 | 9 |
+| Lesbarkeit | 8 | 9 |
+| Rhythmus | 7 | 8 |
+| Übergänge | 7 | 8 |
+| Ton | 9 | 9 |
+| Loop | 9 | 9 |
+| Überschneidungen | 7 | 8 |
+
+**Zehn Punkte:** alle erledigt. Unter der Plakette ist kein Zipfel mehr, "du" wirkt erwischt. Bei SIEH MICH schauen sich beide an. KEINER SAGT DANKE wird KEINER HILFT ist stärker als vorher. Der Schmutz ist auf 480 fertig und steht rund 0,8 s. Das Display ist beim Aufdrehen an, die Hand dreht mit. "Folg mir" kommt erst nach den Kommentaren.
+
+**Gezielt gefragt**
+- 396 bis 412: Küche zeichnet sich in rund 0,3 s um den Stapel, der Stapel bleibt der Halt. Kein Fehler auf dem Handy.
+- 669 bis 696: KEINER steht 0,9 s allein. Das liest man als offenen Satz, nicht als Lücke. Bleibt.
+- 925 bis 947: sauber, der schmale Teller ist nur 1 bis 2 Frames verwischt.
+- 1160 bis 1193 und Loop: Abweichung letzter Frame gegen Frame 0 1,02, mit dem Auge gleich, Aufprall auf Frame 0.
+- Ton: -14,0 LUFS, True Peak -3,4 dBFS, 1194 Frames, 39,8 s. Vier Knalle je -8,0 dB zur Stimme, "Halt" 11 dB über dem Geräusch. Die zwei verschobenen Geräusche (420 und 456) sitzen zum Bild.
+
+**Merkpunkte fürs nächste Video, keine Nacharbeit**
+1. 1170 bis 1191: Der Zipfel verschwindet hinter Hand und Teller, die Blase scheint aus dem Teller zu kommen. Künftig den Platz der gehobenen Hand schon beim Planen der Blase freihalten.
+2. 402 bis 406: Beim Aufbau eines Raums Menschen als Ganzes erscheinen lassen, nicht als schmalen Streifen.
+3. 1048 bis 1050: Weichzug auf Text sieht im Standbild wie ein Strichcode aus. Kommentare lieber ohne Weichzug hinausgleiten lassen.
+4. Forschungsszenen brauchen einen Menschen oder etwas Rotes im Bild, sechs Sekunden nur Gegenstände sind die ruhigste Strecke des Videos.

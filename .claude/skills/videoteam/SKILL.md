@@ -24,3 +24,10 @@ Die Hauptsitzung ist der Produzent. Sie ruft die Rollen als Hilfsagenten auf, gi
 - Kleine Korrekturen macht die Hauptsitzung selbst, ohne Agent.
 - Jeder Agent bekommt im Auftrag: Paketnummer, Pfade, was genau zu tun ist, was er abgeben soll.
 - Agenten laufen parallel, wo nichts voneinander abhängt (Schritt 5).
+
+## Lehren aus Paket 37 (Abnahme 8,7)
+
+- Der Satz des Videos steht ab Frame 0 in einer Sprechblase, die Plakette HALT DEINE FRESSE drückt sie platt. Der Zipfel der Blase verschwindet, solange die Plakette da ist, sonst sagt die Figur den Satz selbst.
+- Wer im Text gesehen werden will, muss im Bild auch angeschaut werden: Blickrichtung schon im Szenenplan festlegen.
+- Platz für eine gehobene Hand neben dem Blasenzipfel einplanen. Blasen und Displays nie leer zeigen.
+- Menschen beim Aufbau eines Raums nie als Streifen zeigen. Kein Weichzug auf Text. In Forschungsszenen einen Menschen oder Rot ins Bild.
