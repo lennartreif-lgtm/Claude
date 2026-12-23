@@ -530,23 +530,44 @@ const Nacht: React.FC<{t: number}> = ({t}) => {
 };
 
 // =====================================================================================================
-// S6 DIE HECKSCHEIBE IST DERSELBE SCHWARZE SPIEGEL. T9: das Schwarz schrumpft auf die Scheibe, darin zeichnet sich dein Gesicht.
+// S6 DIE HECKSCHEIBE IST DERSELBE SCHWARZE SPIEGEL. T9: das Schwarz schrumpft auf die Scheibe, darin gehen zwei Augen auf.
 // T10: Augen zu, das Schwarz sinkt wie eine Scheibe weg, Fahrt hinein.
 // =====================================================================================================
 const AU = {x: 600, y: 1130, s: 2.1};
 const GLAS_M: Pt = [AU.x, AU.y - 228 * AU.s];
-// Spiegelbild in der Heckscheibe, Einheiten wie AutoHeckG. Immer nur Linien auf der ganz schwarzen Scheibe, nie eine freistehende Figur.
-const HeckSpiegel: React.FC<{t: number; f: number}> = ({t, f}) => {
-  const da = seg(t, T9E - 1 / FPS, T9E + 0.3, io), nah = mix(1, 1.05, seg(t, T9E, T10A, lin));
-  const blink = Math.max(lid(t, E.du8 ?? wortZeit(8, 'du') - 0.1), seg(t, T10A - 6 / FPS, T10A - 1 / FPS, io));
-  const x = mix(-150, 170, da);
-  return da <= 0 ? null : (
-    <g clipPath="url(#hsw)"><clipPath id="hsw"><path d={`M -150 -290 L ${x + 20} -290 L ${x - 20} -160 L -150 -160 Z`} /></clipPath>
-      {/* Glas: dünne Innenkante wie am Handydisplay und Lichtstreifen, die auch über das Gesicht laufen */}
-      <path d="M -96.5 -186 L -83 -244 C -80 -255 -76 -259 -66 -260 C -30 -264 30 -264 66 -260 C 76 -259 80 -255 83 -244 L 96.5 -186 C 60 -181 -60 -181 -96.5 -186 Z" transform="translate(0 -228) scale(1.17 1.06) translate(0 225)" stroke={G} strokeWidth={1.3} fill="none" />
-      <g transform={`translate(-8 -223) scale(${(nah / AU.s).toFixed(4)})`}><SpiegelKopf x={0} y={0} s={1.12} f={f} weit={seg(t, T9E + 0.1, T9E + 0.35, io)} blink={blink} /></g>
-      <path d="M 78 -262 L 54 -188 M 91 -256 L 70 -192" stroke={G} strokeWidth={1.8} strokeLinecap="round" fill="none" />
-      <path d="M -40 -270 L -66 -186 M -31 -270 L -46 -222" stroke={P} strokeWidth={1.5} strokeLinecap="round" fill="none" />
+// Die Angst: zwei große Augen in der ganz schwarzen Heckscheibe, sonst nichts. Kein Gesicht, sonst liest man einen fremden Mitfahrer.
+// Einheiten wie AutoHeckG. Die Augen öffnen sich aus einer Linie, folgen dir und schließen sich vor T10.
+const ScheibenAuge: React.FC<{sei: 1 | -1; auf: number; bx: number; by: number}> = ({sei, auf, bx, by}) => {
+  // lokal liegt die Nase links, sei = -1 spiegelt. Oberlid flach und nach innen gesenkt: starrer Blick
+  const o = (y: number) => (6 + (y - 6) * auf).toFixed(2), u = (y: number) => (6 + (y - 6) * (0.25 + 0.75 * auf)).toFixed(2);
+  const lid = `M -36 9 C -26 ${o(-13)} -8 ${o(-24)} 10 ${o(-23)} C 24 ${o(-22)} 34 ${o(-10)} 39 2`;
+  const auge = `${lid} C 28 ${u(17)} 12 ${u(23)} -6 ${u(22)} C -20 ${u(21)} -30 ${u(16)} -36 9 Z`;
+  const ix = 2 + sei * bx, iy = 0 + by, id = `sa36${sei}`;
+  return (
+    <g transform={`translate(${sei * 49} -226) scale(${sei} 1)`}>
+      <clipPath id={id}><path d={auge} /></clipPath>
+      {auf > 0.05 && <g clipPath={`url(#${id})`}>
+        <rect x={-45} y={-32} width={92} height={62} fill={P} />
+        <circle cx={ix} cy={iy} r={15.5} fill={K} /><circle cx={ix} cy={iy} r={13.2} fill={G} />
+        <path d={Array.from({length: 22}, (_, i) => { const w = (i / 22) * Math.PI * 2, r1 = 13 - (i % 2) * 2.2; return `M ${(ix + Math.cos(w) * 7).toFixed(1)} ${(iy + Math.sin(w) * 7).toFixed(1)} L ${(ix + Math.cos(w) * r1).toFixed(1)} ${(iy + Math.sin(w) * r1).toFixed(1)}`; }).join(' ')} stroke={K} strokeWidth={0.9} fill="none" />
+        <circle cx={ix} cy={iy} r={6.4} fill={K} /><circle cx={ix + sei * 4} cy={iy - 5} r={2.6} fill={P} />
+        <path d={Array.from({length: 13}, (_, i) => { const x = -28 + i * 5, y = -23 + Math.pow((x - 8) / 38, 2) * 17; return `M ${x} ${o(y - 2)} L ${x - 1.5} ${(Number(o(y)) + 5 + (i % 3) * 1.4).toFixed(1)}`; }).join(' ')} stroke={K} strokeWidth={0.9} fill="none" />
+      </g>}
+      <path d={lid} stroke={P} strokeWidth={3} strokeLinecap="round" fill="none" />
+      <path d={`M -24 ${o(-22)} C -10 ${o(-32)} 14 ${o(-33)} 30 ${o(-22)}`} stroke={P} strokeWidth={1.4} strokeLinecap="round" fill="none" opacity={cl(auf * 3)} />
+    </g>
+  );
+};
+const HeckSpiegel: React.FC<{t: number; f: number}> = ({t}) => {
+  if (t < T9E - 1 / FPS) return null;
+  const auf = seg(t, T9E, T9E + 0.3, aus) * (1 - seg(t, T10A - 6 / FPS, T10A - 1 / FPS, io)) * (1 - lid(t, (E.nicht8 ?? wortZeit(8, 'nicht')) + 0.32));
+  // Blick geht erst geradeaus, dann hinunter zu dir und bleibt dort, mit winzigem Zittern
+  const hin = seg(t, T9E + 0.32, T9E + 0.5, io), zit = Math.sin(t * 23) * 0.35;
+  return (
+    <g>
+      <ScheibenAuge sei={-1} auf={auf} bx={-7 * hin + zit} by={6 * hin} />
+      <ScheibenAuge sei={1} auf={auf} bx={-7 * hin + zit} by={6 * hin} />
+      <path d="M 100 -262 L 92 -240 M 108 -238 L 101 -219" stroke={G} strokeWidth={1.6} strokeLinecap="round" fill="none" />
     </g>
   );
 };
@@ -593,7 +614,7 @@ const T10: React.FC<{t: number; f: number}> = ({t, f}) => {
       {imRahmen(<><div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}}>{p < 0.97 && <Kamera k={ks}><HeckAuto t={T10A} f={f} spiegel={false} du={false} /></Kamera>}
       <Svg><defs><clipPath id="gl10"><path d={HECK_SCHEIBE} transform={clip} /></clipPath></defs></Svg>
       <div style={{position: 'absolute', inset: 0, clipPath: p < 0.97 ? 'url(#gl10)' : undefined}}><AbsoluteFill style={{background: P}} /><Kamera k={ki}><Rueckbank t={t} f={f} kanteY={KANTE} /></Kamera></div>
-      {/* Das Schwarz mit deinem Gesicht sinkt weg wie eine Scheibe und gibt den Innenraum frei */}
+      {/* Das Schwarz sinkt weg wie eine Scheibe und gibt den Innenraum frei */}
       {sink < 1 && <Svg><g clipPath="url(#gl10)"><g transform={`${clip} translate(0 ${(108 * sink).toFixed(2)})`}><path d={HECK_SCHEIBE} fill={K} stroke={K} strokeWidth={2} /><clipPath id="sk10"><path d={HECK_SCHEIBE} /></clipPath><g clipPath="url(#sk10)" opacity={1 - seg(p, 0.02, 0.2, lin)}><HeckSpiegel t={T10A} f={f} /></g></g></g></Svg>}</div></>, KANTE, false)}
       {lb > 160 && <div style={{position: 'absolute', left: 540 - lb / 2, width: lb, top: KANTE - 3, height: 6, background: K}} />}
       {links < 620 && <DuVonHinten x={110 - links * 1.4} y={2030 + links} s={0.75 * mixZ(1, 1.6, cl(p * 1.5))} f={f} blick={0.35} neig={-2.5} />}
@@ -727,7 +748,7 @@ const chunk = (ws: Wd[], max: number): Wd[][] => {
 const lage = (c: {li: number; ws: Wd[]}): [number, number] => {
   if (c.li === 1) return [455, 425];
   if (c.li === 10 && c.ws[0].start > T11A - 0.1) return [250, 630];
-  if (c.li === 11) return c.ws[0].start < RUECKA ? [100, 540] : [430, 450];
+  if (c.li === 11) return c.ws[0].start < RUECKA ? [100, 540] : c.ws[0].start < E.was11 - 0.05 ? [200, 500] : [430, 450];
   return c.li === 12 ? [460, 420] : [100, 780];
 };
 const umbruch2 = (ws: Wd[], max: number): (Wd | null)[] => {
@@ -748,14 +769,14 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   if (idx < 0) return null;
   const c = CHUNKS[idx], next = CHUNKS[idx + 1];
   const weiter = next && next.li === c.li && next.ws[0].start - c.ws[c.ws.length - 1].end < 0.5;
-  const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, ZEILE_BIS[c.li] ?? 99);
+  const ende = c.li === 10 && !weiter ? E.folg11 - 0.1 : Math.min(c.ws[c.ws.length - 1].end + 0.32, ZEILE_BIS[c.li] ?? 99); // Die Frage bleibt stehen bis zum Folgen
   if (!weiter && t > ende) return null;
   const [lx, lw] = lage(c);
   const plakette = PLAKETTE.has(c.li) && t >= T11A;
   const nacht = c.li === 7 && t >= T8A + 0.22; // Umkehrung: Papier auf Tusche
   const o = plakette && c.li > 10 ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   return (
-    <div style={{position: 'absolute', left: lx, width: lw, top: 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: c.li >= 11 ? 'flex-start' : 'center', opacity: o}}>
+    <div style={{position: 'absolute', left: lx, width: lw, top: c.li === 11 && c.ws[0].start > E.was11 - 0.05 ? 1345 : 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: c.li >= 11 ? 'flex-start' : 'center', opacity: o}}>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 0, maxWidth: lw, padding: plakette ? '10px 24px' : '10px 0px', boxSizing: 'border-box', background: plakette ? P : undefined, borderRadius: 24}}>
         {umbruch2(c.ws, lw - 48).map((w, k) => w === null ? <span key={k} style={{flexBasis: '100%', height: 0}} /> : <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? (nacht ? P : K) : G}}>{w.text}</span>)}
       </div>
