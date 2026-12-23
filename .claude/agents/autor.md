@@ -46,6 +46,7 @@ Sammle im Kopf mindestens fünf Themen und nimm das, aus dem die beste Geschicht
 2. Zwei Ertappt-Sätze mit dem Alltagsbild ("Sagst du, während …"). Hier entstehen die meisten Likes.
 3. Die Studie als Szene, die das Bild weiterdreht.
 4. Höchstens eine prüfbare Zahl, wenn sie die Szene größer macht.
+   Danach wörtlich "Warum tust du das?" und in zwei bis drei Zeilen die Antwort mit einem tieferen Motiv (Muster: `video/public/ep-auto/sprechtext.txt`, vom Nutzer am 23.12.2026 als Maßstab für alle Texte festgelegt).
 5. Die Pointe, kurz, mit dem Bild vom Anfang.
 6. `[frage] Ehrlich: … ? Ja oder nein.`, eine Frage über den Zuschauer selbst.
 7. `Folg mir, wenn du wissen willst, warum du tust, was du tust.`
