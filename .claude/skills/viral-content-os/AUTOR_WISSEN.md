@@ -1,0 +1,82 @@
+# Autor-Wissen: Wie ein 35-Sekunden-Sprechtext psychologisch gebaut ist
+
+Stand 23.12.2026. Nur Befunde, die an einer Quelle bestätigt sind (Liste unten). Wo eine Regel ein eigener Schluss aus einer Studie ist, steht "Schluss" dabei.
+
+## 1. Kernregeln
+
+### Hook und Neugier
+1. Der Hook ist ein Satz, den der Zuschauer für richtig hält und über sich selbst sagt ("Ich liebe Tiere."). Am neugierigsten sind Menschen, wenn sie glauben, die Antwort halb zu kennen (Kang u. a. 2009, umgekehrtes U). Schluss: Ein Satz, bei dem er sich sicher fühlt, öffnet die größte Lücke, sobald ihm widersprochen wird.
+2. Die Lücke muss geschlossen werden, sonst kippt Neugier in Ärger. Antwort spät, aber sicher (Loewenstein 1994, Informationslücke).
+3. Alles, was der Zuschauer auf sich selbst bezieht, merkt er sich besser als Wissen über andere (Rogers u. a. 1977; Symons und Johnson 1997). Darum "du" statt "Leute" und eine Szene aus seinem Alltag.
+
+### Reibung ohne Feind
+4. Kontroverse bringt Gespräch nur bis zu einem mittleren Grad. Darüber steigt das Unbehagen schneller als das Interesse, und es wird weniger geredet (Chen und Berger 2013). Ziel ist Reibung, nicht Empörung.
+5. Unbehagen entsteht vor allem, wenn man mit seinem Namen Stellung beziehen muss. Wo man anonym ist, bringt mittlere Kontroverse mehr Gespräch (Chen und Berger 2013). Schluss: Die Frage am Ende muss so gestellt sein, dass man beide Antworten öffentlich geben kann, ohne als schlechter Mensch dazustehen.
+6. Moralisch-emotionale Wörter (Schmerz, Angst, Schuld, töten) erhöhen die Verbreitung pro Wort um etwa ein Fünftel, aber vor allem innerhalb der eigenen Gruppe, kaum über Lagergrenzen hinweg (Brady u. a. 2017). Schluss: Wer ein Lager angreift, wird nur in der eigenen Blase geteilt. Wer die Ausrede angreift, die alle Lager kennen, erreicht alle.
+7. Ein Befehl erzeugt Trotz (Reaktanz, Brehm 1966). Eine Szene, in der man sich erkennt, umgeht ihn: Wer in eine Geschichte eintaucht, sucht weniger nach Gegenargumenten (Green und Brock 2000).
+
+### Pointe
+8. Lachen und "Alter, stimmt" entstehen, wenn etwas gleichzeitig eine Verletzung und harmlos ist (Benign Violation, McGraw und Warren 2010). Harmlos wird es durch Abstand, eine zweite gültige Sicht oder geringe Bindung an die verletzte Norm.
+9. Schluss für den Kanal: Die Pointe verletzt das Selbstbild ("Du liebst Tiere. Aber nur die mit Namen."), macht es aber harmlos, indem sie den Mechanismus beschuldigt, nicht den Menschen ("Dein Kopf macht das Tier dumm."). Ohne Verletzung ist sie lahm, ohne Entlastung wird sie zur Anklage.
+10. Die Pointe ist ein kurzer Satz, den man zitieren und weiterschicken kann. Geteilt wird, was den Teilenden klug und eingeweiht aussehen lässt (soziale Währung, Berger 2013 "Contagious").
+
+### Gefühl, Zahl, Szene
+11. Geteilt wird, was aufwühlt: Staunen, Wut, Sorge. Trauer und Mitleid machen ruhig und werden weniger geteilt (Berger und Milkman 2012). Das Ende darf erschrecken oder verblüffen, nie nur traurig machen.
+12. Eine einzelne Figur mit Gesicht bewegt mehr als eine Zahl; eine Statistik neben der Figur kann das Mitgefühl sogar senken (Small, Loewenstein und Slovic 2007). Schluss: Eine Zahl nur, wenn sie sofort zurück in die Szene übersetzt wird ("hundertzwanzigtausend jeden Tag", "die Ururururenkelin der Kassiererin").
+13. Ein Alltagsauslöser hält die Idee im Kopf: Was man täglich sieht, erinnert an das Video und bringt Gespräch (Trigger, Berger 2013 "Contagious"). Das Bild vom Anfang soll ein Gegenstand sein, dem der Zuschauer morgen wieder begegnet (Bratwurst, Kaution, Handy).
+14. Jeder Satz folgt mit "aber" oder "deshalb" aus dem davor, nie mit "und dann" (Parker und Stone, NYU).
+
+### Kommentieren und Folgen
+15. Über sich selbst sprechen aktiviert das Belohnungssystem im Gehirn; Menschen verzichten sogar auf Geld, um über sich reden zu dürfen (Tamir und Mitchell 2012). Darum fragt das Video nach dem eigenen Verhalten des Zuschauers, nicht nach seiner Meinung über andere.
+16. Folgen ist ein Versprechen für künftige Videos. Der Folg-Satz nennt den Gewinn für den Zuschauer selbst ("warum du tust, was du tust"), nicht den Wunsch des Kanals (Regel des Nutzers; passt zu Regel 3 und 15).
+
+## 2. Paket 34 und 35
+
+### Was Paket 35 ("Ich liebe Tiere", 18,7K, 305 Kommentare, 129 geteilt) richtig gemacht hat
+- Hook: ein Satz, den fast jeder ehrlich über sich glaubt. Halbes Wissen, große Lücke (Regel 1).
+- Bild in Sekunde 3: Hund auf dem Schoß, Bratwurst in der Hand. Ein Gegensatz, den man ohne Erklärung sieht, und zwei Alltagsauslöser (Regel 13).
+- Sechs-Wort-Kontrast: "Den Hund würdest du nie essen. Das Schwein schon." Pointe am Satzende.
+- Studie als Szene mit Wendung ("Gleich gibt es Fleisch"), danach die Entlastung "Dein Kopf macht das Tier dumm". Verletzung plus Harmlosigkeit, deshalb fühlte sich weder Fleischesser noch Veganer angegriffen (Regel 8, 9, 6).
+- Zahl sofort in den Tag übersetzt: Staunen statt Mitleid (Regel 11, 12).
+- Pointe greift das Bild vom Anfang auf: "nur die mit Namen". Zitierbar, man schickt sie an den Freund mit Hund (Regel 10).
+- Frage über die eigene Handlung, beide Antworten sind sagbar: "Ja" heißt konsequent, "Nein" heißt ehrlich (Regel 5, 15). Daher 305 Kommentare.
+
+### Was Paket 34 ("Jeder kann es schaffen", 3,7K) richtig und schwächer gemacht hat
+- Richtig: Hook als Satz, den jeder kennt; Kassiererin als Figur; die OECD-Zahl in die Ururururenkelin übersetzt (Regel 12); Frage über den Zuschauer.
+- Schwächer (Schluss, bei zwei Videos keine Ursache bewiesen): Die Ertappt-Sätze zeigen auf andere ("über die Kassiererin", "deine Eltern haben dir die Kaution bezahlt") und teilen die Zuschauer in Lager: Wer keine Hilfe hatte, fühlt sich bestätigt, wer sie hatte, fühlt sich angeklagt. Das ist eher Lager-Reibung als Ausreden-Reibung (Regel 4, 6). Zwei Statistiken hintereinander wirken wie ein Faktenregal (Regel 12). Es fehlt die Entlastung, die die Pointe harmlos macht (Regel 9).
+
+### Was der nächste Text besser machen kann
+- Likes kamen fast nur in den ersten zehn Sekunden. Eine zweite Ertappt-Stelle in der Mitte einbauen: die Studie endet mit einem Du-Satz, der wieder auf das Bild zeigt und eine eigene kleine Pointe ist.
+- Die Entlastung bewusst setzen: ein Satz, der zeigt, dass es ein Mechanismus ist, den alle haben ("Dein Kopf …"), direkt vor der großen Pointe.
+- Teilen gezielt anlegen: Die Pointe so formulieren, dass man sie einer bestimmten Person schicken will (KANAL_FEEDBACK Regel 6).
+- Das Ende auf Staunen oder Schreck bauen, nicht auf Mitleid.
+- Folg-Satz einbauen, der in Paket 34 und 35 noch fehlte.
+
+## 3. Prüfliste vor jeder Abgabe
+
+1. Sagt der Zuschauer den Hook selbst und hält ihn für wahr?
+2. Sieht man in Sekunde 3 ein Alltagsbild, dem er morgen wieder begegnet?
+3. Folgt jeder Satz mit "aber" oder "deshalb" aus dem davor?
+4. Greift der Text eine Ausrede an, die alle Lager kennen, und keine Gruppe?
+5. Gibt es eine Entlastung (der Mechanismus ist schuld, nicht der Mensch), bevor die Pointe trifft?
+6. Ist die Studie eine Szene mit "du", und wird jede Zahl sofort ins Bild übersetzt?
+7. Gibt es neben dem Anfang eine zweite Ertappt-Stelle in der Mitte?
+8. Ist die Pointe ein kurzer, zitierbarer Satz mit dem Bild vom Anfang, den man einer bestimmten Person schicken will?
+9. Fragt die Ja-oder-nein-Frage nach dem eigenen Verhalten, und kann man beide Antworten öffentlich geben?
+10. Endet der Text mit Staunen oder Schreck statt Mitleid, und steht der Folg-Satz vor dem Loop?
+
+## 4. Quellen
+
+- Berger, J. und Milkman, K. L. (2012): What Makes Online Content Viral? Journal of Marketing Research 49(2), 192 bis 205. https://faculty.wharton.upenn.edu/wp-content/uploads/2011/11/Virality.pdf
+- Chen, Z. und Berger, J. (2013): When, Why, and How Controversy Causes Conversation. Journal of Consumer Research 40(3), 580 bis 593. https://repository.upenn.edu/handle/20.500.14332/39527
+- Brady, W. J. u. a. (2017): Emotion shapes the diffusion of moralized content in social networks. PNAS 114(28), 7313 bis 7318. https://pmc.ncbi.nlm.nih.gov/articles/PMC5514704/
+- McGraw, A. P. und Warren, C. (2010): Benign Violations: Making Immoral Behavior Funny. Psychological Science. https://leeds-faculty.colorado.edu/mcgrawp/pdf/mcgraw.warren.2010.pdf
+- Berger, J. (2013): Contagious. Why Things Catch On (STEPPS). https://knowledge.wharton.upenn.edu/article/contagious-jonah-berger-on-why-things-catch-on/
+- Loewenstein, G. (1994): The Psychology of Curiosity; Golman und Loewenstein zur Informationslücke. https://www.cmu.edu/dietrich/sds/docs/golman/Information-Gap%20Theory%202016.pdf
+- Kang, M. J. u. a. (2009): The Wick in the Candle of Learning. Psychological Science. https://www.cmu.edu/dietrich/sds/docs/loewenstein/WickCandleLearning.pdf
+- Symons, C. S. und Johnson, B. T. (1997): The Self-Reference Effect in Memory: A Meta-Analysis. Psychological Bulletin 121(3), 371 bis 394. https://core.ac.uk/download/194456453.pdf
+- Tamir, D. I. und Mitchell, J. P. (2012): Disclosing information about the self is intrinsically rewarding. PNAS 109(21), 8038 bis 8043. https://pmc.ncbi.nlm.nih.gov/articles/PMC3361411/
+- Green, M. C. und Brock, T. C. (2000): The role of transportation in the persuasiveness of public narratives. JPSP 79(5), 701 bis 721. https://gwern.net/docs/www/pdfs.semanticscholar.org/39691cee32e52fbfc33f1a0316aa0d008cb699a4.pdf
+- Small, D. A., Loewenstein, G. und Slovic, P. (2007): Sympathy and callousness. OBHDP. https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Sympathy_and_callousness.pdf
+- Bastian, B. u. a. (2012): Don't Mind Meat? PSPB (Studie aus Paket 35). https://pubmed.ncbi.nlm.nih.gov/21980158/
+- Parker und Stone, "but/therefore"-Regel (NYU, Jahr in den Quellen uneinheitlich). https://perell.com/note/but-therefore-rule/
