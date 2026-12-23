@@ -67,6 +67,9 @@ Stand 23.12.2026. Gilt zusammen mit `video/ci/CI.md` (CI 2.0). Bei Widerspruch g
 - Gegenstand vor unruhigem Grund braucht einen Papierrand von 10 bis 14 px (Rückspiegel vor Baum).
 - Gewölbte Dinge (Kissen, Decke) aus Ecken plus bauchigen Kanten bauen, nicht aus einem Viereck mit runden Ecken.
 - Ankerpunkte immer als Punkte ins Probebild legen. So fiel auf, dass der Kopf neben dem Kissen lag.
+- Reicht ein Ort in die Untertitelzone: gerade Bildkante bei y 1236 mit Linie, darunter Papier (`kante` in AutoInnen und AutoRueckbank).
+- Weiche Dinge an ihren Zipfeln erkennbar machen (Kissen: vier gezogene Ecken, Falten daraus, Delle), notfalls frontaler zeigen als korrekt.
+- Durchstreichung schräg führen, sonst verdeckt sie die Querstriche und G liest sich als C.
 
 ## Prüfliste (jedes Standbild)
 1. Erkenne ich Ort und Gegenstand in einer halben Sekunde bei 216 px Breite?
