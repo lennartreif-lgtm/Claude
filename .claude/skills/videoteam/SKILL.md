@@ -31,3 +31,11 @@ Die Hauptsitzung ist der Produzent. Sie ruft die Rollen als Hilfsagenten auf, gi
 - Wer im Text gesehen werden will, muss im Bild auch angeschaut werden: Blickrichtung schon im Szenenplan festlegen.
 - Platz für eine gehobene Hand neben dem Blasenzipfel einplanen. Blasen und Displays nie leer zeigen.
 - Menschen beim Aufbau eines Raums nie als Streifen zeigen. Kein Weichzug auf Text. In Forschungsszenen einen Menschen oder Rot ins Bild.
+
+## Messlatte für Zeichnungen (Nutzer, 23.12.2026: "wie ein perfekter Grafiker, der alles perfekt visualisiert")
+
+Gilt ab dem nächsten Video, fertige Videos werden nicht nachgebessert.
+
+- Vor dem Schnitt sieht die Hauptsitzung jede neue Figur und jeden neuen Gegenstand in voller Größe an, nicht nur im Übersichtsblatt.
+- Der regisseur bewertet Zeichnungen einzeln vor dem Schnitt: Anatomie, Hände mit sauberem Übergang zum Ärmel, Falten, eine gemeinsame Lichtrichtung, Bildaussage ohne Text. Unter 9 geht das Teil zurück an zeichner oder illustrator.
+- Stil bleibt Tusche auf Papier. Realistisch heißt richtig beobachtet, nicht Foto oder 3D.
