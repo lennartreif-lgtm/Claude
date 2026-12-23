@@ -72,6 +72,7 @@ Wenn der Nutzer neue Zahlen schickt, vergleichen: Steigen Anteil bei 0:03, Komme
 "Ich liebe Tiere" kam nach 7,5 Stunden auf 18,7K Aufrufe, 305 Kommentare, 129-mal geteilt, 52 Follower und 13,8 % ganz gesehen. Paket 34 hatte nach 5 Stunden 3,7K Aufrufe. Das Video war genauso gebaut wie Paket 34, nur das Thema war anders. Der Nutzer hat festgelegt: Die Struktur bleibt, das Thema wechselt, und es muss polarisieren.
 Themenprüfung vor jedem Text: (1) Das Thema trifft fast jeden Zuschauer selbst, im Alltag. (2) Es hat Reibung, sodass Leute widersprechen und diskutieren. (3) Die Ja-oder-nein-Frage bringt jeden dazu, über sich selbst nachzudenken.
 Ergänzung des Nutzers vom 23.12.2026, gilt für alles (Videos, Stories, Bio): nicht zu polarisierend. Man folgt dem Kanal, weil man mehr über sich selbst lernt und sich hinterfragt. Der Kanal holt nicht nur ein Lager zu sich, sondern jeden, der nachdenkt. Jeder Zuschauer, egal von welcher Seite, soll am Ende denken: "Interessant, so habe ich das noch nicht gesehen." Die Du-Anklage trifft also eine Ausrede, die jeder kennt, und nie eine Gruppe als Feind. Ein Lager wird nie verhöhnt, auch die Gegenseite nicht (bei Paket 35 weder Fleischesser noch Veganer).
+Neuer Stand vom 23.12.2026 abends, gilt ab Paket 38: "für die folgenden bisschen polarisierender". Maßstab für die Reibung ist "Ich liebe Tiere" (Paket 35), nicht "Ich bin ein guter Autofahrer" (Paket 36). Der Satz in Anführungszeichen greift eine Überzeugung an, auf die der Zuschauer stolz ist, und die Ja-oder-nein-Frage löst Widerspruch aus. Weiter gilt: Ausreden angreifen, keine Gruppe zum Feind machen.
 Like-Kurve: Zwei Ertappt-Sätze gleich am Anfang (0 bis 10 s) bringen die meisten Likes. Experiment und Zahl halten die Zuschauer im Video.
 Folg-Satz (Nutzer, 23.12.2026): In jedem Video sagt der Sprecher während der Folgen-Animation, warum man folgen soll. Der feste Satz lautet "Folg mir, wenn du wissen willst, warum du tust, was du tust.". Er steht nach der Ja-oder-nein-Frage und vor dem Loop-Satz, und er spricht jeden an, nicht ein Lager.
 
@@ -82,3 +83,7 @@ Maßstab: `video/public/ep-auto/sprechtext.txt`. In der Mitte steht wörtlich "W
 ## Kein eigenes Ertappt-Bild mehr (Nutzer, 23.12.2026)
 
 Die Videos werden gebaut wie die letzten drei (Paket 33, 34, 35): durchgehende gezeichnete Szenen, fließende Übergänge, gleiche hohe Qualität. Ein extra Ertappt-Bild als Standbild am Anfang gibt es nicht mehr. Ältere Stellen in den Regeln, die eines verlangen, gelten nicht. Die Markierung [ertappt] im Sprechtext bleibt, sie steuert nur den Tonfall der Stimme.
+
+## Zuschauerbindung Paket 36 (23.12.2026, rund 400 Aufrufe, aus der Kurve abgelesen)
+
+Nach 1 s sind noch etwa 73 % da, nach 3 s 55 %, nach 11 s 34 %, nach 30 s 17 %, nach 32 s etwa 10 %. Zwei Verluststellen: die ersten drei Sekunden und der Folg-Satz. In Sekunde 1 hört man nur "Halt deine Fresse", also muss das erste Bild das Thema ohne Ton zeigen: Der Satz des Videos steht groß in Frame 0, dazu ein Mensch mit klarem Gefühl. Ein Handy mit getipptem Satz reicht dafür nicht. Die Folgen-Szene bleibt durchgehend in Bewegung. Die Zahlen sind klein, bei neuen Kurven hier prüfen.

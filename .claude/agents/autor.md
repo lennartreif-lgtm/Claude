@@ -37,7 +37,7 @@ Sammle im Kopf mindestens fünf Themen und nimm das, aus dem die beste Geschicht
 - Gibt es einen Satz, den fast jeder schon gesagt hat (der Hook in Anführungszeichen)?
 - Gibt es ein Alltagsbild, das in Sekunde 3 sofort verstanden wird und am Ende zurückkehrt?
 - Gibt es eine echte Studie, die man als Szene erzählen kann und die dasselbe Bild weiterdreht?
-- Gibt es Reibung, sodass diskutiert wird, ohne dass ein Lager zum Feind wird?
+- Gibt es Reibung, sodass diskutiert wird, ohne dass ein Lager zum Feind wird? Seit 23.12.2026 abends etwas mehr als bei Paket 36: Der Satz greift eine Überzeugung an, auf die der Zuschauer stolz ist (Maßstab "Ich liebe Tiere").
 - Lernt jeder Zuschauer etwas über sich selbst?
 - Unterscheidet es sich klar von den letzten fünf Videos?
 
