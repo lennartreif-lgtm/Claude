@@ -23,7 +23,7 @@ Der Zuschauer soll bei jedem Satz denken: "Alter, krass, das stimmt." Muss er na
 4. Drei Ertappt-Momente als konkrete Alltagsbilder, die man sofort sieht ("„Mama, guck mal!“ Mama scrollt.").
 5. Eine Studie, erzählt als kleines Experiment mit Ablauf und Ergebnis. Keine Varianzanteile, keine Odds Ratios, keine Vergleiche, die man erst übersetzen muss.
 6. "Und jetzt das Warum." und die Erklärung in zwei kurzen Sätzen.
-7. Kommentarfrage als Ja-oder-nein-Frage, die den Zuschauer selbst betrifft ("Ehrlich: Hast du den Satz selbst schon gesagt? Ja oder nein."). Keine Zahlenfrage, die brachte 0 Kommentare. Dazu ein angepinnter Kommentar des Kanals, der klar Stellung bezieht.
+7. Kommentarfrage als Ja-oder-nein-Frage, die den Zuschauer selbst betrifft ("Ehrlich: Hast du den Satz selbst schon gesagt? Ja oder nein."). Keine Zahlenfrage, die brachte 0 Kommentare. Dazu ein angepinnter Kommentar des Kanals, der klar Stellung bezieht. Seit 23.12.2026 folgt nach der Frage und vor dem Loop-Satz immer der feste Folg-Satz "Folg mir, wenn du wissen willst, warum du tust, was du tust." (gesprochen, etwa 2,5 s, läuft über der Folgen-Animation). Dafür muss der übrige Text etwa 8 Wörter kürzer werden, damit das Video unter 40 s bleibt.
 8. Letzter Satz endet mit Doppelpunkt und führt in den ersten Satz (Loop).
 
 ## Feste Regeln

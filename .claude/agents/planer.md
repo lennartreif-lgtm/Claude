@@ -37,3 +37,5 @@ Schreibe `video/public/ep-<name>/storyboard.md` mit:
 ## Folgen-Animation (seit 20.12.2026)
 
 Jedes Video bekommt einmal die Folgen-Szene `FolgenSzene` aus video/src/components/Folgen.tsx (2,2 s, Dauer `FOLGEN_DAUER`): Handy im TikTok-Feed des eigenen Kanals mit echtem Profilbild, Kamera fährt auf den Folgen-Knopf, Berührungspunkt, rotes Plus wird zum Haken und verschwindet. Platz: während der Kommentarfrage, vor dem Loop-Satz, damit der Loop unberührt bleibt. Ton: kurzer Tipp-Klick bei `FOLGEN_TON.tipp` (0,62 s). Über `video` kann im Feed ein Standbild der Folge laufen, über `beschreibung` die Caption. Einzelteile für andere Szenen: `KanalAvatar` und `FolgenKnopf` in AppEcht.tsx, `TikTokKommentare` mit `eigen` und `folgen`.
+
+Seit 23.12.2026: Die FolgenSzene liegt auf dem gesprochenen Folg-Satz "Folg mir, wenn du wissen willst, warum du tust, was du tust." (eigene Zeile zwischen Ja-oder-nein-Frage und Loop-Satz). Das Tippen auf Folgen fällt auf "Folg mir".
