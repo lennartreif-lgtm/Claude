@@ -31,6 +31,8 @@ import {TestTiereWelt} from './TestTiereWelt';
 import {CoverTiere} from './components/TiereWelt';
 import {Start34, START_FRAMES} from './Start34';
 import {Tiere35, TIERE_FRAMES} from './Tiere35';
+import {CoverAuto} from './components/AutoWelt';
+import {Auto36, AUTO_FRAMES} from './Auto36';
 import {TestFolgen} from './components/Folgen';
 import {Story35, STORY35_FRAMES, StoryBild35, StoryBeipack, StoryMarke, StoryFolgen} from './Story35';
 import {Avatar, Banner} from './Profil';
@@ -67,6 +69,8 @@ export const Root: React.FC = () => (
     <Composition id="Tiere35" component={Tiere35} durationInFrames={TIERE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverStart" component={CoverStart} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="TestTiereWelt" component={TestTiereWelt} durationInFrames={130} fps={FPS} width={W} height={H} />
+    <Composition id="Auto36" component={Auto36} durationInFrames={AUTO_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="CoverAuto" component={CoverAuto} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CoverTiere" component={CoverTiere} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={190} fps={FPS} width={W} height={H} />
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />

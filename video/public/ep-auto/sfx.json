@@ -1,0 +1,310 @@
+{
+ "hinweis": "Geräuschliste Paket 36 (Cutter, 23.12.2026), gelesen von tools/build_audio_auto.py. t in Sekunden (Bildereignis auf den Frame), synth = Funktion im Skript, args = ihre Parameter, gain linear vor dem Summenfaktor 0,36. bett = leiser Grund, darf unter Akzenten liegen. Ab \"Ein Blick\" bis zur Tür nur Stimme.",
+ "stille": [
+  20.447,
+  24.05
+ ],
+ "sfx": [
+  {
+   "t": 0.433,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.28,
+   "was": "Rotstift unter FRESSE (Schlag 1)"
+  },
+  {
+   "t": 1.667,
+   "synth": "fahrt",
+   "args": {
+    "dur": 5.4
+   },
+   "gain": 0.09,
+   "was": "Fahrtwind kommt mit der Rückfahrt",
+   "bett": true
+  },
+  {
+   "t": 3.03,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.12,
+   "was": "App-Wechsel"
+  },
+  {
+   "t": 3.7,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.4,
+   "was": "Tipp-Klick 1 an Schatz"
+  },
+  {
+   "t": 3.85,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.4,
+   "was": "Tipp-Klick 2 an Schatz"
+  },
+  {
+   "t": 4.0,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.4,
+   "was": "Tipp-Klick 3 an Schatz"
+  },
+  {
+   "t": 4.95,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.4,
+   "was": "Tipp-Klick 4 an Schatz"
+  },
+  {
+   "t": 5.66,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.42,
+    "hi": 3200
+   },
+   "gain": 0.17,
+   "was": "Handy fällt aus dem Bild"
+  },
+  {
+   "t": 6.4,
+   "synth": "hupe",
+   "args": {},
+   "gain": 0.34,
+   "was": "kurze trockene Hupe"
+  },
+  {
+   "t": 7.36,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.4,
+    "hi": 2800
+   },
+   "gain": 0.11,
+   "was": "Schild fliegt in die Mitte"
+  },
+  {
+   "t": 8.45,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.12,
+   "was": "Ring reißt auf"
+  },
+  {
+   "t": 8.9,
+   "synth": "herzton",
+   "args": {},
+   "gain": 0.14,
+   "was": "Herzton, Monitor geht an"
+  },
+  {
+   "t": 9.77,
+   "synth": "herzton",
+   "args": {},
+   "gain": 0.07,
+   "was": "zweiter Herzton"
+  },
+  {
+   "t": 11.24,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.09,
+   "was": "Fragebogen schiebt sich herein"
+  },
+  {
+   "t": 12.33,
+   "synth": "ticks",
+   "args": {
+    "n": 5,
+    "dt": 0.05,
+    "f": 2100
+   },
+   "gain": 0.24,
+   "was": "Regler ratscht"
+  },
+  {
+   "t": 15.1,
+   "synth": "stempel",
+   "args": {},
+   "gain": 0.42,
+   "was": "Stempel IDIOT"
+  },
+  {
+   "t": 15.8,
+   "synth": "riss",
+   "args": {
+    "dur": 0.35
+   },
+   "gain": 0.1,
+   "was": "Seite blättert"
+  },
+  {
+   "t": 16.633,
+   "synth": "stempel",
+   "args": {},
+   "gain": 0.42,
+   "was": "Stempel WICHTIG"
+  },
+  {
+   "t": 17.87,
+   "synth": "klick",
+   "args": {},
+   "gain": 0.3,
+   "was": "Display klickt aus"
+  },
+  {
+   "t": 24.1,
+   "synth": "autotuer",
+   "args": {},
+   "gain": 0.42,
+   "was": "Tür fällt zu"
+  },
+  {
+   "t": 24.75,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.42,
+    "hi": 3200
+   },
+   "gain": 0.13,
+   "was": "durch die Heckscheibe"
+  },
+  {
+   "t": 25.833,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.28
+   },
+   "gain": 0.26,
+   "was": "Rotstift durch GLÜCK"
+  },
+  {
+   "t": 27.32,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.4,
+    "hi": 2600
+   },
+   "gain": 0.08,
+   "was": "Kamera auf den Spiegel"
+  },
+  {
+   "t": 29.1,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.38,
+    "hi": 3000
+   },
+   "gain": 0.1,
+   "was": "Spiegel dreht sich zum Handy"
+  },
+  {
+   "t": 29.6,
+   "synth": "ticks",
+   "args": {
+    "n": 3,
+    "dt": 0.14,
+    "f": 2400
+   },
+   "gain": 0.18,
+   "was": "drei Kommentare rücken ein"
+  },
+  {
+   "t": 30.6,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.24,
+   "was": "Rotkreis um das leere Feld"
+  },
+  {
+   "t": 31.17,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.09,
+   "was": "Kommentare gleiten weg"
+  },
+  {
+   "t": 31.7,
+   "synth": "klick",
+   "args": {},
+   "gain": 0.42,
+   "was": "Tipp auf Folgen"
+  },
+  {
+   "t": 33.58,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.1,
+   "was": "Kommentarfeld öffnet sich"
+  },
+  {
+   "t": 34.42,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.3,
+   "was": "Tipp ins Feld"
+  },
+  {
+   "t": 35.05,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.36,
+   "was": "Vorschlag \"Ich\""
+  },
+  {
+   "t": 35.371,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.36,
+   "was": "Vorschlag \"bin\""
+  },
+  {
+   "t": 35.692,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.36,
+   "was": "Vorschlag \"ein\""
+  },
+  {
+   "t": 36.012,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.36,
+   "was": "Vorschlag \"guter\""
+  },
+  {
+   "t": 36.333,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.36,
+   "was": "Vorschlag \"Autofahrer\""
+  }
+ ]
+}

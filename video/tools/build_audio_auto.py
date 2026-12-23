@@ -531,6 +531,32 @@ if voice is not None:
         out[int(0.02 * SR): int(0.02 * SR) + len(r)] += r
         return out
 
+    def fahrt(dur=4.0):
+        # Fahrtwind im Auto: leises, ungleichmäßiges Rauschen, kommt und geht weich
+        n = int(dur * SR)
+        x = rng.standard_normal(n).astype(np.float32)
+        x = onepole(x, 1500) - onepole(x, 350)
+        t_ = np.arange(n) / SR
+        e = np.minimum(1, t_ / 0.7) * np.minimum(1, (dur - t_) / 0.35) * (1 + 0.18 * np.sin(2 * pi * 0.9 * t_) + 0.1 * np.sin(2 * pi * 2.3 * t_))
+        return (x * e / (np.abs(x).max() + 1e-6)).astype(np.float32)
+
+    def hupe(dur=0.34):
+        # Autohupe: zwei Töne in großer Terz, trocken
+        t_ = np.arange(int(dur * SR)) / SR
+        y = sum(np.tanh(2.2 * np.sin(2 * pi * f * t_)) for f in (415, 523)) * 0.4
+        return onepole((y * np.minimum(1, t_ / 0.008) * np.minimum(1, (dur - t_) / 0.05)).astype(np.float32), 3200)
+
+    def autotuer():
+        # Autotür fällt zu: satter Schlag, dahinter das Schloss
+        t_ = np.arange(int(0.4 * SR)) / SR
+        y = onepole((rng.standard_normal(len(t_)) * np.exp(-t_ * 26)).astype(np.float32), 900) * 2.4 + 0.5 * np.sin(2 * pi * np.cumsum(170 + 90 * np.exp(-t_ * 30)) / SR) * np.exp(-t_ * 16)
+        k = klick()
+        y[int(0.035 * SR): int(0.035 * SR) + len(k)] += k * 0.5
+        return y.astype(np.float32)
+
+    def herzton():
+        return (tone(1046, 0.11, 14) * np.minimum(1, np.arange(int(0.11 * SR)) / (0.004 * SR))[: len(tone(1046, 0.11, 14))]).astype(np.float32)
+
     # Unter dem Video liegt SYNTHTOPIA (Nutzer, 18.12.2026): kein Raum, keine Bässe, nur trockene Akzente.
     # Geräuschliste aus sfx.json (Cutter, 19.12.2026): nie zwei gleichzeitig, Stille am Höhepunkt.
     liste = json.load(open(f"{OUT}/sfx.json", encoding="utf-8")) if os.path.exists(f"{OUT}/sfx.json") else {"sfx": []}  # vor dem Cutter: nur Stimme
@@ -539,12 +565,13 @@ if voice is not None:
         x = locals()[e["synth"]](**e.get("args", {}))
         laut = np.where(np.abs(x) > 0.01 * (np.abs(x).max() + 1e-9))[0]
         lo, hi_ = e["t"], e["t"] + (laut[-1] + 1 if len(laut) else len(x)) / SR
-        for a_, b_, n_ in belegt:
+        for a_, b_, n_ in ([] if e.get("bett") else belegt):
             if lo < b_ - 0.01 and a_ < hi_ - 0.01:
                 print(f"WARNUNG: {e['was']} ({lo:.2f}) überlappt {n_} ({a_:.2f} bis {b_:.2f})")
         if liste.get("stille") and lo < liste["stille"][1] and hi_ > liste["stille"][0]:
             print(f"WARNUNG: {e['was']} liegt in der Stille")
-        belegt.append((lo, hi_, e["was"]))
+        if not e.get("bett"):  # leiser Grund (Fahrtwind) darf unter Akzenten liegen
+            belegt.append((lo, hi_, e["was"]))
         add(e["t"], x, e["gain"])
     sfx = sfx - onepole(sfx, 150)  # nichts unter 150 Hz, der Synth-Bass gehört dem Song
 

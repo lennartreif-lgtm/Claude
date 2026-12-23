@@ -27,13 +27,16 @@ export const Strich: React.FC<{d: string; s?: number; c?: string; z?: number; tu
 
 // ---------- Bewegungsunschärfe ohne Farbstich ----------
 // CameraMotionBlur addiert Bilder mit Deckkraft 1/n, dabei rundet der Browser ab und das Papier wird sichtbar grünlich
-// (in schon33_v3 gemessen: 239/233/224 wird 238/237/228). Hier wird gemittelt: Bild i liegt mit 1/(i+1) über den vorigen.
-export const Weichzug: React.FC<{an: boolean; n?: number; verschluss?: number; children: React.ReactNode}> = ({an, n = 20, verschluss = 0.5, children}) => {
+// (in schon33_v3 gemessen: 239/233/224 wird 238/237/228). Auch 1/(i+1) nacheinander rundet sich bei 18 Bildern um 5 Stufen weg
+// (Paket 36 gemessen). Darum paarweise: immer zwei Hälften mit Deckkraft 0,5, n wird auf 2, 4, 8, 16 oder 32 aufgerundet.
+export const Weichzug: React.FC<{an: boolean; n?: number; verschluss?: number; children: React.ReactNode}> = ({an, n = 16, verschluss = 0.5, children}) => {
   const f = useCurrentFrame();
   if (!an) return <>{children}</>;
-  return <>{Array.from({length: n}).map((_, i) => (
-    <AbsoluteFill key={i} style={{opacity: 1 / (i + 1)}}><Freeze frame={Math.max(0, f + ((i + 0.5) / n - 0.5) * verschluss)}>{children}</Freeze></AbsoluteFill>
-  ))}</>;
+  const N = Math.pow(2, Math.ceil(Math.log2(Math.max(2, n))));
+  const paar = (von: number, zahl: number): React.ReactNode => zahl === 1
+    ? <AbsoluteFill><Freeze frame={Math.max(0, f + ((von + 0.5) / N - 0.5) * verschluss)}>{children}</Freeze></AbsoluteFill>
+    : <AbsoluteFill style={{isolation: 'isolate'}}>{paar(von, zahl / 2)}<AbsoluteFill style={{opacity: 0.5}}>{paar(von + zahl / 2, zahl / 2)}</AbsoluteFill></AbsoluteFill>;
+  return <>{paar(0, N)}</>;
 };
 
 // ---------- Kurven-Morph über Richtung und Länge ----------
