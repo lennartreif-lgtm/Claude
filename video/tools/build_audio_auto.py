@@ -31,7 +31,7 @@ GAPMAX = 0.1    # längste Pause zwischen zwei Wörtern im Satz (0.2 klang an Z�
 SATZGAP = 0.26   # nach Satzende innerhalb einer Zeile
 LINEGAP = 0.34   # zwischen zwei Zeilen: Luft zum Atmen, der Schnitt sitzt hier
 # Spannungspausen vor bestimmten Wörtern: (Wort, Zeile) -> Pause in Sekunden
-SPANNUNG = {("warum", 6): 0.5, ("mit", 8): 0.6, ("ehrlich", 10): 0.55}  # nur zwischen Zeilen: Pausen mitten im Satz klangen wie ein Hänger (16.12.2026)
+SPANNUNG = {("den", 2): 0.32, ("forscher", 3): 0.45, ("warum", 6): 0.6, ("weil", 7): 0.5, ("mit", 8): 0.8, ("also", 9): 0.45, ("ehrlich", 10): 0.85}  # nur zwischen Zeilen: Pausen mitten im Satz klangen wie ein Hänger (16.12.2026)
 
 
 def norm(w):
@@ -220,7 +220,7 @@ else:
 
     # Echte Stille vor bestimmten Zeilen nachmessen: Whisper legte "ich." und "Wie" aneinander,
     # obwohl die Stimme nur 0,1 s Luft ließ (17.12.2026). Fehlende Stille an der leisesten Stelle einfügen.
-    MINLINE = {6: 0.5, 8: 0.6, 10: 0.55}
+    MINLINE = {2: 0.32, 3: 0.45, 6: 0.6, 7: 0.5, 8: 0.8, 9: 0.45, 10: 0.85}
     env4 = np.sqrt(np.convolve(voice ** 2, np.ones(480) / 480, mode="same"))
     for li, want in MINLINE.items():
         ws = [w for w in words if w["line"] == li]
