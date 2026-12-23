@@ -2,16 +2,39 @@
 
 Pflichtlektüre vor jeder Figur. Farben, Schrift und Bewegung regelt video/ci/CI.md. Angaben mit [Q n] sind durch die Quelle unten belegt, der Rest ist Erfahrungswert aus eigenen Probebildern.
 
+## Bildaussage (zuerst prüfen, bei 216 px Breite und ohne Text)
+1. Eine Sekunde hinsehen: Was passiert, was fühlt die Person? Beides in je einem Wort sagen können, sonst neue Haltung.
+2. Figur schwarz füllen: Kopf, Hände und Gegenstand sind einzeln erkennbar.
+3. Ein Blickfang: stärkster Kontrast genau dort, wo die Aussage sitzt. Alles andere ruhiger.
+4. Das Gefühl steht in Haltung und Händen, nicht nur im Mund. Beispiel: ertappt = Hände hoch, zögernd = Hand im Nacken.
+5. Blick, Kopf und Hand führen zum Gegenstand der Szene oder zum Betrachter, nie ins Leere.
+6. Menschen würdig zeichnen: Bart, Kapuze oder Herkunft sind keine Aussage. Gesicht hell, Blick offen, dieselbe Sorgfalt wie bei "du".
+
 ## Proportion (Erwachsene)
 - Ganze Figur 7,5 Kopfhöhen, idealisiert 8 [Q1]. Unter 6 wirkt sie wie ein Kind. Brustwarzen bei 2, Nabel bei 3 Köpfen von oben [Q1].
 - Schambein bei 4 Köpfen von oben, Ellbogen auf Nabelhöhe, Handgelenke auf Höhe der Hüftknochen (Trochanter) [Q1].
 - Schultern beim Mann etwa 2 Kopfhöhen breit. Hals mindestens halb so breit wie der Kopf, sonst wirkt er kindlich.
 - Augenlinie auf halber Schädelhöhe [Q2]. Haaransatz, Braue, Nasenbasis, Kinn: drei gleiche Drittel (Loomis) [Q2]. Der Haaransatz liegt auf halbem Weg zwischen Braue und Scheitel, die Nase auf halbem Weg zwischen Braue und Kinn [Q2]. Mund auf dem ersten Drittel zwischen Nasenbasis und Kinn.
 - Kindlich wirken: große runde Augen, tiefe Augenlinie, kleine Nase, rundes Kinn. Erwachsen wirken: Augenhöhe höchstens 1/12 der Kopfhöhe, Nasenrücken mit Knick, Kieferwinkel, Nasolabialfalte, Schlüsselbein oder Halsmuskel.
-- Halbprofil: Mittellinie bei etwa 70 % der Gesichtsbreite zur Blickseite. Das ferne Auge ist auf 70 % verkürzt und sitzt an der Kontur. Kontur: Stirn, Einzug am Auge, Wangenknochen, Mundeinzug, Kinn. Ohr von Braue bis Nasenbasis, im unteren hinteren Viertel der Seitenfläche [Q2]. Der Kiefer knickt knapp unter dieser Seitenfläche ab [Q2].
+- Gesicht in mm (Männer) [Q9]: Nasenwurzel bis Kinn 120, Jochbreite 135, Kieferbreite 114, Nase 57 hoch und 37 breit, Augen außen 90, innen 33, Mund 51, Unterlippe bis Kinn 39. Der Mund ist also breiter als die Nase, der Kiefer 84 % der Jochbreite.
+
+## Kopf im Dreiviertel
+- Kopf als Raumkörper mit waagrechten Schnitten bauen und dann drehen, nicht flach verschieben. Für "du" 30 Grad, ab 36 Grad verschwindet das ferne Auge.
+- Mittellinie durch Stirnmitte, Nasenwurzel, Lippenmitte und Kinn läuft über die Wölbung. Augen, Brauen, Nasenflügel und Mund liegen auf parallelen Querachsen; kippt eine, kippen alle.
+- Augen sind Kugeln in der Höhle: Lider wölben sich darüber, das ferne ist schmaler und sitzt an der Kontur. Ein Auge breit Abstand dazwischen [Q10].
+- Kontur: Stirn, Einzug am Auge, Wangenknochen, Mundeinzug, Kinn. Ohr von Braue bis Nasenbasis im unteren hinteren Viertel der Seitenfläche [Q2], mit Helix, Anthelix, Tragus und Ohrläppchen [Q11].
+
+## Hals, Schulter, Ellbogen
+- Trapez geht vom Hinterhaupt zum äußeren Drittel des Schlüsselbeins und zum Acromion [Q12]. Die Schulter ist darum eine Schräge, keine Waagrechte, und der Delta sitzt wie eine gerundete Pyramide darüber [Q13].
+- Kopfwender: V von hinter dem Ohr zur Drosselgrube. Hals im Halbprofil nach vorn geneigt [Q13]. Kinnschatten liegt immer auf dem Hals.
+- Von hinten: Hals, Trapezschräge, Delta, dann erst Arm. Innenkanten der Schulterblätter und Wirbelrinne nur als kurze, offene Schatten. Geht der Arm hoch, wandert der untere Winkel nach außen vorn [Q12].
+- Ellbogen: gestreckt liegen beide Knochenhöcker und die Spitze auf einer Linie, gebeugt bilden sie ein Dreieck. Beugung bis etwa 145 Grad [Q14]. Gebeugt also Spitze außen zeigen, nie einen runden Schlauch.
+- Schulter- und Beckenlinie kippen gegenläufig, Standbeinseite: Becken hoch, Schulter tief.
 
 ## Hände
-- Hand so lang wie das Gesicht vom Kinn zum Haaransatz [Q1]. Mittelfinger etwa halbe Handlänge [Q3].
+- Hand so lang wie das Gesicht vom Kinn zum Haaransatz [Q1]. In mm (Männer) [Q15]: Hand 198 lang, Teller 114 lang und 96 breit, Finger 76, 84, 80, 65, Daumen 71, Fingerbreite 20 bis 23.
+- Seite prüfen: Zeigt der Handrücken zum Betrachter und hängen die Finger, liegt bei der rechten Hand der Daumen im Bild rechts. Von hinten gesehen liegt der kleine Finger vorn, der Daumen ist verdeckt.
+- Handgelenk etwa zwei Drittel der Tellerbreite, Bündchen als Letztes über das Gelenk zeichnen, mit Schatten auf der Haut.
 - Knöchel und Fingerkuppen liegen auf einem Bogen, Mittelfinger am höchsten [Q3]. Bogen nie gerade ziehen.
 - Finger als Zylinder mit drei Gliedern, zur Spitze 15 bis 20 % schmaler. Knick immer am Gelenk, nie dazwischen. Zwei kurze Falten je Gelenk auf der Oberseite.
 - Handteller ist ein Keil, kein Quadrat [Q3]. Daumen setzt am Handgelenk an und steht quer zu den Fingern.
@@ -34,33 +57,45 @@ Blick zuerst, dann Lid, dann Kopf, jeweils 2 bis 4 Frames versetzt. Oberlid ist 
 - Drei Stärken: Umriss 7 bis 9 px, Form 4 bis 5 px, Detail 2 bis 3 px. In der Großaufnahme gelten dieselben Pixel, also Strichstärke durch den Maßstab teilen.
 - Dicker auf der Schattenseite, an Überlappungen und vorne, dünner im Licht und hinten [Q6]. Innenlinien laufen spitz aus und enden nicht stumpf [Q6].
 - Linien dürfen offen bleiben (Kinn, Handrücken). Wo sich zwei schwere Dinge berühren, wird die Linie dünn und verschwindet fast, sonst schweben sie [Q6]. Unten am Gegenstand dicker, das gibt Gewicht [Q6]. Eine Kontur mit überall gleicher Stärke wirkt wie ein Piktogramm.
-- Schraffur nur an einer Schattenseite je Figur, Abstand 10 bis 14 px, folgt der Form.
+
+## Licht in der Strichzeichnung (immer von links oben)
+- Reihenfolge Papier, Halbton (Strich mit Abstand), Kernschatten (dichter Strich), Schlagschatten. Am dunkelsten ist es, wo sich zwei Formen berühren [Q16].
+- Harte Kante = Flächenwechsel oder Schlagschatten, weiche Kante = runde Form [Q16]. Weich heißt hier: Striche laufen spitz und ungleich lang aus.
+- Pflichtschatten: Kinn auf Hals, Haar oder Kapuze auf Stirn, Bündchen auf Hand, Arm auf Rumpf, Daumen auf Gegenstand.
+- Schraffur folgt der Form, Menge, Dicke und Abstand machen den Ton [Q17]. Abstand 10 bis 14 px. Auf der Wange keine einzelnen Striche, sie wirken wie Narben.
+
+## Haar und Bart als Masse
+- Erst dunkelste und hellste Fläche, dann wenige Strähnen. Haar beschreibt die Kopfform und folgt demselben Licht wie das Gesicht [Q18].
+- Haaransatz als kurze, ungleiche Striche, nie als Linie. Umriss leicht wellig, sonst wirkt das Haar wie ein Helm.
+- Hinterkopf: Wirbel sitzt oben und seitlich der Mitte, alle Strähnen laufen von dort. Büschel ungleich breit, Schattenkeil nur an der Unterseite.
+- Vollbart: dunkle Masse mit gezacktem Rand, helle Striche in Wuchsrichtung an der Lichtseite, Lippe klein und grau. Wange über dem Bart bleibt frei.
 
 ## Stoff
-- Falten strahlen von Zugpunkten aus: Achsel, Ellbogen, Bund [Q7]. Ellbogen gebeugt: 3 bis 5 Falten innen im Zickzack, außen glatt.
+- Erst Form, dann Ankerpunkte, große Falten, kleine Falten, Licht [Q19]. Zugfalten laufen gerade zwischen zwei Punkten (Achsel, Ellbogen, Bund), Stauchfalten liegen locker am Bündchen, Überlappungsfalten im Knick [Q20].
+- Ellbogen gebeugt: 3 bis 5 Falten innen im Zickzack, außen glatt. Dicker Stoff hat wenige, weiche Falten [Q20].
 - Ärmel am Bündchen 2 bis 3 Stauchfalten, Bündchen schmaler als der Ärmel, Rippen folgen der Rundung.
 - Falten unterschiedlich lang (Verhältnis etwa 1 : 2 : 3), nie parallel in gleichem Abstand.
 
 ## Silhouette und Bewegung (Thomas und Johnston [Q8])
-- Figur schwarz füllen: Ist die Handlung noch lesbar? Hände und Gegenstand frei neben dem Körper, nicht davor.
-- Eine Handlungslinie durch den ganzen Körper, Schultern und Becken kippen gegenläufig.
+- Eine Handlungslinie durch den ganzen Körper.
 - Ausholen 4 bis 6 Frames, Aktion 5 bis 8, Überschwingen 5 bis 10 %, Nachschwingen 8 bis 12 (30 fps). Gelenke auf Bögen, nie gerade.
 - Haare, Kapuzenband, Schlinge folgen 2 bis 4 Frames später. Atem 1,5 bis 3 px mit 3,8 bis 4,6 s. Blinzeln 5 Frames, alle 3 bis 4 s, bei Blickwechsel immer.
 - SVG: Gelenke rechnen (ik, ikPol), Punkte mischen statt Pfade drehen. Gleiche Punktzahl je Pose. Der Seed des Strichs bleibt gleich, sonst flackert die Linie.
 
-## Bewährte Technik (AutoFiguren.tsx)
+## Technik
+- Neue Figuren aus `video/src/components/Realfiguren.tsx` nehmen: DuReal, MannKapuze, RueckenReal, HandReal. Props stehen am Dateianfang, Probeblätter in `video/src/uebung/realfiguren.tsx`. AutoFiguren und TellerFiguren nur noch für alte Videos.
+- Hand3 ist eine Gelenkpuppe in mm: Fingerrichtung v, Handrücken n, Beugung je Gelenk. Neue Griffe als Pose anlegen, nicht als Pfad zeichnen.
+- Teil() füllt erst alle Flächen dunkel und nach rechts unten versetzt, dann hell. Das gibt eine Kontur ohne Nähte und die dickere Schattenseite.
 - Punktlisten mit K() statt Bézier von Hand: 8 bis 16 Punkte je Kontur, enger an Ecken (Kiefer, Knöchel).
 - Z() = Federzug: w Breite, a und e Druck am Anfang und Ende, m Lage der dicksten Stelle. Falten: a 0,8, e 0,05, m 0,2.
-- Finger() baut aus vier Gelenkpunkten Glied, Falten und Nagel. Aermel() baut Ellbogenfalten und Bündchen, schulterP schließt die Schulterlinie.
 - Reihenfolge am Griff: hintere Hand, Gegenstand, Finger, Handrücken, Knöchellinien.
-- Fingerkuppen am Handyrand nie gleich groß: Mittelfinger am weitesten vorn, kleiner Finger 80 % und zurück.
 - Handgelenk und Unterarm liegen auf einer Linie (höchstens 25 Grad Knick). Bei jeder neuen Armlage nachmessen.
 
 ## Typische Fehler
-Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn der Kopf kippt. Haarspitze im Nacken wie ein Dorn. Handfläche endet als gerade Kante. Lid folgt dem Blick nicht, dann wirkt der Blick aufs Handy wie Schlaf. Strich bei Kleinfiguren zu dick, Gesicht läuft zu.
+Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn der Kopf kippt. Haarspitze im Nacken wie ein Dorn. Handfläche endet als gerade Kante. Lid folgt dem Blick nicht, dann wirkt der Blick aufs Handy wie Schlaf. Strich bei Kleinfiguren zu dick, Gesicht läuft zu. Gebeugter kleiner Finger sieht aus wie ein Daumen: weniger beugen oder Ansicht drehen.
 
 ## Prüfliste vor der Abgabe
-1. Erkennt man die Handlung an der Silhouette in 0,5 s?
+1. Sechs Regeln der Bildaussage erfüllt, auch gespiegelt?
 2. Ist die Figur 7 bis 8 Köpfe hoch und wirkt sie erwachsen?
 3. Hand so lang wie das Gesicht, Knöchel auf einem Bogen, Daumen quer?
 4. Berührt jede Hand ihren Gegenstand, und verdeckt der eine den anderen?
@@ -71,12 +106,12 @@ Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn de
 9. Rot nur bei "du", sonst nur Papier, Tusche, Grau?
 10. Zwischenstellungen (0,3 und 0,6 jeder Bewegung) gerendert und ohne Lücken?
 
-## Eigene Schwächen (Selbstkritik an Paket 33 v3, 34 v2, 35 v2)
-- Gesichter von "du" (34, 35): Punktaugen und ein kurzer Mundstrich, bei jeder Aussage fast derselbe Ausdruck.
-- DuProfil in Großaufnahme (35): leere Wange, kein Kieferwinkel, Haare wie eine Kappe ohne Haaransatz.
-- Arme (34, 35): Schläuche ohne Ellbogenfalten, helle Lücken an der Schulternaht. Fäuste sind Klumpen, Finger nur angedeutet.
-- PovHandyLinks (33 bis 35): Daumenballen endet als gerade weiße Kante auf der Tastatur, die vier Fingerkuppen sind gleich groß und stehen wie Knöpfe untereinander.
-- Kleine Figuren (34): gerade, frontale Haltung ohne Handlungslinie, wirkt wie ein Piktogramm.
+## Eigene Schwächen (Selbstkritik an Realfiguren, 23.12.2026)
+- Rumpf bleibt frontal, nur der Kopf dreht. Handlungslinie und gedrehte Hüfte fehlen noch.
+- Faust am Kinn verdeckt den Kiefer. In Zwischenständen kreuzen Hände den Rumpf ohne Schlagschatten.
+- "du" gibt es nur im Dreiviertel nach rechts (15 bis 34 Grad). Frontal und nach links fehlen.
+- Haar von hinten in Papierfarbe wirkt strähnig, in Grau oder Tusche besser.
+- Stoff hat nur eine Sorte Falten, Hemd und Strick unterscheiden sich kaum. Es gibt noch keine Frau, kein Kind, keine alte Person in dieser Qualität.
 
 ## Quellen
 - [Q1] Proportion, Hand gleich Gesicht: https://www.proko.com/course-lesson/human-proportions-average-figure/notes , https://www.thedrawingsource.com/figure-drawing-proportions.html
@@ -87,4 +122,8 @@ Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn de
 - [Q6] Linienstärke: https://www.adobe.com/creativecloud/illustration/discover/line-art.html , https://tips.clip-studio.com/en-us/articles/3772
 - [Q7] Falten: https://www.pluralsight.com/blog/creative-professional/the-6-fold-types-every-illustrator-should-know-for-drawing-clothing
 - [Q8] Thomas und Johnston, The Illusion of Life (1981): https://www.studiobinder.com/blog/what-are-the-12-principles-of-animation/
-- Seiten ganz gelesen am 23.12.2026: thedrawingsource, finearttutorials, clip-studio, Wikipedia FACS (nur für die Namen der AU). Alle anderen nur als Suchauszug. Proko und tutsplus sperren den Abruf.
+- [Q9] Gesichtsmaße: https://pmc.ncbi.nlm.nih.gov/articles/PMC6714104/ · [Q15] Handmaße, 855 Männer: https://pmc.ncbi.nlm.nih.gov/articles/PMC4681492/
+- [Q10] https://tips.clip-studio.com/en-us/articles/7487 · [Q13] https://tips.clip-studio.com/en-us/articles/11190 · [Q19] https://tips.clip-studio.com/en-us/articles/17349 · [Q20] https://tips.clip-studio.com/en-us/articles/1676
+- Wikipedia (en): [Q11] Auricle (anatomy) · [Q12] Trapezius, Scapula · [Q14] Elbow · [Q17] Hatching
+- [Q16] thedrawingsource.com: light-and-form, shading-a-drawing · [Q18] thedrawingsource.com: how-to-draw-hair
+- Selbst gelesen am 23.12.2026: Q9 bis Q20, thedrawingsource zur Proportion, finearttutorials, clip-studio 3772, Wikipedia FACS (nur Namen der AU). Alle anderen nur als Suchauszug. Proko und tutsplus sperren den Abruf.

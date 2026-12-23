@@ -1,0 +1,53 @@
+import React from 'react';
+// @ts-expect-error react-dom liegt ohne Typen vor
+import {renderToStaticMarkup} from 'react-dom/server';
+import {DuKopf, MannKopf, Feder, Hand3, HAND_POSEN, DuReal, MannKapuze, RueckenReal, HandReal} from '../components/Realfiguren';
+import {DuTeller, Andere, TellerHand, duTellerHand, DU_TELLER} from '../components/TellerFiguren';
+import {TellerG, TellerStapelG, stapelOben} from '../components/TellerWelt';
+
+// Übungsblätter für Realfiguren.tsx. blatt(name) liefert fertiges SVG für die schnelle Vorschau ohne Remotion.
+const G: React.FC<{x: number; y: number; s?: number; children: React.ReactNode}> = ({x, y, s = 1, children}) => <g transform={`translate(${x} ${y}) scale(${s})`}><Feder.Provider value={Math.min(1.25, Math.max(s, 0.6, Math.min(0.8, s * 1.6))) / Math.max(0.2, s)}>{children}</Feder.Provider></g>;
+const T: React.FC<{x: number; y: number; t: string}> = ({x, y, t}) => <text x={x} y={y} fontFamily="Inter Tight" fontWeight={800} fontSize={44} fill="#1B1916">{t}</text>;
+const BLAETTER: Record<string, [number, number, React.ReactNode]> = {
+  duk: [1800, 1160, <>{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich', 'neutral', 'freundlich'] as const).map((a, i) => <G key={a} x={280 + (i % 3) * 600} y={300 + Math.floor(i / 3) * 560} s={1.8}><DuKopf ausdruck={a} k={a} blick={[0.7, 0]} /></G>)}</>],
+  mak: [1800, 1160, <>{[[0, 1], [22, 1], [36, 1], [0, 0], [22, 0], [36, 0]].map(([d, kp], i) => <G key={i} x={280 + (i % 3) * 600} y={310 + Math.floor(i / 3) * 570} s={1.6}><MannKopf dreh={d} kapuze={!!kp} ausdruck={i % 2 ? 'neutral' : 'freundlich'} k={'m' + i} /></G>)}</>],
+  ha: [1800, 1200, <>{([['zeigt', [-1, 0.1, 0.1], [0, -0.6, 0.8]], ['zeigt', [-0.9, -0.2, 0.4], [0.2, -0.9, 0.4]], ['locker', [0.05, 1, 0.1], [0.4, 0, 0.9]], ['faust', [0.1, 1, 0], [0.75, 0, 0.6]], ['haelt', [-0.35, -1, 0.1], [0.2, 0.1, -1]], ['offen', [0, -1, 0], [0, 0, 1]], ['offen', [0, -1, 0], [0, 0, -1]], ['kinn', [-0.5, -1, 0], [0.7, -0.2, 0.7]]] as any[]).map(([p, v, n], i) => <G key={i} x={230 + (i % 4) * 440 + (v[0] < -0.8 ? 120 : 0)} y={(v[1] > 0.5 ? 180 : v[1] < -0.5 ? 440 : 300) + Math.floor(i / 4) * 600} s={1.7}><Hand3 pose={HAND_POSEN[p]} v={v} n={n} k={'h' + i} /></G>)}</>],
+  du: [2500, 1300, <>{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={300 + i * 620} y={230} s={1} ausdruck={a} k={'D' + i} f={0} blick={a === 'ertappt' ? [0, 0] : a === 'zoegernd' ? [0.9, 0.4] : a === 'nachdenklich' ? [0.9, -0.7] : [0.2, 0]} />)}</>],
+  dun: [2000, 1000, <>{(['nachdenklich', 'ertappt', 'neutral'] as const).map((a, i) => <DuReal key={a} x={300 + i * 660} y={310} s={1.7} ausdruck={a} k={'N' + i} f={0} blick={a === 'ertappt' ? [0, 0] : [0.9, -0.5]} />)}</>],
+  ma: [2500, 1240, <>{([[0, true, 'neutral'], [26, true, 'freundlich'], [0, false, 'freundlich'], [26, false, 'neutral']] as const).map(([d, kp, a], i) => <MannKapuze key={i} x={310 + i * 625} y={230} dreh={d} kapuze={kp} ausdruck={a} k={'M' + i} haltung={i === 2 ? 'gruss' : i === 3 ? 'verschraenkt' : 'haengt'} />)}</>],
+  ru: [1900, 1560, <><RueckenReal x={330} y={240} k="r1" /><RueckenReal x={950} y={240} haar="kurz" haarFarbe="#1B1916" kopf={1} dreh={0.8} k="r2" haltung="taschen" /><RueckenReal x={1560} y={240} haarFarbe="#8E877C" farbe="#F3EEE4" kopf={0} k="r3" /></>],
+  hr: [2000, 1000, <><HandReal x={330} y={360} s={1.7} art="foto" k="q1" /><HandReal x={760} y={330} s={1.7} art="zeigt" k="q2" /><HandReal x={1760} y={560} s={1.7} art="faust" k="q3" /></>],
+  bew: [2600, 1900, <>{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => [0, 0.35, 0.65, 1].map((t, j) => <DuReal key={a + j} x={(j + 0.5) * 325 + (i % 2) * 1300} y={130 + Math.floor(i / 2) * 950} s={0.62} ausdruck="neutral" nach={a} uebergang={t} haltung={(['verschraenkt', 'haende_hoch', 'nacken', 'kinn'] as const)[i]} arm={t} k={'B' + i + j} />))}</>],
+  alle: [2400, 4460, <>
+    <T x={60} y={90} t="DuReal: selbstsicher, ertappt, zögernd, nachdenklich" />
+    {(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={300 + i * 585} y={300} s={0.94} ausdruck={a} k={'A' + i} blick={a === 'ertappt' ? [0, 0] : a === 'zoegernd' ? [0.9, 0.4] : a === 'nachdenklich' ? [0.9, -0.7] : [0.2, 0]} />)}
+    <T x={60} y={1390} t="MannKapuze: frontal, Dreiviertel, dieselbe Person im Hemd" />
+    {([[0, true, 'neutral', 'haengt'], [26, true, 'freundlich', 'haengt'], [0, false, 'freundlich', 'gruss'], [26, false, 'neutral', 'verschraenkt']] as const).map(([d, kp, a, h], i) => <MannKapuze key={i} x={300 + i * 595} y={1620} s={0.94} dreh={d} kapuze={kp} ausdruck={a} haltung={h} k={'AM' + i} />)}
+    <T x={60} y={2680} t="RueckenReal: hängende Arme, Hände in den Taschen, Kopf gesenkt" />
+    <RueckenReal x={400} y={2850} s={0.78} haar="mittel" haarFarbe="#8E877C" k="ar1" /><RueckenReal x={1200} y={2850} s={0.78} haar="kurz" haarFarbe="#1B1916" kopf={1} dreh={0.8} haltung="taschen" k="ar2" /><RueckenReal x={2000} y={2850} s={0.78} haarFarbe="#8E877C" farbe="#F3EEE4" kopf={0} k="ar3" />
+    <rect x={0} y={3790} width={2400} height={670} fill="#F3EEE4" />
+    <T x={60} y={3860} t="HandReal: hält Foto, zeigt, Faust locker" />
+    <HandReal x={330} y={4060} s={1.15} art="foto" k="ah1" lang={220} /><HandReal x={920} y={4120} s={1.4} art="zeigt" lang={300} k="ah2" /><HandReal x={2060} y={4180} s={1.4} art="faust" lang={210} k="ah3" />
+  </>],
+  vergleich: [2160, 3040, <>
+    <T x={60} y={100} t="VORHER" /><T x={1140} y={100} t="NACHHER" />
+    {[1000, 2140].map((y) => <path key={y} d={`M 60 ${y} H 2100`} stroke="#8E877C" strokeWidth={3} />)}<path d="M 1080 60 V 2980" stroke="#8E877C" strokeWidth={3} />
+    <svg x={0} y={130} width={1070} height={860} viewBox="0 0 1070 860">{(() => { const q = duTellerHand('halten'), s = 1.05; return <><DuTeller f={0} x={600} y={230} s={s} pose="halten" ausdruck="gelassen" blick={[-0.7, 0]} /><g transform={`translate(${600 + q[0] * s} ${230 + q[1] * s}) scale(${s})`}><TellerG ansicht="vorn" b={DU_TELLER.r * 2} /></g><DuTeller f={0} x={600} y={230} s={s} pose="halten" ausdruck="gelassen" blick={[-0.7, 0]} ebene="vorne" /></>; })()}</svg>
+    <svg x={1090} y={130} width={1070} height={860} viewBox="0 0 1070 860"><DuReal x={520} y={230} s={1.12} ausdruck="selbstsicher" blick={[0.1, 0]} k="V1" /></svg>
+    <svg x={0} y={1020} width={1070} height={1110} viewBox="0 0 1070 1110"><Andere f={0} x={540} y={560} s={0.78} beutel={1} /></svg>
+    <svg x={1090} y={1020} width={1070} height={1110} viewBox="0 0 1070 1110"><RueckenReal x={520} y={160} s={0.84} kopf={0.3} k="V2" /></svg>
+    <svg x={0} y={2160} width={1070} height={860} viewBox="0 0 1070 860"><TellerStapelG x={430} y={440 + stapelOben(7, 300) * 1.5} b={450} anzahl={7} /><TellerHand f={0} x={330} y={330} s={1.9} legen={0.5} aermel="papier" /></svg>
+    <svg x={1090} y={2160} width={1070} height={860} viewBox="0 0 1070 860"><HandReal x={330} y={300} s={1.7} art="foto" farbe="#F3EEE4" k="V3" /></svg>
+  </>],
+  klein: [1512, 860, <>
+    {(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={100 + i * 216} y={100} s={0.27} ausdruck={a} k={'K' + i} blick={a === 'ertappt' ? [0, 0] : [0.7, 0.2]} />)}
+    <MannKapuze x={970} y={100} s={0.27} k="K5" /><MannKapuze x={1190} y={100} s={0.27} dreh={26} kapuze={false} ausdruck="freundlich" haltung="gruss" k="K6" /><RueckenReal x={1410} y={100} s={0.27} k="K7" />
+    <g transform="translate(1512 430) scale(-1 1)">{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={100 + i * 216} y={100} s={0.27} ausdruck={a} k={'L' + i} blick={a === 'ertappt' ? [0, 0] : [0.7, 0.2]} />)}<HandReal x={960} y={100} s={0.4} art="foto" k="L5" /><HandReal x={1130} y={110} s={0.4} art="zeigt" k="L6" /><HandReal x={1430} y={150} s={0.4} art="faust" k="L7" /></g>
+  </>],
+  hk: [1800, 720, <>{([['#F3EEE4', 'mittel'], ['#1B1916', 'kurz'], ['#8E877C', 'mittel']] as const).map(([c, h], i) => <RueckenReal key={i} x={300 + i * 600} y={330} s={2} haarFarbe={c} haar={h} kopf={[0.6, 1, 0][i]} dreh={[0, 0.8, -0.5][i]} k={'hk' + i} />)}</>],
+  mimik: [2400, 1500, <>
+    {([[30, 0, 0], [30, 0.5, 0], [30, 1, 0], [30, 0, 0.5], [30, 0, 1], [34, 0, 0], [15, 0, 0], [24, 0, 0]] as const).map(([d, b, m], i) => <g key={i}><DuReal x={170 + i * 295} y={200} s={0.9} dreh={d} blink={b} sprich={m} haltung="haengt" ausdruck="neutral" blick={[0, 0]} k={'m' + i} /><rect x={i * 295} y={560} width={300} height={940} fill="#F3EEE4" /></g>)}
+    {([[0, 0, 0], [0, 1, 0], [0, 0, 1], [26, 0.5, 0], [26, 0, 1], [-26, 0, 0], [-26, 0, 0], [35, 0, 0]] as const).map(([d, b, m], i) => <g key={i}><MannKapuze x={170 + i * 295} y={860} s={0.9} dreh={d} blink={b} sprich={m} kapuze={i % 2 === 0} blick={[0, 0]} k={'n' + i} /></g>)}
+  </>],
+};
+export const blatt = (n: string) => { const [w, h, c] = BLAETTER[n]; return {w, h, svg: renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>{c}</svg>)}; };
