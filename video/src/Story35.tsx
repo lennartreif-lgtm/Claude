@@ -142,10 +142,8 @@ export const StoryFolgen: React.FC = () => (
       <path d="M 812 248 L 852 205 L 884 255" stroke={P} strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
     <L y={440} s={64} wt={800} ls={-2}>Da oben.<br />Einmal tippen.</L>
-    <L y={760} s={96} ls={-5}>Jeder lügt.</L>
-    <L y={872} s={96} ls={-5}>Jeder schaut weg.</L>
-    <L y={984} s={96} ls={-5}>Jeder isst,<br />was er liebt.</L>
-    <L y={1280} s={110} ls={-6} c={G}>Nur <span style={{color: R}}>du</span><br />natürlich nicht.</L>
-    <L y={1560} s={40} wt={600} c={G} ls={0}>Psychologie, die dich ertappt.</L>
+    <L y={800} s={150} ls={-8}><span style={{color: R}}>Du</span> kennst<br />dich.</L>
+    <L y={1110} s={150} ls={-8} c={G}>Dachtest<br />du.</L>
+    <L y={1460} s={44} wt={600} c={P} ls={-0.5}>Kurze Videos mit echten Studien.<br />Damit du verstehst, warum du tust,<br />was du tust.</L>
   </AbsoluteFill>
 );
