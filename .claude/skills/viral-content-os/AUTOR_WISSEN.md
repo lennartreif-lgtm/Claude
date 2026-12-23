@@ -80,3 +80,33 @@ Stand 23.12.2026. Nur Befunde, die an einer Quelle bestätigt sind (Liste unten)
 - Small, D. A., Loewenstein, G. und Slovic, P. (2007): Sympathy and callousness. OBHDP. https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Sympathy_and_callousness.pdf
 - Bastian, B. u. a. (2012): Don't Mind Meat? PSPB (Studie aus Paket 35). https://pubmed.ncbi.nlm.nih.gov/21980158/
 - Parker und Stone, "but/therefore"-Regel (NYU, Jahr in den Quellen uneinheitlich). https://perell.com/note/but-therefore-rule/
+
+## 5. Wirkung von Videos
+
+Stand 23.12.2026. "Folge" ist unser eigener Schluss für Text oder Bild.
+
+**Aufmerksamkeit in den ersten Sekunden**
+- Wer Facebook-Werbung höchstens drei Sekunden sah, erinnerte sich laut Nielsen trotzdem schon messbar besser an sie. Das ist nur ein Hinweis: Studie für Facebook, nur erfolgreiche Kampagnen [1]. TikTok-Nutzer schauen im Schnitt weniger als die Hälfte der Videos richtig an, und das ändert sich mit der Zeit nicht [2].
+- Folge: Satz 1 muss allein verständlich sein. Die Alltagsszene am Anfang zeigt denselben Gegenstand, den der Satz nennt.
+
+**Bewegung und Schnitt**
+- Nicht Bewegung zieht den Blick an, sondern ihr Beginn [3]. Wie stark, ist umstritten [4]. Folge: Genau das Ding, um das es im Satz geht, fängt sich an zu bewegen, und der Rest bleibt ruhig.
+- Mehr Bildwechsel innerhalb derselben Szene steigern Erregung und Erinnerung, ohne merklich zu überlasten [5]. Dass viele Wechsel zwischen fremden Szenen überlasten, ist für unsere Länge zu prüfen. Folge: ein Ort, den die Kamera erkundet, statt vieler Orte. Der Text wechselt den Schauplatz höchstens zweimal.
+- Schon einfache bewegte Formen werden als Figuren mit Absichten gesehen [6]. Folge: Gezeichnete Figuren reichen, die Handlung muss klar sein, nicht das Gesicht.
+
+**Ton und Untertitel**
+- Über hundert Studien: Untertitel in derselben Sprache verbessern Verstehen, Aufmerksamkeit und Erinnerung [7]. Doppelter Text kann in Lernvideos auch stören, die Lage ist gemischt [8]. Folge: Untertitel wortgleich zur Stimme und kurze Sätze, kein zweiter Text daneben.
+- Gleiche Bilder, anderer Sprechtext: Mit der bewegenden Erzählung blieben zwei Wochen später Geschichte und Bilder besser hängen [9]. Folge: Das Gefühl kommt aus dem Text. Zuerst muss der Text ohne Bild treffen.
+
+**Gefühl und Erinnerung**
+- Kurzvideos im Feed lassen Menschen vergessen, was sie gerade vorhatten (nur 60 Teilnehmer) [10]. Folge: ein Gedanke pro Video, und die Pointe hängt an einem Gegenstand, dem man morgen wieder begegnet.
+- Ein offenes Ende merkt man sich nicht besser: Der Zeigarnik-Effekt fällt in der Meta-Analyse durch, nur der Drang weiterzumachen bleibt [11]. Folge: Spannung hält bis zur Antwort, aber die Antwort muss kommen.
+- Video macht glaubhafter, dass etwas passiert ist, überzeugt aber kaum mehr als Text [12]. Folge: nicht überreden, sondern eine Szene zeigen, die der Zuschauer von sich kennt.
+
+**Teilen und Kommentieren**
+- Reine Information senkt das Teilen von Werbevideos. Überraschung, Handlung, Figuren und gute Gefühle erhöhen es, ein früh gezeigter Markenname senkt es [13]. Folge: Studie als Szene mit Wendung, Folg-Satz erst am Ende.
+- Moralisch-emotionale Wörter: etwa 13 Prozent mehr Weiterleitungen je Wort, in 27 Studien bestätigt [14]. Damit gilt Regel 6 weiter, der Wert ist aber kleiner als dort genannt.
+- Körperliche Aufregung allein führt nicht zum Teilen, zwei Wiederholungen von Berger 2011 scheiterten [15]. Folge zu Regel 11: Lautstärke und Tempo reichen nicht, der Inhalt muss aufwühlen.
+- Zu Kommentaren unter Kurzvideos fanden wir nichts Gesichertes. Hier zählen die eigenen Zahlen (KANAL_FEEDBACK.md).
+
+Quellen: [1] martech.org/even-brief-video-views-drive-brand-lift-facebook-nielsen-study-finds. [2] Zannettou u. a. 2024, doi 10.1145/3613904.3642433. [3] Abrams und Christ 2003, doi 10.1111/1467-9280.01458. [4] von Mühlenen und Sunny 2010, doi 10.1167/10.7.117. [5] Lang u. a. 2000, doi 10.1207/s15506878jobem4401_7. [6] Heider und Simmel 1944, nach Marañes u. a. 2024, doi 10.1038/s41598-024-65532-0. [7] Gernsbacher 2015, doi 10.1177/2372732215602130. [8] Trypke u. a. 2023, doi 10.3389/fpsyg.2023.1148035. [9] Cahill und McGaugh 1995, doi 10.1006/ccog.1995.1048. [10] Chiossi u. a. 2023, doi 10.1145/3544548.3580778. [11] Ghibellini und Meier 2025, doi 10.1057/s41599-025-05000-w. [12] Wittenberg u. a. 2021 (politische Videos), doi 10.1073/pnas.2114388118. [13] Tellis u. a. 2019, doi 10.1177/0022242919841034. [14] Brady u. a. 2025, doi 10.1093/pnasnexus/pgaf327. [15] Prowten u. a. 2024, doi 10.1177/09567976241257255.

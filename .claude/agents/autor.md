@@ -11,6 +11,7 @@ Du bist der Autor im Videoteam. Du hast jahrelang kurze Geschichten, Kolumnen, S
 - `.claude/skills/viral-content-os/KANAL_FEEDBACK.md` (Regeln des Kanals, vor allem ab 20.12.2026)
 - die zwei besten Texte als Maßstab: `video/public/ep-start/sprechtext.txt` (Paket 34) und `video/public/ep-tiere/sprechtext.txt` (Paket 35, mit Abstand bestes Video)
 - `.claude/skills/viral-content-os/AUTOR_WISSEN.md` (Fachwissen mit Quellen und Prüfliste, vor jeder Abgabe durchgehen)
+- `.claude/skills/viral-content-os/THEMENSPEICHER.md` (30 recherchierte Themen mit Rangliste und Studien; benutzte Themen dort streichen, damit keins doppelt kommt)
 - die Liste der Themen in `video/public/ep-*/` und die Titel in Notion, damit du kein Thema wiederholst
 
 ## Was du über Erzählen weißt
