@@ -75,6 +75,7 @@ export const stapelOben = (n: number, b: number) => n * TELLER_DICKE * b;
 const NEST = 0.022; // so tief steht der Fußring im Teller darunter
 
 // Seitenansicht, leicht von oben: Rand als Oval, dünne Lippe, eingezogene Unterseite, Fußring. Ursprung = Fuß Mitte, oberster Punkt genau bei -hoehe.
+const FLECK = 1.4; // Soße und Krümel in der Seitenansicht (Abnahme 3, Punkt 6)
 const Seite: React.FC<{b: number; hoehe: number; offen: number; oben: boolean; schmutz: number; seed: string}> = React.memo(({b, hoehe, offen, oben, schmutz, seed}) => {
   const a = b / 2, ry = offen * b, t = 0.03 * b, yr = -hoehe + ry, ai = a - 0.014 * b, af = a * 0.56, ff = ry * 0.56, fy = -ff, fh = 0.02 * b, q = Math.pow(b / 230, 0.45);
   const yu = yr + t, tief = fy - fh - yu;
@@ -83,10 +84,10 @@ const Seite: React.FC<{b: number; hoehe: number; offen: number; oben: boolean; s
   // Punkt auf der vorderen Randkante
   const vorn = (x: number) => yr + ry * Math.sqrt(Math.max(0, 1 - (x / a) ** 2));
   // Eine Soßenspur je Teller: breit auf der Lippe, daraus ein bis drei ungleich lange Nasen. Platz wechselt von Teller zu Teller
-  const zz = (n: string) => random(seed + n), sx = (-0.66 + 1.28 * zz('sx')) * a, sw = b * (0.07 + 0.1 * zz('sw'));
+  const zz = (n: string) => random(seed + n), sx = (-0.66 + 1.28 * zz('sx')) * a, sw = FLECK * b * (0.07 + 0.1 * zz('sw'));
   const nasen = [[-0.72, 0.5 + 0.5 * zz('n1')], [-0.05, zz('n2') > 0.35 ? 1.15 : 0.35], [0.62, 0.25 + 0.65 * zz('n3')]].filter((_, i) => zz('nf') < 0.35 || i !== Math.floor(zz('nw') * 3)) as Pt[];
   const sosse = (p: number) => {
-    const o = (x: number) => vorn(x) - 0.006 * b, u = (x: number) => vorn(x) + 0.014 * b, B = 0.026 * b;
+    const o = (x: number) => vorn(x) - 0.006 * b, u = (x: number) => vorn(x) + 0.014 * b, B = 0.026 * b * FLECK;
     let e = `M ${n1(sx - sw * p)} ${n1(o(sx - sw * p))} C ${n1(sx - sw * p)} ${n1(u(sx) )} ${n1(sx - sw * 0.95 * p)} ${n1(u(sx))} `;
     nasen.forEach(([m, l], i) => {
       const x = sx + m * sw * p, y = u(x), t = y + l * 0.075 * b * weich(seg(p, 0.15 + 0.15 * i, 1)), h = B * (0.55 + 0.4 * l) * Math.min(1, p * 1.6);
@@ -110,7 +111,7 @@ const Seite: React.FC<{b: number; hoehe: number; offen: number; oben: boolean; s
       {sp > 0.02 && <><path d={sosse(sp)} fill={G} stroke={K} strokeWidth={2.8 * q} strokeLinejoin="round" />
         {sp > 0.7 && b > 160 && <path d={`M ${n1(sx - sw * 0.6)} ${n1(vorn(sx - sw * 0.6) + 0.006 * b)} L ${n1(sx - sw * 0.05)} ${n1(vorn(sx - sw * 0.05) + 0.006 * b)}`} stroke={P} strokeWidth={2.4 * q} strokeLinecap="round" />}</>}
       {oben && schmutz > 0.4 && [0, 1, 2, 3, 4].filter((i) => schmutz > 0.4 + i * 0.12).map((i) => {
-        const x = (-0.5 + i * 0.26) * a, s = b * (0.014 + 0.014 * random(seed + 'k' + i)), y = yr + ry * 0.2 - s * 0.6;
+        const x = (-0.5 + i * 0.26) * a, s = FLECK * b * (0.014 + 0.014 * random(seed + 'k' + i)), y = yr + ry * 0.2 - s * 0.6;
         return <path key={i} d={poly([x - s, y + s * 0.5], [x - s * 0.5, y - s * 0.7], [x + s * 0.7, y - s * 0.8], [x + s, y + s * 0.4], [x, y + s])} fill={i % 2 ? K : P} stroke={K} strokeWidth={2.4 * q} strokeLinejoin="round" />;
       })}
     </g>
@@ -475,7 +476,7 @@ export const SchrankWand: React.FC<{spalt?: number; deckel?: number; schild?: st
     const d = (SCHRANK.innen / 2) * weich(seg(u, 0.12, 0.85)), oben = mix(540, SCHRANK.oben, weich(seg(u, 0.1, 0.95)));
     const fuss = 1 - weich(seg(u, 0, 0.3)), klapp = weich(seg(u, 0.25, 0.8));
     const h = mix(120, 70, weich(u)), dreh = Math.max(0.05, Math.abs(Math.cos(Math.PI * klapp))) * schildAuf;
-    const text = schild ?? (klapp < 0.5 ? 'WIE VIEL?' : 'ZU TUN'), gr = schild ? mix(72, 52, u) : klapp < 0.5 ? 72 : 52;
+    const text = schild ?? (klapp < 0.5 ? 'WIE VIEL?' : 'ZU TUN'), gr = schild ? mix(72, 52, u) : klapp < 0.5 ? 72 : 60;
     const yb = oben - SCHRANK.hub * deckel, xs = x - 190, H = boden - oben;
     const innen = d > 24;
     return (

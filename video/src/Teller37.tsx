@@ -43,7 +43,7 @@ const WIE = E.wie3, MACHST = E.machst3, DAHEIM = E.daheim3;
 const T2A = fr(E.zusammengezaehlt4), T2E = T2A + 15 / FPS; // Trennwand wird Schrank
 const MEHR = E.mehr4;
 const T3A = fr(E.deine5 - 0.04), T3E = T3A + 16 / FPS; // Schrank zieht sich zurück
-const ZAEHLST = E.zaehlst5, VOM = E.vom5, DRECK = E.dreckigen5;
+const ZAEHLST = E.zaehlst5;
 const T4A = fr(E.warum6 - 0.15), T4E = T4A + 15 / FPS; // Kamera hebt sich
 const TUST6 = wortZeit(6, 'tust'), UNS = E.unsichtbar7;
 const UNSE = UNS + 0.7;
@@ -117,13 +117,14 @@ const schlaege = (F: number) => {
 const TUER_B: Pt = [0.9, 0], UNS_B: Pt = [-0.7, 0], TELL_B: Pt = [0.75, 0.5];
 const blickBei = (t: number): Pt => {
   if (t < 0.7) return mixP(TUER_B, UNS_B, seg(t, 0.24, 0.36, io)); // von der Plakette erwischt
-  if (t < TUST6) return mixP(UNS_B, TUER_B, seg(t, ICH - 0.02, ICH + 0.14, io)); // trotzig wieder zur Tür
+  if (t < ALLEIN - 0.1) return mixP(UNS_B, [0.3, 0.05], seg(t, ICH - 0.02, ICH + 0.14, io));
+  if (t < TUST6) return mixP([0.3, 0.05], TUER_B, seg(t, ALLEIN - 0.03, ALLEIN + 0.08, io)); // "allein": mit dem Kopf zur Tür
   if (t < E.folg12 - 1) return mixP(TUER_B, UNS_B, seg(t, TUST6 - 0.02, TUST6 + 0.14, io));
   return t < NAECHST ? mixP(TUER_B, TELL_B, seg(t, E.warum12 - 0.04, E.warum12 + 0.12, io)) : mixP(TELL_B, TUER_B, seg(t, NAECHST - 0.02, NAECHST + 0.14, io));
 };
 const duHaltung = (t: number): {heben: number; nach: number} => {
   const Fr = t * FPS;
-  if (t < TELLERN) return schlaege(Fr);
+  if (t < TELLERN) { const s = schlaege(Fr); return {heben: s.heben, nach: s.nach + 0.95 * seg(t, ALLEIN - 0.04, ALLEIN + 0.12, io) * (1 - seg(t, ZOOMA, ZOOMA + 0.3, io))}; }
   if (t < T1E + 0.2) { const s = schlaege(Fr), u = seg(t, TELLERN - 0.02, TELLERN + 0.36, sanft); return {heben: mix(s.heben, RUHT, u), nach: s.nach * (1 - u)}; }
   if (t < T5E + 0.2) return {heben: 0.6, nach: 0};
   if (Fr >= LOOP - 5) return schlagLauf(Math.min(0, Fr - LOOP));
@@ -142,38 +143,31 @@ const Schlagstriche: React.FC<{alter: number; k: number}> = ({alter, k}) => {
     return <path key={c + i} d={`M ${(ST.x + Math.cos(a) * r0).toFixed(1)} ${(y0 + Math.sin(a) * r0).toFixed(1)} L ${(ST.x + Math.cos(a) * e).toFixed(1)} ${(y0 + Math.sin(a) * e).toFixed(1)}`} stroke={c} strokeWidth={c === P ? 18 : 8} />;
   }))}</g>;
 };
-// Zwei Schallbögen vom Stapel zum anderen in der Tür
-const Schall: React.FC<{t: number}> = ({t}) => <g fill="none" strokeLinecap="round">{[0, 1].map((i) => {
-  const a = RUHIG + i * 0.15, p = (t - a) / 0.52;
-  if (p <= 0 || p >= 1) return null;
-  const m: Pt = [ST.x + 96, ST.y - 262], w = -0.98, r = mix(26, 178, 0.7 * p + 0.3 * io(p)), h = mix(0.75, 0.5, aus(p)), zu = seg(p, 0, 0.16, io) * (1 - seg(p, 0.86, 1, io));
-  const q = (g: number) => `${(m[0] + Math.cos(g) * r).toFixed(1)} ${(m[1] + Math.sin(g) * r).toFixed(1)}`;
-  const d = `M ${q(w - h * zu)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${q(w + h * zu)}`;
-  return zu > 0.05 && <g key={i}><path d={d} stroke={P} strokeWidth={17} /><path d={d} stroke={K} strokeWidth={7} /></g>;
-})}</g>;
-
-type KuecheOpt = {duX?: number | null; auf?: number; schweb?: number; f?: number; zeichnen?: number; stapel?: boolean; andX?: number; tuerZu?: number; extra?: React.ReactNode};
-const KuecheWelt: React.FC<{t: number} & KuecheOpt> = ({t, duX = 0, auf = 0, schweb = 0, zeichnen = 1, stapel = true, extra}) => {
+type KuecheOpt = {duX?: number | null; auf?: number; schweb?: number; f?: number; zeichnen?: number; stapel?: boolean; nurVorn?: boolean; andX?: number; tuerZu?: number; extra?: React.ReactNode};
+const KuecheWelt: React.FC<{t: number} & KuecheOpt> = ({t, duX = 0, auf = 0, schweb = 0, zeichnen = 1, stapel = true, nurVorn, extra}) => {
   const Fr = t * FPS, v = letzter(Fr), alter = Math.max(0, Fr - v.f);
   const h = duHaltung(t), hand = duTellerHand('schlag', h.heben);
   const imS5 = t > T4A - 0.1 && t < T5E + 0.3;
   const still = Math.min(t, UNS) * FPS; // ab "unsichtbar" atmet der Umriss nicht mehr
   const duP = {x: DU[0] + (duX ?? 0), y: DU[1], s: 1, f: fDu(imS5 ? still : Fr), pose: 'schlag' as const, heben: h.heben, nach: h.nach, blick: blickBei(t),
-    ausdruck: 'genervt' as const, zu: 'ertappt' as const, uebergang: imS5 ? seg(t, TUST6 - 0.04, TUST6 + 0.18, io) : 0,
-    blink: lid(t, 1.82, 5.2, TUST6 + 0.46, NAECHST - 0.02), sprich: t > ICH && t < 2.3 ? 0.55 * Math.abs(Math.sin((t - ICH) * 13)) * (1 - seg(t, 2.2, 2.3, lin)) : 0, aufloesen: auf};
+    ausdruck: 'genervt' as const, zu: 'ertappt' as const, uebergang: imS5 ? seg(t, TUST6 - 0.04, TUST6 + 0.18, io) : t < 2 ? seg(t, 0.22, 0.32, io) * (1 - seg(t, ICH - 0.04, ICH + 0.12, io)) : 0, // von der Plakette erwischt
+    blink: lid(t, 1.4, 5.2, TUST6 + 0.46, NAECHST - 0.02), sprich: t > ICH && t < 2.3 ? 0.55 * Math.abs(Math.sin((t - ICH) * 13)) * (1 - seg(t, 2.2, 2.3, lin)) : 0, aufloesen: auf};
   const hu = (alter + 2.6) / 17;
-  const zuck = 1.7 * seg(t, HOEREN + 0.06, HOEREN + 0.17, io) * (1 - seg(t, HOEREN + 0.36, HOEREN + 0.58, io));
+  // "hören": Schultern hoch, Kopf dazwischen, der Müllbeutel pendelt nach
+  const zuck = 1.9 * seg(t, HOEREN - 0.02, HOEREN + 0.1, io) * (1 - seg(t, HOEREN + 0.34, HOEREN + 0.56, io)), pz = t - HOEREN - 0.06;
+  const pendel = pz > 0 && pz < 1.3 ? 17 * Math.sin(pz * 13.5) * Math.exp(-pz * 2.9) * (1 - seg(pz, 0.8, 1.3, lin)) : 0;
   const hoch = t > HILFT - 0.1 && t < T5E + 0.3 ? seg(t, HILFT, HILFT + 0.35, lin) : 0;
+  const tellerUndHand = duX !== null && <><TellerG x={duP.x + hand[0]} y={DU[1] + hand[1] + schweb} b={230} seed="te" /><DuTeller {...duP} ebene="vorne" /></>;
+  if (nurVorn) return <g>{tellerUndHand}</g>;
   return (
     <g>
       <KuecheTellerG ebene="hinten" tassen={false} unten={2240} kanteStrich={0} zeichnen={zeichnen} inTuer={zeichnen > 0.3 && <g transform={`translate(${(290 * (1 - seg(zeichnen, 0.3, 1, aus))).toFixed(1)} 0)`}>
-        <Andere x={AN.x} y={AN.y} s={AN.s} f={fAnd(Fr)} kopf={0.5} schreck={zuck} beutel={1} beutelHoch={hoch} /></g>} />
+        <Andere x={AN.x} y={AN.y} s={AN.s} f={fAnd(Fr)} kopf={0.5} schreck={zuck} ducken={zuck * 26} pendel={pendel} beutel={1} beutelHoch={hoch} /></g>} />
       {duX !== null && <DuTeller {...duP} />}
       <KuecheTellerG ebene="vorne" unten={2240} kanteStrich={0} zeichnen={zeichnen} />
       {stapel && <TellerStapelG x={ST.x} y={ST.y} b={ST.b} anzahl={ST.n} huepf={hu < 1 ? hu : 0} staerke={v.k} kreisel={t < 6 ? seg(t, TELLERN + 0.04, TELLERN + 0.8, lin) : 0} seed="st" />}
       {extra}
-      {duX !== null && <><TellerG x={duP.x + hand[0]} y={DU[1] + hand[1] + schweb} b={230} seed="te" /><DuTeller {...duP} ebene="vorne" /></>}
-      {t < T1E && <Schall t={t} />}
+      {tellerUndHand}
       <Schlagstriche alter={alter} k={v.k > 1.2 ? 1.25 : 1} />
     </g>
   );
@@ -184,29 +178,32 @@ const KuecheWelt: React.FC<{t: number} & KuecheOpt> = ({t, duX = 0, auf = 0, sch
 // =====================================================================================================
 const KS2N = umPunkt([ST.x, 1000], [404, 800], 1.9), KS2Z = umPunkt([560, 830], [540, 740], 1.12);
 const kamS12 = (t: number): Kam => {
-  const a = zoomUm(kamMix(RUHE, KS2N, seg(t, ZOOMA, ZOOME, sanft)), [540, 900], 1);
+  const a = kamMix(zoomUm(RUHE, [620, 850], mix(1, 1.06, seg(t, 33 / FPS, ZOOMA + 0.1, (v) => 0.75 * cl(v) + 0.25 * io(v)))), KS2N, seg(t, ZOOMA, ZOOME, sanft));
   const b = kamMix(a, KS2Z, seg(t, TELLERN, TELLERN + 0.5, sanft));
   return zoomUm(zoomUm(zoomUm(b, [540, 960], schlag(t, H_FRESSE / FPS, 0.025)), [540, 800], schlag(t, H_KLAPP / FPS, 0.03)), [540, 800], schlag(t, H_LAUT / FPS, 0.05));
 };
 // Die Blase steht ab Frame 0 (Nachtrag nach den Zahlen von Paket 36). "deine": die Plakette fällt auf sie und drückt sie platt.
 // "Ich": die Plakette springt weg, die Blase federt wieder auf. Zeile 13: sie wächst aus dem Mund, letzter Frame gleich Frame 0
-const MUND: Pt = [DU[0] + 118, DU[1] + 56]; // Spitze endet neben dem Mund, sonst deckt sie das Gesicht zu
+const MUND: Pt = [435, 850]; // Spitze endet neben dem Mund, mit Abstand zur Gesichtslinie
 const BL = {x: 510, y: 410, b: 760, h: 270, fs: 99};
 const PLK = {x: 510, y0: 262, h: 276, b: 728};
 const FRESSE_PX = 150, FRESSE_W = textBreite('FRESSE', FRESSE_PX, 800) - 5 * 6;
 const LANDE = 8 / FPS; // Plakette trifft die Blase auf "deine"
 const huepf = (t: number, a: number) => 1 + 0.07 * Math.sin(Math.PI * cl((t - a) / 0.2));
-// dieselbe Blase, wenn sie flacher ist als ihre Eckenrundung (Zipfel wie blasePfad in SchonWelt)
-const flachPfad = (unten: number, h: number) => {
-  const l = BL.x - BL.b / 2, re = BL.x + BL.b / 2, r = h / 2, o = unten - h, mx = BL.x + Math.max(-BL.b / 2 + 144, (MUND[0] - BL.x) * 0.6), dx = MUND[0] - mx, dy = MUND[1] - unten;
-  return `M ${l + r} ${o} H ${re - r} A ${r} ${r} 0 0 1 ${re - r} ${unten} H ${mx + 50} Q ${mx + 15 + dx * 0.45} ${unten + dy * 0.5} ${MUND[0]} ${MUND[1]} Q ${mx - 30 + dx * 0.35} ${unten + dy * 0.4} ${mx - 50} ${unten} H ${l + r} A ${r} ${r} 0 0 1 ${l + r} ${o} Z`;
+// Blase in jeder Höhe. Der Zipfel setzt rechts der Stirn an, läuft im Bogen an den Mund und zieht sich mit zip 0 ganz ein
+const trotzPfad = (unten: number, h: number, zip: number, sp: Pt) => {
+  const l = BL.x - BL.b / 2, re = BL.x + BL.b / 2, r = Math.min(84, h / 2), o = unten - h, mx = 566, hw = 46;
+  const tx = mix(mx, sp[0], zip), ty = mix(unten, sp[1], zip), dy = ty - unten;
+  const zipfel = zip < 0.06 ? '' : `H ${mx + hw} Q ${(mx + hw - 22 * zip).toFixed(1)} ${(unten + dy * 0.6).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} Q ${(mx - hw + 6 * zip).toFixed(1)} ${(unten + dy * 0.52).toFixed(1)} ${mx - hw} ${unten.toFixed(1)} `;
+  return `M ${l + r} ${o.toFixed(1)} H ${re - r} Q ${re} ${o.toFixed(1)} ${re} ${(o + r).toFixed(1)} V ${(unten - r).toFixed(1)} Q ${re} ${unten.toFixed(1)} ${re - r} ${unten.toFixed(1)} ${zipfel}H ${l + r} Q ${l} ${unten.toFixed(1)} ${l} ${(unten - r).toFixed(1)} V ${(o + r).toFixed(1)} Q ${l} ${o.toFixed(1)} ${l + r} ${o.toFixed(1)} Z`;
 };
-const Trotzblase: React.FC<{t?: number; h?: number; s?: number}> = ({t = -1, h = BL.h, s = 1}) => {
+const Trotzblase: React.FC<{t?: number; h?: number; s?: number; zip?: number; sp?: Pt}> = ({t = -1, h = BL.h, s = 1, zip = 1, sp = MUND}) => {
   const u = h / BL.h, unten = BL.y + BL.h / 2 + 26 * (1 - Math.min(1, u)); // platt liegt sie knapp unter der Plakette
+  const pf = trotzPfad(unten, h, zip, sp);
   const W: React.FC<{a: number; last?: boolean; children: React.ReactNode}> = ({a, last, children}) =>
     <span style={{display: 'inline-block', fontSize: BL.fs, letterSpacing: -3, color: K, marginRight: last ? 0 : BL.fs * 0.22, transform: `scale(${huepf(t, a).toFixed(4)})`, transformOrigin: '50% 60%'}}>{children}</span>;
-  return <div style={{position: 'absolute', inset: 0, transformOrigin: `${MUND[0]}px ${MUND[1]}px`, transform: `scale(${s.toFixed(4)})`}}>
-    {h >= 168 ? <Ausredeblase x={BL.x} y={unten - h / 2} b={BL.b} h={h} leer spitze={MUND} /> : <Svg><path d={flachPfad(unten, h)} fill={P} stroke={K} strokeWidth={9} strokeLinejoin="round" /></Svg>}
+  return <div style={{position: 'absolute', inset: 0, transformOrigin: `${sp[0].toFixed(1)}px ${sp[1].toFixed(1)}px`, transform: `scale(${s.toFixed(4)})`}}>
+    <Svg><path d={pf} fill={P} stroke={K} strokeWidth={6} strokeLinejoin="round" /><Ink d={pf} size={8} color={K} seed="blase" /></Svg>
     {u > 0.24 && <div style={{position: 'absolute', inset: 0, transformOrigin: `${BL.x}px ${unten}px`, transform: `translateY(0px) scaleY(${u.toFixed(4)})`}}>
       <div style={{position: 'absolute', inset: 0, transform: `translateY(${(unten - BL.y - BL.h / 2).toFixed(1)}px)`}}>
         <Zeile y={BL.y - 108}><W a={ICH}>ICH</W><W a={E.ich0 + 0.28}>MACH</W><W a={E.ich0 + 0.48} last>HIER</W></Zeile>
@@ -222,9 +219,12 @@ const Hook: React.FC<{t: number}> = ({t}) => {
   const h = t < AUFA ? Math.max(40, Math.min(BL.h, BL.y + BL.h / 2 + 10 - (PLK.y0 + PLK.h - 620 * (1 - fall)))) - 8 * Math.sin(Math.PI * cl((t - LANDE) / 0.2)) - 8 * Math.sin(Math.PI * cl((t - H_FRESSE / FPS) / 0.2)) // die Plakette schiebt den Rand vor sich her
    
     : Math.max(34, mix(40, BL.h, federSchwing(t - AUFA, 9, 17)));
-  const zuck = 1 + 0.035 * Math.sin(Math.PI * cl(t / 0.17));
+  const stoss = (a: number, k: number) => (t < a ? 0 : k * Math.sin(Math.PI * cl((t - a) / 0.14)) - 0.4 * k * Math.sin(Math.PI * cl((t - a - 0.14) / 0.14)));
+  const zuck = 1 + 0.035 * Math.sin(Math.PI * cl(t / 0.17)) + stoss(ALLES, 0.045) + stoss(ALLEIN, 0.065);
+  // Auf "deine" verschwindet auch der Zipfel, sonst sagt "du" den Satz der Plakette. Er kommt erst mit der Blase zurück
+  const zip = t < AUFA ? 1 - seg(t, 5 / FPS, LANDE, io) : seg(t, AUFA + 0.04, AUFA + 0.24, aus), k = kamS12(t);
   return <>
-    {zu < 1 && <Trotzblase t={t} h={h} s={zu > 0 ? 1 - zu : zuck} />}
+    {zu < 1 && <Trotzblase t={t} h={h} s={zu > 0 ? 1 - zu : zuck} zip={zip} sp={insBild(k, MUND)} />}
     {fall > 0 && weg < 1 && <Kamera k={zoomUm(RUHE, [510, 440], schlag(t, H_FRESSE / FPS, 0.04))}>
       <div style={{position: 'absolute', inset: 0, transformOrigin: '510px 400px', transform: `translateY(${(-620 * (1 - fall) - 680 * weg).toFixed(1)}px) rotate(${(-1.4 + 2.6 * (1 - fall) + 5 * weg).toFixed(2)}deg)`}}>
         <Svg><rect x={PLK.x - PLK.b / 2} y={PLK.y0} width={PLK.b} height={PLK.h} rx={22} fill={P} stroke={K} strokeWidth={9} /></Svg>
@@ -233,6 +233,7 @@ const Hook: React.FC<{t: number}> = ({t}) => {
         <Rot d={rotStrichPfad({x: 510 - FRESSE_W / 2, y: PLK.y0 + 96 + 0.865 * FRESSE_PX + 2, w: FRESSE_W, h: 30}, 'hk', 0.03)} p={strich} size={17} seed="hk" />
       </div>
     </Kamera>}
+    {duHaltung(t).heben > 0.12 && t > 0.05 && t < ZOOMA + 0.05 && <Svg><KamG k={k}><KuecheWelt t={t} nurVorn /></KamG><Rahmen /></Svg>}
   </>;
 };
 // Zeile 13: aus dem Mund, steht vor dem Knall ruhig
@@ -240,7 +241,8 @@ const LoopBlase: React.FC<{t: number}> = ({t}) => {
   const dt = t - NAECHST;
   if (dt <= 0) return null;
   const g = t > LT - 0.1 ? 1 : mix(cl(dt / 0.3), 1, seg(dt, 0.1, 0.3, lin)) * mix(federSchwing(dt, 9, 13), 1, seg(t, LT - 0.35, LT - 0.12, io));
-  return <Trotzblase s={Math.max(0.02, g)} />;
+  // Hand und Teller liegen vor dem Zipfel
+  return <><Trotzblase s={Math.max(0.02, g)} />{duHaltung(t).heben > 0.12 && <Svg><KuecheWelt t={t} nurVorn /></Svg>}</>;
 };
 const S12: React.FC<{t: number}> = ({t}) => (
   <AbsoluteFill style={{background: P}}>
@@ -267,8 +269,8 @@ const StapelBild: React.FC<{x: number; y: number; sc?: number} & Omit<React.Comp
 const HL = stapelOben(7, SB); // Höhe eines Stapels
 const rechtsWeg = (t: number): Pt => [mix(XR, 490, seg(t, E.beide4 - 0.08, MEHR + 0.12, io)), TISCH - HL * seg(t, E.beide4 - 0.02, MEHR + 0.17, io)];
 const K4 = umPunkt([755, ST.y], [540, 1120], 1.5);
-const pushS3 = (t: number) => mix(1, 1.05, seg(t, MEHR, T3A, sanft));
-const PUSHP: Pt = [490, 760];
+const pushS3 = (t: number) => { const p1 = seg(t, T1A, T1E, lin); return mix(mix(1, 1.12, 0.5 * io(p1) + 0.5 * sanft(p1)), 1.16, seg(t, T1E - 0.1, T3A, (v) => 0.85 * cl(v) + 0.15 * io(v))); };
+const PUSHP: Pt = [490, TISCH];
 const S3: React.FC<{t: number}> = ({t}) => {
   const p1 = seg(t, T1A, T1E, lin), u = 0.5 * io(p1) + 0.5 * sanft(p1);
   const kippT1 = -2.2 * Math.sin(Math.PI * p1) ** 2 + (p1 > 0.7 && p1 < 1 ? 0.8 * Math.sin((Math.PI * (p1 - 0.7)) / 0.3) : 0);
@@ -318,18 +320,20 @@ const LISTE: string[] = (() => {
 })();
 const LISTE_T = LISTE.map((_, i) => ZAEHLST - 0.02 + i * 0.105);
 const XA = 885; // Platz des schmutzigen Stapels in der Welt
+// "sauberen": die oberen sieben gleiten nach rechts, danach wird nur dein Stapel gezählt. Versatz in Welteinheiten
+const GLEIT = wortZeit(5, 'sauberen'), GLEIT_E = GLEIT + 0.46, SCHMUTZ = wortZeit(5, 'anderen');
+const rueber = (t: number): Pt => { const v = seg(t, GLEIT - 0.02, GLEIT + 0.4, lin); return [(XA - ST.x) * (0.35 * v + 0.65 * io(v)), stapelOben(7, ST.b) * seg(t, GLEIT + 0.2, GLEIT_E, (q) => cl(q) ** 2)]; };
 const S4Extra: React.FC<{t: number}> = ({t}) => {
-  const h7 = stapelOben(7, ST.b), v = seg(t, VOM - 0.04, VOM + 0.36, lin), land = VOM + 0.44;
-  const x = mix(ST.x, XA, 0.35 * v + 0.65 * io(v)) + 190 * seg(t, T4A, T4E, ein), y = ST.y - h7 + (h7) * seg(t, VOM + 0.2, land, (q) => cl(q) ** 2);
+  const r = rueber(t), x = ST.x + r[0] + 190 * seg(t, T4A, T4E, ein), y = ST.y - stapelOben(7, ST.b) + r[1];
   const zurueck = 1 - seg(t, T4A - 0.06, T4A + 0.14, io);
   return <g>
-    {t < T4E && <TellerStapelG x={x} y={y} b={ST.b} anzahl={7} seed="st2" huepf={seg(t, land, land + 0.5, lin)} staerke={0.3} schmutz={seg(t, DRECK, DRECK + 0.5, lin)} schatten={y > ST.y - 2} />}
+    {t < T4E && <TellerStapelG x={x} y={y} b={ST.b} anzahl={7} seed="st2" huepf={seg(t, GLEIT_E, GLEIT_E + 0.5, lin)} staerke={0.3} schmutz={seg(t, SCHMUTZ, SCHMUTZ + 0.77, lin)} schatten={y > ST.y - 2} />}
     {LISTE.map((d, i) => { const p = seg(t, LISTE_T[i], LISTE_T[i] + 0.1, aus) * zurueck; return p > (zurueck < 1 ? 0.2 : 0) && <Ink key={i} d={d} p={p} size={9} color={R} seed={'li' + i} />; })}
   </g>;
 };
 const T3: React.FC<{t: number}> = ({t}) => {
-  const p = seg(t, T3A, T3E, lin), u = 0.5 * io(p) + 0.5 * sanft(p), k = zoomUm(RUHE, PUSHP, 1.05);
-  const a = insBild(k, [490, TISCH]), x = mix(a[0], 345, u), y = mix(a[1], 1120, u), b = mix(SB, ST.b, u), sc = mix(1.05, 1.5, u);
+  const p = seg(t, T3A, T3E, lin), u = 0.5 * io(p) + 0.5 * sanft(p), k = zoomUm(RUHE, PUSHP, 1.16);
+  const a = insBild(k, [490, TISCH]), x = mix(a[0], 345, u), y = mix(a[1], 1120, u), b = mix(SB, ST.b, u), sc = mix(1.16, 1.5, u);
   const zieh = 1 - seg(p, 0.04, 0.5, lin), klapp = 1 - seg(p, 0, 0.36, io), nachM = t - MEHR - 0.17;
   return (
     <AbsoluteFill style={{background: P}}>
@@ -339,7 +343,7 @@ const T3: React.FC<{t: number}> = ({t}) => {
         {/* Der Deckel klappt samt Schrift auf seine Unterkante zu, dann läuft der Schrank als Linie ein */}
         {zieh > 0 && <KamG k={k}><SchrankWand ebene="hinten" spalt={1} zeichnen={zieh} /></KamG>}
         <StapelBild x={x} y={y} sc={sc} b={b} anzahl={7} seed="st" />
-        <StapelBild x={x} y={y - stapelOben(7, b) * sc} sc={sc} b={b} anzahl={7} seed="st2" schatten={false} />
+        <StapelBild x={x + rueber(t)[0] * sc} y={y - stapelOben(7, b) * sc + rueber(t)[1] * sc} sc={sc} b={b} anzahl={7} seed="st2" schatten={false} />
         {zieh > 0 && klapp > 0.02 && <KamG k={k}><SchrankWand ebene="vorne" spalt={1} deckel={1 + 0.1 * Math.exp(-nachM * 7) * Math.sin(nachM * 26)} schief={-1.3 - 3.6 * Math.exp(-nachM * 3.2) * Math.cos(nachM * 15)} schildAuf={klapp} /></KamG>}
         <Rahmen />
       </Svg>
@@ -355,14 +359,19 @@ const kamS45 = (t: number): Kam => t < RUECK8 ? kamMix(K4, K5, seg(t, T4A, T4E, 
 const S45: React.FC<{t: number}> = ({t}) => {
   const auf = seg(t, UNS, UNSE, (v) => 0.6 * cl(v) + 0.4 * sanft(v));
   const schweb = 4.5 * Math.sin((t - UNSE) * 1.9) * seg(t, UNSE, UNSE + 0.6, io);
-  const spitze: Pt = [DU[0] + 22, 606], gr = federSchwing(t - DARAUS, 14, 13), m: Pt = [510, 400];
+  const spitze = insBild(kamS45(t), [DU[0] + 22, 606]), gr = federSchwing(t - RUECK8 - 0.02, 14, 13);
+  const m: Pt = [510 + 0.6 * (spitze[0] - DU[0] - 22), 400 + spitze[1] - 606]; // die Blase bleibt am Kopf, während die Kamera zurückgeht
+  const weg = seg(t, DARAUS, DARAUS + 0.2, ein); // "daraus": SAGT DANKE klappt weg, KEINER bleibt
   return (
     <AbsoluteFill style={{background: P}}>
       <Svg><KamG k={kamS45(t)}><KuecheWelt t={t} duX={t < T4A ? null : -430 * (1 - seg(t, T4A, T4E, aus))} auf={auf} schweb={schweb} extra={t < T4E + 0.1 ? <S4Extra t={t} /> : null} /></KamG><Rahmen /></Svg>
-      {t > DARAUS && <div style={{position: 'absolute', inset: 0, transformOrigin: `${spitze[0]}px ${spitze[1]}px`, transform: `scale(${Math.max(0.02, gr).toFixed(4)})`}}>
+      {t > RUECK8 + 0.02 && <div style={{position: 'absolute', inset: 0, transformOrigin: `${spitze[0]}px ${spitze[1]}px`, transform: `scale(${Math.max(0.02, gr).toFixed(4)})`}}>
         <Ausredeblase x={m[0]} y={m[1]} b={740} h={270} leer spitze={spitze} />
-        <Zeile y={m[1] - 118}><Wort t={t} a={KEINER2} size={118} ls={-4} last>KEINER</Wort></Zeile>
+        <div style={{position: 'absolute', inset: 0, transform: `translateX(${(m[0] - 510).toFixed(1)}px)`}}>
+        <Zeile y={m[1] - 118}><span style={{display: 'inline-block', fontSize: 118, letterSpacing: -4, color: K, transform: `scale(${huepf(t, KEINER2 - 0.03).toFixed(4)})`, transformOrigin: '50% 60%'}}>KEINER</span></Zeile>
+        {weg < 1 && <div style={{position: 'absolute', inset: 0, transformOrigin: `510px ${m[1] + 14}px`, transform: weg > 0 ? `scaleY(${Math.cos((Math.PI / 2) * weg).toFixed(4)})` : undefined}}><Zeile y={m[1] + 10}><span style={{fontSize: 102, letterSpacing: -4, color: K}}>SAGT DANKE</span></Zeile></div>}
         <Zeile y={m[1] + 2}><Wort t={t} a={HILFT} size={118} ls={-4} last>HILFT</Wort></Zeile>
+        </div>
       </div>}
     </AbsoluteFill>
   );
@@ -379,16 +388,20 @@ const Theke7: React.FC = React.memo(() => <KamG k={K7}><KuecheTellerG ebene="vor
 const schweb7 = (t: number) => 4.5 * Math.sin((t - T6E) * 1.9) * (1 - seg(t, HILF - 0.3, HILF, io));
 const S7G: React.FC<{t: number; strichMass?: number; aussparen?: string; teller?: boolean}> = ({t, strichMass = 1, aussparen, teller = true}) => {
   const fu = seg(t, FARBE, FARBE_E, lin);
-  const p = {...DU7, f: fDu(UNS * FPS), pose: 'halten' as const, ausdruck: 'gelassen' as const, blick: [-0.75, 0.45] as Pt, blink: 0, aufloesen: fu >= 1 ? 0 : 1, fuellen: fu >= 1 ? 0 : fu, strichMass, aussparen: fu >= 1 ? undefined : aussparen};
+  const p = {...DU7, f: fDu(UNS * FPS), pose: 'halten' as const, ausdruck: 'gelassen' as const, blick: [0.8, 0.6] as Pt, blink: 0, aufloesen: fu >= 1 ? 0 : 1, fuellen: fu >= 1 ? 0 : fu, strichMass};
+  // "du" ist um die Tellerachse gespiegelt und sieht nach links unten zum anderen. Teller und Schrift bleiben, wie sie sind
+  const id = 's7' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), frei = fu < 1 && aussparen;
+  const spiegel = (k: React.ReactNode) => <g clipPath={frei ? `url(#${id})` : undefined}><g transform={`translate(${2 * TE7[0]} 0) scale(-1 1)`}>{k}</g></g>;
   const w = (txt: string, a: number, i: number) => { const k = knall(t, a); return k.o > 0 && t < T7A && <g opacity={k.o} transform={`translate(${TE7[0]} ${(TE7[1] + (i - 0.5) * 101.2 + schweb7(t)).toFixed(1)}) scale(${k.s.toFixed(4)})`}>
     <text x={0} y={39.6} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={110} letterSpacing={-2.2} fill={K}>{txt}</text></g>; };
   return <g>
+    {frei && <clipPath id={id}><path clipRule="evenodd" d={`M -4000 -4000 H 6000 V 6000 H -4000 Z ${aussparen}`} /></clipPath>}
     <Hintergrund7 />
-    <DuTeller {...p} />
+    {spiegel(<DuTeller {...p} />)}
     <Theke7 />
     {teller && <TellerG ansicht="vorn" x={TE7[0]} y={TE7[1] + schweb7(t)} b={440} text={t >= T7A ? 'HILF/MIR' : undefined} textHinten="SIEH/MICH" drehung={seg(t, T7A, T7E, (v) => 0.6 * io(v) + 0.4 * sanft(v))} seed="tz" />}
     {w('HILF', HILF, 0)}{w('MIR', MIR10, 1)}
-    <DuTeller {...p} ebene="vorne" />
+    {spiegel(<DuTeller {...p} ebene="vorne" />)}
   </g>;
 };
 const anderer = (t: number) => {
@@ -457,29 +470,28 @@ const KN_BILD: Pt = [SO[0] + 358 * KPT * HS, SO[1] + (H_PT - 330 + 22) * KPT * H
 const K_KNOPF: Kam = umPunkt(KN_BILD, [690, 900], 1.36);
 const fb = tiktokFeldBox(SC.w, SC.h, 1, false, '');
 const FELD_LEER = {x: SO[0] + fb.x * HS, y: SO[1] + fb.y * HS, w: fb.w * HS, h: fb.h * HS};
-// Die Drehung ist bei p 0,78 fertig. Bis dahin bleibt alles über der Bildkante, dann sinkt das Handy in die Hand. So schneidet nichts durch die Untertitel
+// Der Teller dreht sich zur Kante, ab dort ist es das Handy mit Hand. Es sinkt schon beim Drehen an seinen Platz, so liegt die Plakette auf dem Display und nicht auf dem Ärmel
 const T8: React.FC<{t: number}> = ({t}) => {
   const p = seg(t, T8A, T8E, lin), q = seg(p, 0, 0.78, lin), u = 0.5 * io(q) + 0.5 * sanft(q), a = anderer(t);
   const PW = POV_LINKS.w * HS, PH = POV_LINKS.h * HS, unten = mix(TE7[1] + 220, KANTE - 26, seg(q, 0, 0.6, io));
-  const hoehe = mix(440, PH, u), fallen = seg(p, 0.6, 1, (v) => 0.5 * io(v) + 0.5 * sanft(v)), yu = mix(unten, HANDY[1] + PH / 2, fallen);
+  const hoehe = mix(440, PH, u), fallen = seg(p, 0.33, 0.84, (v) => 0.5 * io(v) + 0.5 * sanft(v)), yu = mix(unten, HANDY[1] + PH / 2, fallen);
   const m: Pt = [mix(TE7[0], HANDY[0], u), yu - hoehe / 2];
   const dick = 0.13 * 440, dreh = -Math.cos(Math.PI * u); // -1 Teller von hinten, 0 Kante, 1 Handy von vorn
-  const kante = u >= 0.5, bw = Math.max(dick * (hoehe / 440), PW * dreh), an = seg(p, 0.8, 0.98, lin), weg = seg(p, 0, 0.6, ein);
-  const rx = Math.min(bw / 2, POV_LINKS.r * HS * cl(dreh + 0.12)), ry = (POV_LINKS.r * HS * hoehe) / PH;
+  const kante = u >= 0.5, bw = Math.max(dick * (hoehe / 440), PW * dreh), weg = seg(p, 0, 0.42, ein);
   return (
     <AbsoluteFill style={{background: P}}>
       <Svg>
         {weg < 1 && <g transform={`translate(0 ${(1250 * weg).toFixed(1)})`}><S7G t={T8A} teller={false} /><Andere {...a} f={fAnd(T8A * FPS)} /></g>}
-        <Rahmen breite={1080 * (1 - seg(p, 0.42, 0.72, io))} />
+        <Rahmen breite={1080 * (1 - seg(p, 0.24, 0.5, io))} />
         {!kante && <g transform={`translate(${m[0].toFixed(1)} ${m[1].toFixed(1)}) scale(${(hoehe / 440).toFixed(4)})`}>
           <TellerG ansicht="vorn" b={440} drehung={1 + u} textHinten="SIEH/MICH" seed="tz" />
           {u > 0.4 && <><clipPath id="t8k"><rect x={-dick * 0.5} y={-220} width={dick} height={440} rx={26} /></clipPath><rect x={-60} y={mix(230, -230, seg(u, 0.4, 0.5, lin))} width={120} height={460} fill={K} clipPath="url(#t8k)" /></>}
         </g>}
       </Svg>
-      {kante && q < 1 && <div style={{position: 'absolute', left: m[0] - bw / 2, top: m[1] - hoehe / 2, width: bw, height: hoehe, background: K, borderRadius: `${rx.toFixed(1)}px / ${ry.toFixed(1)}px`}} />}
-      {p > 0.5 && <PovHandyLinks x={HANDY[0]} y={HANDY[1] - (q < 1 ? 0 : HANDY[1] + PH / 2 - yu)} s={HS} f={fHand(t)} insel geraet={q >= 1} greif={0.62 * seg(p, 0.5, 1, lin)}>
-        {q >= 1 && <div style={{position: 'absolute', inset: 0, background: K}}>{an > 0 && <div style={{position: 'absolute', inset: 0, clipPath: `inset(${((1 - an) * 100).toFixed(1)}% 0px 0px 0px)`}}><TikTok t={t} offen={1} /></div>}</div>}
-      </PovHandyLinks>}
+      {/* Ab der Kante ist es das fertige Handy: Display an, Hand und Ärmel drehen als ein Teil mit */}
+      {kante && <div style={{position: 'absolute', inset: 0, clipPath: p < 0.62 ? `inset(-600px -600px ${(1920 - yu - mix(30, 900, seg(p, 0.48, 0.62, ein))).toFixed(1)}px -600px)` : undefined}}><div style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: `translate(${m[0].toFixed(1)}px, ${m[1].toFixed(1)}px) scale(${(bw / PW).toFixed(4)}, ${(hoehe / PH).toFixed(4)})`}}>
+        <PovHandyLinks x={0} y={0} s={HS} f={fHand(t)} insel greif={0.62}><TikTok t={t} offen={1} /></PovHandyLinks>
+      </div></div>}
     </AbsoluteFill>
   );
 };
@@ -540,7 +552,7 @@ const Quelle: React.FC<{t: number}> = ({t}) => {
 // ---------- Untertitel nach CI 2.0 wie in Auto36 ----------
 const NO_CAP = new Set([0]);
 const wortNorm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß]/g, '');
-const imBildwort = (w: Wd) => (w.line === 8 && w.start > KEINER2 - 0.2) || (w.line === 10 && ['hilf', 'mir', 'sieh', 'mich'].includes(wortNorm(w.text)));
+const imBildwort = (w: Wd) => (w.line === 8 && (w.start > KEINER2 - 0.2 || w.start < wortZeit(8, 'also'))) || (w.line === 10 && ['hilf', 'mir', 'sieh', 'mich'].includes(wortNorm(w.text)));
 const SCHMAL = new Set([12]);
 const chunk = (ws: Wd[], max: number): Wd[][] => {
   const len = (a: Wd[]) => a.map((w) => w.text).join(' ').length;
@@ -577,12 +589,12 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ende = c.li === 11 && !weiter ? E.folg12 - 0.1 : Math.min(c.ws[c.ws.length - 1].end + 0.32, ZEILE_BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
   const [lx, lw] = lage(c);
-  const plakette = (c.li === 11 && t >= T8A + 0.3) || c.li === 12 || (c.li === 13 && t < T9E);
+  const plakette = c.li === 11 || c.li === 12 || (c.li === 13 && t < T9E);
   // Folgeteile einer Plakette stehen sofort (sonst flackert der Grund), der erste Teil einer Zeile blendet über 3 Frames ein
   const folgeteil = idx > 0 && CHUNKS[idx - 1].li === c.li;
   const o = plakette && folgeteil && weiter ? 1 : (plakette && folgeteil ? 1 : cl((t - ab(c)) / 0.1)) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   // "Folg mir" schiebt sich deckend auf, sonst stünde es halb durchsichtig über dem letzten Kommentar
-  const auf = c.li === 12 && !folgeteil ? seg(t, c.ws[0].start - 0.03, c.ws[0].start + 0.09, aus) : 1;
+  const auf = c.li === 12 && !folgeteil ? seg(t, 1050 / FPS, 1053 / FPS, aus) : 1;
   return (
     <div style={{position: 'absolute', left: lx, width: lw, top: c.li === 11 ? 1280 : 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: c.li >= 11 ? 'flex-start' : 'center', opacity: auf < 1 ? (auf > 0 ? 1 : 0) : c.li === 12 && !folgeteil && weiter ? 1 : o}}>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 0, maxWidth: lw, padding: plakette ? '10px 24px' : '10px 0px', boxSizing: 'border-box', background: plakette ? P : undefined, borderRadius: 24, clipPath: auf < 1 ? `inset(0 ${(1 - auf) * 100}% 0 0 round 24px)` : undefined}}>

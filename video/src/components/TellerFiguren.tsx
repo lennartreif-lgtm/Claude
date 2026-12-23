@@ -552,8 +552,9 @@ export const andereUmriss = ({x, y, s = 1, f, kopf = 0.6, schreck = 0, beutel = 
   return d.split(/(?=M)/).map((t) => t.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, a, b) => `${n1(x + Number(a) * s)} ${n1(y + Number(b) * s)}`).trim() + ' Z').join(' ');
 };
 export const andereKante = (a: number) => (a >= 1 ? 9999 : mix(-705, 330, a));
-export type AndereProps = {x: number; y: number; s?: number; f: number; kopf?: number; schreck?: number; beutel?: number; beutelHoch?: number; aufloesen?: number; fuellen?: number; fuellVon?: Pt; strichMass?: number; hilfslinien?: boolean};
-export const Andere: React.FC<AndereProps> = ({x, y, s = 1, f, kopf = 0.6, schreck = 0, beutel = 0, beutelHoch = 0, aufloesen = 0, fuellen = 0, fuellVon = [583, -462], strichMass = 1, hilfslinien = true}) => {
+export type AndereProps = {x: number; y: number; s?: number; f: number; kopf?: number; schreck?: number; beutel?: number; beutelHoch?: number; aufloesen?: number; fuellen?: number; fuellVon?: Pt; strichMass?: number; hilfslinien?: boolean;
+  /** ducken: Kopf sinkt zwischen die Schultern (Einheiten der Figur), pendel: Müllbeutel dreht um die Hand (Grad) */ ducken?: number; pendel?: number};
+export const Andere: React.FC<AndereProps> = ({x, y, s = 1, f, ducken = 0, pendel = 0, kopf = 0.6, schreck = 0, beutel = 0, beutelHoch = 0, aufloesen = 0, fuellen = 0, fuellVon = [583, -462], strichMass = 1, hilfslinien = true}) => {
   const br = andAtem(f), hoch = c01(beutelHoch), mitB = beutel > 0;
   const m = andereMass(c01(kopf), schreck, hoch, br, mitB), v = m.v;
   const kante = aufloesen <= 0 || fuellen >= 1 ? null : andereKante(aufloesen);
@@ -597,7 +598,7 @@ export const Andere: React.FC<AndereProps> = ({x, y, s = 1, f, kopf = 0.6, schre
     {!mitB && <g transform={`translate(${P(m.H)})`}>{faust(1, 'ar')}</g>}
     <Arm {...m.armL} fill={GR} k="aal" schatten />{mitB ? <ArmZwei {...m.armR} fill={GR} k="aaz" /> : <Arm {...m.armR} fill={GR} k="aar" />}
     {/* Kopf: Haar hell, Strähnen fallen vom Wirbel. Dreht der Kopf, wandert der Wirbel mit */}
-    <g transform={`translate(${P(m.kopfV)}) rotate(${n1(m.rot)} 0 -440) translate(0 ${n1(-440 * (1 - m.stau))}) scale(1 ${m.stau.toFixed(3)})`}>
+    <g transform={`translate(${P(add(m.kopfV, [0, ducken]))}) rotate(${n1(m.rot)} 0 -440) translate(0 ${n1(-440 * (1 - m.stau))}) scale(1 ${m.stau.toFixed(3)})`}>
       <Fl d={K(AND_SCHAEDEL, true)} /><Z d={K(AND_SCHAEDEL.slice(3, 7)) + ' ' + K(AND_SCHAEDEL.slice(7, 11))} w={5.4} a={0.6} e={0.6} k="asch" />
       {ohr(-1)}{ohr(1)}
       <Fl d={K(AND_HAAR, true)} />
@@ -616,7 +617,7 @@ export const Andere: React.FC<AndereProps> = ({x, y, s = 1, f, kopf = 0.6, schre
       <Feder.Provider value={feder(s)}>
         {huelle(voll, true)}
         {mitB && <>
-          <g transform={`translate(${P(add(m.H, [0, 24]))}) rotate(${n1(sw * 6)}) scale(${(c01(beutel) * (1 + 0.18 * smooth(hoch))).toFixed(3)})`}><Beutel k="bt" schwung={sw} /></g>
+          <g transform={`translate(${P(add(m.H, [0, 24]))}) rotate(${n1(sw * 6 + pendel)}) scale(${(c01(beutel) * (1 + 0.18 * smooth(hoch))).toFixed(3)})`}><Beutel k="bt" schwung={sw} /></g>
           {huelle(<g transform={`translate(${P(m.H)})`}>{faust(1, 'ar')}</g>, false)}
         </>}
       </Feder.Provider>

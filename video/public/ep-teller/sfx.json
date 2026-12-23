@@ -132,20 +132,20 @@
    "ziel": -16
   },
   {
-   "t": 15.379,
+   "t": 13.999,
    "synth": "teller",
    "args": {
     "var": 2,
-    "nach": 1,
-    "aus": 0.15,
+    "nach": 0,
+    "aus": 0.12,
     "holz_": 0.4
    },
-   "gain": 0.3777,
+   "gain": 0.3821,
    "was": "zweiter Stapel setzt auf",
    "ziel": -15
   },
   {
-   "t": 16.109,
+   "t": 15.19,
    "synth": "plopp",
    "args": {},
    "gain": 0.1829,
