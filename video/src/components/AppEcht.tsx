@@ -258,12 +258,16 @@ const WA = {
 // Großschrift (Abnahme 3, Punkt 1): Kernsätze 28 pt, damit sie im fertigen Bild mindestens 44 px hoch stehen
 const WA_PT = {kopf: 108, leiste: 84, text: 28, zeile: 34, padX: 14, padY: 10, maxB: 344, gruppe: 3, wechsel: 12, rand: 12, zeitText: 13, r: 14};
 // Lage aller Blasen in Pixeln (relativ zur linken oberen Ecke des Chats). Box gilt ohne Pop-Skalierung.
-const waLeisteY = (H: number, tastatur: boolean) => (tastatur ? H - TASTATUR_H - 52 : H - WA_PT.leiste);
-export const waLayout = (w: number, h: number, nachrichten: WaNachricht[], tastatur = false) => {
+// gross (Paket 36): Nachricht 40 pt, Eingabe 28 pt, damit ein kurzer Chat im Video sofort lesbar ist
+const WA_NORMAL = WA_PT;
+const WA_GROSS = {...WA_PT, text: 40, zeile: 47, zeitText: 15, r: 18, rand: 14};
+const waLeisteY = (H: number, tastatur: boolean, gross = false) => (tastatur ? H - TASTATUR_H - (gross ? 68 : 52) : H - WA_PT.leiste - (gross ? 16 : 0));
+export const waLayout = (w: number, h: number, nachrichten: WaNachricht[], tastatur = false, gross = false) => {
+  const WA_PT = gross ? WA_GROSS : WA_NORMAL;
   const k = w / 390;
   const H = h / k;
   const res: (Box & {zeilen: string[]; zeitImText: boolean; pt: Box})[] = [];
-  let y = waLeisteY(H, tastatur) - 10;
+  let y = waLeisteY(H, tastatur, gross) - 10;
   for (let i = nachrichten.length - 1; i >= 0; i--) {
     const m = nachrichten[i];
     const zeitW = textBreite(m.zeit, WA_PT.zeitText) + (m.von === 'ich' ? 21 : 0) + 10;
@@ -307,13 +311,19 @@ export const WhatsAppChat: React.FC<{
   insel?: boolean;
   /** iOS-Tastatur offen: Nachrichten rutschen über die Tastatur (frei vom Daumen der linken Hand) */
   tastatur?: boolean;
-}> = ({w, h, thema = 'hell', name, avatar = 'mama', herz, status = 'online', nachrichten, uhr = '21:47', datum = 'Heute', ungelesen, eingabe = '', cursor, ohne, insel = true, tastatur = false}) => {
+  /** Große Schrift für kurze Chats (Nachricht 40 pt, Eingabe 28 pt) */
+  gross?: boolean;
+  /** Wortvorschläge der Tastatur, passend zum getippten Text */
+  vorschlaege?: string[];
+}> = ({w, h, thema = 'hell', name, avatar = 'mama', herz, status = 'online', nachrichten, uhr = '21:47', datum = 'Heute', ungelesen, eingabe = '', cursor, ohne, insel = true, tastatur = false, gross = false, vorschlaege}) => {
+  const WA_PT = gross ? WA_GROSS : WA_NORMAL;
+  const eg = gross ? 28 : 16, eh = gross ? 50 : 34, em = 8 + eh / 2; // Eingabe: Schriftgröße, Feldhöhe, Mitte
   const hell = thema === 'hell';
   const c = WA[thema];
   const k = w / 390;
   const H = h / k;
-  const lay = waLayout(w, h, nachrichten, tastatur);
-  const ly = waLeisteY(H, tastatur);
+  const lay = waLayout(w, h, nachrichten, tastatur, gross);
+  const ly = waLeisteY(H, tastatur, gross);
   const statusText = status === 'schreibt' ? 'schreibt \u2026' : status;
   const ersteY = lay.length ? lay[0].pt.y : H - 200;
   return (
@@ -343,7 +353,7 @@ export const WhatsAppChat: React.FC<{
             <path d={d} transform={`translate(${b.x} ${b.y + 1})`} fill="#0B141A" opacity={c.schatten} />
             <path d={d} transform={`translate(${b.x} ${b.y})`} fill={ich ? c.ich : c.du} />
             {lay[i].zeilen.map((z, j) => (
-              <text key={j} x={b.x + WA_PT.padX} y={b.y + WA_PT.padY + 26 + j * WA_PT.zeile} fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.text} letterSpacing={0.1} fill={c.text}>{z}</text>
+              <text key={j} x={b.x + WA_PT.padX} y={b.y + WA_PT.padY + WA_PT.text * 0.93 + j * WA_PT.zeile} fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.text} letterSpacing={0.1} fill={c.text}>{z}</text>
             ))}
             <text x={ich ? zx - 21 : zx} y={zy} textAnchor="end" fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.zeitText} fill={ich ? c.zeitIch : c.zeit}>{m.zeit}</text>
             {ich && <Haken x={zx - 15} y={zy - 4} farbe={m.gelesen === false ? c.zeitIch : '#53BDEB'} />}
@@ -370,14 +380,14 @@ export const WhatsAppChat: React.FC<{
       {/* Eingabeleiste */}
       <rect x={0} y={ly} width={390} height={H - ly} fill={c.leiste} />
       <rect x={0} y={ly} width={390} height={0.5} fill={c.linie} />
-      {Ico.plus(22, ly + 25, c.ico)}
-      <rect x={42} y={ly + 8} width={238} height={34} rx={17} fill={c.feld} stroke={c.feldRand} strokeWidth={0.8} />
-      {eingabe && <text x={56} y={ly + 30.5} fontFamily={F.sans} fontSize={16} fill={c.text}>{eingabe}</text>}
-      {cursor && <rect x={56 + textBreite(eingabe, 16) + 1} y={ly + 15} width={2} height={20} rx={1} fill={hell ? '#25D366' : '#00A884'} />}
-      {Ico.sticker(264, ly + 25, c.sub)}
-      {Ico.kamera(314, ly + 25, c.ico)}
-      {Ico.mikro(358, ly + 25, c.ico)}
-      {tastatur && <IosTastatur y={H - TASTATUR_H} hell={hell} />}
+      {Ico.plus(22, ly + em, c.ico)}
+      <rect x={42} y={ly + 8} width={238} height={eh} rx={eh / 2} fill={c.feld} stroke={c.feldRand} strokeWidth={0.8} />
+      {eingabe && <text x={56} y={ly + em + eg * 0.345} fontFamily={F.sans} fontSize={eg} fill={c.text}>{eingabe}</text>}
+      {cursor && <rect x={56 + textBreite(eingabe, eg) * (gross ? 0.965 : 1) + 1} y={ly + em - eg * 0.625} width={gross ? 2.6 : 2} height={eg * 1.25} rx={1} fill={hell ? '#25D366' : '#00A884'} />}
+      {(!gross || !eingabe) && Ico.sticker(264, ly + em, c.sub)}
+      {Ico.kamera(314, ly + em, c.ico)}
+      {Ico.mikro(358, ly + em, c.ico)}
+      {tastatur && <IosTastatur y={H - TASTATUR_H} hell={hell} vorschlaege={vorschlaege} vorschlagPt={gross ? 24 : 16} />}
       <HomeLeiste y={H - 13} hell={hell} />
     </svg>
   );

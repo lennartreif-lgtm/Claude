@@ -10,6 +10,20 @@ import {AvatarArt, WaNachricht, WhatsAppChat} from './AppEcht';
 // Alles, was Tiefe hat, läuft über eine Projektion (strasse, raum), nie nach Augenmaß.
 // Figuren baut der Zeichner (AutoFiguren.tsx). Ankerpunkte: LENKRAD, lenkradPunkt, RUECKSPIEGEL, SITZ, BETT, HANDY_MASS.
 // Endung G = reine SVG-Gruppe für eigene <svg>, ohne G = ganzes Bild 1080 x 1920.
+//
+// KURZ FÜR DEN CUTTER (Paket 36, Storyboard Fassung 2). Alle Verläufe 0..1 linear übergeben, das Easing steckt innen, wo "weich" steht.
+// S1, S9  AutoInnen weg={0} abstand={null}. Fahrt: weg += METER_PRO_SEK_100 / 30 je Frame.
+// S2 a    WhatsAppChat gross vorschlaege={['da', 'dort', 'daheim']} eingabe="Bin gleich d" tastatur (in PovHandyLinks), waLayout(..., true, true).
+// S2 b    AutoInnen kante={kanteWelt(1236, 804, 930, 2.2)} kanteStrich={6 / 2.2}: Bild endet gerade über den Untertiteln. Bei Kamerafahrt je Frame neu rechnen.
+// S2 c    AutoInnen abstand={5.5} bremse hupe kante={kanteWelt(1236, 520, 460, 1.3)} draussen={<Schild50G {...SCHILD50_S2} />}. Hupenhand auf LENKRAD (540, 940).
+// T3      Schild50G {...schildFlug(p, SCHILD50_S2 in Bildpunkten)} (weich) bis SCHILD50_GROSS. T4: schildRing(540, 760, 270) ist der offene Pfad, Stärke schildStrich(270).
+// S3      Krankenzimmer lehne ebene 'hinten' / Figur / ebene 'vorne'. Monitorlinie über puls. Anker bettAnker(lehne).
+// S5      StrasseNacht weg={nachtWeg(sek, stoppAb)} (bremst 0,6 s ab stoppAb), danach kreuz 0..1 (weich, 0,5 bis 0,7 s). Lage in KREUZ.
+// S6      AutoHeck x=600 y=1130 s=2.1 tuer={0 offen .. 1 zu} fenster="offen" kennzeichen="DU", Angst als children bei HECK.fahrerKopf (im Glas beschnitten).
+// S7      AutoRueckbank abstand={null} + GluecksSchild schwingen={glueckPendel(sek)} glueck koennen strich.
+// S8      Kamera-Zoom 5 auf (540, 389) geht nahtlos in Innenspiegel (540, 640) über, Augen als children um (0, 0), Glas 728 x 198.
+//         Dabei AutoRueckbank kante={kanteWelt(1236, 389, 640, 5)} kanteStrich={1.2}, sonst liegt der Untertitel auf der grauen Straße.
+// T11     Innenspiegel morph (weich): dreht 90 Grad, liegt bei 1 genau auf dem Handy von Frame 0 (HANDY_FRAME0). inhalt = Display um (0, 0).
 
 const P = SW.papier, K = SW.tusche, G = SW.grau, R = SW.rot;
 type Pt = [number, number];
@@ -187,18 +201,48 @@ export const LandstrasseG: React.FC<{weg?: number; zNah?: number; baeume?: boole
 export const Landstrasse: React.FC<React.ComponentProps<typeof LandstrasseG>> = (p) => <Voll><LandstrasseG {...p} /></Voll>;
 
 // =====================================================================================================
-// 2. AUTO DES TRÖDLERS von hinten. (x, y) = Mitte auf der Straße unter dem Auto. s = 1 ergibt 350 px Breite (200 px je Meter).
+// 2. AUTO von hinten (Trödler, S6 dein Auto). tuer 0 offen bis 1 zu = Fahrertür links, ohne tuer keine Tür. (x, y) = Mitte auf der Straße unter dem Auto. s = 1 ergibt 350 px Breite (200 px je Meter).
 //    heckLage(z) stellt es z Meter vor dich in deine Spur, passend zu LandstrasseG. bremse 0..1 = Bremslichter in Tusche mit Strahlen (Rot bleibt "du").
 //    fenster 'dunkel' oder 'offen' (Papier, children = Kopf des Fahrers bei HECK.fahrerKopf). glanz = Spiegelung an oder aus (S6: aus). HECK_SCHEIBE = Pfad für Masken.
 // =====================================================================================================
 export const HECK = {breite: 350, hoehe: 300, fenster: {x: -118, y: -272, w: 236, h: 96}, fahrerKopf: [-52, -205] as Pt};
 export const HECK_SCHEIBE = 'M -122 -182 L -104 -258 C -101 -270 -94 -274 -82 -275 C -30 -279 30 -279 82 -275 C 94 -274 101 -270 104 -258 L 122 -182 C 80 -175 -80 -175 -122 -182 Z';
 export const heckLage = (z: number) => { const [x, y] = strasse(STRASSE.spur, 0, z); return {x, y, s: STRASSE.f / z / 200}; };
-export const AutoHeckG: React.FC<{x: number; y: number; s?: number; bremse?: number; blinker?: number; fenster?: 'dunkel' | 'offen'; glanz?: boolean; kennzeichen?: string; wippen?: number; children?: React.ReactNode}> =
-  ({x, y, s = 1, bremse = 0, blinker = 0, fenster = 'dunkel', glanz = true, kennzeichen = 'LA HM 0', wippen = 0, children}) => {
+// Fahrertür (links, vorn angeschlagen, von hinten gesehen): eine Form aus Rahmen, Scheibe und Verkleidung. auf 1 = offen, 0 = zu (liegt hinter dem Blech)
+const TUER_B = 104;
+const TuerG: React.FC<{auf: number; lw: (v: number) => number}> = ({auf, lw}) => {
+  const b = TUER_B * auf, h = Math.min(1, auf * 3); // Hinterkante kommt beim Öffnen auf uns zu und wird etwas höher
+  const xu = -158 - b, xg = -163 - b, xo = -124 - b * 1.02; // Hinterkante: unten, Gürtellinie, Dach
+  const yo = -266 - 16 * h, yg = -172 - 4 * h, yu = -62 + 10 * h;
+  const aussen = `M -140 -64 L ${n1(xu + 10)} ${n1(yu)} Q ${n1(xu)} ${n1(yu)} ${n1(xu - 2)} ${n1(yu - 12)} C ${n1(xg - 9)} -100 ${n1(xg - 8)} -140 ${n1(xg)} ${n1(yg)} L ${n1(xo - 4)} ${n1(yo + 12)} Q ${n1(xo)} ${n1(yo)} ${n1(xo + 10)} ${n1(yo)} L ${n1(mix(xo, -118, 0.42))} ${n1(yo + 3)} C ${n1(mix(xo, -118, 0.62))} ${n1(yo + 5)} -138 -206 -136 -172 Z`;
+  const glas = `M ${n1(xg + 13 * auf)} ${n1(yg - 7)} L ${n1(xo + 11 * auf)} ${n1(yo + 13)} L ${n1(mix(xo, -118, 0.4))} ${n1(yo + 14)} C ${n1(mix(xo, -118, 0.6))} ${n1(yo + 18)} -150 -204 -146 -180 Z`;
+  const u = (k: number) => mix(xu, -146, k); // waagerecht auf der Verkleidung
+  return (
+    <g>
+      <path d={aussen} fill={P} />
+      <path d={glas} fill={P} /><Gl d={glas} w={lw(3.4)} />
+      {auf > 0.25 && <>
+        <Gl d={`M ${n1(mix(xo, -118, 0.16))} ${n1(yo + 26)} L ${n1(mix(xg, -140, 0.12))} ${n1(yg - 26)} M ${n1(mix(xo, -118, 0.3))} ${n1(yo + 24)} L ${n1(mix(xg, -140, 0.24))} ${n1(yg - 18)}`} w={lw(2)} c={G} />
+        {/* Verkleidung: Fuge, Griffmulde, Armlehne, Lautsprecher, Ablage */}
+        <Gl d={`M ${n1(u(0.02))} ${n1(yg + 14)} L ${n1(u(1))} -160`} w={lw(2.4)} />
+        <path d={`M ${n1(u(0.1))} -132 L ${n1(u(0.86))} -128 L ${n1(u(0.86))} -116 L ${n1(u(0.1))} -117 Z`} fill={K} />
+        <path d={`M ${n1(u(0.56))} -149 L ${n1(u(0.8))} -147 L ${n1(u(0.8))} -140 L ${n1(u(0.56))} -141 Z`} fill={K} />
+        <ellipse cx={n1(u(0.72))} cy={-91} rx={n1(Math.abs(u(0.16) - u(0)))} ry={15} fill={P} stroke={K} strokeWidth={lw(3)} />
+        <Feder box={[u(0.72) - 20, -106, 40, 30]} clip={ell(u(0.72), -91, Math.abs(u(0.16) - u(0)), 15)} winkel={0} abstand={lw(5)} w={lw(1.8)} seed="tls2" />
+        <Gl d={`M ${n1(u(0.08))} -98 L ${n1(u(0.48))} -96 L ${n1(u(0.46))} -76`} w={lw(2.4)} />
+        {/* Eigenschatten unten und an der Scharnierseite */}
+        <Feder box={[xg - 10, -84, b + 40, 34]} clip={aussen} winkel={4} abstand={lw(5)} w={lw(1.8)} locker={0.5} seed="tsu" />
+      </>}
+      <L d={aussen} s={lw(7)} seed="tuer" />
+    </g>
+  );
+};
+export const AutoHeckG: React.FC<{x: number; y: number; s?: number; tuer?: number; bremse?: number; blinker?: number; fenster?: 'dunkel' | 'offen'; glanz?: boolean; kennzeichen?: string; wippen?: number; children?: React.ReactNode}> =
+  ({x, y, s = 1, tuer, bremse = 0, blinker = 0, fenster = 'dunkel', glanz = true, kennzeichen = 'LAHM 0', wippen = 0, children}) => {
     // Linienstärke wächst langsamer als das Auto: klein nicht unsichtbar, groß nicht klobig
     const lw = (v: number) => (v * Math.pow(s, 0.4)) / s;
-    const id = useUid('hk');
+    const id = useUid('hk'), sid = useUid('hs');
+    const auf = tuer === undefined ? 0 : 1 - cl(tuer);
     const koerper = 'M -166 -58 C -174 -92 -174 -128 -163 -152 C -158 -164 -150 -170 -144 -176 L -122 -262 C -116 -284 -102 -292 -82 -294 C -30 -299 30 -299 82 -294 C 102 -292 116 -284 122 -262 L 144 -176 C 150 -170 158 -164 163 -152 C 174 -128 174 -92 166 -58 C 164 -48 156 -44 146 -44 L -146 -44 C -156 -44 -164 -48 -166 -58 Z';
     const scheibe = HECK_SCHEIBE;
     const licht = (sei: number) => `M ${sei * 163} -152 C ${sei * 170} -138 ${sei * 172} -122 ${sei * 171} -106 L ${sei * 128} -104 C ${sei * 124} -120 ${sei * 124} -138 ${sei * 130} -154 C ${sei * 142} -160 ${sei * 154} -160 ${sei * 163} -152 Z`;
@@ -213,6 +257,7 @@ export const AutoHeckG: React.FC<{x: number; y: number; s?: number; bremse?: num
         <g transform={`translate(0 ${n1(wippen)})`}>
           {/* Außenspiegel */}
           {[-1, 1].map((sei) => <Fl key={sei} d={`M ${sei * 142} -190 L ${sei * 176} -196 Q ${sei * 186} -196 ${sei * 185} -184 L ${sei * 182} -170 Q ${sei * 180} -164 ${sei * 170} -166 L ${sei * 148} -174 Z`} s={lw(5)} fill={sei > 0 ? G : P} seed="hm" />)}
+          {auf > 0.01 && <TuerG auf={auf} lw={lw} />}
           <path d={koerper} fill={P} />
           {/* Schattenseite rechts, folgt der Karosserie */}
           <clipPath id={id}><path d={koerper} /></clipPath>
@@ -221,7 +266,17 @@ export const AutoHeckG: React.FC<{x: number; y: number; s?: number; bremse?: num
           {/* Dachkante, Zusatzleuchte */}
           <Gl d="M -96 -284 C -30 -289 30 -289 96 -284" w={lw(2.4)} />
           <path d={scheibe} fill={fenster === 'dunkel' ? K : P} />
-          {children}
+          <clipPath id={sid}><path d={scheibe} /></clipPath>
+          <g clipPath={`url(#${sid})`}>
+            {/* Blick durch die helle Scheibe: Frontscheibe, Beifahrersitz, Rückbank in Grau */}
+            {fenster === 'offen' && <>
+              <Gl d="M -92 -190 L -76 -262 C -40 -266 40 -266 76 -262 L 92 -190" w={lw(2)} c={G} />
+              <path d={rr(-12, -266, 34, 11, 4)} fill={G} />
+              <path d="M 30 -170 L 32 -206 C 34 -214 42 -216 60 -216 C 78 -216 86 -214 88 -206 L 90 -170 Z M 38 -222 C 36 -240 44 -244 60 -244 C 76 -244 84 -240 82 -222 C 80 -217 40 -217 38 -222 Z" fill={P} stroke={G} strokeWidth={lw(3)} strokeLinejoin="round" />
+            </>}
+            {children}
+            {fenster === 'offen' && <path d="M -124 -174 L -120 -189 C -60 -194 60 -194 120 -189 L 124 -174 Z" fill={P} stroke={G} strokeWidth={lw(3)} />}
+          </g>
           {fenster === 'dunkel' && glanz && <>
             <path d="M -70 -274 L -34 -276 L -74 -179 L -110 -181 Z" fill={P} />
             <path d="M -22 -277 L -12 -277 L -50 -178 L -61 -179 Z" fill={P} />
@@ -311,8 +366,10 @@ export const LenkradG: React.FC<{x?: number; y?: number; s?: number; lenk?: numb
     return (
       <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s} ${n1(s * k * 1000) / 1000})`}>
         <g transform={`rotate(${n1(lenk)})`}>
+          {mitNabe && <>
           <Fl d={unten} s={5 * w} seed="lu" />
           <Feder box={[-70, 96, 140, 110]} clip={unten} winkel={0} abstand={9} locker={0.25} seed="lus" />
+          </>}
           {[-1, 1].map((sei) => <g key={sei}>
             <Fl d={quer(sei)} s={5 * w} seed={'lq' + sei} />
             <Feder box={sei < 0 ? [-290, 2, 200, 60] : [90, 2, 200, 60]} clip={quer(sei)} winkel={sei < 0 ? 0 : 0} abstand={8} locker={0.3} seed={'lh' + sei} />
@@ -348,6 +405,7 @@ export const Lenkrad: React.FC<React.ComponentProps<typeof LenkradG>> = (p) => <
 // =====================================================================================================
 // 5. AUTOINNENRAUM aus Sicht des Fahrers. weg = gefahrene Meter, tempo = Tacho, lenk = Lenkeinschlag, abstand = Meter bis zum Trödler (null = leere Straße).
 //    draussen = eigene Knoten auf der Straße (z. B. Fußgänger des Zeichners), werden von Scheibe und Armaturenbrett verdeckt.
+//    kante = Welt-y, an der das Bild gerade endet (Linie, darunter Papier für die Untertitel). kanteWelt(1236, ...) rechnet sie aus der Kamera aus.
 //    ebene 'hinten' = alles bis zum Armaturenbrett, 'vorne' = Lenkrad, 'alle' = beides. Untertitelzone y 1250 bis 1420 bleibt Papier.
 // =====================================================================================================
 export const RUECKSPIEGEL = {x: 806, y: 322, w: 250, h: 84};
@@ -355,16 +413,19 @@ export const RUECKSPIEGEL = {x: 806, y: 322, w: 250, h: 84};
 export const INNEN_S2 = {x: -2, y: -45, s: 1.3};
 const SCHEIBE = 'M 118 246 C 380 226 720 226 1004 246 C 1024 248 1034 258 1040 276 L 1132 740 L -44 740 L 78 276 C 86 258 98 248 118 246 Z';
 const INNEN = {brett: 760};
-export const AutoInnenG: React.FC<{weg?: number; tempo?: number; lenk?: number; hupe?: number; abstand?: number | null; bremse?: number; ebene?: 'alle' | 'hinten' | 'vorne'; draussen?: React.ReactNode; spiegel?: React.ReactNode; fussraum?: boolean}> =
-  ({weg = 0, tempo = 100, lenk = 0, hupe = 0, abstand = 13, bremse = 0, ebene = 'alle', draussen, spiegel, fussraum = true}) => {
-    const id = useUid('ai');
+// Bildzeile -> Welt-y bei Kamera "Zielpunkt zy liegt auf Bildpunkt by, Zoom z" (Storyboard, Abschnitt 2)
+export const kanteWelt = (bildY: number, zy: number, by: number, z: number) => zy + (bildY - by) / z;
+export const AutoInnenG: React.FC<{weg?: number; tempo?: number; lenk?: number; hupe?: number; abstand?: number | null; bremse?: number; ebene?: 'alle' | 'hinten' | 'vorne'; draussen?: React.ReactNode; spiegel?: React.ReactNode; fussraum?: boolean; kante?: number; kanteStrich?: number}> =
+  ({weg = 0, tempo = 100, lenk = 0, hupe = 0, abstand = 13, bremse = 0, ebene = 'alle', draussen, spiegel, fussraum = true, kante, kanteStrich = 6}) => {
+    const id = useUid('ai'), kid = useUid('ak');
     const b = INNEN.brett;
     const hutze = `M 306 ${b + 24} C 318 716 372 690 440 686 C 500 682 580 682 640 686 C 708 690 762 716 774 ${b + 24} L 760 940 L 320 940 Z`;
     const brettOben = `M -20 ${b - 14} C 80 ${b - 34} 200 ${b - 44} 330 ${b - 40} L 750 ${b - 40} C 880 ${b - 46} 1000 ${b - 38} 1100 ${b - 22} L 1100 ${b + 26} C 960 ${b + 8} 840 ${b + 4} 750 ${b + 6} L 330 ${b + 6} C 200 ${b + 2} 90 ${b + 10} -20 ${b + 30} Z`;
     const brettVorn = `M -20 ${b + 30} C 90 ${b + 10} 200 ${b + 2} 330 ${b + 6} L 750 ${b + 6} C 840 ${b + 4} 960 ${b + 8} 1100 ${b + 26} L 1100 1150 C 980 1176 900 1184 820 1186 L 250 1186 C 150 1184 60 1172 -20 1150 Z`;
     const sp = RUECKSPIEGEL;
-    return (
-      <g>
+    return (<>
+      {kante !== undefined && <clipPath id={kid}><rect x={-400} y={-400} width={1880} height={n1(kante + 400)} /></clipPath>}
+      <g clipPath={kante !== undefined ? `url(#${kid})` : undefined}>
         {ebene !== 'vorne' && <>
           <clipPath id={id}><path d={SCHEIBE} /></clipPath>
           <g clipPath={`url(#${id})`}>
@@ -458,7 +519,8 @@ export const AutoInnenG: React.FC<{weg?: number; tempo?: number; lenk?: number; 
           <LenkradG lenk={lenk} hupe={hupe} />
         </>}
       </g>
-    );
+      {kante !== undefined && ebene !== 'hinten' && <Gl d={`M -400 ${n1(kante)} L 1480 ${n1(kante)}`} w={kanteStrich} />}
+    </>);
   };
 export const AutoInnen: React.FC<React.ComponentProps<typeof AutoInnenG>> = (p) => <Voll><AutoInnenG {...p} /></Voll>;
 
@@ -493,12 +555,15 @@ const SitzHinten: React.FC<{x: number}> = ({x}) => { // x = Mitte
     </g>
   );
 };
-export const AutoRueckbankG: React.FC<{weg?: number; tempo?: number; lenk?: number; abstand?: number | null; bremse?: number; ebene?: 'alle' | 'hinten' | 'vorne'; draussen?: React.ReactNode}> =
-  ({weg = 0, tempo = 100, lenk = 0, abstand = 15, bremse = 0, ebene = 'alle', draussen}) => {
-    const id = useUid('ar');
+// Innenspiegel der Rückbank-Ansicht: gleiche Zeichnung wie InnenspiegelG groß, nur s 0,2. Kamera-Zoom 5 auf (540, 389) zeigt ihn 800 x 270.
+export const RUECK_SPIEGEL = {x: 540, y: 389, s: 0.2};
+export const AutoRueckbankG: React.FC<{weg?: number; tempo?: number; lenk?: number; abstand?: number | null; bremse?: number; ebene?: 'alle' | 'hinten' | 'vorne'; draussen?: React.ReactNode; spiegel?: React.ReactNode; kante?: number; kanteStrich?: number}> =
+  ({weg = 0, tempo = 100, lenk = 0, abstand = 15, bremse = 0, ebene = 'alle', draussen, spiegel, kante, kanteStrich = 6}) => {
+    const id = useUid('ar'), kid = useUid('ark');
     const brett = 'M -20 742 C 40 700 150 672 300 664 L 780 664 C 930 672 1040 700 1100 742 L 1100 930 L -20 930 Z';
-    return (
-      <g>
+    return (<>
+      {kante !== undefined && <clipPath id={kid}><rect x={-400} y={-400} width={1880} height={n1(kante + 400)} /></clipPath>}
+      <g clipPath={kante !== undefined ? `url(#${kid})` : undefined}>
         {ebene !== 'vorne' && <>
           <clipPath id={id}><path d={SCHEIBE_H} /></clipPath>
           <g clipPath={`url(#${id})`}>
@@ -516,9 +581,7 @@ export const AutoRueckbankG: React.FC<{weg?: number; tempo?: number; lenk?: numb
           <Gl d="M -20 206 C 300 186 780 186 1100 206" w={2} c={G} />
           <Fl d={rr(470, 96, 140, 62, 18)} s={4} seed="ll" /><Gl d="M 540 100 L 540 154" w={2.5} />
           {/* Rückspiegel */}
-          <path d="M 530 262 L 550 262 L 548 366 L 532 366 Z" fill={K} />
-          <path d={rr(460, 362, 160, 54, 20)} fill={K} stroke={P} strokeWidth={10} paintOrder="stroke" /><path d={rr(467, 368, 146, 41, 15)} fill={P} />
-          <Feder box={[467, 368, 146, 42]} clip={rr(467, 368, 146, 41, 15)} winkel={118} abstand={11} c={G} seed="rsp" />
+          <InnenspiegelG x={RUECK_SPIEGEL.x} y={RUECK_SPIEGEL.y} s={RUECK_SPIEGEL.s} halter={630}>{spiegel}</InnenspiegelG>
           <Fl d={brett} s={6} seed="rb" />
           <Feder box={[-20, 660, 1120, 70]} clip="M -20 742 C 40 700 150 672 300 664 L 780 664 C 930 672 1040 700 1100 742 L 1100 770 C 1040 730 930 700 780 692 L 300 692 C 150 700 40 730 -20 770 Z" winkel={0} abstand={7} seed="rbs" />
           <Gl d="M -20 790 C 160 760 920 760 1100 790" w={2.5} />
@@ -546,7 +609,8 @@ export const AutoRueckbankG: React.FC<{weg?: number; tempo?: number; lenk?: numb
           <SitzHinten x={270} /><SitzHinten x={810} />
         </>}
       </g>
-    );
+      {kante !== undefined && ebene !== 'hinten' && <Gl d={`M -400 ${n1(kante)} L 1480 ${n1(kante)}`} w={kanteStrich} />}
+    </>);
   };
 export const AutoRueckbank: React.FC<React.ComponentProps<typeof AutoRueckbankG>> = (p) => <Voll><AutoRueckbankG {...p} /></Voll>;
 
@@ -555,8 +619,8 @@ export const AutoRueckbank: React.FC<React.ComponentProps<typeof AutoRueckbankG>
 //    eingabe = getippter Text, cursor = blinkender Strich, tastatur = iOS-Tastatur offen. HANDY_MASS für die Hand des Zeichners.
 // =====================================================================================================
 export const HANDY_MASS = {w: 600, h: 1240, r: 92, rand: 16};
-export const HandyNachrichtG: React.FC<{x: number; y: number; s?: number; rot?: number; eingabe?: string; cursor?: boolean; tastatur?: boolean; name?: string; avatar?: AvatarArt; nachrichten?: WaNachricht[]; uhr?: string; schatten?: boolean}> =
-  ({x, y, s = 1, rot = 0, eingabe = 'Bin gleich d', cursor = true, tastatur = true, name = 'Schatz', avatar = 'schatz', uhr = '18:12', schatten = true,
+export const HandyNachrichtG: React.FC<{x: number; y: number; s?: number; rot?: number; eingabe?: string; cursor?: boolean; tastatur?: boolean; name?: string; avatar?: AvatarArt; nachrichten?: WaNachricht[]; uhr?: string; schatten?: boolean; gross?: boolean; vorschlaege?: string[]}> =
+  ({x, y, s = 1, rot = 0, eingabe = 'Bin gleich d', cursor = true, tastatur = true, name = 'Schatz', avatar = 'schatz', uhr = '18:12', schatten = true, gross = true, vorschlaege = ['da', 'dort', 'daheim'],
     nachrichten = [{von: 'du', text: 'Wo bleibst du?', zeit: '18:11'}]}) => {
     const id = useUid('hy');
     const {w, h, r, rand} = HANDY_MASS;
@@ -570,7 +634,7 @@ export const HandyNachrichtG: React.FC<{x: number; y: number; s?: number; rot?: 
           <path d={rr(6, 6, w - 12, h - 12, r - 6)} fill="none" stroke={G} strokeWidth={2.5} />
           <clipPath id={id}><path d={rr(rand, rand, w - 2 * rand, h - 2 * rand, r - rand)} /></clipPath>
           <g clipPath={`url(#${id})`}><g transform={`translate(${rand} ${rand})`}>
-            <WhatsAppChat w={w - 2 * rand} h={h - 2 * rand} name={name} avatar={avatar} status="online" nachrichten={nachrichten} uhr={uhr} eingabe={eingabe} cursor={cursor} tastatur={tastatur} />
+            <WhatsAppChat w={w - 2 * rand} h={h - 2 * rand} name={name} avatar={avatar} status="online" nachrichten={nachrichten} uhr={uhr} eingabe={eingabe} cursor={cursor} tastatur={tastatur} gross={gross} vorschlaege={vorschlaege} />
           </g></g>
         </g>
       </g>
@@ -581,7 +645,7 @@ export const HandyNachricht: React.FC<React.ComponentProps<typeof HandyNachricht
 // =====================================================================================================
 // 8. KRANKENZIMMER mit Bett von der Seite. Ein Fluchtpunkt, Augenhöhe 1,45 m. raum(X, H, Z) in Metern -> Bildpunkt.
 //    lehne = Winkel des Kopfteils in Grad (0 flach, 40 halb sitzend). ebene 'hinten' = Zimmer und Bett, 'vorne' = Bettdecke (über die Beine der Figur).
-//    bettAnker(lehne) liefert Kopf, Schulter, Hüfte, Knie, Fuß auf der Matratzenmitte. Die Forscherin steht hinter dem Bett am Fußende: bettAnker().forscherin.
+//    bettAnker(lehne) liefert Kopf, Schulter, Hüfte, Knie, Fuß auf der Matratzenmitte. kissen={false}, wenn die Figur ihr eigenes mitbringt. Die Forscherin steht hinter dem Bett am Fußende: bettAnker().forscherin.
 //    puls 0..1 lässt den Strich auf dem Monitor laufen, tropfen 0..1 = Lage des Tropfens in der Kammer.
 // =====================================================================================================
 const RM = {vx: 560, hy: 650, f: 1040, auge: 1.45};
@@ -597,7 +661,7 @@ export const bettAnker = (lehne = 40) => {
     // Platz der Forscherin hinter dem Bett am Fußende: Füße (vom Bett verdeckt) und Pixel je Meter
     forscherin: {fuss: raum(0.62, 0, 3.75), massstab: RM.f / 3.75}};
 };
-export const KrankenzimmerG: React.FC<{lehne?: number; ebene?: 'alle' | 'hinten' | 'vorne'; decke?: boolean; puls?: number; tropfen?: number}> = ({lehne = 40, ebene = 'alle', decke = true, puls = 1, tropfen = 0.5}) => {
+export const KrankenzimmerG: React.FC<{lehne?: number; ebene?: 'alle' | 'hinten' | 'vorne'; decke?: boolean; kissen?: boolean; puls?: number; tropfen?: number}> = ({lehne = 40, ebene = 'alle', decke = true, kissen = true, puls = 1, tropfen = 0.5}) => {
   const id = useUid('kz');
   const {kopfX, fussX, huefteX, vorn: zv, hinten: zh, mitte: zm, matratze: hm, dicke, wand: zw} = BETT;
   const wl = -1.72, wr = 1.6, hoch = 2.62;
@@ -703,19 +767,22 @@ export const KrankenzimmerG: React.FC<{lehne?: number; ebene?: 'alle' | 'hinten'
         <Feder box={boxOf(lp(0, 0, zv), lp(LL, -dicke, zv), q(huefteX, hm - dicke, zv))} clip={poly(lp(0.03, -dicke * 0.62, zv), lp(LL - 0.02, -dicke * 0.62, zv), lp(LL - 0.02, -dicke + 0.01, zv), q(huefteX, hm - dicke + 0.01, zv))} winkel={90} abstand={8} seed="lfs" />
 
         {/* Kissen: weiche Ecken, Zug- und Schattenfalten */}
-        {(() => {
-          // Umriss über Länge l, Höhe h, Tiefe z: Ecken spitz gezogen, Kanten bauchig
-          const E = [lp(0.44, 0.03, zv + 0.14), lp(0.83, 0.03, zv + 0.1), lp(0.84, 0.05, zh - 0.06), lp(0.44, 0.05, zh - 0.1)];
-          const B = [lp(0.64, -0.02, zv + 0.04), lp(0.93, 0.1, zm), lp(0.64, 0.19, zh - 0.06), lp(0.36, 0.09, zm)];
-          const f = `M ${pp(E[0])} ` + E.map((_, i) => `Q ${pp(B[i])} ${pp(E[(i + 1) % 4])}`).join(' ') + ' Z';
-          const m = (u: Pt, v: Pt, t: number): Pt => [mix(u[0], v[0], t), mix(u[1], v[1], t)];
-          const mitte = lp(0.64, 0.13, zm);
-          return <>
-            <Fl d={f} s={5} seed="ki" />
-            {/* Schatten an der Unterseite, Zugfalten aus den Ecken, Delle für den Kopf */}
-            <Feder box={boxOf(...E)} clip={`M ${pp(E[0])} Q ${pp(B[0])} ${pp(E[1])} Q ${pp(m(B[0], mitte, 0.42))} ${pp(E[0])} Z`} winkel={90} abstand={7} seed="kis" />
-            <Gl d={E.map((e, i) => `M ${pp(m(e, mitte, 0.12))} Q ${pp(m(m(e, mitte, 0.3), B[i], 0.12))} ${pp(m(e, mitte, 0.5))}`).join(' ')} w={2.5} />
-          </>;
+        {kissen && (() => {
+          // Bauschiges Kissen in Bildkoordinaten: vier gezogene Zipfel, bauchige Kanten, Naht, Kopfdelle. Lehnt am Kopfteil und kippt mit.
+          const [kx, ky] = lp(0.58, 0.175, zv + 0.28);
+          const form = 'M -112 -64 C -98 -55 -84 -60 -58 -67 C -20 -77 20 -77 58 -67 C 84 -60 98 -55 112 -64 C 104 -50 108 -36 111 -18 C 114 0 114 6 111 24 C 108 40 104 52 114 68 C 98 58 84 64 58 70 C 20 78 -20 78 -58 70 C -84 64 -98 58 -114 68 C -104 52 -108 40 -111 24 C -114 6 -114 0 -111 -18 C -108 -36 -104 -50 -112 -64 Z';
+          return (
+            <g transform={`translate(${n1(kx)} ${n1(ky)}) rotate(${n1(lehne)})`}>
+              <path d={form} fill={P} />
+              {/* Schatten: rechte Wange und Unterseite, folgt der Wölbung */}
+              <Feder box={[-112, 36, 226, 44]} clip="M -106 50 C -60 58 -20 62 20 60 C 60 57 88 50 106 34 L 114 68 C 60 74 20 80 -58 72 C -84 66 -98 60 -108 64 Z" winkel={62} abstand={8} seed="kis" />
+              <L d={form} s={6.5} seed="ki" />
+              {/* Zugfalten aus den Zipfeln */}
+              <Gl d="M -98 -52 C -80 -42 -72 -34 -66 -22 M -92 -56 C -72 -52 -58 -48 -46 -40 M 98 -52 C 82 -42 76 -34 70 -20 M 90 -56 C 72 -52 60 -48 50 -42 M -100 56 C -84 44 -78 36 -72 26 M 100 56 C 86 46 80 38 76 28" w={3} />
+              {/* Kopfdelle */}
+              <Gl d="M -34 -8 C -20 6 18 8 36 -6 M -20 10 C -8 17 10 17 22 11" w={2.6} />
+            </g>
+          );
         })()}
         {/* Fußbrett */}
         <path d={poly(q(fussX, 0.3, zv), q(fussX, 0.86, zv), q(fussX, 0.86, zh), q(fussX, 0.3, zh))} fill={P} stroke={K} strokeWidth={4} strokeLinejoin="round" />
@@ -764,9 +831,41 @@ export const Krankenzimmer: React.FC<React.ComponentProps<typeof KrankenzimmerG>
 // =====================================================================================================
 // 9. COVER B Papier "DU HATTEST NUR GLÜCK." (Psycho-Falle #9). Rot nur auf DU. Zeichnung: Lenkrad, an dessen Nabe ein Handy sitzt.
 // =====================================================================================================
+// Handy in Tusche: Rahmen, Kopfzeile, zwei Nachrichten, Eingabe mit Schreibstrich, Tastatur. Nur Papier, Tusche, Grau.
+const CoverHandy: React.FC<{x: number; y: number; w: number; h: number}> = ({x, y, w, h}) => {
+  const bl = `M 42 118 L 128 118 Q 144 118 144 134 L 144 152 Q 144 168 128 168 L 42 168 C 36 172 28 176 18 176 C 24 170 26 164 26 156 L 26 134 Q 26 118 42 118 Z`;
+  const reihen: [number, number, number][] = [[8, 20, 330], [7, 32, 360], [6, 44, 390]];
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={rr(0, 0, w, h, 40)} fill={P} stroke={P} strokeWidth={26} />
+      <path d={`${rr(-5, 96, 9, 38, 4)} ${rr(-5, 144, 9, 38, 4)} ${rr(w - 4, 112, 9, 58, 4)}`} fill={K} />
+      <path d={rr(0, 0, w, h, 40)} fill={K} />
+      <path d={rr(4, 4, w - 8, h - 8, 36)} fill="none" stroke={G} strokeWidth={2} />
+      <path d={rr(11, 11, w - 22, h - 22, 30)} fill={P} />
+      <path d={rr(w / 2 - 30, 20, 60, 16, 8)} fill={K} />
+      {/* Kopfzeile: Zurück, Bild, Name */}
+      <Gl d="M 32 62 L 24 70 L 32 78" w={4} />
+      <circle cx={58} cy={70} r={15} fill={P} stroke={K} strokeWidth={3} /><circle cx={58} cy={66} r={5.5} fill={K} /><path d="M 47 79 C 49 71 67 71 69 79 C 64 84 52 84 47 79 Z" fill={K} />
+      <Gl d="M 84 66 L 142 66" w={6} /><Gl d="M 84 78 L 116 78" w={4} c={G} />
+      <Gl d={`M 11 96 L ${w - 11} 96`} w={2.4} />
+      {/* Fremde Frage */}
+      <path d={bl} fill={G} /><Gl d="M 44 136 L 122 136 M 44 151 L 94 151" w={5} c={P} />
+      {/* Angefangene Antwort */}
+      <path d={rr(24, 246, w - 48, 58, 29)} fill={P} stroke={K} strokeWidth={5} />
+      <text x={40} y={285} fontFamily={F.sans} fontWeight={600} fontSize={28} letterSpacing={-0.8} fill={K}>Bin gleich d</text>
+      <path d="M 190 260 L 190 290" stroke={K} strokeWidth={5} strokeLinecap="round" />
+      {/* Drei Punkte: der andere wartet */}
+      {[0, 1, 2].map((i) => <circle key={i} cx={40 + i * 17} cy={212} r={5} fill={G} />)}
+      {/* Tastatur */}
+      <Gl d={`M 11 319 L ${w - 11} 319`} w={2.4} />
+      {reihen.map(([n, x0, y0]) => { const b = (w - 2 * x0 - (n - 1) * 5) / n; return Array.from({length: n}, (_, i) => <path key={`${n}${i}`} d={rr(x0 + i * (b + 5), y0, b, 23, 4)} fill={K} />); })}
+      <path d={rr(62, 419, w - 124, 15, 4)} fill={K} />
+    </g>
+  );
+};
 export const CoverAuto: React.FC = () => {
   const zeile: React.CSSProperties = {fontFamily: F.sans, fontWeight: 800, fontSize: 156, lineHeight: 1.03, letterSpacing: -6, color: K, textAlign: 'center'};
-  const cx = 540, cy = 1270, w = 210, h = 396;
+  const cx = 540, cy = 1270, w = 232, h = 452;
   return (
     <AbsoluteFill style={{background: P}}>
       <div style={{position: 'absolute', left: 0, width: 1080, top: 330, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 36, letterSpacing: 10, color: G}}>PSYCHO-FALLE #9</div>
@@ -779,17 +878,219 @@ export const CoverAuto: React.FC = () => {
         <Ink d="M 424 580 C 480 572 580 570 664 566" size={20} color={R} seed="cva" />
         <LenkradG x={cx} y={cy} s={1.02} mitNabe={false} />
         <g transform={`rotate(-9 ${cx} ${cy})`}>
-          <path d={rr(cx - w / 2, cy - h / 2, w, h, 34)} fill={K} stroke={P} strokeWidth={22} paintOrder="stroke" />
-          <path d={rr(cx - w / 2 + 11, cy - h / 2 + 11, w - 22, h - 22, 24)} fill={P} />
-          <path d={rr(cx - 26, cy - h / 2 + 22, 52, 14, 7)} fill={K} />
-          {/* Fremde Nachricht oben, eigene angefangene unten mit Schreibstrich */}
-          <path d={rr(cx - 78, cy - 118, 108, 54, 18)} fill={G} />
-          <path d={rr(cx - 46, cy - 40, 124, 74, 20)} fill="none" stroke={K} strokeWidth={8} />
-          <path d={`M ${cx - 24} ${cy - 3} L ${cx + 22} ${cy - 3}`} stroke={K} strokeWidth={11} strokeLinecap="round" />
-          <path d={`M ${cx + 42} ${cy - 22} L ${cx + 42} ${cy + 16}`} stroke={K} strokeWidth={7} strokeLinecap="round" />
-          {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <path key={`${r}${c}`} d={rr(cx - 80 + c * 41, cy + 66 + r * 36, 34, 27, 6)} fill={K} />))}
+          <CoverHandy x={cx - w / 2} y={cy - h / 2} w={w} h={h} />
         </g>
       </Voll>
     </AbsoluteFill>
   );
 };
+
+// =====================================================================================================
+// 10. SCHILD 50. (x, y) = Mitte der Scheibe, r = Außenradius. Ring in Tusche. pfosten = Länge des Rohrs ab Scheibenmitte (0 = keiner).
+//     schildRing(x, y, r) = Ring als EIN offener Pfad (Mittellinie), beginnt unten und läuft im Uhrzeigersinn: Beim Aufreißen (T4) klappt
+//     er unten auf und wird von links nach rechts zur Linie. Strichstärke dazu: schildStrich(r). ringP 0..1 zeichnet ihn, ziffern an oder aus.
+//     schildFlug(t, von, nach) = Lage für T3 (vom Straßenrand in die Mitte). Große Lage SCHILD50_GROSS: Ziffern 300 px, Ring r 270.
+// =====================================================================================================
+export type SchildLage = {x: number; y: number; r: number};
+export const SCHILD50_S2 = {x: 848, y: 474, r: 61.5, pfosten: 170}; // Weltkoordinaten für `draussen` in AutoInnen, steht etwa 12 m voraus
+export const SCHILD50_GROSS: SchildLage = {x: 540, y: 760, r: 270};
+export const schildStrich = (r: number) => r * 0.15;
+export const schildRing = (x: number, y: number, r: number) => {
+  const m = r - schildStrich(r) / 2 - r * 0.035, k = 0.5523 * m;
+  const q = (a: number, b: number) => `${n1(x + a)} ${n1(y + b)}`;
+  return `M ${q(0, m)} C ${q(-k, m)} ${q(-m, k)} ${q(-m, 0)} C ${q(-m, -k)} ${q(-k, -m)} ${q(0, -m)} C ${q(k, -m)} ${q(m, -k)} ${q(m, 0)} C ${q(m, k)} ${q(k, m)} ${q(0, m)}`;
+};
+const weich = (t: number) => { const u = cl(t); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+export const schildFlug = (t: number, von: SchildLage, nach: SchildLage = SCHILD50_GROSS): SchildLage => {
+  const u = weich(t);
+  // Bogen: erst wächst es auf uns zu, dabei zur Mitte
+  return {x: mix(von.x, nach.x, u), y: mix(von.y, nach.y, u) - Math.sin(Math.PI * u) * 40, r: von.r * Math.pow(nach.r / von.r, u)};
+};
+export const Schild50G: React.FC<SchildLage & {pfosten?: number; ringP?: number; ziffern?: boolean; scheibe?: boolean; zahl?: string}> = ({x, y, r, pfosten = 0, ringP = 1, ziffern = true, scheibe = true, zahl = '50'}) => {
+  const b = r * 0.085, u = y + pfosten, d = schildRing(x, y, r), lk = Math.max(1.6, Math.min(5, r * 0.035));
+  return (
+    <g>
+      {pfosten > 0 && <>
+        <path d={`M ${n1(x - b)} ${n1(y)} L ${n1(x + b)} ${n1(y)} L ${n1(x + b)} ${n1(u)} L ${n1(x - b)} ${n1(u)} Z`} fill={P} stroke={K} strokeWidth={lk} />
+        <Feder box={[x, y, b, pfosten]} winkel={0} abstand={5} w={1.8} seed="sp5" />
+        {/* Betonfuß und Kontaktschatten nach rechts, Gras */}
+        <path d={`M ${n1(x - b * 1.9)} ${n1(u)} L ${n1(x + b * 1.9)} ${n1(u)} L ${n1(x + b * 2.4)} ${n1(u + b)} L ${n1(x - b * 2.4)} ${n1(u + b)} Z`} fill={K} />
+        <Gl d={`M ${n1(x + b * 2.4)} ${n1(u + b * 0.5)} L ${n1(x + r * 1.1)} ${n1(u + b * 0.5)} M ${n1(x + b * 2.4)} ${n1(u + b)} L ${n1(x + r * 0.85)} ${n1(u + b)}`} w={2} c={G} />
+      </>}
+      {scheibe && <>
+        {/* Blechkante rechts unten gibt dem Schild Dicke */}
+        <circle cx={n1(x + r * 0.03)} cy={n1(y + r * 0.03)} r={n1(r)} fill={K} />
+        <circle cx={n1(x)} cy={n1(y)} r={n1(r - lk / 2)} fill={P} stroke={K} strokeWidth={lk} />
+      </>}
+      {ringP > 0 && <path d={d} fill="none" stroke={K} strokeWidth={n1(schildStrich(r))} strokeLinecap="butt" pathLength={ringP < 1 ? 1 : undefined} strokeDasharray={ringP < 1 ? `${ringP} 2` : undefined} />}
+      {ziffern && <text x={n1(x - r * 0.012)} y={n1(y + r * 0.402)} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={n1(r * 1.111)} letterSpacing={n1(-r * 0.045)} fill={K}>{zahl}</text>}
+    </g>
+  );
+};
+export const Schild50: React.FC<React.ComponentProps<typeof Schild50G>> = (p) => <Voll><Schild50G {...p} /></Voll>;
+
+// =====================================================================================================
+// 11. GLÜCKSSCHILD am Innenspiegel. (x, y) = Aufhängepunkt (Rückbank-Spiegel 540/389 plus halbe Höhe). Schild x 220 bis 860, y 540 bis 980.
+//     schwingen = Grad um den Aufhängepunkt, glueckPendel(sek) liefert ein ausklingendes Pendeln. glueck und koennen 0..1 ziehen das Wort
+//     von links nach rechts auf (Kante, keine Deckkraft). strich 0..1 = Rotstift durch GLÜCK.
+// =====================================================================================================
+export const GLUECK = {x: 540, y: 412, w: 640, h: 440, oben: 128};
+export const glueckPendel = (sek: number, amp = 7) => (sek <= 0 ? amp : amp * Math.exp(-1.5 * sek) * Math.cos(4.4 * sek));
+const Kleeblatt: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => { // s = 1 ergibt etwa 110 px
+  // Ein Blatt zeigt nach oben, Herzform, Spitze in der Mitte (0, 0)
+  const blatt = 'M 0 -1 C -5 -14 -25 -22 -25 -39 C -25 -56 -4 -59 0 -37 C 4 -59 25 -56 25 -39 C 25 -22 5 -14 0 -1 Z';
+  return (
+    <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s})`}>
+      <path d="M -3 4 C -3 24 4 38 18 50 L 25 43 C 14 33 6 22 6 2 Z" fill={K} />
+      {[43, 133, 223, 313].map((g) => (
+        <g key={g} transform={`rotate(${g})`}>
+          <path d={blatt} fill={K} stroke={P} strokeWidth={3} paintOrder="stroke" />
+          {/* Blattadern in Papier, Lichtkante nur auf den oberen Blättern */}
+          <path d="M 0 -8 L 0 -29" stroke={P} strokeWidth={2.4} strokeLinecap="round" fill="none" />
+        </g>
+      ))}
+      </g>
+  );
+};
+export const GluecksSchildG: React.FC<{x?: number; y?: number; s?: number; schwingen?: number; glueck?: number; koennen?: number; strich?: number}> = ({x = GLUECK.x, y = GLUECK.y, s = 1, schwingen = 0, glueck = 1, koennen = 0, strich = 0}) => {
+  const id = useUid('gs');
+  const {w, h, oben} = GLUECK, l = -w / 2, mitte = oben + 92;
+  // Karton mit abgeschrägten oberen Ecken wie ein Anhänger
+  const karte = `M ${l + 74} ${oben} L ${-l - 74} ${oben} Q ${-l - 62} ${oben} ${-l - 54} ${oben + 8} L ${-l - 8} ${oben + 54} Q ${-l} ${oben + 62} ${-l} ${oben + 74} L ${-l} ${oben + h - 22} Q ${-l} ${oben + h} ${-l - 22} ${oben + h} L ${l + 22} ${oben + h} Q ${l} ${oben + h} ${l} ${oben + h - 22} L ${l} ${oben + 74} Q ${l} ${oben + 62} ${l + 8} ${oben + 54} L ${l + 54} ${oben + 8} Q ${l + 62} ${oben} ${l + 74} ${oben} Z`;
+  const wort: React.CSSProperties = {fontFamily: F.sans, fontWeight: 800};
+  const lo = 150; // Löcher links und rechts
+  return (
+    <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s}) rotate(${schwingen.toFixed(2)})`}>
+      {/* Schnur: Schlaufe am Spiegel, Holzperle, zwei Stränge zu den Ösen */}
+      <Gl d={`M -9 0 C -14 20 -6 30 0 38 C 6 30 14 20 9 0`} w={5} />
+      <Gl d={`M -3 62 C -40 92 -110 112 ${-lo} ${oben + 34} M 3 62 C 40 92 110 112 ${lo} ${oben + 34}`} w={5} />
+      <path d={`M 26 ${oben + 14} L ${w / 2 + 14} ${oben + 90} L ${w / 2 + 14} ${oben + h + 14} L ${l + 14} ${oben + h + 14} L ${l + 14} ${oben + h - 6} Z`} fill={K} />
+      <Fl d={karte} s={8} seed="gk" />
+      <Gl d={`M ${l + 78} ${oben + 16} L ${-l - 78} ${oben + 16} L ${-l - 16} ${oben + 78} L ${-l - 16} ${oben + h - 16} L ${l + 16} ${oben + h - 16} L ${l + 16} ${oben + 78} Z`} w={2.4} c={G} />
+      {[-lo, lo].map((q) => <g key={q}><circle cx={q} cy={oben + 40} r={15} fill={P} stroke={K} strokeWidth={6} /><circle cx={q} cy={oben + 40} r={6} fill={K} /></g>)}
+      <Gl d={`M ${-lo} ${oben + 40} C ${-lo + 6} ${oben + 22} ${-lo + 18} ${oben + 4} ${-lo + 26} ${oben - 12} M ${lo} ${oben + 40} C ${lo - 6} ${oben + 22} ${lo - 18} ${oben + 4} ${lo - 26} ${oben - 12}`} w={5} />
+      <circle cx={0} cy={50} r={17} fill={P} stroke={K} strokeWidth={6} />
+      <Feder box={[0, 33, 18, 34]} clip="M 4 34 A 17 17 0 0 1 4 66 A 26 26 0 0 0 4 34 Z" winkel={118} abstand={5} seed="gp" />
+      <Kleeblatt x={0} y={mitte - 14} s={0.95} />
+      <clipPath id={id}><path d={`M ${l} ${mitte} h ${n1(w * cl(glueck))} v 176 h ${n1(-w * cl(glueck))} Z M ${l} ${mitte + 176} h ${n1(w * cl(koennen))} v 200 h ${n1(-w * cl(koennen))} Z`} /></clipPath>
+      <g clipPath={`url(#${id})`} textAnchor="middle" fontSize={130} letterSpacing={-3} fill={K}>
+        <text x={0} y={mitte + 171} style={wort}>GLÜCK</text>
+        <text x={0} y={mitte + 314} style={wort}>KÖNNEN</text>
+      </g>
+      {strich > 0 && <Ink d={`M -240 ${mitte + 164} C -120 ${mitte + 140} 80 ${mitte + 118} 244 ${mitte + 82}`} size={20} color={R} p={cl(strich)} seed="gst" />}
+    </g>
+  );
+};
+export const GluecksSchild: React.FC<React.ComponentProps<typeof GluecksSchildG>> = (p) => <Voll><GluecksSchildG {...p} /></Voll>;
+
+// =====================================================================================================
+// 12. INNENSPIEGEL groß, wird zum Handy (T11). (x, y) = Mitte, s = 1 ergibt 800 x 270. children = Augen, Koordinaten um (0, 0), im Glas beschnitten.
+//     geraetPfad(g) = Rahmen als ein Pfad mit immer 73 Punkten. spiegelZuHandy(t) = Lage {x, y, w, h, r, rot, rand}: dreht 90 Grad im Uhrzeigersinn
+//     und wächst auf das Handy von Frame 0 (HANDY_FRAME0). Bei t = 1 liegt der Rahmen genau auf PovHandyLinks. In InnenspiegelG als morph.
+//     inhalt(g) zeichnet beim Morph das Display hinein (Koordinaten um 0/0, aufrecht), wischt von unten herein.
+// =====================================================================================================
+export type Geraet = {x: number; y: number; w: number; h: number; r: number; rot: number; rand: number};
+export const INNENSPIEGEL = {x: 540, y: 640, w: 800, h: 270, r: 104, rand: 36};
+export const HANDY_FRAME0: Geraet = {x: 540, y: 900, w: 1240 * 1.34 * 0.86, h: 600 * 1.34 * 0.86, r: 92 * 1.34 * 0.86, rot: 90, rand: 16 * 1.34 * 0.86};
+export const geraetPfad = (g: {w: number; h: number; r: number}, innen = 0) => {
+  // 72 Schritte: je Ecke 13 Punkte, je Kante 5 Zwischenpunkte
+  const w = g.w / 2 - innen, h = g.h / 2 - innen, r = Math.min(Math.max(4, g.r - innen), w, h);
+  const pts: Pt[] = [];
+  const ecken: [number, number, number][] = [[w - r, -h + r, -90], [w - r, h - r, 0], [-w + r, h - r, 90], [-w + r, -h + r, 180]];
+  ecken.forEach(([cx, cy, a0], e) => {
+    for (let i = 0; i <= 12; i++) { const a = ((a0 + (i / 12) * 90) * Math.PI) / 180; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    const [nx, ny, na] = ecken[(e + 1) % 4], a = (na * Math.PI) / 180, von = pts[pts.length - 1], bis: Pt = [nx + r * Math.cos(a), ny + r * Math.sin(a)];
+    for (let i = 1; i <= 5; i++) pts.push([mix(von[0], bis[0], i / 6), mix(von[1], bis[1], i / 6)]);
+  });
+  return 'M ' + pts.map(pp).join(' L ') + ' Z';
+};
+export const spiegelZuHandy = (t: number, nach: Geraet = HANDY_FRAME0, von: {x: number; y: number; s: number} = {x: INNENSPIEGEL.x, y: INNENSPIEGEL.y, s: 1}): Geraet => {
+  const u = weich(t), m = (a: number, b: number) => mix(a, b, u), I = INNENSPIEGEL, s = von.s;
+  return {x: m(von.x, nach.x), y: m(von.y, nach.y), w: m(I.w * s, nach.w), h: m(I.h * s, nach.h), r: m(I.r * s, nach.r), rot: nach.rot * u, rand: m(I.rand * s, nach.rand)};
+};
+export const InnenspiegelG: React.FC<{x?: number; y?: number; s?: number; morph?: number; nach?: Geraet; halter?: number; children?: React.ReactNode; inhalt?: React.ReactNode}> =
+  ({x = INNENSPIEGEL.x, y = INNENSPIEGEL.y, s = 1, morph = 0, nach = HANDY_FRAME0, halter = 700, children, inhalt}) => {
+    const id = useUid('is'), t = cl(morph);
+    const g = spiegelZuHandy(t, nach, {x, y, s});
+    const k = t <= 0 ? s : 1, weg = weich(t * 2.2); // Halter fährt zu Beginn nach oben aus dem Bild
+    const L0 = t <= 0 ? 1 / s : 1; // beim ruhenden Spiegel wird im Maßstab s gezeichnet
+    const q = {w: g.w * L0, h: g.h * L0, r: g.r * L0}, rand = g.rand * L0;
+    const wisch = weich((t - 0.35) / 0.65); // Displaykante läuft von unten nach oben
+    return (
+      <g>
+        {/* Papierrand trennt den Rahmen von der Landschaft */}
+        {t < 1 && <g transform={`translate(${n1(g.x)} ${n1(g.y)}) scale(${k}) rotate(${n1(g.rot)})`}><path d={geraetPfad(q)} fill="none" stroke={P} strokeWidth={(1 - t) * 40} /></g>}
+        {weg < 1 && <g transform={`translate(${n1(x)} ${n1(y - weg * 900)}) scale(${s})`}>
+          {/* Halter mit Gelenk */}
+          <path d={`M -34 ${-halter} L 34 ${-halter} L 24 -190 L -24 -190 Z`} fill={K} />
+          <circle cx={0} cy={-170} r={46} fill={K} /><path d="M -26 -186 A 32 32 0 0 1 4 -202" fill="none" stroke={P} strokeWidth={7} strokeLinecap="round" />
+          <path d="M -58 -140 L 58 -140 L 72 -110 L -72 -110 Z" fill={K} />
+          {/* Abblendhebel unten */}
+          <path d="M -52 124 L 52 124 L 40 184 Q 0 200 -40 184 Z" fill={K} /><Gl d="M -24 170 L 24 170" w={6} c={P} />
+        </g>}
+        <g transform={`translate(${n1(g.x)} ${n1(g.y)}) scale(${k}) rotate(${n1(g.rot)})`}>
+          <path d={geraetPfad(q)} fill={K} />
+          <path d={geraetPfad(q, rand * 0.4)} fill="none" stroke={G} strokeWidth={t <= 0 ? 4 : 3} />
+          <clipPath id={id}><path d={geraetPfad(q, rand)} /></clipPath>
+          <path d={geraetPfad(q, rand)} fill={P} />
+          <g clipPath={`url(#${id})`}>
+            {/* Spiegelbild dreht nicht mit: Augen bleiben waagerecht */}
+            {wisch < 1 && <g transform={`rotate(${n1(-g.rot)})`}>{children}</g>}
+            {/* Glas: zwei Lichtstreifen links oben, Schatten an der Unterkante */}
+            {t < 0.5 && <g opacity={1}>
+              <Gl d="M -352 40 L -262 -96 M -322 66 L -214 -96" w={5} c={G} />
+              <Feder box={[60, 74, 330, 40]} winkel={0} abstand={11} w={3} c={G} locker={0.4} seed="isg" />
+            </g>}
+            {wisch > 0 && inhalt && <g transform={`rotate(${n1(-g.rot)}) translate(0 ${n1((1 - wisch) * q.w)})`}>
+              <rect x={-q.h / 2 - 40} y={-q.w / 2 - 40} width={q.h + 80} height={q.w + 80} fill={P} />{inhalt}
+            </g>}
+          </g>
+        </g>
+      </g>
+    );
+  };
+export const Innenspiegel: React.FC<React.ComponentProps<typeof InnenspiegelG>> = (p) => <Voll><InnenspiegelG {...p} /></Voll>;
+
+// =====================================================================================================
+// 13. STRASSE BEI NACHT (Umkehrung, S5). Tuschegrund, fünf Mittelstriche in Papier laufen aus dem Fluchtpunkt (540, 520) rechts an der
+//     Untertitelzone vorbei auf uns zu. weg in Metern. nachtWeg(sek, stoppAb) fährt mit Tempo 100 und bremst so, dass die Striche in der
+//     Ruhelage stehen (nur aus ihr passt das Kreuz). kreuz 0..1: Strich 1 richtet sich auf, Strich 2 legt sich quer, die übrigen ziehen
+//     sich in den Fluchtpunkt zurück. Kreuz: Mitte (540, 760), 420 px hoch, 14 px stark.
+// =====================================================================================================
+const NACHT = {vx: 540, hy: 520, tief: 2800, seite: 0.55, breite: 92, takt: 4, strich: 2.2, fern: 22, nah: 3.6};
+export const KREUZ = {x: 540, y: 760, h: 420, quer: 250, querY: 680, stark: 14};
+export const nachtWeg = (sek: number, stoppAb: number, dauer = 0.6) => {
+  const ideal = METER_PRO_SEK_100 * (stoppAb + dauer / 2), ende = Math.round(ideal / NACHT.takt) * NACHT.takt, v = ende / (stoppAb + dauer / 2);
+  if (sek <= stoppAb) return v * Math.max(0, sek);
+  const u = Math.min(1, (sek - stoppAb) / dauer);
+  return v * stoppAb + v * dauer * (u - (u * u) / 2);
+};
+export const StrasseNachtG: React.FC<{weg?: number; kreuz?: number; grund?: boolean}> = ({weg = 0, kreuz = 0, grund = true}) => {
+  const N = NACHT, k = cl(kreuz);
+  const punkt = (z: number): Pt => { const dy = N.tief / z; return [N.vx + dy * N.seite, N.hy + dy]; };
+  const zN = (i: number) => N.nah + i * N.takt - (((weg % N.takt) + N.takt) % N.takt);
+  // Strich als Mittelachse mit Breite an beiden Enden, senkrecht zur Achse
+  const balken = (a: Pt, b: Pt, wa: number, wb: number) => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l;
+    return poly([a[0] + (nx * wa) / 2, a[1] + (ny * wa) / 2], [b[0] + (nx * wb) / 2, b[1] + (ny * wb) / 2], [b[0] - (nx * wb) / 2, b[1] - (ny * wb) / 2], [a[0] - (nx * wa) / 2, a[1] - (ny * wa) / 2]);
+  };
+  const breit = (z: number) => (N.breite * N.nah) / z;
+  // vom liegenden Strich zum Kreuzbalken: Mitte, Länge, Winkel, Breite
+  const dreh = (a: Pt, b: Pt, wa: number, wb: number, zm: Pt, zl: number, zw: number, u: number) => {
+    const m: Pt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]), w = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const c: Pt = [mix(m[0], zm[0], u), mix(m[1], zm[1], u)], ll = mix(l, zl, u) / 2, ww = mix(w, zw, u);
+    return balken([c[0] - ll * Math.cos(ww), c[1] - ll * Math.sin(ww)], [c[0] + ll * Math.cos(ww), c[1] + ll * Math.sin(ww)], mix(wa, KREUZ.stark, u), mix(wb, KREUZ.stark, u));
+  };
+  const u1 = weich(k / 0.62), u2 = weich((k - 0.3) / 0.7), ur = weich(k / 0.5);
+  const d: string[] = [];
+  for (let i = 0; i < 7; i++) {
+    const zv = zN(i), zh = Math.min(N.fern, zv + N.strich);
+    if (zv >= N.fern) continue;
+    const nah = Math.max(0.9, zv), a = punkt(nah), b = punkt(zh);
+    if (k > 0 && i === 0) d.push(dreh(a, b, breit(nah), breit(zh), [KREUZ.x, KREUZ.y], KREUZ.h, -Math.PI / 2, u1));
+    else if (k > 0 && i === 1) d.push(dreh(a, b, breit(nah), breit(zh), [KREUZ.x, KREUZ.querY], KREUZ.quer, -Math.PI, u2));
+    else if (ur < 1) { const e: Pt = [mix(a[0], b[0], ur), mix(a[1], b[1], ur)]; d.push(balken(e, b, mix(breit(nah), breit(zh), ur), breit(zh))); }
+  }
+  return <g>{grund && <rect x={-200} y={-200} width={1480} height={2320} fill={K} />}<path d={d.join(' ')} fill={P} /></g>;
+};
+export const StrasseNacht: React.FC<React.ComponentProps<typeof StrasseNachtG>> = (p) => <Voll><StrasseNachtG {...p} /></Voll>;
