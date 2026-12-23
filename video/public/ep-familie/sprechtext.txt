@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Familie geht über alles.“
+[provokation] Du behandelst jeden Kellner besser als deine Mutter.
+[ertappt] Er kriegt ein Danke. Sie kriegt ein Jaja.
+[ertappt] Sie kocht zwei Tage. Dein Autoschlüssel liegt neben dem Teller.
+[frage] Warum tust du das?
+[staunen] Weil du an diesem Tisch wieder zwölf bist.
+[ertappt] Sie sagt: Iss doch noch was. Du verdrehst die Augen.
+Dann fährst du. Sie steht in der Tür und winkt.
+Und auf dem Heimweg vermisst du plötzlich alles.
+Du wünschst dir, es wäre wie früher.
+[staunen] Dabei steht sie noch in der Tür.
+[frage] Ehrlich: Würdest du dir deine Familie nochmal aussuchen? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:
