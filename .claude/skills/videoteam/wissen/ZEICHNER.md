@@ -13,7 +13,7 @@ Pflichtlektüre vor jeder Figur. Farben, Schrift und Bewegung regelt video/ci/CI
 ## Proportion (Erwachsene)
 - Ganze Figur 7,5 Kopfhöhen, idealisiert 8 [Q1]. Unter 6 wirkt sie wie ein Kind. Brustwarzen bei 2, Nabel bei 3 Köpfen von oben [Q1].
 - Schambein bei 4 Köpfen von oben, Ellbogen auf Nabelhöhe, Handgelenke auf Höhe der Hüftknochen (Trochanter) [Q1].
-- Schultern beim Mann etwa 2 Kopfhöhen breit. Hals mindestens halb so breit wie der Kopf, sonst wirkt er kindlich.
+- Mann, bekleidet, in Kopfhöhen (H): über die Arme 2,2, Brust 1,5, Taille 1,35, Hüfte 1,5. Ab Scheitel: Schulterpunkt 1,37, Ellbogen 2,9, Handgelenk 3,9, Schritt 4,1, Fingerspitzen 4,7. Hand 0,8 [Q21]. Als Konstanten `MASS` in Realfiguren.tsx, Raster darüberlegen, dann ohne Raster ansehen: Das Auge entscheidet. Zu schmaler Brustkorb wirkt wie ein Schlauch, zu starke Taille wie eine Sanduhr. Hals mindestens halb so breit wie der Kopf, sonst wirkt er kindlich.
 - Augenlinie auf halber Schädelhöhe [Q2]. Haaransatz, Braue, Nasenbasis, Kinn: drei gleiche Drittel (Loomis) [Q2]. Der Haaransatz liegt auf halbem Weg zwischen Braue und Scheitel, die Nase auf halbem Weg zwischen Braue und Kinn [Q2]. Mund auf dem ersten Drittel zwischen Nasenbasis und Kinn.
 - Kindlich wirken: große runde Augen, tiefe Augenlinie, kleine Nase, rundes Kinn. Erwachsen wirken: Augenhöhe höchstens 1/12 der Kopfhöhe, Nasenrücken mit Knick, Kieferwinkel, Nasolabialfalte, Schlüsselbein oder Halsmuskel.
 - Gesicht in mm (Männer) [Q9]: Nasenwurzel bis Kinn 120, Jochbreite 135, Kieferbreite 114, Nase 57 hoch und 37 breit, Augen außen 90, innen 33, Mund 51, Unterlippe bis Kinn 39. Der Mund ist also breiter als die Nase, der Kiefer 84 % der Jochbreite.
@@ -27,7 +27,7 @@ Pflichtlektüre vor jeder Figur. Farben, Schrift und Bewegung regelt video/ci/CI
 ## Hals, Schulter, Ellbogen
 - Trapez geht vom Hinterhaupt zum äußeren Drittel des Schlüsselbeins und zum Acromion [Q12]. Die Schulter ist darum eine Schräge, keine Waagrechte, und der Delta sitzt wie eine gerundete Pyramide darüber [Q13].
 - Kopfwender: V von hinter dem Ohr zur Drosselgrube. Hals im Halbprofil nach vorn geneigt [Q13]. Kinnschatten liegt immer auf dem Hals.
-- Vom Hals bis zum Oberarm eine fallende Linie ohne Absatz, höchster Punkt am Hals. Eine Kuppel auf dem Schulterpunkt liest sich als Puffärmel. Hals kurz halten: Kragen sitzt am Halsansatz, Kinnschatten reicht fast bis dorthin.
+- Vom Hals bis zum Oberarm eine fallende Linie ohne Absatz, rund 20 Grad, höchster Punkt am Hals. Breiteste Stelle erst auf halber Höhe des Oberarms. Eine Kuppel auf dem Schulterpunkt liest sich als Puffärmel. Hals kurz halten: Kragen sitzt am Halsansatz, Kinnschatten reicht fast bis dorthin.
 - Von hinten: Hals, Trapezschräge, Delta, dann erst Arm. Innenkanten der Schulterblätter und Wirbelrinne nur als kurze, offene Schatten. Geht der Arm hoch, wandert der untere Winkel nach außen vorn [Q12].
 - Ellbogen: gestreckt liegen beide Knochenhöcker und die Spitze auf einer Linie, gebeugt bilden sie ein Dreieck. Beugung bis etwa 145 Grad [Q14]. Gebeugt also Spitze außen zeigen, nie einen runden Schlauch.
 - Schulter- und Beckenlinie kippen gegenläufig, Standbeinseite: Becken hoch, Schulter tief.
@@ -68,7 +68,7 @@ Blick zuerst, dann Lid, dann Kopf, jeweils 2 bis 4 Frames versetzt. Oberlid ist 
 ## Haar und Bart als Masse
 - Erst dunkelste und hellste Fläche, dann wenige Strähnen. Haar beschreibt die Kopfform und folgt demselben Licht wie das Gesicht [Q18].
 - Haaransatz als kurze, ungleiche Striche, nie als Linie. Umriss leicht wellig, sonst wirkt das Haar wie ein Helm.
-- Hinterkopf: Wirbel sitzt oben und seitlich der Mitte, alle Strähnen laufen von dort. Eine ruhige Masse mit weichem Nackenrand aus feinen Härchen, Strähnen nur im Schatten, keine Zacken.
+- Hinterkopf: Wirbel sitzt oben und seitlich der Mitte, alle Strähnen laufen von dort. Oben längeres Deckhaar, Seiten und Nacken kurz mit dichten Härchen, Rand unregelmäßig. Eine glatte Fläche wirkt wie eine Kappe.
 - "du": offene Augen, weiche Wange, keine Schraffur um den Mund, sie liest sich als Stoppeln. Stolz lächelt mit beiden Mundwinkeln, ein einzelner wirkt hämisch.
 - Vollbart: dunkle Masse mit gezacktem Rand, helle Striche in Wuchsrichtung an der Lichtseite, Lippe klein und grau. Wange über dem Bart bleibt frei.
 
@@ -109,8 +109,7 @@ Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn de
 10. Zwischenstellungen (0,3 und 0,6 jeder Bewegung) gerendert und ohne Lücken?
 
 ## Eigene Schwächen (Selbstkritik an Realfiguren, 23.12.2026)
-- Rumpf dreht leicht mit, die Hüfte noch nicht. Eine Handlungslinie durch den ganzen Körper fehlt.
-- Faust am Kinn verdeckt den Kiefer.
+- Haltung sehr gerade: Hüfte dreht nicht, Handlungslinie fehlt. Beine und Schuhe gibt es nur von hinten.
 - "du" gibt es nur im Dreiviertel nach rechts (15 bis 34 Grad). Frontal und nach links fehlen.
 - Stoff hat nur eine Sorte Falten, Hemd und Strick unterscheiden sich kaum. Es gibt noch keine Frau, kein Kind, keine alte Person in dieser Qualität.
 
@@ -127,4 +126,5 @@ Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn de
 - [Q10] https://tips.clip-studio.com/en-us/articles/7487 · [Q13] https://tips.clip-studio.com/en-us/articles/11190 · [Q19] https://tips.clip-studio.com/en-us/articles/17349 · [Q20] https://tips.clip-studio.com/en-us/articles/1676
 - Wikipedia (en): [Q11] Auricle (anatomy) · [Q12] Trapezius, Scapula · [Q14] Elbow · [Q17] Hatching
 - [Q16] thedrawingsource.com: light-and-form, shading-a-drawing · [Q18] thedrawingsource.com: how-to-draw-hair
+- [Q21] Männermaße (US Army, Feuerwehr), gelesen, durch 236 mm Kopfhöhe geteilt; Breiten mit Stoffzugabe nach Auge: https://pmc.ncbi.nlm.nih.gov/articles/PMC4696393/
 - Selbst gelesen am 23.12.2026: Q9 bis Q20, thedrawingsource zur Proportion, finearttutorials, clip-studio 3772, Wikipedia FACS (nur Namen der AU). Alle anderen nur als Suchauszug. Proko und tutsplus sperren den Abruf.

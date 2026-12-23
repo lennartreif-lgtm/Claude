@@ -1,13 +1,26 @@
 import React from 'react';
 // @ts-expect-error react-dom liegt ohne Typen vor
 import {renderToStaticMarkup} from 'react-dom/server';
-import {DuKopf, MannKopf, Feder, Hand3, HAND_POSEN, DuReal, MannKapuze, RueckenReal, HandReal} from '../components/Realfiguren';
+import {DuKopf, MannKopf, Feder, Hand3, HAND_POSEN, DuReal, MannKapuze, RueckenReal, HandReal, MASS} from '../components/Realfiguren';
 import {DuTeller, Andere, TellerHand, duTellerHand, DU_TELLER} from '../components/TellerFiguren';
 import {TellerG, TellerStapelG, stapelOben} from '../components/TellerWelt';
 
 // Übungsblätter für Realfiguren.tsx. blatt(name) liefert fertiges SVG für die schnelle Vorschau ohne Remotion.
 const G: React.FC<{x: number; y: number; s?: number; children: React.ReactNode}> = ({x, y, s = 1, children}) => <g transform={`translate(${x} ${y}) scale(${s})`}><Feder.Provider value={Math.min(1.25, Math.max(s, 0.6, Math.min(0.8, s * 1.6))) / Math.max(0.2, s)}>{children}</Feder.Provider></g>;
 const T: React.FC<{x: number; y: number; t: string}> = ({x, y, t}) => <text x={x} y={y} fontFamily="Inter Tight" fontWeight={800} fontSize={44} fill="#1B1916">{t}</text>;
+const t2 = (x: number, y: number, t: string, a: 'start' | 'middle' | 'end' = 'start', c = '#1B1916') => <text x={x} y={y} textAnchor={a} fontFamily="Inter Tight" fontWeight={700} fontSize={24} fill={c}>{t}</text>;
+const kz = (v: number) => v.toFixed(2).replace('.', ',');
+// Kontrollraster: Linien je Kopfhöhe, rote Marken für die Zielmaße. faktor verkürzt die Breiten bei gedrehtem Rumpf. Ursprung wie bei den Figuren
+const Raster: React.FC<{x: number; y: number; bis: number; breite: number; faktor?: number; mitte?: number; bein?: boolean; c?: string}> = ({x, y, bis, breite, faktor = 1, mitte = 0, bein, c = '#C8372D'}) => {
+  const H = MASS.kopf, Y = (t: number) => y - 24 + MASS.scheitel + t * H, r = c, o = {stroke: r, strokeWidth: 3, fill: 'none'};
+  const quer = (t: number, b: number, n: string) => <g key={n}><path d={`M ${x + mitte - (b * H * faktor) / 2} ${Y(t) - 14} v 28 M ${x + mitte + (b * H * faktor) / 2} ${Y(t) - 14} v 28 M ${x + mitte - (b * H * faktor) / 2} ${Y(t)} H ${x + mitte + (b * H * faktor) / 2}`} {...o} /><rect x={x + mitte - 88} y={Y(t) - 34} width={176} height={29} fill="#F3EEE4" /><text x={x + mitte} y={Y(t) - 12} textAnchor="middle" fontFamily="Inter Tight" fontWeight={700} fontSize={22} fill={r}>{n + ' ' + kz(b * faktor)}</text></g>;
+  const hoehe = ([['Schulterpunkt', MASS.schulterpunkt], ['Ellbogen', MASS.ellbogen], ['Handgelenk', MASS.handgelenk], ['Schritt', MASS.schritt], ['Fingerspitzen', MASS.finger], ['Knie', MASS.knie], ['Sohle', MASS.sohle]] as [string, number][]).filter(([n, v]) => v <= bis && (bein || !['Schritt', 'Knie', 'Sohle'].includes(n)));
+  return <g>
+    {Array.from({length: Math.floor(bis) + 1}, (_, i) => <g key={i}><path d={`M ${x - breite} ${Y(i)} H ${x + breite}`} stroke="#8E877C" strokeWidth={2} strokeDasharray="10 8" />{t2(x - breite - 12, Y(i) + 8, i + ' H', 'end', '#8E877C')}</g>)}
+    {hoehe.map(([n, v]) => <g key={n}><path d={`M ${x + breite - 80} ${Y(v)} H ${x + breite}`} {...o} />{t2(x + breite + 10, Y(v) + 8, n + ' ' + kz(v), 'start', r)}</g>)}
+    {quer(1.75, MASS.bSchulter, 'Schulter')}{quer(2.02, MASS.bBrust, 'Brust')}{quer(MASS.taille, MASS.bTaille, 'Taille')}{quer(3.25, MASS.bHuefte, 'Hüfte')}
+  </g>;
+};
 const BLAETTER: Record<string, [number, number, React.ReactNode]> = {
   duk: [1800, 1160, <>{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich', 'neutral', 'freundlich'] as const).map((a, i) => <G key={a} x={280 + (i % 3) * 600} y={300 + Math.floor(i / 3) * 560} s={1.8}><DuKopf ausdruck={a} k={a} blick={[0.7, 0]} /></G>)}</>],
   mak: [1800, 1160, <>{[[0, 1], [22, 1], [36, 1], [0, 0], [22, 0], [36, 0]].map(([d, kp], i) => <G key={i} x={280 + (i % 3) * 600} y={310 + Math.floor(i / 3) * 570} s={1.6}><MannKopf dreh={d} kapuze={!!kp} ausdruck={i % 2 ? 'neutral' : 'freundlich'} k={'m' + i} /></G>)}</>],
@@ -15,27 +28,34 @@ const BLAETTER: Record<string, [number, number, React.ReactNode]> = {
   du: [2500, 1300, <>{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={300 + i * 620} y={230} s={1} ausdruck={a} k={'D' + i} f={0} blick={a === 'ertappt' ? [0, 0] : a === 'zoegernd' ? [0.9, 0.4] : a === 'nachdenklich' ? [0.9, -0.7] : [0.2, 0]} />)}</>],
   dun: [2000, 1000, <>{(['nachdenklich', 'ertappt', 'neutral'] as const).map((a, i) => <DuReal key={a} x={300 + i * 660} y={310} s={1.7} ausdruck={a} k={'N' + i} f={0} blick={a === 'ertappt' ? [0, 0] : [0.9, -0.5]} />)}</>],
   ma: [2500, 1240, <>{([[0, true, 'neutral'], [26, true, 'freundlich'], [0, false, 'freundlich'], [26, false, 'neutral']] as const).map(([d, kp, a], i) => <MannKapuze key={i} x={310 + i * 625} y={230} dreh={d} kapuze={kp} ausdruck={a} k={'M' + i} haltung={i === 2 ? 'gruss' : i === 3 ? 'verschraenkt' : 'haengt'} />)}</>],
-  ru: [1900, 1560, <><RueckenReal x={330} y={240} k="r1" /><RueckenReal x={950} y={240} haar="kurz" haarFarbe="#1B1916" kopf={1} dreh={0.8} k="r2" haltung="taschen" /><RueckenReal x={1560} y={240} haarFarbe="#8E877C" farbe="#F3EEE4" kopf={0} k="r3" /></>],
+  ru: [2100, 2200, <><RueckenReal x={350} y={260} k="r1" /><RueckenReal x={1050} y={260} haar="kurz" haarFarbe="#1B1916" kopf={1} dreh={0.8} k="r2" haltung="taschen" /><RueckenReal x={1750} y={260} haarFarbe="#8E877C" farbe="#F3EEE4" kopf={0.6} k="r3" /></>],
   hr: [2000, 1000, <><HandReal x={330} y={360} s={1.7} art="foto" k="q1" /><HandReal x={760} y={330} s={1.7} art="zeigt" k="q2" /><HandReal x={1760} y={560} s={1.7} art="faust" k="q3" /></>],
   bew: [2600, 1900, <>{(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => [0, 0.35, 0.65, 1].map((t, j) => <DuReal key={a + j} x={(j + 0.5) * 325 + (i % 2) * 1300} y={130 + Math.floor(i / 2) * 950} s={0.62} ausdruck="neutral" nach={a} uebergang={t} haltung={(['verschraenkt', 'haende_hoch', 'nacken', 'kinn'] as const)[i]} arm={t} k={'B' + i + j} />))}</>],
-  alle: [2400, 4460, <>
-    <T x={60} y={90} t="DuReal: selbstsicher, ertappt, zögernd, nachdenklich" />
-    {(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={300 + i * 585} y={300} s={0.94} ausdruck={a} k={'A' + i} blick={a === 'ertappt' ? [0, 0] : a === 'zoegernd' ? [0.9, 0.4] : a === 'nachdenklich' ? [0.9, -0.7] : [0.2, 0]} />)}
-    <T x={60} y={1390} t="MannKapuze: frontal, Dreiviertel, dieselbe Person im Hemd" />
-    {([[0, true, 'neutral', 'haengt'], [26, true, 'freundlich', 'haengt'], [0, false, 'freundlich', 'gruss'], [26, false, 'neutral', 'verschraenkt']] as const).map(([d, kp, a, h], i) => <MannKapuze key={i} x={300 + i * 595} y={1620} s={0.94} dreh={d} kapuze={kp} ausdruck={a} haltung={h} k={'AM' + i} />)}
-    <T x={60} y={2680} t="RueckenReal: hängende Arme, Hände in den Taschen, Kopf gesenkt" />
-    <RueckenReal x={400} y={2850} s={0.78} haar="mittel" haarFarbe="#8E877C" k="ar1" /><RueckenReal x={1200} y={2850} s={0.78} haar="kurz" haarFarbe="#1B1916" kopf={1} dreh={0.8} haltung="taschen" k="ar2" /><RueckenReal x={2000} y={2850} s={0.78} haarFarbe="#8E877C" farbe="#F3EEE4" kopf={0} k="ar3" />
-    <rect x={0} y={3790} width={2400} height={670} fill="#F3EEE4" />
-    <T x={60} y={3860} t="HandReal: hält Foto, zeigt, Faust locker" />
-    <HandReal x={330} y={4060} s={1.15} art="foto" k="ah1" lang={220} /><HandReal x={920} y={4120} s={1.4} art="zeigt" lang={300} k="ah2" /><HandReal x={2060} y={4180} s={1.4} art="faust" lang={210} k="ah3" />
+  alle: [2600, 5700, <>
+    <T x={60} y={90} t="Du: selbstsicher, ertappt, zögernd, nachdenklich" />
+    {(['selbstsicher', 'ertappt', 'zoegernd', 'nachdenklich'] as const).map((a, i) => <DuReal key={a} x={330 + i * 640} y={320} s={0.94} ausdruck={a} k={'A' + i} blick={a === 'ertappt' ? [0, 0] : a === 'zoegernd' ? [0.9, 0.4] : a === 'nachdenklich' ? [0.9, -0.7] : [0.2, 0]} />)}
+    <T x={60} y={1470} t="Mann mit Kapuze: frontal, gedreht, dieselbe Person im Hemd" />
+    {([[0, true, 'neutral', 'haengt'], [26, true, 'freundlich', 'haengt'], [0, false, 'freundlich', 'gruss'], [26, false, 'neutral', 'verschraenkt']] as const).map(([d, kp, a, h], i) => <MannKapuze key={i} x={330 + i * 640} y={1720} s={0.94} dreh={d} kapuze={kp} ausdruck={a} haltung={h} k={'AM' + i} />)}
+    <T x={60} y={2900} t="Von hinten: hängende Arme, Hände in den Taschen, Kopf gesenkt" />
+    <RueckenReal x={440} y={3130} s={0.94} haar="mittel" haarFarbe="#8E877C" k="ar1" /><RueckenReal x={1300} y={3130} s={0.94} haar="kurz" haarFarbe="#1B1916" kopf={1} dreh={0.8} haltung="taschen" k="ar2" /><RueckenReal x={2160} y={3130} s={0.94} haarFarbe="#F3EEE4" farbe="#F3EEE4" kopf={0} k="ar3" />
+    <T x={60} y={5010} t="Hände: hält Foto, zeigt, lockere Faust" />
+    <HandReal x={360} y={5250} s={1.25} art="foto" k="ah1" lang={220} /><HandReal x={1000} y={5270} s={1.5} art="zeigt" lang={300} k="ah2" /><HandReal x={2240} y={5330} s={1.5} art="faust" lang={210} k="ah3" />
   </>],
+  masse: [3260, 2240, <>
+    <T x={60} y={90} t="Kontrolle: Raster in Kopfhöhen (H = Scheitel bis Kinn), Zielmaße als Marken" />
+    <RueckenReal x={560} y={330} k="Q1" haarFarbe="#8E877C" /><Raster x={560} y={330} bis={7.5} breite={350} bein />
+    <MannKapuze x={1570} y={330} k="Q2" /><Raster x={1570} y={330} bis={5} breite={350} />
+    <DuReal x={2540} y={330} haltung="haengt" ausdruck="freundlich" blick={[0.1, 0]} k="Q3" /><Raster x={2540} y={330} bis={5} breite={350} faktor={0.91} mitte={4} c="#1B1916" />
+    <T x={1220} y={1680} t="Von hinten: ganze Figur" /><T x={1220} y={1750} t="Mann mit Kapuze: frontal" /><T x={1220} y={1820} t="Du: 26 Grad gedreht, Breiten mal 0,91" />
+  </>],
+  ganz: [2700, 2160, <><RueckenReal x={450} y={260} k="g1" haar="mittel" haarFarbe="#8E877C" /><RueckenReal x={1350} y={260} haarFarbe="#1B1916" haltung="taschen" kopf={1} dreh={0.7} k="g2" /><RueckenReal x={2250} y={260} haarFarbe="#F3EEE4" farbe="#C8372D" kopf={0.1} k="g3" /></>],
   vergleich: [2160, 3040, <>
     <T x={60} y={100} t="VORHER" /><T x={1140} y={100} t="NACHHER" />
     {[1000, 2140].map((y) => <path key={y} d={`M 60 ${y} H 2100`} stroke="#8E877C" strokeWidth={3} />)}<path d="M 1080 60 V 2980" stroke="#8E877C" strokeWidth={3} />
     <svg x={0} y={130} width={1070} height={860} viewBox="0 0 1070 860">{(() => { const q = duTellerHand('halten'), s = 1.05; return <><DuTeller f={0} x={600} y={230} s={s} pose="halten" ausdruck="gelassen" blick={[-0.7, 0]} /><g transform={`translate(${600 + q[0] * s} ${230 + q[1] * s}) scale(${s})`}><TellerG ansicht="vorn" b={DU_TELLER.r * 2} /></g><DuTeller f={0} x={600} y={230} s={s} pose="halten" ausdruck="gelassen" blick={[-0.7, 0]} ebene="vorne" /></>; })()}</svg>
-    <svg x={1090} y={130} width={1070} height={860} viewBox="0 0 1070 860"><DuReal x={520} y={230} s={1.12} ausdruck="selbstsicher" blick={[0.1, 0]} k="V1" /></svg>
+    <svg x={1090} y={130} width={1070} height={860} viewBox="0 0 1070 860"><DuReal x={520} y={230} s={1.05} ausdruck="selbstsicher" blick={[0.1, 0]} k="V1" /></svg>
     <svg x={0} y={1020} width={1070} height={1110} viewBox="0 0 1070 1110"><Andere f={0} x={540} y={560} s={0.78} beutel={1} /></svg>
-    <svg x={1090} y={1020} width={1070} height={1110} viewBox="0 0 1070 1110"><RueckenReal x={520} y={160} s={0.84} kopf={0.3} k="V2" /></svg>
+    <svg x={1090} y={1020} width={1070} height={1110} viewBox="0 0 1070 1110"><RueckenReal x={520} y={165} s={0.76} haarFarbe="#F3EEE4" kopf={0.5} k="V2" /></svg>
     <svg x={0} y={2160} width={1070} height={860} viewBox="0 0 1070 860"><TellerStapelG x={430} y={440 + stapelOben(7, 300) * 1.5} b={450} anzahl={7} /><TellerHand f={0} x={330} y={330} s={1.9} legen={0.5} aermel="papier" /></svg>
     <svg x={1090} y={2160} width={1070} height={860} viewBox="0 0 1070 860"><HandReal x={330} y={300} s={1.7} art="foto" farbe="#F3EEE4" k="V3" /></svg>
   </>],
