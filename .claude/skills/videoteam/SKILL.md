@@ -1,6 +1,6 @@
 ---
 name: videoteam
-description: Ablauf, mit dem die Hauptsitzung ein Kurzvideo für "Halt deine Fresse. Psychologie" mit dem eigenen Team (denker, planer, zeichner, illustrator, cutter, regisseur in .claude/agents) auf Profiniveau baut. Nutzen, wenn ein neues Video oder eine Überarbeitung ansteht.
+description: Ablauf, mit dem die Hauptsitzung ein Kurzvideo für "Halt deine Fresse. Psychologie" mit dem eigenen Team (autor, denker, planer, zeichner, illustrator, cutter, regisseur in .claude/agents) auf Profiniveau baut. Nutzen, wenn ein neues Video oder eine Überarbeitung ansteht.
 ---
 
 # Videoteam
@@ -9,7 +9,8 @@ Die Hauptsitzung ist der Produzent. Sie ruft die Rollen als Hilfsagenten auf, gi
 
 ## Ablauf
 
-1. denker: Thema, These, Sprechtext, Beleg.
+1. autor: sucht das Thema selbst aus und schreibt den Sprechtext als schlüssige Geschichte (seit 23.12.2026 immer der erste Schritt, wenn der Nutzer einen neuen Text will).
+1b. denker: prüft jede Studie, jedes Zitat und jede Zahl an der Quelle und meldet Fehler an den autor zurück. Er schreibt den Text nicht um.
 2. regisseur, Abnahme 1. Bei NACHARBEIT zurück an denker.
 3. Nutzer bekommt im Chat nur den Sprechtext und gibt ihn frei. Das Paket kommt nach Notion (Videopakete).
 4. planer: `video/public/ep-<name>/storyboard.md`. regisseur, Abnahme 2.
