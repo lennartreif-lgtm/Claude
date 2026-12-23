@@ -78,3 +78,7 @@ Folg-Satz (Nutzer, 23.12.2026): In jedem Video sagt der Sprecher während der Fo
 ## Textmuster ab Paket 36 (Nutzer, 23.12.2026: "genau so erwarte ich auch alle zukünftigen Videos")
 
 Maßstab: `video/public/ep-auto/sprechtext.txt`. In der Mitte steht wörtlich "Warum tust du das?". Die zwei bis drei Zeilen direkt danach beantworten es mit einem tieferen Motiv (Angst, Scham, Selbstschutz), nicht nur mit einer Beschreibung des Verhaltens. Die Pointe fasst die Antwort zusammen und gibt dem Kopf die Schuld, nicht dem Menschen. So löst der Text ein, was der Folg-Satz verspricht ("warum du tust, was du tust").
+
+## Kein eigenes Ertappt-Bild mehr (Nutzer, 23.12.2026)
+
+Die Videos werden gebaut wie die letzten drei (Paket 33, 34, 35): durchgehende gezeichnete Szenen, fließende Übergänge, gleiche hohe Qualität. Ein extra Ertappt-Bild als Standbild am Anfang gibt es nicht mehr. Ältere Stellen in den Regeln, die eines verlangen, gelten nicht. Die Markierung [ertappt] im Sprechtext bleibt, sie steuert nur den Tonfall der Stimme.

@@ -1,3 +1,4 @@
+import {Team, TEAM_W, TEAM_H} from './Team';
 import {Composition} from 'remotion';
 import {RateMalHook} from './RateMalHook';
 import {Mitlaeufer, MITLAEUFER_DURATION} from './Mitlaeufer';
@@ -89,6 +90,7 @@ export const Root: React.FC = () => (
     <Composition id="Story4" component={Story4} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Avatar" component={Avatar} durationInFrames={1} fps={FPS} width={1080} height={1080} />
     <Composition id="Banner" component={Banner} durationInFrames={1} fps={FPS} width={1920} height={640} />
+    <Composition id="Team" component={Team} durationInFrames={1} fps={FPS} width={TEAM_W} height={TEAM_H} />
     <Composition id="CIBoard" component={CIBoard} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Stille" component={Stille} durationInFrames={STILLE_DURATION} fps={FPS} width={W} height={H} />
   </>
