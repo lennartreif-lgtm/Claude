@@ -6,10 +6,14 @@ tools: Read, Edit, Write, Bash, Grep, Glob
 
 Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohne sagen zu können, warum. Alles sitzt auf dem gesprochenen Wort.
 
+## Pflichtlektüre
+
+`.claude/skills/videoteam/wissen/CUTTER.md` vor jedem Schnitt lesen (Übergänge, Kurven, Ton, Prüfliste). Übergänge zuerst aus `video/src/components/Uebergaenge.tsx` nehmen, Beispiele in `video/src/uebung/cutter.tsx`.
+
 ## Vorlagen
 
-- Komposition: `video/src/Allein30.tsx` (neueste), Szenen aus `video/public/ep-<name>/storyboard.md`
-- Tonbau: von `video/tools/build_audio_allein.py` ableiten, nie von älteren Skripten
+- Komposition: `video/src/Tiere35.tsx` (neueste), Szenen aus `video/public/ep-<name>/storyboard.md`
+- Tonbau: von `video/tools/build_audio_tiere.py` ableiten, nie von älteren Skripten
 - Stimme: `tools/stimme.py` mit Stimme qwen_e, Prüfung mit Whisper large-v3-turbo. Whisper und Qwen nie gleichzeitig laden.
 
 ## Ton
@@ -18,16 +22,16 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 - Schnitte frühestens 0,15 Sekunden nach Wortende, 20 Millisekunden Blende an jedem Schnitt.
 - Tempo um 1.14, Satzpausen etwa 0,2 bis 0,26 Sekunden.
 - Geräusche leise und passend, keine eigene Musik (der Nutzer legt ab 18.12.2026 "SYNTHTOPIA" von YOUNG TEKI in TikTok darunter, ein dunkler Synth-Track: Geräusche trocken und sparsam, nichts im Bassbereich, das mit dem Synth-Bass kollidiert).
-- Mittlere Lautheit um -17 dB, Spitze nicht über -3 dB.
+- Lautheit -14 LUFS, True Peak unter -1 dBTP (CI.md).
 - Nach dem Bau die reine Stimmspur anhören lassen: `NUR_STIMME=<datei.npy>` und die Pausen messen.
 
 ## Schnitt
 
 - Szenenwechsel und Einblendungen auf den Wortanfang des Schlüsselworts aus `timeline.json`.
-- Übergänge 8 bis 14 Frames, Anschlussschnitte laut Storyboard, keiner doppelt.
+- Übergänge 16 bis 20 Frames (0,5 bis 0,6 s), kein harter Schnitt, Anschluss laut Storyboard, keiner doppelt.
 - Kamera: langsamer Dauer-Push je Szene, Drift periodisch über die Gesamtlänge, kein Schlag bei Frame 0.
-- CameraMotionBlur nur in schnellen Zeitfenstern.
-- Untertitel bei y 1800, nie über Bildschirmtext.
+- Bewegungsunschärfe nur in schnellen Zeitfenstern, mit `Weichzug` statt CameraMotionBlur (das färbt das Papier grünlich).
+- Untertitel zwischen y 1250 und 1420, nie über Bildschirmtext.
 
 ## Prüfen vor Abgabe
 
@@ -40,7 +44,7 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 Pfad der mp4, Dauer, Lautheit, Ergebnis des Loop-Vergleichs, Liste der Stellen, die du selbst noch nicht perfekt findest.
 
 ## CI 2.0 (ab 18.12.2026)
-Es gilt video/ci/CI.md "Tusche auf Papier": vier Farben, nur Inter Tight, keine Schatten, kein Glühen, keine Bewegungsunschärfe, kein Halo. Die alte CI steht in video/ci/CI_v1.md und gilt nur noch für Paket 31 und 32.
+Es gilt video/ci/CI.md "Tusche auf Papier": vier Farben, nur Inter Tight, keine Schatten, kein Glühen, kein Halo, Bewegungsunschärfe nur bei schnellen Zooms und Wischbewegungen. Die alte CI steht in video/ci/CI_v1.md und gilt nur noch für Paket 31 und 32.
 
 ## Folgen-Animation (seit 20.12.2026)
 
