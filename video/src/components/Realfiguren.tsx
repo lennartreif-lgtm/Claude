@@ -788,7 +788,7 @@ const ArmReal: React.FC<ArmProps> = ({s, e, h, w = [ARM_W[0], ARM_W[1], ARM_W[2]
   const achs = (t: number, v: number): Pt => add(add(s, mul(u1, t * L1)), mul(q1, zurBrust * v * wO(t)));
   const ik = kante(zurBrust, 3);
   // Fläche knapp unter der Schulterlinie deckt die Innenkante des Ärmels, die Linie oben bleibt stehen
-  const sx0 = brust && s[0] < brust[0] ? -1 : 1, hoch2 = !!linie && u1[1] < 0.62, decke = linie && brust ? `M ${[add(linie[0], [-sx0 * 15, 14]), add(linie[0], [-sx0 * 15, -3.5]), add(linie[0], [0, 1.6]), add(mixP(linie[0], linie[1], 0.5), [0, 5]), add(linie[1], [-sx0 * 4, 9]), s, brust].map(P).join(' L ')} Z` : '';
+  const sx0 = brust && s[0] < brust[0] ? -1 : 1, hoch2 = !!linie && u1[1] < 0.62, decke = linie && brust ? `M ${[add(linie[0], [-sx0 * 15, 14]), add(linie[0], add(mul(nrm(sub(linie[0], linie[1])), 14), [0, -0.8])), add(linie[0], [0, -0.3]), add(mixP(linie[0], linie[1], 0.5), [0, 5]), add(linie[1], [-sx0 * 4, 9]), s, brust].map(P).join(' L ')} Z` : '';
   const flick = brust ? <g>
     {decke && <Fl d={decke} c={fill} />}
     {hoch2 && achsel && <Fl d={`M ${[ik[1], ik[0], add(achsel, [sx0 * 1, 4]), add(achsel, [-sx0 * 20, 0]), brust, s].map(P).join(' L ')} Z`} c={fill} />}
@@ -829,25 +829,40 @@ const mischH = (a: Haende, b: Haende, t: number): Haende => ({e: mixP(a.e, b.e, 
 
 // ---------- Rumpf: Punkte im Raum, drehbar ----------
 const HALS_KURZ = 24; // so viel tiefer sitzt der Kopf auf den Schultern, Ursprung bleibt die Augenhöhe
-const Hals: React.FC<{w: Blickwinkel; k: string; kinn: Pt}> = ({w, k, kinn}) => {
-  const b = (x: number, y: number, z: number) => bild([x, y, z], w);
-  const cu = b(0, 78, 2), cl = b(0, 218, -14), r = 58;
-  const dr = Math.abs(w.dreh) > 9, g = Math.sign(w.dreh); // im Dreiviertel läuft der Nacken vom Haaransatz zum Trapezrand
-  let li = [add(cu, [-r + 2, -20]), add(mixP(cu, cl, 0.45), [-r - 1, 0]), add(cl, [-r - 8, 0]), add(cl, [-r - 12, 40])];
-  let re = [add(cu, [r - 6, -10]), add(mixP(cu, cl, 0.45), [r - 4, 0]), add(cl, [r + 6, 0]), add(cl, [r + 10, 40])];
-  if (dr) { const nk: Pt[] = [[-90 * g, 8], [-90 * g, 60], [-81 * g, 116], [-77 * g, 160], [-84 * g, 206], [-94 * g, 252]]; if (g > 0) li = nk; else re = nk; }
-  const sn = Math.sin(w.dreh * RAD), nah = sn >= 0 ? -1 : 1;
-  const scm = K([b(60 * nah, 66, -12), b(46 * nah, 120, 18), b(22 * nah, 188, 40), b(9 * nah, 222, 46)]), scm2 = K([b(-40 * nah, 140, 20), b(-20 * nah, 194, 40), b(-9 * nah, 222, 46)]);
-  // Schlagschatten des Kinns: fällt nach rechts unten auf den Hals, harte Kante
-  const oben: Pt[] = [add(kinn, [-74, -34]), add(kinn, [-34, -14]), add(kinn, [4, -4]), add(kinn, [40, -14])], unten: Pt[] = [add(kinn, [-58, -4]), add(kinn, [-22, 26]), add(kinn, [18, 40]), add(kinn, [52, 34])];
+// Kragenlinien als geschlossene Kurve im Raum (halbe Seite von hinten nach vorn). Hinten hoch, vorn tief, wie der Halsansatz selbst
+const RING: V[] = [[0, 162, -74], [34, 164, -68], [61, 173, -48], [69, 187, -16], [58, 201, 16], [32, 211, 34], [0, 215, 40]];
+const FALZ: V[] = [[0, 167, -71], [34, 168, -65], [60, 173, -46], [67, 182, -15], [56, 200, 17], [29, 218, 42], [0, 230, 52]]; // Umschlagkante des Hemdkragens
+const BAND: V[] = [[0, 171, -79], [36, 174, -72], [68, 184, -51], [78, 199, -16], [66, 212, 19], [36, 222, 39], [0, 226, 46]];
+const ringBild = (h: V[], w: Blickwinkel): Pt[] => {
+  const g = [...h, ...h.slice(1, -1).reverse().map((v) => spiegel(v, -1))], n = g.length, o: Pt[] = [];
+  for (let i = 0; i < n * 6; i++) { const a = Math.floor(i / 6), q = [0, 1, 2].map((c) => cr([-1, 0, 1, 2].map((d) => g[(a + d + n) % n][c]), (i % 6) / 6)) as V; o.push(bild(q, w)); }
+  return o; // Punkt 0 = Nacken, Mitte = Halsgrube, erste Hälfte rechts
+};
+// Sichtbarer vorderer Bogen von der linken zur rechten Außenkante, dazu der hintere Bogen
+const bogen = (ring: Pt[]): {vorn: Pt[]; hinten: Pt[]} => {
+  const n = ring.length, x = ring.map((q) => q[0]), l = x.indexOf(Math.min(...x)), re = x.indexOf(Math.max(...x)), vorn: Pt[] = [], hinten: Pt[] = [];
+  for (let i = l; i >= re; i--) vorn.push(ring[i]);
+  for (let i = l; i <= n + re; i++) hinten.push(ring[i % n]);
+  return {vorn, hinten};
+};
+const poly = (p: Pt[]) => p.map(P).join(' L ');
+// HALS: nach vorn geneigt. Nackenlinie hohl in den Trapezmuskel, Kehle läuft zur Halsgrube zurück. Beides endet unter dem Kragen
+const Hals: React.FC<{w: Blickwinkel; k: string; kinn: Pt; hemd: boolean}> = ({w, k, kinn, hemd}) => {
+  const t = c01(Math.abs(w.dreh) / 25), g = w.dreh < 0 ? -1 : 1, b = (x: number, y: number, z: number) => bild([x, y, z], w);
+  const zw = (a: Pt[], c: Pt[], s: number): Pt[] => a.map((q, i) => { const m = mixP(q, c[i], t); return [m[0] * s * g, m[1]] as Pt; });
+  const li = zw([[62, 30], [59, 90], [58, 130], [60, 154], [67, 180], [84, 206]], [...(hemd ? [[74, 30], [78, 88], [73, 120], [69, 150]] : [[96, 16], [93, 72], [78, 122], [73, 150]]) as Pt[], [76, 174], [95, 204]], -1), re = zw([[60, 50], [58, 96], [58, 130], [60, 154], [67, 180], [84, 206]], [[60, 90], [57, 118], [51, 146], [46, 170], [45, 192], [50, 226]], 1);
+  const grube = b(0, 205, 40), scm = K([mixP([-52 * g, 100], [-66 * g, 104], t), mixP([-46 * g, 136], [-55 * g, 138], t), mixP([-30 * g, 174], [-26 * g, 176], t), add(grube, [-8 * g, -2]), add(grube, [-2 * g, 3])]);
+  const scm2 = K([mixP([31 * g, 174], [41 * g, 174], t), mixP([19 * g, 194], [32 * g, 194], t), add(grube, [7 * g, 2])]);
+  // Kinnschatten: Sichel unter dem Kiefer, folgt der Rundung des Halses und ist unter dem Kinn am tiefsten
+  const oben: Pt[] = [add(kinn, [-84, -52]), add(kinn, [-50, -24]), add(kinn, [-14, -6]), add(kinn, [22, -8]), add(kinn, [54, -30])], unten: Pt[] = [add(kinn, [-74, -36]), add(kinn, [-42, 4]), add(kinn, [-4, 24]), add(kinn, [32, 22]), add(kinn, [60, -2])];
   const id = 'ha' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const fl = `${K(li)} L ${K([...re].reverse()).slice(2)} Z`;
+  const fl = `${K(li)} L 0 260 L ${K([...re].reverse()).slice(2)} Z`;
   return (
     <g>
       <Teil d={fl} lw={5} />
       <clipPath id={id}><path d={fl} /></clipPath>
-      <g clipPath={`url(#${id})`}><Z d={schraff(oben, unten, 19, k + 'ks')} w={2.4} a={0.9} e={0.5} m={0.3} k={k + 'k'} /></g>
-      <Z d={scm} w={3} a={0.15} e={0.7} m={0.7} k={k + 's'} /><Z d={scm2} w={2.4} a={0.1} e={0.7} m={0.7} k={k + 's2'} />
+      <g clipPath={`url(#${id})`}><Z d={schraff(oben, unten, 24, k + 'ks')} w={2.3} a={0.9} e={0.35} m={0.3} k={k + 'k'} />
+        <Z d={scm} w={3} a={0.1} e={0.35} m={0.66} k={k + 's'} /><Z d={scm2} w={2.2} a={0.1} e={0.5} m={0.7} k={k + 's2'} /></g>
     </g>
   );
 };
@@ -865,13 +880,26 @@ type RumpfProps = {w: Blickwinkel; hoch: number; fill: string; art: 'pullover' |
 // Schulterlinie = Trapezrand vom Hals zum Acromion (abfallend), dann Deltarundung. hoch zieht die Schultern zu den Ohren
 const schulterPunkte = (w: Blickwinkel, s: 1 | -1, h: number) => {
   const b = (x: number, y: number, z: number) => bild([x * s, y - h * c01((x - 40) / 150) * c01((500 - y) / 150), z], w), ax = mb(MASS.bSchulterpunkte), ay = my(MASS.schulterpunkt), gx = mb(MASS.bSchulter) - ARM_W[0] * 0.54;
-  return {hals: b(62, ay - 46, -10), trapez: b(108, ay - 30 + h * 0.06, -16), acro: b(ax, ay, -12), delta: b(ax + 14, ay + 30, -8), gelenk: b(gx, ay + 56, -4), brustP: b(gx * 0.6, ay + 40, 30), achsel: b(mb(MASS.bBrust) - 1, my(MASS.achsel), 8), brust: b(mb(MASS.bBrust) + 1, my(MASS.achsel) + 48, 8), taille: b(mb(MASS.bTaille), my(MASS.taille), 4), huefte: b(mb(MASS.bHuefte) - 1, my(MASS.saum), 0)};
+  return {hals: b(78, ay - 56, -8), trapez: b(126, ay - 23 + h * 0.06, -16), acro: b(ax, ay, -12), delta: b(ax + 14, ay + 30, -8), gelenk: b(gx, ay + 56, -4), brustP: b(gx * 0.6, ay + 40, 30), achsel: b(mb(MASS.bBrust) - 1, my(MASS.achsel), 8), brust: b(mb(MASS.bBrust) + 1, my(MASS.achsel) + 48, 8), taille: b(mb(MASS.bTaille), my(MASS.taille), 4), huefte: b(mb(MASS.bHuefte) - 1, my(MASS.saum), 0)};
 };
-const kragenRing = (w: Blickwinkel, dick: number, hoch = 0) => ([[0, 221, 52], [40, 209, 42], [66, 186, 6], [56, 165, -38], [0, 155, -58], [-56, 165, -38], [-66, 186, 6], [-40, 209, 42]] as V[]).map((v) => bild([v[0] * (1 + dick / 66), v[1] + dick * (0.55 + 0.45 * (v[2] / 54)) - hoch, v[2] * (1 + dick / 66)], w));
+// Halsöffnung: innen sieht man den hinteren Kragenrand mit Rippen, darunter liegt Schatten
+const KragenInnen: React.FC<{w: Blickwinkel; fill: string; rippen?: boolean; k: string}> = ({w, fill, rippen = true, k}) => {
+  const ring = ringBild(rippen ? RING : FALZ, w), h = bogen(ring).hinten, tief = h.map((q, i) => add(q, [0, 11 * Math.sin((Math.PI * i) / (h.length - 1)) ** 0.5]));
+  return <g><Teil d={`M ${poly(ring)} Z`} c={TU} lw={3.4} /><Fl d={`M ${poly([...h, ...[...tief].reverse()])} Z`} c={fill} />{rippen && <Z d={Array.from({length: 18}, (_, i) => { const j = Math.round(((i + 0.5) / 18) * (h.length - 1)); return `M ${P(h[j])} L ${P(tief[j])}`; }).join(' ')} w={1.6} a={0.6} e={0.6} k={k} />}</g>;
+};
+// Rundhalsbündchen vorn: schmales Band, liegt flach auf, die Enden laufen in die Schulterlinie
+const KragenVorn: React.FC<{w: Blickwinkel; fill: string; k: string}> = ({w, fill, k}) => {
+  const a = bogen(ringBild(RING, w)).vorn, b = bogen(ringBild(BAND, w)).vorn, an = (p: Pt[], u: number): Pt => { const x = u * (p.length - 1), i = Math.min(p.length - 2, Math.floor(x)); return mixP(p[i], p[i + 1], x - i); };
+  return <g><Teil d={`M ${poly([...a, ...[...b].reverse()])} Z`} c={fill} lw={3.4} />
+    <Z d={Array.from({length: 23}, (_, i) => { const u = (i + 0.7) / 23.4; return `M ${P(mixP(an(a, u), an(b, u), 0.12))} L ${P(mixP(an(a, u), an(b, u), 0.85))}`; }).join(' ')} w={1.5} a={0.6} e={0.5} k={k} /></g>;
+};
+// Hohle Trapezkurve: vom Kragen steil ab, läuft tangential in die Schulterlinie
+const hohl = (L: {hals: Pt; trapez: Pt; acro: Pt}): Pt[] => { const c = add(L.trapez, mul(nrm(sub(L.trapez, L.acro)), len(sub(L.trapez, L.hals)) * 0.5)); return [0, 0.25, 0.5, 0.75].map((u) => mixP(mixP(L.hals, c, u), mixP(c, L.trapez, u), u)); };
 const Rumpf: React.FC<RumpfProps> = ({w, hoch, fill, art, tief = my(MASS.saum), k, schulter = [0, 0], children}) => {
   const L = schulterPunkte(w, -1, hoch * 40 + schulter[0]), R = schulterPunkte(w, 1, hoch * 40 + schulter[1]), b = (x: number, y: number, z: number) => bild([x, y, z], w);
+  if (art !== 'hoodie') { const e = bogen(ringBild(art === 'hemd' ? FALZ : BAND, w)).vorn; L.hals = add(e[0], art === 'hemd' ? [-6, 12] : [1, 2]); R.hals = add(e[e.length - 1], art === 'hemd' ? [6, 12] : [-1, 2]); }
   const huefte = tief - my(MASS.saum), sack = art !== 'hemd'; // Strick und Sweat stauen sich über dem Bund
-  const kontur = [L.hals, L.trapez, L.acro, L.delta, add(L.gelenk, [8, 40]), L.achsel, L.brust, L.taille, ...(sack ? [add(L.huefte, [-5, huefte - 66]), add(L.huefte, [-1, huefte - 40])] : []), add(L.huefte, [sack ? 7 : 0, huefte])], rk = [R.hals, R.trapez, R.acro, R.delta, add(R.gelenk, [-8, 40]), R.achsel, R.brust, R.taille, ...(sack ? [add(R.huefte, [5, huefte - 66]), add(R.huefte, [1, huefte - 40])] : []), add(R.huefte, [sack ? -7 : 0, huefte])];
+  const kontur = [...hohl(L), L.trapez, add(mixP(L.trapez, L.acro, 0.5), [0, -1]), add(L.acro, [9, 6]), L.delta, add(L.gelenk, [8, 40]), L.achsel, L.brust, L.taille, ...(sack ? [add(L.huefte, [-5, huefte - 66]), add(L.huefte, [-1, huefte - 40])] : []), add(L.huefte, [sack ? 7 : 0, huefte])], rk = [...hohl(R), R.trapez, add(mixP(R.trapez, R.acro, 0.5), [0, -1]), add(R.acro, [-9, 6]), R.delta, add(R.gelenk, [-8, 40]), R.achsel, R.brust, R.taille, ...(sack ? [add(R.huefte, [5, huefte - 66]), add(R.huefte, [1, huefte - 40])] : []), add(R.huefte, [sack ? -7 : 0, huefte])];
   const saum = [add(L.huefte, [sack ? 7 : 0, huefte]), b(0, tief + 16, 80), add(R.huefte, [sack ? -7 : 0, huefte])];
   const fl = `${K(kontur)} L ${K(saum).slice(2)} L ${K([...rk].reverse()).slice(2)} Z`;
   const f: string[] = [], fs: string[] = [];
@@ -884,7 +912,6 @@ const Rumpf: React.FC<RumpfProps> = ({w, hoch, fill, art, tief = my(MASS.saum), 
   const id = 'ru' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   // Schattenseite rechts am Rumpf
   const seite = Array.from({length: 31}, (_, i) => { const y = 330 + i * 14.5, x = mix(R.achsel[0], R.taille[0], c01((y - 392) / 184)) + 18 * c01((y - 600) / 150), l = 46 + 16 * noise2D(k + 'x', i, 0); return `M ${P([x + 4, y])} Q ${P([x - l * 0.5, y + 12])} ${P([x - l, y + 14])}`; }).join(' ');
-  const innen = kragenRing(w, 0), aussen = kragenRing(w, 19), rippe = Array.from({length: 26}, (_, i) => { const g = (ds: Pt[], u: number) => { const d = K(ds, true), q = getPointAtLength(d, u * getLength(d)); return q ? ([q.x, q.y] as Pt) : ds[0]; }; const u = (i + 0.5) / 26; return `M ${P(mixP(g(innen, u), g(aussen, u), 0.14))} L ${P(mixP(g(innen, u), g(aussen, u), 0.88))}`; }).join(' ');
   return (
     <g>
       <Teil d={fl} c={fill} lw={5.6} />
@@ -897,12 +924,12 @@ const Rumpf: React.FC<RumpfProps> = ({w, hoch, fill, art, tief = my(MASS.saum), 
         {art === 'hemd' && <><Z d={`${K([b(-9, 234, 56), b(-10, 420, 84), b(-10, tief + 18, 82)])} ${K([b(13, 234, 56), b(13, 420, 84), b(13, tief + 18, 82)])}`} w={2.8} a={0.8} e={0.8} k={k + 'kl'} />{[296, 378, 460, 542, 624, 706].map((y) => { const p = b(2, y, y < 420 ? mix(60, 84, smooth(0.5 + (y - 234) / 372) * 2 - 1) : 84); return <circle key={y} cx={p[0]} cy={p[1]} r={5} fill={PAP} stroke={TU} strokeWidth={2.2} />; })}</>}
         {children}
       </g>
-      {art === 'pullover' && <><Teil d={K(aussen, true)} c={fill} lw={4} /><Z d={rippe} w={1.8} a={0.5} e={0.5} k={k + 'ri'} /><Teil d={K(innen, true)} c={TU} lw={3} /></>}
+      {art !== 'hoodie' && <KragenInnen w={w} fill={fill} rippen={art === 'pullover'} k={k + 'ki'} />}
     </g>
   );
 };
-// Vorderer Halsausschnitt liegt vor dem Hals: Ausschnittfläche, an der der Hals endet
-const Ausschnitt = (w: Blickwinkel) => { const r = kragenRing(w, 0); return `M ${P(add(r[6], [-150, -400]))} L ${P(add(r[6], [-34, -26]))} L ${P(r[6])} ${K([r[6], r[7], r[0], r[1], r[2]]).slice(K([r[6]]).length)} L ${P(add(r[2], [34, -26]))} L ${P(add(r[2], [150, -400]))} Z`; };
+// Der Hals endet überall unter dem vorderen Kragenbogen
+const Ausschnitt = (w: Blickwinkel, hemd: boolean) => { const a = bogen(ringBild(hemd ? FALZ : RING, w)).vorn, b = hemd ? a : bogen(ringBild(BAND, w)).vorn, m = a.map((q, i) => mixP(q, b[Math.round((i / (a.length - 1)) * (b.length - 1))], 0.5)); return `M ${P(add(m[0], [-30, -400]))} L ${P(add(m[0], [-30, -3]))} L ${poly(m)} L ${P(add(m[m.length - 1], [30, -3]))} L ${P(add(m[m.length - 1], [30, -400]))} Z`; };
 
 // =====================================================================================================
 export type HaltungDu = 'haengt' | 'gruss' | 'verschraenkt' | 'haende_hoch' | 'nacken' | 'kinn';
@@ -912,7 +939,7 @@ const DU_HALTUNG: Record<HaltungDu, {nah: Haende; fern: Haende}> = {
   gruss: {nah: {e: [-262, 606], h: [-280, 366], pose: HP.offen, v: [-0.12, -1, 0.12], n: [0.1, 0, -1], vor: 3}, fern: {e: [213, 638], h: [203, 894], pose: HP.locker, v: [-0.05, 1, 0.1], n: [0.8, 0, 0.6], vor: 1}},
   verschraenkt: {nah: {e: [-238, 596], h: [26, 546], pose: {...HP.offen, finger: [[14, 14, 8], [16, 16, 10], [20, 20, 12], [26, 24, 12]], spreiz: [2, 0, 1, 3], daumen: [[48, 48, -14], [56, 78, -16], [54, 106, -14]]}, v: [1, -0.22, -0.1], n: [0.1, 0.25, 1], vor: 3}, fern: {e: [218, 606], h: [-34, 590], pose: HP.faust, v: [-1, 0.05, 0], n: [0, 0, 1], vor: 1}},
   haende_hoch: {nah: {e: [-274, 582], h: [-258, 350], pose: HP.offen, v: [-0.06, -1, 0.12], n: [0.12, 0, -1], vor: 3}, fern: {e: [262, 574], h: [254, 342], pose: HP.offen, v: [0.1, -1, 0.12], n: [-0.12, 0, -1], vor: 3}},
-  nacken: {nah: {e: [-386, 392], h: [-186, 190], pose: HP.locker, v: [0.86, -0.5, -0.5], n: [-0.3, -0.5, 0.8], vor: 0, hinterKopf: true}, fern: {e: [213, 638], h: [203, 894], pose: HP.locker, v: [-0.05, 1, 0.1], n: [0.8, 0, 0.6], vor: 1}},
+  nacken: {nah: {e: [-386, 392], h: [-186, 180], pose: {...HP.locker, finger: [...HP.locker.finger.slice(0, 2), [30, 40, 24], [22, 20, 12]] as HandPose['finger']}, v: [0.86, -0.5, -0.5], n: [-0.3, -0.5, 0.8], vor: 0, hinterKopf: true}, fern: {e: [213, 638], h: [203, 894], pose: HP.locker, v: [-0.05, 1, 0.1], n: [0.8, 0, 0.6], vor: 1}},
   kinn: {nah: {e: [-104, 556], h: [14, 312], pose: {finger: [[58, 66, 34], [66, 82, 44], [70, 86, 46], [72, 84, 46]], spreiz: [0, 0, 0, 0], daumen: [[46, 56, -22], [50, 90, -30], [44, 120, -34]]}, v: [0.12, -1, 0.1], n: [0.25, -0.15, 1], vor: 4}, fern: {e: [214, 616], h: [-24, 610], pose: HP.locker, v: [-1, 0.12, 0.1], n: [0, -0.25, 1], vor: 2}},
 };
 const DU_STANDARD: Record<AusdruckReal, HaltungDu> = {selbstsicher: 'verschraenkt', ertappt: 'haende_hoch', zoegernd: 'nacken', nachdenklich: 'kinn', neutral: 'haengt', freundlich: 'haengt'};
@@ -938,7 +965,8 @@ const Halbfigur: React.FC<FigurProps & {kleid: Kleid; Kopf: React.FC<KopfReal & 
       {fern.vor === 0 && armEl(fern, 'fern')}
       <Rumpf w={wB} hoch={hoch} fill={kleid.fill} art={kleid.art} tief={tief} k={k + 'r'}>{[...(nah.hinterKopf ? [] : [{q: nah, S: L, n: 'n'}]), ...(fern.vor > 0 ? [{q: fern, S: R, n: 'f'}] : [])].map(({q, S, n}) => <ArmSchatten key={n} s={S.gelenk} e={q.e} h={q.h} k={k + 'as' + n} />)}</Rumpf>
       {nah.hinterKopf && armEl(nah, 'nah')}
-      {kleid.art !== 'hoodie' && <><clipPath id={id}><path d={Ausschnitt(wB)} /></clipPath><g clipPath={`url(#${id})`}><Hals w={wB} kinn={kinn} k={k + 'ha'} /></g></>}
+      {kleid.art !== 'hoodie' && <><clipPath id={id}><path d={Ausschnitt(wB, kleid.art === 'hemd')} /></clipPath><g clipPath={`url(#${id})`}><Hals w={wB} kinn={kinn} hemd={kleid.art === 'hemd'} k={k + 'ha'} /></g></>}
+      {kleid.art === 'pullover' && <KragenVorn w={wB} fill={kleid.fill} k={k + 'kv'} />}
       {arme.filter((q) => q.q.vor > 0 && q.q.vor < 3 && !q.q.hinterKopf).map((q) => armEl(q.q, q.n))}
       {kleid.art === 'hemd' && <HemdKragen w={wB} fill={kleid.fill} k={k + 'hk'} />}
       {kopf}
@@ -947,11 +975,19 @@ const Halbfigur: React.FC<FigurProps & {kleid: Kleid; Kopf: React.FC<KopfReal & 
     </Feder.Provider></g>
   );
 };
+// Hemdkragen: liegt oben am Hals an, fällt über die Umschlagkante auf die Schulter. Außenkante läuft in die Schulterlinie
 const HemdKragen: React.FC<{w: Blickwinkel; fill: string; k: string}> = ({w, fill, k}) => {
-  const b = (x: number, y: number, z: number) => bild([x, y, z], w);
-  const kl = (s: number) => [b(3 * s, 232, 55), b(36 * s, 208, 46), b(62 * s, 176, 4), b(67 * s, 164, -14), b(88 * s, 196, -10), b((s > 0 ? 84 + w.dreh * 0.45 : 84) * s, 222, 26), b((s > 0 ? 62 - w.dreh * 0.5 : 62) * s, 272, 58), b(30 * s, 256, 64)];
-  return <g>{[1, -1].map((s) => { const p = kl(s); return <g key={s}><Teil d={`${K(p.slice(0, 4))} L ${K(p.slice(4, 6)).slice(2)} L ${P(p[6])} L ${P(p[0])} Z`} c={fill} lw={4.6} />
-    <Z d={schraff([p[5], mixP(p[5], p[6], 0.5), p[6]].map((q) => add(q, [2, 3])), [p[5], mixP(p[5], p[6], 0.5), p[6]].map((q) => add(q, [14, 17])), 12, k + s)} w={1.9} a={0.9} e={0.1} m={0.2} k={k + 'k' + s} /></g>; })}</g>;
+  const abt = (h: V[], s: number, n: number): Pt[] => Array.from({length: n}, (_, i) => bild(spiegel(kurveAn(h, i / (n - 1)), s), w));
+  const ab = (p: Pt[], s: number) => { const x = p.map((q) => q[0] * s); return p.slice(Math.min(25, x.indexOf(Math.max(...x)))); }; // ab der Außenkante, auf der abgewandten Seite spätestens ab der Schulter
+  const blatt = (s: number) => {
+    const falz = ab(abt([...FALZ.slice(0, 6), [2, 232, 54]], s, 40), s);
+    const rand = ab(abt([[0, 192, -84], [46, 194, -74], [76, 202, -44], [87, 211, -8], [81, 232, 26], [70, 256, 50], [60, 274, 60]], s, 40).slice(0, 34), s);
+    const a = falz[0], c = rand[0], q = sub(c, a), rueck = K([a, add(a, [4 * s, 1.5]), add(add(a, mul(q, 0.55)), [3 * s, -3]), c]); // runder Umschlag
+    return {falz, rand, rueck, spitze: bild([62 * s, 278, 60], w)};
+  };
+  return <g>{[1, -1].map((s) => { const {falz, rand, rueck, spitze} = blatt(s), u = [rand[Math.floor(rand.length * 0.35)], rand[rand.length - 1], spitze];
+    return <g key={s}><Teil d={`${rueck} L ${poly(rand.slice(1))} L ${P(spitze)} L ${poly([...falz].reverse())} Z`} c={fill} lw={4.4} />
+      <Z d={schraff(u.map((q) => add(q, [2, 3])), u.map((q) => add(q, [13, 16])), 12, k + s)} w={1.9} a={0.9} e={0.1} m={0.2} k={k + 'k' + s} /></g>; })}</g>;
 };
 const Kordel: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, schwung, k}) => {
   const b = (x: number, y: number, z: number) => bild([x, y, z], w);
@@ -1046,10 +1082,10 @@ const HoseHinten: React.FC<{k: string}> = ({k}) => {
   </g>;
 };
 export const RueckenReal: React.FC<RueckenRealProps> = ({x = 0, y = 0, s = 1, f = 0, kopf = 0.6, dreh = 0, haltung = 'haengt', haar = 'kurz', haarFarbe = TU, farbe = GR, beine = true, schulter = 0, k = 'rr'}) => {
-  const at = atem(f), h = schulter * 34 + at * 1.4, w: Blickwinkel = {dreh: 0, nick: 0}, L = schulterPunkte(w, -1, h + 3), R = schulterPunkte(w, 1, h - 3), ys = my(MASS.saum);
+  const at = atem(f), h = schulter * 34 + at * 1.4, w: Blickwinkel = {dreh: 0, nick: 0}, L = schulterPunkte(w, -1, h + 3), R = schulterPunkte(w, 1, h - 3), ys = my(MASS.saum); L.hals = [-75, 194 - h * 0.12]; R.hals = [75, 194 - h * 0.12];
   // Pullover: liegt an Schulterblättern an, sackt über dem Bund und staut sich dort
   const hx = L.huefte[0], hr = R.huefte[0], li: Pt[] = [L.taille, [hx - 6, ys - 70], [hx - 1, ys - 40]], re: Pt[] = [[hr + 1, ys - 40], [hr + 6, ys - 70], R.taille], bl: Pt = [hx + 7, ys], br: Pt = [hr - 7, ys - 2], bm: Pt = [4, ys + 13], ol: Pt = [hx - 1, ys - 40], or: Pt = [hr + 1, ys - 42], om: Pt = [4, ys - 27];
-  const rumpf = `${K([L.hals, L.trapez, L.acro, L.delta, add(L.gelenk, [8, 40]), L.achsel, L.brust, ...li, bl])} L ${K([bl, bm, br]).slice(2)} L ${K([br, ...re, R.brust, R.achsel, add(R.gelenk, [-8, 40]), R.delta, R.acro, R.trapez, R.hals]).slice(2)} L 0 188 Z`;
+  const rumpf = `${K([...hohl(L), L.trapez, add(mixP(L.trapez, L.acro, 0.5), [0, -1]), add(L.acro, [9, 6]), L.delta, add(L.gelenk, [8, 40]), L.achsel, L.brust, ...li, bl])} L ${K([bl, bm, br]).slice(2)} L ${K([br, ...re, R.brust, R.achsel, add(R.gelenk, [-8, 40]), R.delta, add(R.acro, [-9, 6]), add(mixP(R.trapez, R.acro, 0.5), [0, -1]), R.trapez, ...hohl(R).reverse()]).slice(2)} L ${K(([[60, 180], [30, 171], [0, 169], [-30, 171], [-60, 180]] as Pt[]).map((p) => add(p, [0, -h * 0.12]))).slice(2)} Z`;
   const id = 'rue' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const fa: string[] = [], fs: string[] = [];
   const F = (p: Pt, q: Pt, b: number, n = 6, l = 14) => { fa.push(falte(p, q, b)); if (n) fs.push(faltSchatten(p, q, b, n, l, k + fa.length)); };
@@ -1064,14 +1100,13 @@ export const RueckenReal: React.FC<RueckenRealProps> = ({x = 0, y = 0, s = 1, f 
   const ye = my(MASS.ellbogen), yw = my(MASS.handgelenk), gx = R.gelenk[0];
   const armD: {e: Pt; h: Pt}[] = haltung === 'taschen' ? [{e: [-gx - 62, ye - 26], h: [-184, 822]}, {e: [gx + 62, ye - 30], h: [186, 816]}] : [{e: [-gx - 13, ye - 3], h: [-gx - 1, yw - 2]}, {e: [gx + 14, ye + 3], h: [gx + 5, yw + 4]}];
   const arm = (i: 0 | 1) => { const S = i ? R : L, q: Haende = {...armD[i], pose: HP.haengt, v: [i ? -0.06 : 0.06, 1, 0], n: [i ? 0.62 : -0.62, 0, 0.78], vor: 1}; return <g key={i}><ArmReal s={S.gelenk} e={q.e} h={q.h} fill={farbe} brust={S.brustP} achsel={S.achsel} linie={[S.trapez, S.acro]} k={k + 'a' + i} />{haltung === 'haengt' ? <HandAn q={q} links={i === 0} k={k + 'h' + i} bund="strick" fill={farbe} /> : <BundReal e={q.e} h={q.h} b={74} fill={farbe} bund="strick" k={k + 'c' + i} />}</g>; };
-  const hh = h * 0.12, hals = `${K([[-56, 60], [-57, 120], [-62, 164], [-86, 214]])} L 0 224 L 86 214 ${K([[86, 214], [62, 164], [57, 120], [56, 60]]).replace('M', 'L')} Z`;
-  // Kragen: flaches Strickband, liegt rund um den Halsansatz auf
-  const ring: Pt[] = ([[-68, 197], [-42, 183], [0, 177], [42, 183], [68, 197]] as Pt[]).map((p) => add(p, [0, -hh])), ring2: Pt[] = ([[-88, 217], [-50, 205], [0, 199], [50, 205], [88, 217]] as Pt[]).map((p) => add(p, [0, -hh]));
+  const hh = h * 0.12, hals = `${K([[-59, 60], [-56, 118], [-56, 145], [-62, 172], [-74, 194]])} L ${K([[74, 194], [62, 172], [56, 145], [56, 118], [59, 60]]).slice(2)} Z`;
+  // Kragen: schmales Strickband, flach nach oben gewölbt über die volle Halsbreite, die Enden laufen in die Schulterlinie
+  const ring: Pt[] = ([[-66, 181], [-51, 172], [-27, 166], [0, 164], [27, 166], [51, 172], [66, 181]] as Pt[]).map((p) => add(p, [0, -hh])), ring2: Pt[] = ([[-72, 192], [-56, 184], [-30, 178], [0, 176], [30, 178], [57, 184], [72, 192]] as Pt[]).map((p) => add(p, [0, -hh]));
   return (
     <g transform={`translate(${x} ${n1(y - HALS_KURZ * s)}) scale(${s})`}><Feder.Provider value={feder(s)}>
       {beine && <HoseHinten k={k + 'ho'} />}
       <Teil d={hals} lw={5} />
-      <Z d={schraff([[-30, 146], [2, 149], [34, 145], [56, 132]], [[-22, 158], [14, 168], [44, 170], [64, 162]], 17, k + 'hs')} w={2.1} a={0.9} e={0.2} m={0.3} k={k + 'hsh'} />
       <Teil d={rumpf} c={farbe} lw={5.6} />
       <clipPath id={id}><path d={rumpf} /></clipPath>
       <g clipPath={`url(#${id})`}>
@@ -1082,9 +1117,10 @@ export const RueckenReal: React.FC<RueckenRealProps> = ({x = 0, y = 0, s = 1, f 
       </g>
       {arm(0)}{arm(1)}
       {beine && haltung === 'taschen' && <><clipPath id={id + 'b'}><path d={`M -400 ${P(add(bl, [0, 4]))} L ${K([bl, bm, br].map((p) => add(p, [0, 4]))).slice(2)} L 400 ${n1(br[1])} L 400 1900 L -400 1900 Z`.replace(/M -400 (\S+) (\S+)/, 'M -400 $2')} /></clipPath><g clipPath={`url(#${id}b)`}><HoseHinten k={k + 'ho'} /></g></>}
-      <Teil d={`${K(ring)} L ${K([...ring2].reverse()).slice(2)} Z`} c={farbe} lw={3.6} />
+      <Fl d={`${K(ring)} L ${K([...ring2].reverse()).slice(2)} Z`} c={farbe} /><Z d={K(ring)} w={3.2} a={0.6} e={0.8} k={k + 'kg'} /><Z d={K(ring2)} w={4.8} a={0.35} e={0.5} k={k + 'kg2'} />
       <Z d={Array.from({length: 19}, (_, i) => { const u = (i + 0.5) / 19, a = kurveAn(ring.map((p): V => [p[0], p[1], 0]), u), b = kurveAn(ring2.map((p): V => [p[0], p[1], 0]), u); return `M ${P(mixP([a[0], a[1]], [b[0], b[1]], 0.15))} L ${P(mixP([a[0], a[1]], [b[0], b[1]], 0.85))}`; }).join(' ')} w={1.7} a={0.5} e={0.5} k={k + 'kr'} />
       <g transform={`translate(0 ${n1(46 - at)}) rotate(${n1(dreh * 3)} 0 110) scale(1.09)`}><HinterKopf dreh={dreh} heb={kopf} haar={haar} farbe={haarFarbe} k={k + 'k'} /></g>
+      <Z d={schraff(([[-34, 142], [0, 145], [32, 142], [55, 131]] as Pt[]).map((p) => add(p, [0, (kopf - 1) * 12])), ([[-29, 150], [6, 160], [40, 159], [59, 151]] as Pt[]).map((p) => add(p, [0, (kopf - 1) * 12])), 19, k + 'hs')} w={2.1} a={0.9} e={0.15} m={0.25} k={k + 'hsh'} />
     </Feder.Provider></g>
   );
 };
