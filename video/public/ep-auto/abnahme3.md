@@ -53,3 +53,40 @@ Ja: S1, S2 bis auf Punkt 2, S3, S4, S5, S7, S8, S9. Nein: S6, wegen der alten Fi
 0, 150, 169, 170, 193, 205, 335, 500, 678, 686, 700, 717 bis 725, 742, 876 bis 888, Rotkreis +0,5 s, letzter Frame. Dazu die neue Pegelliste.
 
 NACHARBEIT (11 Punkte cutter, 1 Punkt illustrator)
+
+---
+
+# Runde 2 (letzte), auto36_v3.mp4, 23.12.2026
+
+Messwerte: 1104 Frames, 36,80 s, H.264, yuv420p, 1080 x 1920. -14,0 LUFS, True Peak -3,6 dBFS. Loop 0,48 mittlere Abweichung, mit dem Auge identisch. Geräusche einzeln gegen die Stimme gerechnet, nicht gehört.
+
+| Punkt aus Runde 1 | Ergebnis |
+|---|---|
+| 1 Figur im Auto | Erledigt, besser als mein Vorschlag. Zwei Augen in der schwarzen Heckscheibe lesen sich sofort als Angst, nicht als fremder Mensch. T9 (Schwarz wird Scheibe), Augen auf bei "Angst", Schließen und Fahrt durch die Scheibe sind sauber. |
+| 2 Tacho | Erledigt. 100 ohne Zittern, bei "hupst" genau 50 neben Schild 50. |
+| 3 Auto springt ins Bild | Erledigt. Bremslicht-Strahlen schauen ab 168 am Handyrand hervor, Schild steht vorher. |
+| 4 Frage zu kurz | Erledigt. Rotkreis und Frage stehen 0,8 s, Folgen-Tipp auf 961 = "mir,". |
+| 5 Cursor | Erledigt, "Autofahrer" ist ganz lesbar. |
+| 6 Spiegel wird Handy | Erledigt, kein Geisterbild mehr. Augen zu, Glas schwarz, dann Inhalt. |
+| 7 Pegel | Erledigt. Wischer -16 bis -20 dB, Ticks -12 dB, Akzente -7 bis -9 dB zur Stimme. Stille ab "Ein Blick" leer. |
+| 8 Tür, 9 Kreuz, 10 Schild und Bögen, 11 Stempel, 12 Herzkurve | Alle erledigt. |
+
+Neu durch die Änderungen: nichts kaputt. Untertitel liegen neben Daumen, Ärmel und App-Symbolen. In S9 bleiben Kommentare und Symbolspalte frei.
+
+| Kategorie | Runde 1 | Runde 2 |
+|---|---|---|
+| Sekunde 0 bis 3 (doppelt) | 8 | 9 |
+| Figuren und Ausdruck | 7 | 9 |
+| Welt und Licht (CI) | 9 | 9 |
+| Lesbarkeit | 8 | 9 |
+| Rhythmus | 8 | 9 |
+| Übergänge | 7 | 9 |
+| Ton (nur gemessen) | 6 | 8 |
+| Loop | 9 | 9 |
+| Überschneidungen | 6 | 8 |
+
+**Gewichteter Schnitt: 8,8** (Runde 1: 7,6).
+
+Bekannte Kleinigkeiten, kein Nachbau: Untertitel in Zeile 12 liegt auf einigen Tasten der Tastatur. Bei 624 ist das "E" von "Ein" zwei Frames lang am Tuscherand angeschnitten. Das Fahrgeräusch bleibt mit -22 dB leise, unter der Musik kaum hörbar.
+
+FREIGABE
