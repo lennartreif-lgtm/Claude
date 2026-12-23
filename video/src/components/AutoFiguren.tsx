@@ -1,12 +1,33 @@
 import React from 'react';
 import {getLength, getPointAtLength} from '@remotion/paths';
 import {noise2D} from '@remotion/noise';
+import {HECK, HECK_SCHEIBE, LENKRAD} from './AutoWelt';
 
 // =====================================================================================================
 // FIGUREN FÜR PAKET 36 "ICH BIN EIN GUTER AUTOFAHRER" (Zeichner, 23.12.2026). CI 2.0 "Tusche auf Papier".
 //   Fahrer          "du" am Lenkrad im Halbprofil, Blick zwischen Straße und Handy
 //   HaendeAmSteuer  Ich-Sicht: linke Hand am Lenkrad, rechte tippt auf dem Handy
 //   Unfallfahrer    im Krankenbett, Arm in der Schlinge, stolz
+//   LenkHand        nur linke Hand auf "10 Uhr" mit Ärmel, für AutoInnenG. Tacho bleibt frei (S2 b)
+//   HupenHand       rechte Hand drückt auf die Nabe (S2 c)
+//   SpiegelKopf     dein Gesicht im schwarzen Display, Papierlinien auf Tusche (S5). Baut auf Kopf34 negativ
+//   SpiegelAugen    deine Augen im Innenspiegel (S8)
+//   Angst           Tuscheschatten auf dem Fahrersitz (S6), dazu ANGST_UMRISS und angstUmriss()
+//
+// PROPS UND ANKER (alle Werte 0..1, wenn nicht anders gesagt; f = Frame für das Atmen)
+//   <LenkHand x={LENKRAD.x} y={LENKRAD.y} s={1} f lenk griff klopf />     x, y = Nabe. In dieselbe <g> wie AutoInnenG, dann stimmt jeder Kamerazoom.
+//       lenk = Grad wie AutoInnenG lenk. griff = Griffstelle in Grad, 0 = oben, Standard -58 (knapp unter 10 Uhr). klopf hebt den Daumen.
+//   <HupenHand x={LENKRAD.x} y={LENKRAD.y} s={1} f rein druck />          x, y = Nabe. rein in 7 bis 8 Frames, danach druck in 3 Frames,
+//       AutoInnenG hupe={druck} im selben Frame. Bei druck 1 ruht der Ballen 34 px rechts der Nabe, Ärmel geht rechts aus dem Bild.
+//   <SpiegelKopf x y s={2} f weit runter blink negativ />                 x, y = Augenhöhe und Kopfmitte. s 2: Scheitel y - 298, Kinn y + 252, Breite 470.
+//       Für das Handy (540/720), 520 x 1000: x 545, y 740, s 2. Auf den Bildschirm beschneiden, der Hals läuft unten offen aus. Grund #1B1916.
+//       "Warum" weit 0 und ein blink (6 Frames), "Angst" weit 0 auf 1 (6 Frames), "Ein Blick" runter 0 auf 1 (8 Frames, Kopf neigt sich mit).
+//   <SpiegelAugen x y s={1} b={800} h={270} f blick={[x, y]} blink weit />  x, y = Mitte des Glases, rund beschnitten, malt das Glas in Papier.
+//       Rahmen danach darüberzeichnen. Jedes Auge 192 px breit, Mitten x - 178 und x + 178. blick je -1..1, [0, 0] = Betrachter. blink über 6 Frames.
+//   <AutoHeckG fenster="offen" glanz={false}><Angst f ducken blick={[x, y]} blink weit /></AutoHeckG>   keine Lage nötig, sitzt bei HECK.fahrerKopf.
+//       ducken 0..1 in 8 Frames: bis 0,2 holt sie nach oben aus, ab 0,75 ist sie ganz unter der Scheibe. Beschnitt an HECK_SCHEIBE ist eingebaut (clip={null} schaltet ihn ab).
+//       Ziel für T9: angstUmriss({x: ax + HECK.fahrerKopf[0] * as, y: ay + HECK.fahrerKopf[1] * as, s: as}), Auto bei (ax, ay, as). Unten steht er unter der Scheibe über.
+//   Unfallfahrer daumen 0..1: Arm und Hand sind eine Kontur.
 // Alle Komponenten sind <g>-Gruppen und gehören in ein <svg>. Auto, Straße und Bett kommen aus AutoWelt.tsx.
 // =====================================================================================================
 const PAP = '#F3EEE4', TU = '#1B1916', GR = '#8E877C', ROT = '#C8372D';
@@ -77,11 +98,14 @@ const federzug = (d: string, w: number, a: number, e: number, m: number, k: stri
 // Umriss bleibt im Bild 5 bis 10 px stark; kleine Figuren bekommen feinere Linien, damit das Gesicht nicht zuläuft
 const strichMass = (s: number) => Math.min(1.25, Math.max(s, 0.6, Math.min(0.8, s * 1.6))) / Math.max(0.2, s);
 const Feder = React.createContext(1); // Strichfaktor, damit die Linie bei jedem Maßstab gleich stark bleibt
-const Z: React.FC<{d: string; w?: number; a?: number; e?: number; m?: number; c?: string; k?: string}> = ({d, w = 7, a = 0.45, e = 0.3, m = 0.5, c = TU, k = 'z'}) => {
-  const q = React.useContext(Feder);
-  return <path d={federzug(d, w * q, a, e, m, k)} fill={c} />;
+// Umkehrung: Tusche und Papier tauschen, Grau bleibt. roh = Farbe nicht tauschen
+const Negativ = React.createContext(false);
+const tausch = (c: string, neg: boolean) => (neg ? (c === TU ? PAP : c === PAP ? TU : c) : c);
+const Z: React.FC<{roh?: boolean; d: string; w?: number; a?: number; e?: number; m?: number; c?: string; k?: string}> = ({d, w = 7, a = 0.45, e = 0.3, m = 0.5, c = TU, k = 'z', roh}) => {
+  const q = React.useContext(Feder), neg = React.useContext(Negativ);
+  return <path d={federzug(d, w * q, a, e, m, k)} fill={roh ? c : tausch(c, neg)} />;
 };
-const Fl: React.FC<{d: string; c?: string}> = ({d, c = PAP}) => <path d={d} fill={c} />;
+const Fl: React.FC<{d: string; c?: string; roh?: boolean}> = ({d, c = PAP, roh}) => { const neg = React.useContext(Negativ); return <path d={d} fill={roh ? c : tausch(c, neg)} />; };
 // Schraffur, die der Form folgt: Striche zwischen zwei Leitkurven, ungleich lang
 const schraff = (a: Pt[], b: Pt[], n: number, k: string) => {
   const da = K(a), db = K(b), la = getLength(da), lb = getLength(db);
@@ -212,7 +236,7 @@ const Aermel: React.FC<{s: Pt; e: Pt; h: Pt; w: [number, number, number]; fill: 
 // =====================================================================================================
 // KOPF IM HALBPROFIL (Blick nach rechts). Ursprung = Höhe der Augen, Kopf 250 hoch (y -125 bis 125), Haare bis -152.
 // =====================================================================================================
-export type Ausdruck = 'gelassen' | 'abgelenkt' | 'genervt' | 'erschrocken' | 'stolz' | 'ertappt';
+export type Ausdruck = 'gelassen' | 'abgelenkt' | 'genervt' | 'erschrocken' | 'stolz' | 'ertappt' | 'angst';
 type Gesicht = {bi: number; bm: number; ba: number; auf: number; unter: number; mn: number; mf: number; kiefer: number; press: number; wange: number; zorn: number; fern: number};
 // bi, bm, ba: Braue innen, Mitte, außen (minus = höher). auf: Lidöffnung. unter: Unterlid hebt sich (AU 6). mn, mf: Mundwinkel nah und fern (minus = höher).
 // fern: Zusatzhöhe der fernen Braue. zorn: Stirnfalten zwischen den Brauen (AU 4).
@@ -223,12 +247,16 @@ const GES: Record<Ausdruck, Gesicht> = {
   erschrocken: {bi: -13, bm: -15, ba: -9, auf: 1.3, unter: 0, mn: 3, mf: 2, kiefer: 0.85, press: 0, wange: 0, zorn: 0, fern: 0},
   stolz: {bi: -1, bm: -9, ba: -5, auf: 0.55, unter: 0.6, mn: -12, mf: -7, kiefer: 0, press: 0, wange: 1, zorn: 0, fern: -5},
   ertappt: {bi: -11, bm: -6, ba: 3, auf: 1.12, unter: 0, mn: 5, mf: -4, kiefer: 0, press: 0.7, wange: 0.2, zorn: 0.3, fern: 0},
+  angst: {bi: -14, bm: -8, ba: 0, auf: 1.34, unter: 0, mn: 5, mf: 4, kiefer: 0.24, press: 0, wange: 0.05, zorn: 0.55, fern: 0},
 };
 const mischG = (a: Gesicht, b: Gesicht, t: number): Gesicht => Object.fromEntries((Object.keys(a) as (keyof Gesicht)[]).map((s) => [s, mix(a[s], b[s], t)])) as Gesicht;
 
 export type KopfTyp = 'du' | 'unfall';
-type KopfProps = {typ?: KopfTyp; ausdruck?: Ausdruck; nach?: Ausdruck; uebergang?: number; blick?: Pt; blink?: number; sprich?: number; haarSchwung?: number; k?: string};
-export const Kopf34: React.FC<KopfProps> = ({typ = 'du', ausdruck = 'gelassen', nach, uebergang = 0, blick = [0, 0], blink = 0, sprich = 0, haarSchwung = 0, k = 'ko'}) => {
+type KopfProps = {typ?: KopfTyp; ausdruck?: Ausdruck; nach?: Ausdruck; uebergang?: number; blick?: Pt; blink?: number; sprich?: number; haarSchwung?: number; negativ?: boolean; k?: string};
+// negativ = Papierlinien auf Tuschegrund (S5). Blick zum Betrachter: blick [-0.7, 0], nach unten: blick [-0.4, 1].
+export const Kopf34: React.FC<KopfProps> = ({negativ = false, ...p}) => <Negativ.Provider value={negativ}><KopfInnen {...p} /></Negativ.Provider>;
+const KopfInnen: React.FC<KopfProps> = ({typ = 'du', ausdruck = 'gelassen', nach, uebergang = 0, blick = [0, 0], blink = 0, sprich = 0, haarSchwung = 0, k = 'ko'}) => {
+  const neg = React.useContext(Negativ);
   const id = 'k34' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const g = nach ? mischG(GES[ausdruck], GES[nach], smooth(uebergang)) : GES[ausdruck];
   const kf = Math.max(g.kiefer, sprich), j = kf * 15;
@@ -293,16 +321,17 @@ export const Kopf34: React.FC<KopfProps> = ({typ = 'du', ausdruck = 'gelassen', 
       {/* Augen */}
       <defs><clipPath id={id + 'n'}><path d={`${augeN.oben} ${augeN.unten} Z`} /></clipPath><clipPath id={id + 'f'}><path d={`${augeF.oben} ${augeF.unten} Z`} /></clipPath></defs>
       {!zuN && <>
+        {neg && <><path d={`${augeN.oben} ${augeN.unten} Z`} fill={PAP} /><path d={`${augeF.oben} ${augeF.unten} Z`} fill={PAP} /></>}
         <g clipPath={`url(#${id}n)`}><circle cx={12 + bx * 9} cy={irisY} r={9.2} fill={TU} /><circle cx={15.5 + bx * 9} cy={irisY - 4} r={2.3} fill={PAP} /></g>
-        <g clipPath={`url(#${id}f)`}><ellipse cx={70 + bx * 4.5} cy={irisY} rx={6.2} ry={8.6} fill={TU} /><circle cx={72 + bx * 4.5} cy={irisY - 4} r={1.7} fill={PAP} /></g>
+        <g clipPath={`url(#${id}f)`}><ellipse cx={70 + bx * 4.5} cy={irisY} rx={neg ? 5.4 : 6.2} ry={neg ? 8 : 8.6} fill={TU} /><circle cx={72 + bx * 4.5} cy={irisY - 4} r={1.7} fill={PAP} /></g>
         <Z d={`M 30 ${n1(8)} C 24 ${n1(6 + u * 0.75)} 6 ${n1(6 + u)} -6 ${n1(6)}`} w={2.2} a={0.3} e={0.3} k={k + 'ul'} />
         <Z d={`M 77 7 C 74 ${n1(6 + u * 0.7)} 68 ${n1(6 + u * 0.75)} 62 8`} w={2} a={0.3} e={0.3} k={k + 'ulf'} />
       </>}
-      <Z d={augeN.oben} w={5.6} a={0.5} e={0.35} m={0.45} k={k + 'ol'} />
-      <Z d={augeF.oben} w={4.8} a={0.4} e={0.6} m={0.6} k={k + 'olf'} />
+      <Z roh={neg && !zuN} d={augeN.oben} w={5.6} a={0.5} e={0.35} m={0.45} k={k + 'ol'} />
+      <Z roh={neg && !zuN} d={augeF.oben} w={4.8} a={0.4} e={0.6} m={0.6} k={k + 'olf'} />
       <Z d={`M -12 4 L -17 ${n1(1 + g.unter * 2)}`} w={3} a={0.8} e={0.1} m={0.2} k={k + 'wim'} />
       {/* Lidfalte und Tränensack */}
-      <Z d={`M -9 ${n1(-6 - 7 * off)} C 0 ${n1(-10 - 11 * off)} 18 ${n1(-10 - 12 * off)} 30 ${n1(-5 - 5 * off)}`} w={2} a={0.2} e={0.1} k={k + 'lf'} />
+      <Z d={`M -9 ${n1(-6 - 7 * off)} C 0 ${n1(-10 - 11 * off)} 18 ${n1(-10 - 12 * off)} 30 ${n1(-5 - 5 * off)}`} w={neg ? 3.4 : 2} a={0.2} e={0.1} k={k + 'lf'} />
       <Z d={`M 2 ${n1(20 - g.unter * 3)} C 10 ${n1(23 - g.unter * 3)} 20 ${n1(22 - g.unter * 3)} 27 ${n1(17 - g.unter * 2)}`} w={1.8} a={0.1} e={0.1} k={k + 'ts'} />
       {g.unter > 0.4 && <Z d="M -20 2 L -30 -3 M -20 7 L -31 8 M -18 12 L -27 17" w={2} a={0.7} e={0.1} m={0.2} k={k + 'kf'} />}
       {/* Brauen */}
@@ -316,8 +345,8 @@ export const Kopf34: React.FC<KopfProps> = ({typ = 'du', ausdruck = 'gelassen', 
       <Z d="M 48 53 C 52 49 57 50 59 54" w={3.6} a={0.4} e={0.3} k={k + 'nl'} />
       {/* Mund */}
       <Z d="M 52 62 L 53 69" w={1.8} a={0.3} e={0.3} k={k + 'ph'} />
-      {kf > 0.08 && <><Fl d={offenMund} c={TU} />
-        {kf > 0.25 && <Fl d={`M ${n1(mx0 + 9)} ${n1(my + 1)} C 36 ${n1(my + 1 - kf * 3)} 58 ${n1(my + 1 - kf * 3)} ${n1(mx1 - 5)} ${n1(my + 1)} C 60 ${n1(my + 6)} 34 ${n1(my + 7)} ${n1(mx0 + 9)} ${n1(my + 1)} Z`} />}</>}
+      {kf > 0.08 && <><Fl d={offenMund} c={TU} roh />
+        {kf > 0.25 && <Fl d={`M ${n1(mx0 + 9)} ${n1(my + 1)} C 36 ${n1(my + 1 - kf * 3)} 58 ${n1(my + 1 - kf * 3)} ${n1(mx1 - 5)} ${n1(my + 1)} C 60 ${n1(my + 6)} 34 ${n1(my + 7)} ${n1(mx0 + 9)} ${n1(my + 1)} Z`} roh />}</>}
       <Z d={oben} w={5 - g.press} a={0.35} e={0.3} m={0.55} k={k + 'mu'} />
       <Z d={`M ${n1(mx0 - 3)} ${n1(my + g.mn - 4)} C ${n1(mx0 - 5)} ${n1(my + g.mn)} ${n1(mx0 - 3)} ${n1(my + g.mn + 4)} ${n1(mx0 + 1)} ${n1(my + g.mn + 5)}`} w={2.6} a={0.3} e={0.2} k={k + 'mw'} />
       {g.press < 0.5 && <Z d={`M 34 ${n1(my + 11 + kf * 22)} C 42 ${n1(my + 15 + kf * 22)} 52 ${n1(my + 15 + kf * 22)} 59 ${n1(my + 10 + kf * 21)}`} w={2.8} a={0.2} e={0.2} k={k + 'li'} />}
@@ -524,37 +553,101 @@ const tippLauf = (f: number): {ziel: Pt; druck: number} => {
   if (pause) return {ziel: [66, 128], druck: 0};
   return {ziel: u < 0.4 ? a : mixP(a, i % 11 === 8 ? [66, 128] : b, smooth((u - 0.4) / 0.6)), druck: u < 0.4 ? Math.sin((u / 0.4) * Math.PI) : 0};
 };
-const LinkeHandOben: React.FC<{k: string; klopf?: number}> = ({k, klopf = 0}) => {
-  // Hand von oben gesehen: Handgelenk unten, Finger legen sich über den Kranz (Kranz läuft entlang x durch 0)
-  const F: [Pt, Pt, Pt, Pt, number][] = [
-    [[84, 74], [96, 14], [94, -36], [82, -74], 56],
-    [[30, 58], [36, -6], [33, -56], [24, -90], 58],
-    [[-26, 64], [-28, 4], [-32, -46], [-36, -80], 55],
-    [[-76, 86], [-86, 34], [-90, -8], [-88, -42], 48],
-  ];
+// ---------- Ärmel in der Ich-Sicht: läuft lokal entlang +x vom Handgelenk weg. Wülste und Täler im Umriss, aus jedem Tal wächst eine Zugfalte ----------
+const IchAermel: React.FC<{at: Pt; rot: number; l: number; w0: number; w1: number; schatten?: 1 | -1; k: string; lw?: number}> = ({at, rot, l, w0, w1, schatten = 1, k, lw = 9}) => {
+  const hb = (x: number) => mix(w0 / 2, w1 / 2, c01(x / l)), cu = w0 * 0.36;
+  const TAL: Record<string, number[]> = {o: [0.62, 1.32, 2.3, 3.5, 5, 6.9, 9.2], u: [0.86, 1.74, 2.86, 4.2, 5.9, 8]};
+  const seite = (sg: 1 | -1) => {
+    const t = TAL[sg < 0 ? 'o' : 'u'].map((v) => v * w0).filter((x) => x < l - w0 * 0.3);
+    const pt: Pt[] = [[cu - w0 * 0.1, sg * w0 * 0.44], [cu, sg * w0 * 0.47]];
+    let x0 = cu;
+    t.forEach((x, i) => {
+      pt.push([mix(x0, x, 0.42), sg * (hb(x) * (i === 0 ? 1.13 : 1.07) + noise2D(k, i, sg) * w0 * 0.02)], [x, sg * hb(x) * 0.955]);
+      x0 = x;
+    });
+    pt.push([mix(x0, l, 0.5), sg * hb(l) * 1.05], [l, sg * hb(l)]);
+    const tiefe = [0.92, 0.52, 1.12, 0.62, 0.95, 0.5, 0.8], vor = [0.34, 0.2, 0.42, -0.16, 0.36, 0.24, 0.3];
+    let falten = '', fein = '', schr = '';
+    t.forEach((x, i) => {
+      const b = hb(x), A: Pt = [x, sg * b * 0.955], d = tiefe[i % 7] * b * 1.15, v = vor[(i + (sg > 0 ? 2 : 0)) % 7] * w0;
+      const E: Pt = [x + v, sg * (b - d)], M: Pt = [x + v * 0.15 + w0 * 0.05, sg * (b - d * 0.55)];
+      falten += `M ${P(A)} Q ${P(M)} ${P(E)} `;
+      const A2: Pt = [x + w0 * 0.1, sg * b * 0.8], E2: Pt = [x + v * 0.8 + w0 * 0.13, sg * (b - d * 0.62)];
+      if (i % 3 !== 1) fein += `M ${P(A2)} Q ${P([M[0] + w0 * 0.11, M[1] + sg * w0 * 0.05])} ${P(E2)} `;
+      // Schraffur sitzt nur im Schatten hinter dem Wulst
+      if (sg === schatten) for (let n = 1; n < 9; n++) { const xx = x + n * w0 * 0.062, bb = hb(xx), ll = b * (0.44 - n * 0.036) * (0.8 + 0.25 * noise2D(k + 's', n, i)); schr += `M ${P([xx, sg * bb * 0.985])} L ${P([xx + ll * 0.32, sg * (bb * 0.985 - ll)])} `; }
+    });
+    return {pt, falten, fein, schr};
+  };
+  const O = seite(-1), U = seite(1), dO = K(O.pt), dU = K(U.pt);
+  const bw = w0 * 0.455, bg = w0 * 0.07;
+  const buend = `M 0 ${n1(-bw)} C ${n1(-bg)} ${n1(-bw * 0.4)} ${n1(-bg)} ${n1(bw * 0.4)} 0 ${n1(bw)} L ${n1(cu)} ${n1(bw * 1.06)} C ${n1(cu - bg)} ${n1(bw * 0.4)} ${n1(cu - bg)} ${n1(-bw * 0.4)} ${n1(cu)} ${n1(-bw * 1.06)} L 0 ${n1(-bw)}`;
+  const rip = Array.from({length: 15}, (_, i) => { const v = -0.9 + i * 0.1286, bx = -bg * 0.95 * (1 - v * v); return `M ${n1(bx + w0 * 0.03)} ${n1(v * bw)} L ${n1(bx + cu - w0 * 0.03)} ${n1(v * bw * 1.05)}`; }).join(' ');
   return (
-    <g>
-      {/* Daumen liegt innen am Kranz an */}
-      <Finger p={[[52, 268], [112, 176], [168, 104], [234, 58]]} w={76} spitz={0.68} falten={[2]} faltSeite={-0.4} nagel={-0.35} lw={7.5} k={k + 'd'} />
-      {F.slice().reverse().map(([a, b, c, d, w], i) => {
-        const heb = klopf * (i === 3 ? 16 : i === 2 ? 7 : 0);
-        return <Finger key={i} p={[a, [b[0], b[1] - heb * 0.4], [c[0], c[1] - heb], [d[0], d[1] - heb * 1.6]]} w={w} spitz={0.88} falten={[1, 2]} lw={7} k={k + 'f' + i} />;
-      })}
-      {/* Handrücken */}
-      <Fl d="M 106 66 C 118 100 112 150 92 190 C 78 220 72 250 72 330 L -66 330 C -64 270 -72 220 -92 176 C -108 140 -112 110 -98 84 C -84 60 -66 72 -54 74 C -42 46 -14 46 2 58 C 14 38 48 40 58 62 C 70 50 96 48 106 66 Z" />
-      <Fl d="M 72 330 L 20 330 L 40 200 L 92 190 L 104 236 C 88 262 76 290 72 330 Z" /><Z d="M 104 108 C 108 126 107 140 101 156 C 98 164 94 170 88 176 M 96 244 C 82 268 74 296 72 330" w={7.5} a={0.6} e={0.5} k={k + 'h1'} />
-      <Z d="M -102 92 C -110 122 -106 146 -92 176 C -74 218 -64 262 -66 330" w={8.5} a={0.4} e={0.7} k={k + 'h2'} />
-      {/* Knöchel als Bogen, je zwei kurze Falten */}
-      <Z d="M 68 72 C 78 58 94 60 100 74 M 14 56 C 24 42 42 44 48 58 M -42 64 C -34 50 -16 50 -10 62 M -92 88 C -86 76 -70 76 -64 86" w={4} a={0.2} e={0.2} k={k + 'kn'} />
-      <Z d="M 76 80 C 82 74 90 75 94 80 M 22 66 C 28 59 36 60 41 65 M -34 72 C -28 66 -20 66 -16 71" w={2.4} a={0.2} e={0.2} k={k + 'kn2'} />
-      {/* Sehnen strahlen vom Handgelenk zu den Knöcheln, Adern kreuzen */}
-      <Z d="M 82 98 C 70 140 48 184 34 220 M 30 86 C 26 130 18 176 14 210 M -24 92 C -20 134 -14 172 -8 206 M -74 108 C -62 146 -44 184 -30 212" w={3} a={0.7} e={0.05} m={0.25} k={k + 'se'} />
-      <Z d="M 58 112 C 40 132 46 160 26 186 M -46 118 C -40 142 -52 160 -38 188" w={2} a={0.2} e={0.1} k={k + 'ad'} />
-      <Z d="M -40 288 C -20 296 20 298 48 290 M 58 184 C 52 204 52 222 60 240" w={2.6} a={0.2} e={0.2} k={k + 'gl'} />
-      <Z d={schraff([[-104, 120], [-90, 180], [-70, 250], [-66, 322]], [[-84, 124], [-66, 184], [-44, 254], [-38, 322]], 17, 'lhs')} w={2.4} a={0.8} e={0.1} k={k + 'sch'} />
+    <g transform={`translate(${P(at)}) rotate(${n1(rot)})`}>
+      <Fl d={`${dO} L ${K([...U.pt].reverse()).slice(2)} Z`} c={ROT} />
+      <Z d={O.schr + U.schr} w={lw * 0.3} a={0.8} e={0.08} m={0.2} k={k + 'h'} />
+      <Z d={O.falten + U.falten} w={lw * 0.56} a={0.9} e={0.05} m={0.16} k={k + 'f'} />
+      <Z d={O.fein + U.fein} w={lw * 0.3} a={0.3} e={0.05} m={0.3} k={k + 'g'} />
+      <Z d={dO} w={lw * (schatten < 0 ? 1.05 : 0.85)} a={0.5} e={0.8} k={k + 'o'} /><Z d={dU} w={lw * (schatten > 0 ? 1.05 : 0.85)} a={0.5} e={0.8} k={k + 'u'} />
+      <Fl d={buend + ' Z'} c={ROT} />
+      <Z d={rip} w={lw * 0.3} a={0.4} e={0.4} k={k + 'r'} />
+      <Z d={buend} w={lw * 0.68} a={0.8} e={0.8} k={k + 'b'} />
     </g>
   );
 };
+// Hand auf "10 Uhr". Lokal läuft der Kranz entlang y durch 0 (Breite 74), die Radmitte liegt rechts (Kranzradius 430).
+// Daumen liegt vorn auf dem Kranz, vier Finger greifen außen herum, ihre Kuppen schauen innen hervor.
+const HandZehnUhr: React.FC<{k: string; klopf?: number}> = ({k, klopf = 0}) => {
+  const innen = (y: number) => 36 + (y * y) / 860; // innere Kranzkante
+  const kuppen: [number, number, number][] = [[-84, 25, 30], [-32, 27, 38], [22, 26, 36], [72, 22, 27]];
+  const heb = klopf * 15;
+  return (
+    <g>
+      {kuppen.map(([y, h, w], i) => {
+        const x = innen(y) - 3, d = K([[x, y - h], [x + w * 0.55, y - h * 0.94], [x + w, y - h * 0.3], [x + w * 0.98, y + h * 0.38], [x + w * 0.5, y + h * 0.98], [x, y + h]]);
+        return <g key={i}><Fl d={d + ' Z'} /><Z d={d} w={6.6} a={0.6} e={0.8} m={0.6} k={k + 'k' + i} /><Z d={`M ${n1(x + w * 0.34)} ${n1(y - h * 0.5)} Q ${n1(x + w * 0.24)} ${y} ${n1(x + w * 0.36)} ${n1(y + h * 0.52)}`} w={2.3} a={0.2} e={0.2} k={k + 'q' + i} /></g>;
+      })}
+      {/* Handrücken: vier Knöchel als Wellen im Außenumriss */}
+      <Fl d="M -6 -104 C -26 -128 -62 -130 -84 -110 C -100 -94 -104 -74 -100 -58 C -116 -48 -121 -24 -113 -6 C -124 6 -125 30 -115 46 C -122 60 -121 80 -114 94 C -122 130 -128 168 -130 206 C -131 236 -132 262 -134 292 L 6 292 C 6 262 12 232 22 204 C 34 172 40 140 38 104 L 14 -20 Z" />
+      <Z d="M -8 -102 C -26 -128 -62 -130 -84 -110 C -100 -94 -104 -74 -100 -58" w={8} a={0.4} e={0.7} k={k + 'r1'} />
+      <Z d="M -101 -60 C -117 -48 -121 -24 -112 -5 M -112 -8 C -125 6 -125 30 -114 47 M -115 44 C -123 60 -122 80 -114 95" w={8} a={0.6} e={0.6} k={k + 'r2'} />
+      <Z d="M -115 92 C -122 130 -128 168 -130 206 C -131 236 -132 262 -134 292" w={8.6} a={0.6} e={0.7} k={k + 'r3'} />
+      <Z d="M 24 200 C 13 232 7 262 6 292" w={7.4} a={0.4} e={0.7} k={k + 'r4'} />
+      {/* Fingerfugen und Knöchelfalten */}
+      <Z d="M -100 -58 C -84 -60 -66 -66 -50 -78 M -113 -6 C -98 -8 -82 -12 -68 -20 M -115 46 C -102 42 -90 38 -78 30" w={4.4} a={0.9} e={0.06} m={0.15} k={k + 'fu'} />
+      <Z d="M -88 -98 C -80 -92 -76 -84 -76 -76 M -78 -104 C -70 -98 -66 -90 -65 -82 M -108 -44 C -98 -40 -93 -32 -92 -24 M -112 12 C -102 14 -96 20 -94 28 M -113 62 C -104 63 -99 68 -97 75" w={2.4} a={0.3} e={0.2} k={k + 'kf'} />
+      <Z d="M -58 -46 C -68 6 -80 66 -92 130 M -70 4 C -78 56 -86 104 -96 156 M -84 60 C -90 100 -96 140 -104 178" w={2.8} a={0.6} e={0.05} m={0.25} k={k + 'se'} />
+      <Z d={schraff([[-114, 98], [-124, 160], [-130, 220], [-133, 286]], [[-94, 104], [-101, 164], [-105, 224], [-108, 288]], 19, 'zh')} w={2.4} a={0.8} e={0.1} k={k + 'sch'} />
+      <Z d="M -98 258 C -72 268 -36 268 -10 258 M -84 276 C -60 282 -40 282 -22 278" w={2.6} a={0.2} e={0.15} k={k + 'gl'} />
+      {/* Daumen vorn auf dem Kranz, Ballen läuft in den Handrücken aus */}
+      <g transform={`rotate(${n1(-heb * 0.5)} -20 190)`}>
+        <Finger p={[[-24, 200], [4, 108], [10, 14], [-2 - heb * 0.2, -66]]} w={78} spitz={0.68} falten={[2]} faltSeite={0.1} nagel={0.12} lw={7.6} k={k + 'd'} />
+        <Fl d="M -78 214 L -66 158 L -36 148 L 14 158 L 22 204 L 0 250 L -60 252 Z" />
+        <Z d="M 24 206 C 34 184 40 160 42 134" w={7.4} a={0.6} e={0.5} k={k + 'db'} />
+        
+        <Z d="M 14 176 C 4 190 -10 198 -26 202 M 8 200 C 0 212 -12 220 -26 222" w={2.4} a={0.4} e={0.05} m={0.3} k={k + 'de'} />
+      </g>
+    </g>
+  );
+};
+// =====================================================================================================
+// LenkHand: linke Hand auf "10 Uhr" samt Ärmel. x, y = Nabe, s = Maßstab wie LENKRAD in AutoWelt.
+// =====================================================================================================
+const HAND_ZU_RAD = (LENKRAD.rx + LENKRAD.ry) / 2 / 430; // 0.653: Handzeichnung ist für Kranzradius 430 gebaut
+export const LenkHand: React.FC<{x: number; y: number; s?: number; f: number; lenk?: number; griff?: number; klopf?: number; rx?: number; ry?: number; tief?: number; roh?: boolean; o?: number}> =
+  ({x, y, s = 1, f, lenk = 0, griff = -58, klopf = 0, rx = LENKRAD.rx, ry = LENKRAD.ry, tief = 1, roh, o = 1}) => {
+    const m = roh ? 1 : HAND_ZU_RAD * s, g = ((griff + lenk) * Math.PI) / 180;
+    const at: Pt = [(Math.sin(g) * rx * (roh ? 1 : s)) / m, (-Math.cos(g) * ry * (roh ? 1 : s)) / m];
+    const rot = griff + lenk + 90, br = atem(f, 4.4, 0.5);
+    const gel = add(at, dreh([-64, 282], rot));
+    const inhalt = <>
+      <IchAermel at={gel} rot={rot + 90 - 10 + br * 0.5 - lenk * 0.45} l={1250 * tief} w0={172} w1={286} schatten={1} k="la" />
+      <g transform={`translate(${P(at)}) rotate(${n1(rot)})`}><HandZehnUhr k="lz" klopf={klopf} /></g>
+    </>;
+    if (roh) return inhalt;
+    return <g transform={`translate(${n1(x)} ${n1(y)}) scale(${m.toFixed(3)})`} opacity={o}><Feder.Provider value={strichMass(m)}>{inhalt}</Feder.Provider></g>;
+  };
 const kuppeD = (y: number, h: number, w: number): Pt[] => [[-134, y - h], [-160 - w * 0.4, y - h - 1], [-176 - w, y - h * 0.4], [-177 - w, y + h * 0.45], [-162 - w * 0.4, y + h], [-138, y + h * 0.95], [-120, y + h * 0.5], [-115, y - h * 0.1], [-121, y - h * 0.72]];
 const RechteHand: React.FC<{ziel: Pt; druck: number; schirm?: React.ReactNode; flip?: boolean; tief?: number; k: string}> = ({ziel, druck, schirm, flip, tief = 1, k}) => {
   const {w: W, h: H, r: R, rand: RD} = HANDY_NAH;
@@ -572,12 +665,7 @@ const RechteHand: React.FC<{ziel: Pt; druck: number; schirm?: React.ReactNode; f
       {/* Ärmel und Handgelenk hinter dem Gerät */}
       <Fl d="M 60 280 C 84 340 104 400 112 470 L 262 452 C 262 400 252 330 226 250 L 140 220 Z" />
       <Z d="M 72 296 C 92 344 106 400 113 470" w={7.6} a={0.3} e={0.7} k={k + 'w1'} />
-      <Fl d={`M 98 452 L 270 430 C 310 640 390 900 500 1180 L ${n1(500 + ut * 0.39)} ${n1(1180 + ut)} L ${n1(150 + ut * 0.07)} ${n1(1200 + ut)} L 150 1200 C 130 920 112 660 98 452 Z`} c={ROT} />
-      <Z d={`M 98 456 C 112 660 130 920 150 1200 L ${n1(150.1 + ut * 0.07)} ${n1(1200.1 + ut)}`} w={9} a={0.6} e={0.8} k={k + 'a1'} /><Z d={`M 270 432 C 310 640 390 900 500 1180 L ${n1(500.1 + ut * 0.39)} ${n1(1180.1 + ut)}`} w={8} a={0.6} e={0.8} k={k + 'a2'} />
-      <Fl d="M 92 454 Q 186 470 272 428 L 284 486 Q 196 530 102 516 Z" c={ROT} />
-      <Z d="M 92 454 Q 186 470 272 428 M 272 428 L 284 486 M 284 486 Q 196 530 102 516 M 102 516 L 92 454" w={6.4} a={0.6} e={0.6} k={k + 'a3'} />
-      <Z d={schraff([[104, 460], [150, 464], [212, 454], [264, 434]], [[112, 516], [160, 520], [222, 506], [276, 488]], 15, 'rib')} w={2.6} a={0.5} e={0.4} k={k + 'a4'} />
-      <Z d="M 112 548 C 150 570 200 566 238 548 M 290 540 C 262 566 226 580 200 580 M 128 640 C 160 668 206 672 236 662 M 334 700 C 300 730 262 744 232 742" w={4} a={0.8} e={0.05} m={0.2} k={k + 'a5'} />
+      <IchAermel at={[185, 452]} rot={78} l={760 + ut} w0={186} w1={286} schatten={-1} k={k + 'ae'} />
       {/* Gerät */}
       <rect x={-W / 2} y={-H / 2} width={W} height={H} rx={R} fill={TU} />
       <rect x={W / 2 - 2} y={-150} width={7} height={70} rx={3} fill={TU} />
@@ -617,21 +705,19 @@ const ProbeChat: React.FC = () => (
     <rect x={66} y={534} width={134} height={31} rx={5} fill="#fff" />
   </svg>
 );
-export type HaendeProps = {x: number; y: number; s?: number; f: number; tippt?: boolean; ziel?: Pt; druck?: number; lenken?: number; greif?: number; klopf?: number; lenkrad?: boolean; schirm?: React.ReactNode; flip?: boolean; o?: number};
-export const HaendeAmSteuer: React.FC<HaendeProps> = ({x, y, s = 1, f, tippt = true, ziel, druck = 0, lenken = 0, greif = 1, klopf = 0, lenkrad = true, schirm, flip, o = 1}) => {
+export type HaendeProps = {x: number; y: number; s?: number; f: number; tippt?: boolean; ziel?: Pt; druck?: number; lenken?: number; greif?: number; klopf?: number; lenkrad?: boolean; schirm?: React.ReactNode; flip?: boolean; griff?: number; o?: number};
+export const HaendeAmSteuer: React.FC<HaendeProps> = ({x, y, s = 1, f, tippt = true, ziel, druck = 0, lenken = 0, greif = 1, klopf = 0, lenkrad = true, schirm, flip, griff = -58, o = 1}) => {
   const br = atem(f, 4.4), fein = lenken + atem(f, 2.6, 0.4) * 0.9;
   const lauf = ziel ? {ziel: (flip ? [-ziel[0], ziel[1]] : ziel) as Pt, druck} : tippt ? tippLauf(f) : {ziel: [70, 128] as Pt, druck: 0};
-  const R = 430, wo: Pt = dreh([0, -R], -17 + fein), handRot = -5 + fein * 0.8;
+  const R = 430;
   const ein = 1 - smooth(greif) - 0.05 * Math.sin(Math.PI * c01(greif)) * (greif < 1 ? 1 : 0);
   const hp = add(HANDY_NAH.mitte, [0, ein * 1100 + lauf.druck * 5 - br * 2.5]);
-  const gel = add(wo, dreh([3, 318], handRot));
   const tief = Math.max(1, 1.15 / s); // Ärmel reichen auch bei kleinem Maßstab bis unter den Bildrand
   return (
     <g transform={`translate(${n1(x)} ${n1(y)}) scale(${flip ? -s : s} ${s})`} opacity={o}>
       <Feder.Provider value={1 / Math.max(0.5, s)}>
         {lenkrad && <LenkradVorn drehung={fein} />}
-        <Aermel s={add(gel, [-260 * tief, 1300 * tief])} e={add(gel, [-96, 420])} h={add(gel, [6, 40])} w={[300, 232, 158]} fill={ROT} k="lä" lw={9} kappe={false} innenFalten={false} schatten />
-        <g transform={`translate(${P(wo)}) rotate(${n1(handRot)})`}><LinkeHandOben k="lh" klopf={klopf} /></g>
+        <LenkHand x={0} y={0} s={1} f={f} lenk={fein} griff={griff} klopf={klopf} rx={R} ry={R} tief={tief} roh />
         <g transform={`translate(${P(hp)}) rotate(${n1(HANDY_NAH.rot + ein * 10 + lauf.druck * 0.4)})`}><RechteHand ziel={lauf.ziel} druck={lauf.druck} schirm={schirm} flip={flip} tief={tief} k="rh" /></g>
       </Feder.Provider>
     </g>
@@ -659,11 +745,22 @@ const uH: Pt = [-10, 760]; // Hüfte im aufrechten Körperbau (Ursprung Kopf)
 export const unfallAnker = (lehne = 52) => ({kopf: sub(dreh([0, 0], lehne - 90, uH), uH), matratze: 96, fuss: [905, -20] as Pt});
 export type UnfallProps = {x: number; y: number; s?: number; f: number; lehne?: number; ausdruck?: Ausdruck; nach?: Ausdruck; uebergang?: number; blick?: Pt; sprich?: number; daumen?: number; stolz?: number; decke?: boolean; flip?: boolean; o?: number};
 const schwung = (t: number) => { const u = c01(t); if (u <= 0) return 0; if (u >= 1) return 1; if (u < 0.18) return -0.05 * Math.sin((u / 0.18) * Math.PI * 0.5); const v = (u - 0.18) / 0.82; return 1 - 1.05 * Math.exp(-6.5 * v) * (Math.cos(8 * v) + 0.8 * Math.sin(8 * v)); };
-const DaumenHoch: React.FC<{k: string}> = ({k}) => (
-  // Linke Hand von der Handflächenseite: Handgelenk links unten, Finger eingerollt, Daumen steht nach oben
+// Linke Hand von der Handflächenseite: Handgelenk links unten, Finger eingerollt, Daumen steht nach oben.
+// ell, schu = Ellbogen und Schulter in Handkoordinaten: Arm und Hand werden in einem Zug gezeichnet, damit am Handgelenk keine Stoßstelle bleibt.
+const DaumenHoch: React.FC<{k: string; ell: Pt; schu: Pt}> = ({k, ell, schu}) => {
+  const W: Pt = [-84, 92], v = sub(ell, W), L = len(v), u = nrm(v), q0 = perp(u), sg0 = q0[0] * -12 + q0[1] * -20 > 0 ? 1 : -1, q = mul(q0, sg0);
+  const uo = nrm(sub(schu, ell)), qo = mul(perp(uo), sg0), m = nrm(add(q, qo)), c = Math.max(0.62, m[0] * q[0] + m[1] * q[1]);
+  const ob = (t: number, sg: number): Pt => add(mixP(ell, schu, t), mul(qo, sg * (37 + 8 * t)));
+  const rand = (t: number, sg: number): Pt => add(add(W, mul(u, L * t)), mul(q, sg * (24.5 + 10.5 * t + Math.sin(Math.PI * Math.min(1, t * 1.1)) * 3)));
+  const obenA: Pt[] = [ob(0.75, 1), ob(0.5, 1), add(ell, mul(m, 34 / c)), rand(0.66, 1), rand(0.42, 1), rand(0.2, 1), mixP(rand(0.03, 1), [-94, 68], 0.5), [-72, 24], [-48, -22]];
+  const untenA: Pt[] = [ob(0.75, -1), ob(0.42, -1), add(ell, mul(m, -36)), rand(0.72, -1), rand(0.42, -1), rand(0.2, -1), mixP(rand(0.02, -1), [-68, 110], 0.5), [-36, 90], [4, 78]];
+  return (
   <g>
-    <Fl d="M -96 72 C -74 40 -62 4 -46 -18 L 30 -34 C 52 -20 56 20 46 60 L 4 76 C -26 82 -52 92 -72 112 Z" />
-    <Z d="M -96 72 C -76 42 -66 6 -48 -22" w={6.4} a={0.6} e={0.4} k={k + '1'} /><Z d="M -72 112 C -52 92 -26 80 4 78" w={7} a={0.6} e={0.4} k={k + '2'} />
+    <Fl d={`${K(obenA)} L 30 -34 C 52 -20 56 20 46 60 L ${K([...untenA].reverse()).slice(2)} Z`} />
+    <Z d={K(obenA)} w={6.6} a={0.5} e={0.5} m={0.45} k={k + '1'} /><Z d={K(untenA)} w={7.4} a={0.5} e={0.5} m={0.5} k={k + '2'} />
+    {/* Beugefalten am Handgelenk, Sehne */}
+    <Z d={`M ${P(add(W, add(mul(q, 14), mul(u, -4))))} Q ${P(add(W, mul(u, 6)))} ${P(add(W, add(mul(q, -13), mul(u, -4))))} M ${P(add(W, add(mul(q, 8), mul(u, 7))))} Q ${P(add(W, mul(u, 14)))} ${P(add(W, add(mul(q, -10), mul(u, 6))))}`} w={2.2} a={0.15} e={0.15} k={k + 'hg'} />
+    <Z d={`M ${P(add(W, add(mul(q, 3), mul(u, 22))))} L ${P(add(W, add(mul(q, 5), mul(u, 62))))}`} w={2} a={0.4} e={0.05} m={0.3} k={k + 'hs'} />
     <Finger p={[[-34, 14], [-27, -34], [-16, -76], [-22, -122]]} w={38} spitz={0.8} falten={[1, 2]} faltSeite={0.2} lw={5.6} k={k + 'd'} />
     <Fl d="M -56 20 C -50 -4 -44 -16 -36 -20 L -10 -18 L -14 30 Z" />
     <Z d="M -10 -20 C -14 2 -24 24 -44 40" w={3.6} a={0.7} e={0.1} m={0.3} k={k + 'b'} />
@@ -674,7 +771,8 @@ const DaumenHoch: React.FC<{k: string}> = ({k}) => (
         <Z d={`M ${-4} ${n1(yy - h * 0.26)} C ${-13} ${n1(yy - h * 0.24)} ${-13} ${n1(yy + h * 0.24)} ${-4} ${n1(yy + h * 0.26)}`} w={2} a={0.3} e={0.3} k={k + 'n' + i} /></g>;
     })}
   </g>
-);
+  );
+};
 export const Unfallfahrer: React.FC<UnfallProps> = ({x, y, s = 1, f, lehne = 52, ausdruck = 'stolz', nach, uebergang, blick = [0.35, 0], sprich, daumen = 1, stolz = 1, decke = true, flip, o = 1}) => {
   const br = atem(f, 4.4, 0.6), st = schwung(stolz), dm = schwung(daumen);
   const id = 'uf' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -703,9 +801,8 @@ export const Unfallfahrer: React.FC<UnfallProps> = ({x, y, s = 1, f, lehne = 52,
           <Z d={K(RU.slice(5))} w={8.6} a={0.6} e={0.8} k="ur1" /><Z d={K(RU.slice(0, 2))} w={7} a={0.5} e={0.7} k="ur0" /><Z d={K(BR)} w={7} a={0.3} e={0.6} k="ur2" />
           <Z d="M 150 372 C 122 392 92 402 60 402 M 158 420 C 134 446 106 460 74 466 M 150 640 C 110 668 60 678 10 670" w={3.4} a={0.8} e={0.05} m={0.2} k="uf1" />
           {/* gesunder Arm: kurzer Ärmel, freier Unterarm */}
-          <Aermel s={S2} e={E2} h={g2} w={[92, 72, 50]} fill={PAP} k="ua2" kappe={false} rippen={false} innenFalten={false} haut />
+          <g transform={`translate(${P(H2)}) rotate(${n1(hR)})`}><DaumenHoch k="ud" ell={dreh(sub(E2, H2), -hR)} schu={dreh(sub(S2, H2), -hR)} /></g>
           <KurzArm s={S2} e={E2} k="uk2" w={[116, 108]} />
-          <g transform={`translate(${P(H2)}) rotate(${n1(hR)})`}><DaumenHoch k="ud" /></g>
           <KurzArm s={[-134, 280]} e={[-168, 520]} k="uk1" w={[132, 122]} schulterP={[-128, 184]} />
           <Gurte k="sg" br={br} />
           {/* Hals und V-Ausschnitt */}
@@ -791,3 +888,193 @@ const Gurte: React.FC<{k: string; br: number}> = ({k, br}) => (
       <Z d="M -212 500 C -196 400 -164 280 -110 158 M -80 162 C -128 290 -154 400 -164 500" w={5} a={0.6} e={0.6} k={k + 'g2'} />
   </g>
 );
+
+// =====================================================================================================
+// HupenHand: rechte Hand drückt von rechts auf die Nabe. x, y = Nabe, s wie LENKRAD in AutoWelt.
+//   rein 0..1: Hand kommt von rechts ins Bild (vorher ganz draußen). druck 0..1: 0 = schwebt 60 px darüber, 1 = Handballen auf der Nabe.
+//   LenkradG hupe={druck} im selben Frame setzen. Ärmel läuft mit 13 Grad Gefälle rechts aus dem Bild.
+// =====================================================================================================
+const HandFlach: React.FC<{k: string; druck: number}> = ({k, druck}) => {
+  // Rechte Hand vom Handrücken: Finger nach oben, Daumen links, Ursprung = Handballen über der Nabe
+  const q = mix(1, 0.94, druck); // beim Druck biegen sich die Finger nach hinten und wirken kürzer
+  const finger = (b: Pt, w: number, l: number, winkel: number, krumm: number): Pt[] => {
+    let p = b, a = winkel - 90; const out: Pt[] = [b];
+    [0.5, 0.28, 0.24].forEach((t) => { p = add(p, dreh([l * t * q, 0], a)); out.push(p); a += krumm; });
+    return out;
+  };
+  const sp = druck * 3; // Finger spreizen sich leicht
+  const F: [Pt[], number][] = [
+    [finger([76, -4], 44, 158, 17 + sp, 3), 45], [finger([28, -30], 50, 200, 6 + sp * 0.4, 1.5), 51],
+    [finger([-24, -38], 52, 214, -2, -0.5), 53], [finger([-74, -22], 51, 194, -11 - sp, -1.5), 52],
+  ];
+  return (
+    <g>
+      <Finger p={[[-52, 158], [-112, 92], [-158, 30], [-186 - sp * 2, -34]]} w={78} spitz={0.68} falten={[2]} faltSeite={0.2} nagel={0.3} lw={7.4} k={k + 'd'} />
+      {F.map(([p, w], i) => <Finger key={i} p={p} w={w} spitz={0.8} falten={[1, 2]} nagel={i === 0 ? 0.12 : i === 3 ? -0.12 : 0} lw={6.8} k={k + 'f' + i} />)}
+      <Fl d="M -100 -14 C -104 24 -102 58 -96 84 C -92 120 -92 150 -86 178 C -72 206 -63 236 -64 268 L 64 268 C 66 226 74 190 88 154 C 102 116 108 74 102 24 C 98 2 88 -8 76 -8 C 66 -8 58 -4 54 -2 C 50 -22 40 -34 26 -34 C 14 -34 6 -28 2 -22 C -4 -38 -14 -44 -26 -44 C -38 -44 -46 -34 -50 -24 C -58 -30 -66 -32 -76 -30 C -88 -30 -98 -24 -100 -14 Z" />
+      <Z d="M -101 -10 C -104 14 -104 36 -100 58 C -98 70 -100 78 -106 86" w={7.4} a={0.6} e={0.5} k={k + 'h1'} />
+      <Z d="M -98 164 C -78 186 -61 228 -64 268" w={7.4} a={0.1} e={0.7} k={k + 'h2'} />
+      <Z d="M 101 22 C 108 74 102 116 88 154 C 74 190 66 226 64 268" w={8.6} a={0.5} e={0.7} k={k + 'h3'} />
+      <Z d="M -92 -20 C -84 -34 -66 -34 -58 -20 M -42 -34 C -34 -48 -16 -48 -8 -34 M 12 -24 C 20 -38 38 -36 45 -22 M 62 2 C 70 -10 86 -8 92 4" w={3.8} a={0.2} e={0.2} k={k + 'kn'} />
+      <Z d="M -84 -12 C -78 -18 -70 -18 -65 -12 M -34 -26 C -28 -32 -20 -32 -15 -26 M 19 -15 C 25 -21 33 -20 38 -14 M 69 10 C 74 5 82 6 86 11" w={2.3} a={0.2} e={0.2} k={k + 'k2'} />
+      <Z d="M -74 6 C -62 52 -44 100 -32 142 M -24 -8 C -20 44 -14 92 -10 134 M 28 2 C 24 50 18 96 14 136 M 74 26 C 62 68 46 108 34 144" w={2.9} a={0.7} e={0.05} m={0.25} k={k + 'se'} />
+      <Z d="M -50 34 C -34 56 -40 84 -22 108 M 52 44 C 44 68 54 88 40 114" w={2} a={0.2} e={0.1} k={k + 'ad'} />
+      <Z d="M -46 238 C -20 248 20 248 48 238 M -78 112 C -70 126 -66 142 -66 158" w={2.6} a={0.2} e={0.2} k={k + 'gl'} />
+      <Z d={schraff([[104, 40], [100, 110], [80, 180], [66, 260]], [[82, 48], [76, 114], [56, 184], [40, 260]], 18, 'hf')} w={2.4} a={0.8} e={0.1} k={k + 'sch'} />
+    </g>
+  );
+};
+export const HupenHand: React.FC<{x: number; y: number; s?: number; f?: number; druck?: number; rein?: number; o?: number}> = ({x, y, s = 1, f = 0, druck = 0, rein = 1, o = 1}) => {
+  const m = HAND_ZU_RAD * s, d = c01(druck), r = c01(rein), br = atem(f, 4.4, 1.2);
+  // Weg herein auf einem Bogen, dann senkt sich der Ballen auf die Nabe
+  const ein = 1 - r * r * (3 - 2 * r);
+  const at: Pt = [52 + (1 - d) * 58 + ein * 1250, 10 - (1 - d) * 46 - Math.sin(ein * Math.PI) * 90 - br * 1.5 * (1 - d)];
+  const gross = 0.99 - 0.05 * d, rot = -79 - (1 - d) * 5 + ein * 12;
+  const gel = add(at, dreh([0, 254 * gross], rot));
+  return (
+    <g transform={`translate(${n1(x)} ${n1(y)}) scale(${m.toFixed(3)})`} opacity={o}>
+      <Feder.Provider value={strichMass(m)}>
+        <IchAermel at={gel} rot={13 - d * 2 + ein * 4} l={1500} w0={176} w1={236} schatten={1} k="hu" />
+        <g transform={`translate(${P(at)}) rotate(${n1(rot)}) scale(${gross.toFixed(3)})`}><HandFlach k="hf" druck={d} /></g>
+      </Feder.Provider>
+    </g>
+  );
+};
+
+// =====================================================================================================
+// SpiegelKopf: dein Gesicht im schwarzen Display (S5). x, y = Augenhöhe, Kopfmitte. s = 2 ergibt 550 px Höhe (Scheitel y - 298, Kinn y + 252).
+//   weit 0..1: ruhig zu Angst. runter 0..1: Blick vom Betrachter nach unten. blink 0..1: Lid (ein Blinzeln = Math.sin(Math.PI * t), 6 Frames).
+//   negativ (Standard) = Papierlinien auf Tusche. Grund zeichnet der Cutter (Display #1B1916).
+// =====================================================================================================
+export const SpiegelKopf: React.FC<{x: number; y: number; s?: number; f?: number; weit?: number; runter?: number; blink?: number; negativ?: boolean; o?: number}> =
+  ({x, y, s = 2, f = 0, weit = 0, runter = 0, blink = 0, negativ = true, o = 1}) => {
+    const br = atem(f, 4.4), rn = smooth(runter), kp = smooth(runter * 1.4 - 0.4);
+    return (
+      <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s})`} opacity={o}>
+        <Feder.Provider value={strichMass(s)}>
+          <Negativ.Provider value={negativ}>
+            {/* Hals und Schulteransatz laufen offen aus */}
+            <Fl d="M -90 30 C -90 90 -92 126 -100 150 L 60 176 C 46 160 36 140 34 108 Z" />
+            <Z d="M -88 44 C -88 90 -90 122 -98 146 C -106 160 -122 170 -142 178" w={6} a={0.3} e={0.05} m={0.35} k="sk1" /><Z d="M 32 122 C 35 142 42 156 56 168 C 66 175 80 180 96 184" w={5.4} a={0.4} e={0.05} m={0.35} k="sk2" />
+            <Z d="M -64 98 C -48 136 -26 168 -4 190 M 24 168 C 18 178 14 186 12 194" w={2.8} a={0.1} e={0.1} k="sk3" />
+          </Negativ.Provider>
+          <g transform={`translate(${n1(kp * -15)} ${n1(-br * 0.8 + kp * 3)}) rotate(${n1(kp * 11)} -40 100)`}>
+            <Kopf34 negativ={negativ} ausdruck="gelassen" nach="angst" uebergang={weit * (1 - 0.8 * rn)} blick={[mix(-0.72, -0.12, rn), rn * 1.15]} blink={blink} k="sko" />
+          </g>
+        </Feder.Provider>
+      </g>
+    );
+  };
+
+// =====================================================================================================
+// SpiegelAugen: deine Augen von vorn im Innenspiegel (S8). x, y = Mitte des Glases. Ausschnitt b x h (Standard 800 x 270, rund beschnitten), s skaliert.
+//   Jedes Auge 200 px breit, Mitten bei x -178 und +178. blick [x, y] je -1..1 (0, 0 = Betrachter). blink 0..1, weit -1..1.
+// =====================================================================================================
+const AugeVorn: React.FC<{sei: 1 | -1; blick: Pt; blink: number; weit: number; k: string}> = ({sei, blick, blink, weit, k}) => {
+  const id = 'av' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  // lokal liegt die Nase links, sei = -1 spiegelt
+  const auf = 1 + weit * 0.24 - Math.max(0, blick[1]) * 0.35 + Math.max(0, -blick[1]) * 0.1;
+  const U: Pt[] = [[-92, 14], [-70, -16], [-28, -40], [20, -43], [64, -28], [100, -2]];
+  const L: Pt[] = [[-92, 14], [-62, 27], [-16, 35], [30, 32], [70, 18], [100, -2]];
+  const lid = L.map((q, i) => mixP([q[0], q[1] - 1], [U[i][0], q[1] + (U[i][1] - q[1]) * auf], 1 - blink));
+  const falte = lid.map((q, i) => [q[0] + (i === 0 ? 8 : 0), Math.min(q[1], U[i][1] * 0.6) - (i === 0 ? 16 : i === 5 ? 14 : 19) * (1 - 0.35 * blink)] as Pt);
+  const auge = `${K(lid)} L ${K([...L].reverse()).slice(2)} Z`;
+  const ix = 4 + sei * blick[0] * 34, iy = -5 + blick[1] * 20;
+  const strahlen = Array.from({length: 26}, (_, i) => { const a = (i / 26) * Math.PI * 2, r0 = 19 + (i % 3) * 1.5, r1 = 31 - (i % 2) * 4; return `M ${P([ix + Math.cos(a) * r0, iy + Math.sin(a) * r0])} L ${P([ix + Math.cos(a) * r1, iy + Math.sin(a) * r1])}`; }).join(' ');
+  const br = -weit * 16 - blink * -5;
+  const haare = Array.from({length: 27}, (_, i) => { const u = i / 26, xx = mix(-84, 112, u), yy = -88 + br - Math.sin(u * 2.5) * 21 + u * 15, h = 16 * Math.sin(Math.PI * Math.min(1, u * 0.92 + 0.14)); return `M ${n1(xx)} ${n1(yy + h * 0.75)} L ${n1(xx + 9 + u * 13)} ${n1(yy - h * (0.95 - u * 0.65))}`; }).join(' ');
+  return (
+    <g transform={`translate(${sei * 178} 14) scale(${sei} 1)`}>
+      <defs><clipPath id={id}><path d={auge} /></clipPath></defs>
+      {blink < 0.93 && <g clipPath={`url(#${id})`}>
+        <circle cx={ix} cy={iy} r={37} fill={TU} /><circle cx={ix} cy={iy} r={31.5} fill={GR} />
+        <Z d={strahlen} w={2.4} a={0.9} e={0.3} k={k + 'ir'} />
+        <circle cx={ix} cy={iy} r={17.5} fill={TU} />
+        <circle cx={ix + sei * 11} cy={iy - 14} r={7.5} fill={PAP} /><circle cx={ix - sei * 12} cy={iy + 13} r={3} fill={PAP} />
+        {/* Schatten des Lids auf dem Auge */}
+        <Z d={Array.from({length: 17}, (_, i) => { const u = (i + 0.5) / 17, xx = mix(-80, 92, u), yy = -44 * Math.sin(Math.PI * Math.min(1, u + 0.03)) * auf * (1 - blink) + 4 + blink * 24; return `M ${n1(xx)} ${n1(yy - 6)} L ${n1(xx - 2)} ${n1(yy + 7 + (i % 3) * 2)}`; }).join(' ')} w={2.4} a={0.9} e={0.1} k={k + 'sl'} />
+        <Z d="M -92 14 C -84 8 -76 10 -72 20" w={3} a={0.4} e={0.2} k={k + 'tk'} />
+      </g>}
+      {/* Unterlid dünn, Oberlid ist die kräftigste Linie */}
+      <Z d={K(L.slice(1))} w={4.4} a={0.2} e={0.6} m={0.7} k={k + 'ul'} />
+      <Z d={K(lid)} w={12.5} a={0.35} e={0.5} m={0.62} k={k + 'ol'} />
+      <Z d={[[2, 0.2], [3, 0.0], [3, 0.5], [4, 0.0], [4, 0.45], [5, -0.1]].map(([i, t], j) => { const q = t < 0 ? lid[i] : mixP(lid[i], lid[Math.min(5, i + 1)], t), l = 9 + j * 2.4; return `M ${P(q)} Q ${P(add(q, [l * 0.6, -l * 0.35 + blink * l * 0.6]))} ${P(add(q, [l * 0.95, -l * 0.95 + blink * l * 1.7]))}`; }).join(' ')} w={4} a={0.9} e={0.1} m={0.15} k={k + 'wi'} />
+      <Z d={K(falte)} w={4.2} a={0.15} e={0.25} k={k + 'lf'} />
+      {/* Tränensack, Krähenfüße */}
+      <Z d={`M -78 42 C -44 60 4 64 48 50 M -58 60 C -30 72 0 75 26 71`} w={3} a={0.15} e={0.1} k={k + 'ts'} />
+      <Z d="M 114 -4 C 126 -10 138 -14 150 -14 M 113 6 C 126 6 140 8 152 13 M 108 17 C 119 23 130 30 138 40" w={3.2} a={0.8} e={0.05} m={0.15} k={k + 'kf'} />
+      {/* Braue aus einem kräftigen Zug und einzelnen Haaren */}
+      <Z d={`M -88 ${n1(-80 + br)} C -40 ${n1(-106 + br)} 34 ${n1(-114 + br)} 122 ${n1(-76 + br)}`} w={27} a={0.62} e={0.12} m={0.34} k={k + 'br'} />
+      <Z d={haare} w={5} a={0.5} e={0.12} m={0.35} k={k + 'bh'} />
+    </g>
+  );
+};
+export const SpiegelAugen: React.FC<{x: number; y: number; s?: number; b?: number; h?: number; blick?: Pt; blink?: number; weit?: number; f?: number; o?: number}> =
+  ({x, y, s = 1, b = 800, h = 270, blick = [0, 0], blink = 0, weit = 0, f = 0, o = 1}) => {
+    const id = 'sa' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+    const br = atem(f, 4.4);
+    return (
+      <g transform={`translate(${n1(x)} ${n1(y)}) scale(${s})`} opacity={o}>
+        <defs><clipPath id={id}><rect x={-b / 2} y={-h / 2} width={b} height={h} rx={Math.min(b, h) * 0.24} /></clipPath></defs>
+        <g clipPath={`url(#${id})`}>
+          <rect x={-b / 2} y={-h / 2} width={b} height={h} fill={PAP} />
+          <Feder.Provider value={1 / Math.max(0.6, s)}>
+            <g transform={`translate(0 ${n1(br * 1.2)})`}>
+              {/* Schläfenhaar links und rechts */}
+              {[-1, 1].map((q) => <g key={q} transform={`scale(${q} 1)`}>
+                <Fl d="M 420 -160 L 330 -160 C 342 -120 350 -84 352 -48 C 354 -8 356 40 366 92 C 380 82 398 66 420 60 Z" c={GR} />
+                <Z d="M 330 -160 C 342 -120 350 -84 352 -48 C 354 -8 356 40 366 92" w={5} a={0.7} e={0.5} k={'sh' + q} />
+                <Z d="M 352 -150 C 366 -110 372 -60 372 0 M 372 -150 C 388 -100 392 -50 390 20 M 362 10 C 368 36 372 54 378 70 M 346 -96 L 336 -88 M 350 -62 L 340 -56 M 352 -28 L 343 -23 M 354 6 L 345 10" w={3} a={0.5} e={0.1} k={'ss' + q} />
+              </g>)}
+              <AugeVorn sei={-1} blick={blick} blink={blink} weit={weit} k="al" />
+              <AugeVorn sei={1} blick={blick} blink={blink} weit={weit} k="ar" />
+              {/* Nasenwurzel und Rücken, eine Seite im Schatten */}
+              <Z d="M -48 -58 C -36 -34 -32 -6 -36 26 C -38 60 -44 96 -54 140" w={5} a={0.1} e={0.5} m={0.6} k="n1" />
+              <Z d="M 46 -52 C 38 -32 34 -8 36 20 C 38 48 42 72 46 92" w={3.4} a={0.1} e={0.1} k="n2" />
+              <Z d="M -13 -84 C -17 -68 -16 -52 -10 -38 M 14 -86 C 19 -70 18 -54 12 -42" w={3.6} a={0.15} e={0.15} k="n3" />
+              <Z d={schraff([[-44, -40], [-37, -8], [-38, 30], [-48, 110]], [[-66, -34], [-60, 0], [-62, 44], [-78, 116]], 15, 'na')} w={2.5} a={0.8} e={0.1} k="n4" />
+            </g>
+          </Feder.Provider>
+        </g>
+      </g>
+    );
+  };
+
+// =====================================================================================================
+// Angst: Tuscheschatten mit zwei weiten Augen auf dem Fahrersitz (S6). Als children in AutoHeckG fenster="offen" setzen, dann passen x, y, s von selbst.
+//   Einheiten wie AutoHeck: x, y = HECK.fahrerKopf, je Auge 19 Einheiten breit (40 px bei s 2,1). Scheibe beschneidet die Figur (clip).
+//   ducken 0..1: holt kurz aus und sinkt dann ganz unter die Scheibenkante. blick [x, y] je -1..1. blink 0..1. weit 0..1.
+//   ANGST_UMRISS = ein geschlossener Pfad um (0, 0). angstUmriss({x, y, s}) legt ihn ins Bild (Ziel der Tuschemaske T9):
+//   Auto bei (ax, ay, as): angstUmriss({x: ax + HECK.fahrerKopf[0] * as, y: ay + HECK.fahrerKopf[1] * as, s: as})
+// =====================================================================================================
+const ANGST_PUNKTE: Pt[] = [[-1, -63], [15, -60], [27, -50], [33, -35], [35, -18], [40, -3], [50, 9], [59, 24], [65, 44], [68, 66], [64, 86], [0, 92], [-66, 86], [-70, 66], [-67, 44], [-61, 24], [-52, 9], [-42, -3], [-37, -18], [-35, -35], [-29, -50], [-17, -60]];
+export const ANGST_UMRISS = K(ANGST_PUNKTE, true);
+export const angstUmriss = ({x, y, s = 1}: {x: number; y: number; s?: number}) => K(ANGST_PUNKTE.map((p) => add([x, y], mul(p, s))), true);
+export const Angst: React.FC<{x?: number; y?: number; s?: number; f?: number; ducken?: number; blick?: Pt; blink?: number; weit?: number; clip?: string | null; o?: number}> =
+  ({x = HECK.fahrerKopf[0], y = HECK.fahrerKopf[1], s = 1, f = 0, ducken = 0, blick = [0, 0], blink = 0, weit = 0, clip = HECK_SCHEIBE, o = 1}) => {
+    const id = 'an' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+    const u = c01(ducken), hoch = u < 0.22 ? Math.sin((u / 0.22) * Math.PI) : 0, v = smooth((u - 0.16) / 0.84);
+    const br = atem(f, 3.2) * (1 - v), zit = noise2D('angst', f * 0.35, 0) * 0.5 * (1 - v);
+    // Schultern ziehen beim Ducken hoch, der Kopf sinkt zwischen sie
+    const pt = ANGST_PUNKTE.map(([px, py]) => {
+      const kopf = c01((10 - py) / 40), sch = 1 - kopf;
+      return [px * (1 + sch * 0.05 * hoch) + kopf * zit, py + kopf * (-3.5 * hoch + v * 16) - sch * br * 0.9 - kopf * br * 0.5 - sch * v * 5] as Pt;
+    });
+    const ab = v * 96, ky = -3.5 * hoch + v * 16 - br * 0.5;
+    const auge = (sei: number) => {
+      const r = 9.5 + weit * 0.9, cx = -1.5 + sei * 12.2 + zit, cy = -31 + (sei > 0 ? 0.6 : -0.4) + ky, h = r * 1.12 * (1 - 0.95 * blink) * (1 - v * 0.25);
+      return (
+        <g key={sei}>
+          <ellipse cx={cx} cy={cy} rx={r} ry={Math.max(0.7, h)} fill={PAP} transform={`rotate(${sei * -7} ${n1(cx)} ${n1(cy)})`} />
+          {blink < 0.75 && <><circle cx={cx + blick[0] * 4.4 - sei * 0.8} cy={cy + blick[1] * 5 + v * 2} r={3.5 - weit * 0.6} fill={TU} /><circle cx={cx + blick[0] * 4.4 - sei * 0.8 + 1.2} cy={cy + blick[1] * 5 + v * 2 - 1.3} r={0.95} fill={PAP} /></>}
+        </g>
+      );
+    };
+    const figur = (
+      <g transform={`translate(${n1(x)} ${n1(y + ab * s)}) scale(${s})`}>
+        <path d={K(pt, true)} fill={TU} />
+        {auge(-1)}{auge(1)}
+      </g>
+    );
+    return <g opacity={o}>{clip ? <><defs><clipPath id={id}><path d={clip} /></clipPath></defs><g clipPath={`url(#${id})`}>{figur}</g></> : figur}</g>;
+  };
