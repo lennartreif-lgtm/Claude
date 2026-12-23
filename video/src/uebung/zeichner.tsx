@@ -3,6 +3,9 @@ import {Composition, registerRoot, AbsoluteFill} from 'remotion';
 import {Kopf34, Fahrer, HaendeAmSteuer, Unfallfahrer, LenkHand, HupenHand, SpiegelKopf, SpiegelAugen, Angst, angstUmriss, Ausdruck} from '../components/AutoFiguren';
 import {AutoInnen, AutoInnenG, AutoHeckG, HECK, Krankenzimmer, LENKRAD, bettAnker} from '../components/AutoWelt';
 
+import {DuTeller, Andere, TellerHand, duTellerHand, duUmriss, andereUmriss, schlagLauf, DU_TELLER, DuTellerProps, AndereProps, Pose} from '../components/TellerFiguren';
+import {TellerG, TellerStapelG, stapelOben} from '../components/TellerWelt';
+
 // Übungsblätter des Zeichners. Nur Standbilder, gehört nicht ins Video.
 const Blatt: React.FC<{children: React.ReactNode; vb?: string}> = ({children, vb = '0 0 1080 1920'}) => (
   <AbsoluteFill style={{background: '#F3EEE4'}}><svg width="100%" height="100%" viewBox={vb}>{children}</svg></AbsoluteFill>
@@ -78,6 +81,27 @@ const HupeReihe: React.FC = () => (
     <div key={i} style={{position: 'absolute', left: (i % 2) * 540, top: Math.floor(i / 2) * 640, width: 540, height: 630, overflow: 'hidden'}}><div style={{position: 'absolute', top: -160, width: 1080, height: 1920, transformOrigin: '0 0', transform: 'scale(0.5)'}}><S2c druck={d} rein={r} /></div></div>
   ))}</AbsoluteFill>
 );
+// ---------- Paket 37 ----------
+const Fliesen: React.FC<{b?: number; h?: number}> = ({b = 1080, h = 1236}) => <path d={[...Array(Math.ceil(b / 110))].map((_, i) => `M ${i * 110 + 40} 0 V ${h}`).join(' ') + [...Array(Math.ceil(h / 90))].map((_, i) => ` M 0 ${i * 90 + 30} H ${b}`).join('')} stroke="#8E877C" strokeWidth={2.4} fill="none" />;
+const DT: React.FC<Omit<DuTellerProps, 'ebene'> & {t?: string}> = ({t, ...p}) => { const q = duTellerHand(p.pose ?? 'schlag', p.heben), s = p.s ?? 1; return <g><DuTeller {...p} /><g transform={`translate(${p.x + q[0] * s} ${p.y + q[1] * s}) scale(${s})`}>{p.pose === 'halten' ? <TellerG ansicht="vorn" b={DU_TELLER.r * 2} text={t} /> : <TellerG b={230} neige={p.kipp} />}</g><DuTeller {...p} ebene="vorne" /></g>; };
+const Kueche: React.FC<{du?: Partial<DuTellerProps>; an?: Partial<AndereProps>; huepf?: number}> = ({du = {}, an = {}, huepf = 0}) => { const id = 'tu' + React.useId().replace(/:/g, ''); return <g>
+  <Fliesen h={1120} /><rect x={740} y={590} width={240} height={530} fill="#F3EEE4" stroke="#1B1916" strokeWidth={6} /><clipPath id={id}><rect x={743} y={593} width={234} height={530} /></clipPath>
+  <g clipPath={`url(#${id})`}><Andere x={860} y={875} s={0.34} f={5} beutel={1} {...an} /></g><DuTeller x={330} y={760} f={5} {...du} /><rect x={-10} y={1120} width={1100} height={116} fill="#F3EEE4" stroke="#1B1916" strokeWidth={7} /><TellerStapelG x={640} y={1134} anzahl={7} huepf={huepf} /><TellerG x={330 + duTellerHand('schlag', du.heben)[0]} y={760 + duTellerHand('schlag', du.heben)[1]} b={230} /><DuTeller x={330} y={760} f={5} {...du} ebene="vorne" /></g>; };
+const Gitter: React.FC<{sp: number; z: number; vb: [number, number, number, number]; teile: React.ReactNode[]}> = ({sp, z, vb, teile}) => <Blatt>{teile.map((t, i) => <svg key={i} x={(i % sp) * (1080 / sp)} y={Math.floor(i / sp) * z} width={1080 / sp - 8} height={z - 8} viewBox={vb.join(' ')}>{t}</svg>)}</Blatt>;
+const SECHS = [0, 0.2, 0.4, 0.6, 0.8, 1];
+const T37Frame0: React.FC = () => <Blatt><Kueche du={{nach: 0.6, blick: [0.9, 0]}} /></Blatt>;
+const T37Aufl: React.FC = () => <Gitter sp={2} z={640} vb={[0, 560, 760, 680]} teile={SECHS.map((a) => <Kueche key={a} du={{heben: 0.6, aufloesen: a, ausdruck: 'ertappt', blick: [-0.7, 0]}} />)} />;
+const Halt: React.FC<Partial<DuTellerProps> & {t?: string}> = (p) => <g><Fliesen /><DT x={600} y={510} s={1.15} f={5} pose="halten" ausdruck="gelassen" blick={[-0.7, 0]} {...p} /></g>;
+const Boden: React.FC = () => <g><rect x={0} y={1236} width={1080} height={700} fill="#F3EEE4" /><path d="M 0 1236 H 1080" stroke="#1B1916" strokeWidth={7} /></g>;
+const T37Nah: React.FC = () => <Blatt><Halt t="HILF / MIR" /><Boden /></Blatt>;
+const T37Halt: React.FC = () => <Gitter sp={2} z={640} vb={[100, 290, 960, 950]} teile={SECHS.map((a) => <g key={a}><Halt aufloesen={a} t="HILF / MIR" /><Boden /></g>)} />;
+const T37Fuell: React.FC = () => <Gitter sp={2} z={640} vb={[0, 290, 1080, 1050]} teile={SECHS.map((a) => <g key={a}><Halt aufloesen={1} fuellen={a} t="SIEH / MICH" aussparen={a < 1 ? andereUmriss({x: 215, y: 1235, s: 0.66, f: 5, kopf: 1, beutel: 1}) : undefined} /><Andere x={215} y={1235} s={0.66} f={5} kopf={1} beutel={1} aufloesen={1} fuellen={a} /><Boden /></g>)} />;
+const T37Schlag: React.FC = () => <Gitter sp={3} z={480} vb={[60, 540, 720, 700]} teile={[-16, -12, -9, -6, -4, -3, -2, -1, 0, 1, 3, 6].map((t) => { const l = schlagLauf(t); return <g key={t}><Kueche du={{heben: l.heben, nach: l.nach, blick: [0.9, 0]}} /><text x={90} y={600} fontSize={40}>{t}</text></g>; })} />;
+const T37Andere: React.FC = () => <Gitter sp={3} z={640} vb={[-440, -760, 880, 1580]} teile={([{kopf: 0}, {kopf: 0.35}, {kopf: 0.7}, {kopf: 1}, {schreck: 0.5}, {schreck: 1}, {beutel: 1}, {beutel: 1, aufloesen: 0.45}, {beutel: 1, aufloesen: 1}] as Partial<AndereProps>[]).map((p, i) => <Andere key={i} x={0} y={0} f={5} {...p} />)} />;
+const T37Beutel: React.FC = () => <Gitter sp={3} z={640} vb={[690, 560, 330, 600]} teile={SECHS.map((h) => <Kueche key={h} an={{beutelHoch: h}} />)} />;
+const T37Hand: React.FC = () => <Gitter sp={2} z={480} vb={[-190, -200, 760, 480]} teile={[0, 0.3, 0.5, 0.6, 0.8, 1, 0.3, 1].map((l, i) => <g key={i}><g transform={i > 5 ? 'translate(380 0) scale(-1 1)' : undefined}><TellerStapelG x={61} y={62 + stapelOben(7, 300)} b={300} anzahl={7} faehnchen={i > 5 ? undefined : 'ICH'} faehnchenP={l < 0.6 ? 0 : 0.45 + (l - 0.6) * 1.4} /><TellerHand x={0} y={0} s={1.1} f={5} legen={l} aermel={i % 2 ? 'papier' : 'grau'} /></g></g>)} />;
+const T37Flur: React.FC = () => <Blatt><clipPath id="flt"><rect x={600} y={440} width={260} height={570} /></clipPath><g clipPath="url(#flt)"><g transform="translate(730 725) scale(0.24) translate(-540 -960)"><Fliesen h={1920} /><DT x={600} y={510} s={1.15} f={5} pose="halten" aufloesen={1} strichMass={2.4} /></g></g><rect x={600} y={440} width={260} height={570} fill="none" stroke="#1B1916" strokeWidth={6} /><Andere x={320} y={992} s={0.8} f={5} beutel={1} kopf={0} /><Boden /></Blatt>;
+const T37Umriss: React.FC = () => <Blatt>{([['schlag', 0], ['schlag', 1], ['halten', 0]] as [Pose, number][]).map(([p, h], i) => <path key={i} transform={`translate(${300 + (i % 2) * 460} ${260 + Math.floor(i / 2) * 900})`} d={duUmriss(p, h)} fill="none" stroke="#1B1916" strokeWidth={5} />)}</Blatt>;
 const Wurzel: React.FC = () => (
   <>
     <Composition id="Koepfe" component={Koepfe} width={1080} height={1920} fps={30} durationInFrames={60} />
@@ -90,7 +114,7 @@ const Wurzel: React.FC = () => (
     <Composition id="Paar" component={Paar} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="ImAuto" component={ImAuto} width={1080} height={1920} fps={30} durationInFrames={60} />
     <Composition id="ImBett" component={ImBett} width={1080} height={1920} fps={30} durationInFrames={60} />
-    {Object.entries({NegKopf, NegReihe, Augen, AngstReihe, AngstGross, Hupe, HupeReihe, S2b, DaumenReihe, SteuerReihe}).map(([id, C]) => <Composition key={id} id={id} component={C} width={1080} height={1920} fps={30} durationInFrames={60} />)}
+    {Object.entries({NegKopf, NegReihe, Augen, AngstReihe, AngstGross, Hupe, HupeReihe, S2b, DaumenReihe, SteuerReihe, T37Frame0, T37Aufl, T37Halt, T37Fuell, T37Schlag, T37Andere, T37Beutel, T37Hand, T37Flur, T37Umriss, T37Nah}).map(([id, C]) => <Composition key={id} id={id} component={C} width={1080} height={1920} fps={30} durationInFrames={60} />)}
   </>
 );
 registerRoot(Wurzel);
