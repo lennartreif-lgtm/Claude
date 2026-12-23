@@ -11,7 +11,7 @@ Die Hauptsitzung ist der Produzent. Sie ruft die Rollen als Hilfsagenten auf, gi
 
 1. autor: sucht das Thema selbst aus und schreibt den Sprechtext als schlüssige Geschichte (seit 23.12.2026 immer der erste Schritt, wenn der Nutzer einen neuen Text will).
 1b. denker: prüft jede Studie, jedes Zitat und jede Zahl an der Quelle und meldet Fehler an den autor zurück. Er schreibt den Text nicht um.
-2. regisseur, Abnahme 1. Bei NACHARBEIT zurück an denker.
+2. regisseur, Abnahme 1. Bei NACHARBEIT zurück an den autor.
 3. Nutzer bekommt im Chat nur den Sprechtext und gibt ihn frei. Das Paket kommt nach Notion (Videopakete).
 4. planer: `video/public/ep-<name>/storyboard.md`. regisseur, Abnahme 2.
 5. illustrator liefert zuerst das Stilblatt nach video/ci/CI.md (CI 2.0), regisseur gibt es frei. Dann parallel: Stimme erzeugen (lange Rechenzeit, im Hintergrund), zeichner und illustrator bauen, was das Storyboard unter "Neu zu bauen" verlangt.
