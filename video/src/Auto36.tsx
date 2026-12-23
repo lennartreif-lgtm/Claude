@@ -16,7 +16,7 @@ import {FOLGEN_TON} from './components/Folgen';
 import {Forscherin} from './components/TiereFiguren';
 import {Fahrer, Unfallfahrer, LenkHand, HupenHand, SpiegelKopf, SpiegelAugen, LENKRAD_SEITE} from './components/AutoFiguren';
 import {
-  AutoInnenG, AutoHeckG, HECK, HECK_SCHEIBE, LENKRAD, kanteWelt, METER_PRO_SEK_100, Schild50G, SCHILD50_S2, SCHILD50_GROSS, schildFlug, schildRing, schildStrich,
+  AutoInnenG, AutoHeckG, HECK, HECK_SCHEIBE, LENKRAD, kanteWelt, METER_PRO_SEK_100, Schild50G, SCHILD50_GROSS, schildFlug, schildRing, schildStrich,
   KrankenzimmerG, bettAnker, BETT, raum, StrasseNachtG, nachtWeg, AutoRueckbankG, GluecksSchildG, glueckPendel, InnenspiegelG,
 } from './components/AutoWelt';
 import {Weichzug, Strich, biege, Versinken, Umblaettern, Tuscheflaeche, Vollbild} from './components/Uebergaenge';
@@ -61,21 +61,23 @@ const ANGST7 = E.angst7, BLICK7 = E.ein7;
 const T8A = fr(BLICK7 + 0.12), T8E = T8A + 13 / FPS; // Tusche läuft über das Bild
 const JEMAND = E.jemand7, STIRBT = E.stirbt7;
 const T9A = fr(E.mit8 - 0.1), T9E = T9A + 19 / FPS; // Schwarz schrumpft zur Angst
-const STEIGST = E.steigst8, NICHT8 = E.nicht8, EIN8 = E.ein8;
+const T9S = T9A + 2 / FPS; // ab hier schrumpft das Schwarz, das Kreuz ist dann schon weg
+const NICHT8 = E.nicht8, TUER = Math.ceil(E.ein8 * FPS) / FPS; // Frame, in dem die Tür ins Schloss fällt
 const T10A = fr(E.also9 - 0.1), T10E = T10A + 18 / FPS; // durch die Heckscheibe
 const GLUECK9 = 25.64, EINFACH = E.einfach9, KOENNEN = E.koennen9;
 const TSA = fr(E.ehrlich10 - 0.1), TSE = TSA + 16 / FPS; // Kamera auf den Spiegel
 const T11A = fr(E.aufs10 ?? 29.08) - 1 / FPS, T11E = T11A + 16 / FPS; // Spiegel wird Handy
 const KOMM_T = [29.6, 29.76, 29.92];
 const KREIS = hit(E.nein10 - 0.03);
-const ZUA = fr(31.17), ZUE = ZUA + 9 / FPS; // Kommentare gleiten nach unten
-const TAP = fr(31.7); // Berührung auf "Folg mir"
+const wortZeit = (li: number, w: string) => WORDS.find((x) => x.line === li && x.text.toLowerCase().startsWith(w))!.start;
+const ZUA = fr(E.folg11 - 0.14), ZUE = ZUA + 9 / FPS; // Kommentare gleiten nach unten
+const TAP = fr(wortZeit(11, 'mir') + 0.01); // Berührung auf "Folg mir"
 const RUECKA = fr(E.warum11 - 0.12), RUECKE = RUECKA + 22 / FPS;
 const WAS = fr(E.was11);
 // Weichzug nur, solange sich viel bewegt: [von, bis, Bilder]
 const BLUR: [number, number, number][] = [
   [T1A + 0.1, T1E - 0.1, 16], [TACHOA + 0.08, TACHOE - 0.08, 16], [T2A + 0.1, T2E, 16], [T3A + 0.1, T3E - 0.06, 16],
-  [T7A + 0.1, T7E - 0.06, 16], [T9A + 0.03, T9E - 0.12, 16], [T10A + 0.1, T10E - 0.1, 16], [TSA + 0.12, TSE - 0.1, 16], [T11A + 0.1, T11E - 0.06, 16], [ZUA + 0.12, TAP - 0.12, 16],
+  [T7A + 0.1, T7E - 0.06, 16], [T9S, T9E - 0.12, 16], [T10A + 0.1, T10E - 0.1, 16], [TSA + 0.12, TSE - 0.1, 16], [T11A + 0.1, T11A + 12.5 / FPS, 16], [ZUA + 0.12, TAP - 0.12, 16],
 ];
 
 // ---------- kleine Bausteine ----------
@@ -137,8 +139,8 @@ const VORSCHLAG: {v: string[]; i: number}[] = [
 ];
 const KB_TOP = H_PT - TASTATUR_H;
 const vorschlagZiel = (i: number): Pt => { const p = vorschlagPunkt(i); return [p.x * KPT, (KB_TOP + p.y) * KPT]; };
-const TIPP_T = SATZ.map((_, i) => mix(35.05, LT - 0.1, i / (SATZ.length - 1)));
-const FELD_TIPP = 34.42;
+const TIPP_T = SATZ.map((_, i) => mix(wortZeit(12, 'du') + 0.027, LT - 0.1, i / (SATZ.length - 1)));
+const FELD_TIPP = E.und12 - 0.085;
 const KB = (t: number) => seg(t, FELD_TIPP + 0.02, FELD_TIPP + 0.34, aus);
 const daumen = (tz: number): {tipp: number; ziel: Pt} => {
   if (tz > FELD_TIPP - 0.22 && tz < FELD_TIPP + 0.25) {
@@ -235,12 +237,15 @@ const TEMPO_K = (t: number) => {
 };
 const WEG: number[] = (() => { const w = [0]; for (let i = 1; i <= AUTO_FRAMES; i++) w.push(w[i - 1] + TEMPO_K((i - 0.5) / FPS) / FPS); return w; })();
 const wegBei = (t: number) => { const x = cl((t * FPS) / AUTO_FRAMES) * AUTO_FRAMES, i = Math.min(AUTO_FRAMES - 1, Math.floor(x)); return mix(WEG[i], WEG[i + 1], x - i); };
-const SCHILD_Z0 = 12; // hier steht SCHILD50_S2
+const S50 = {x: 870, y: 480, r: 54, pfosten: 150}; // weiter rechts als SCHILD50_S2: frei neben dem Trödler
+const SCHILD_Z0 = 12; // hier steht S50
 const schildWelt = (t: number) => { // steht fest am Straßenrand und kommt näher
   const k = SCHILD_Z0 / (SCHILD_Z0 + wegBei(T3A) - wegBei(Math.min(t, T3A)));
-  return {x: 540 + (SCHILD50_S2.x - 540) * k, y: 520 + (SCHILD50_S2.y - 520) * k, r: SCHILD50_S2.r * k, pfosten: SCHILD50_S2.pfosten * k};
+  return {k, x: 540 + (S50.x - 540) * k, y: 520 + (S50.y - 520) * k, r: S50.r * k, pfosten: S50.pfosten * k};
 };
 const HUP = hit(HUPST);
+// Der Trödler: du fährst immer dichter auf. Der Abstand folgt dem Schild, damit es im Bild stets frei neben dem Auto steht.
+const troedler = (t: number) => { const nenner = 276 * schildWelt(t).k - 34; return nenner < 1449 / 40 ? 40 : 1449 / nenner; };
 const druckBei = (t: number) => seg(t, HUP - 2 / FPS, HUP + 1 / FPS, aus) * (1 - seg(t, HUP + 0.36, HUP + 0.5, io));
 const FELD_TT = imHandy(tiktokFeldBox(SC.w, SC.h, 1, true, SATZ.join(' ')));
 const FELD_M: Pt = insBild(KH0, [FELD_TT.x + FELD_TT.w / 2, FELD_TT.y + FELD_TT.h / 2]);
@@ -266,8 +271,8 @@ const Steuer: React.FC<{t: number; f: number}> = ({t, f}) => {
   const kippB = 17 * seg(t, TACHOA, TACHOE, sanft), hm = insBild(hand, HANDY);
   const kanteY = mix(2060, KANTE, seg(t, T1A, T1E, io));
   const kante = kanteY < 2050 ? {kante: kw.cy + (kanteY - 960) / kw.z, kanteStrich: 6 / kw.z} : {};
-  const abstand = t < T2A ? null : 5.5 + 7 * (1 - seg(t, T2A, T2E, aus)) - 0.28 * Math.exp(-5 * Math.max(0, t - HUP)) * Math.sin(Math.max(0, t - HUP) * 21);
-  const tempo = t < T1A ? 0 : t < T2A ? 100 * seg(t, T1A, 3.1, aus) + noise2D('nd', f * 0.45, 0) * 1.7 : mix(100, 46, seg(t, T2A, T2E + 0.5, io));
+  const abstand = t < TACHOE ? null : troedler(t) - 0.28 * Math.exp(-5 * Math.max(0, t - HUP)) * Math.sin(Math.max(0, t - HUP) * 21);
+  const tempo = t < T1A ? 0 : t < T2A ? 100 * seg(t, T1A, 3.1, aus) + noise2D('nd', f * 0.45, 0) * 0.45 : mix(100, 50, seg(t, T2A, HUP - 1 / FPS, io));
   const lenk = 1.6 * Math.sin(t * 1.9) * seg(t, T1A, T1E) * (1 - seg(t, T2A, T2E));
   const s50 = schildWelt(t), druck = druckBei(t);
   const rein = seg(t, HUP - 11 / FPS, HUP - 2 / FPS, lin) * (1 - seg(t, HUP + 0.52, HUP + 0.84, lin));
@@ -290,21 +295,21 @@ const Steuer: React.FC<{t: number; f: number}> = ({t, f}) => {
     <AbsoluteFill style={{background: P}}>
       <div style={{position: 'absolute', inset: 0, transform: `translateX(${Math.round(-1160 * u3)}px)`}}>
         <Kamera k={kw}><Svg>
-          <AutoInnenG weg={wegBei(t)} tempo={tempo} lenk={lenk} abstand={abstand} bremse={t < T2A ? 0 : 1} hupe={druck} {...kante}
-            draussen={t > T2A && <Schild50G {...s50} scheibe={t < T3A} ziffern={t < T3A} ringP={t < T3A ? 1 : 0} />} />
+          <AutoInnenG weg={wegBei(t)} tempo={tempo} lenk={lenk} abstand={abstand} bremse={t < TACHOE ? 0 : 1} hupe={druck} {...kante}
+            draussen={t > T2A - 10 / FPS && <Schild50G x={s50.x} y={s50.y} r={s50.r} pfosten={s50.pfosten} scheibe={t < T3A} ziffern={t < T3A} ringP={t < T3A ? 1 : 0} />} />
           {links > 0 && <g clipPath="url(#s2kante)"><clipPath id="s2kante"><rect x={-600} y={-600} width={2400} height={600 + (kw.cy + (KANTE - 3 - 960) / kw.z)} /></clipPath>
             <g transform={`translate(${-420 * (1 - links)} ${520 * (1 - links)})`}><LenkHand x={LENKRAD.x} y={LENKRAD.y} f={f} lenk={lenk} klopf={0.5 + 0.5 * Math.sin(t * 9)} /></g>
-            {[0, 1].map((i) => { // zwei Schallbögen laufen von der Nabe weg
-              const a = t - HUP - i * 0.07, p = cl(a / 0.36), r0 = 122 + i * 34 + 26 * aus(p), w = 0.62 * (0.55 + 0.45 * aus(p * 2.5)), mi = 2.62;
-              const q = (g: number) => `${(LENKRAD.x + Math.cos(g) * r0).toFixed(1)} ${(LENKRAD.y + 8 + Math.sin(g) * r0 * 0.94).toFixed(1)}`;
-              const d = `M ${q(mi + w)} A ${r0.toFixed(1)} ${(r0 * 0.94).toFixed(1)} 0 0 0 ${q(mi - w)}`;
-              return a > 0 && p < 1 && <g key={i}>{[[17, P], [8.5 * (1 - seg(p, 0.6, 1, io)), K]].map(([sw, c]) => <path key={c as string} d={d} fill="none" stroke={c as string} strokeWidth={c === P ? 17 * (1 - seg(p, 0.6, 1, io)) : (sw as number)} strokeLinecap="round" />)}</g>;
+            {[0, 1, 2].map((i) => { // drei Schallbögen laufen links von der Nabe weg, jeder 4 Frames nach dem vorigen, solange die Hand drückt
+              const a = t - HUP - (i * 4) / FPS, p = cl(a / 0.42), r0 = 112 + 82 * (0.5 * p + 0.5 * aus(p)), w = 0.5 + 0.08 * p, zu = 1 - seg(p, 0.7, 1, io);
+              const q = (g: number) => `${(LENKRAD.x + Math.cos(g) * r0).toFixed(1)} ${(LENKRAD.y + 14 + Math.sin(g) * r0).toFixed(1)}`;
+              const d = `M ${q(Math.PI + w)} A ${r0.toFixed(1)} ${r0.toFixed(1)} 0 0 0 ${q(Math.PI - w)}`;
+              return a >= 0 && p < 1 && <g key={i} fill="none" strokeLinecap="round"><path d={d} stroke={P} strokeWidth={(9 + 9.5) * zu} /><path d={d} stroke={K} strokeWidth={9 * zu} /></g>;
             })}
             {rein > 0 && <HupenHand x={LENKRAD.x} y={LENKRAD.y} f={f} rein={rein} druck={druck} />}</g>}
         </Svg></Kamera>
         {u3 > 0 && <div style={{position: 'absolute', left: 1077, top: 0, width: 7, height: KANTE + 3, background: K}} />}
       </div>
-      {t >= T3A && <Svg><Schild50G {...schildFlug(p3, {x: insBild(KW_C, [SCHILD50_S2.x, 0])[0], y: insBild(KW_C, [0, SCHILD50_S2.y])[1], r: SCHILD50_S2.r * KW_C.z})} /></Svg>}
+      {t >= T3A && <Svg><Schild50G {...schildFlug(p3, {x: insBild(KW_C, [S50.x, 0])[0], y: insBild(KW_C, [0, S50.y])[1], r: S50.r * KW_C.z})} /></Svg>}
       {fall < 1 && <div style={{position: 'absolute', inset: 0, transformOrigin: `${hm[0].toFixed(1)}px ${hm[1].toFixed(1)}px`, transform: `translate(${fx.toFixed(1)}px, ${fy.toFixed(1)}px) rotate(${(-34 * Math.pow(fall, 1.4) + kippB).toFixed(2)}deg)`}}>
         <Kamera k={hand}>
           <PovHandyLinks x={HANDY[0]} y={HANDY[1]} s={HS} f={fAtem(f)} insel wisch={wisch < 1 ? wisch : 0} tipp={wisch > 0 && wisch < 1 ? 0 : d.tipp > 0 && d.tipp < 1 ? d.tipp : 0} ziel={d.ziel}>{inhalt}</PovHandyLinks>
@@ -344,7 +349,7 @@ const Zimmer: React.FC<{t: number; f: number; forscherin?: number}> = ({t, f, fo
   const fs = (BA.forscherin.massstab * 1.72) / 1010;
   const bettKante = raum(0, BETT.matratze + 0.16, BETT.hinten)[1];
   return (<>
-    <Svg><KrankenzimmerG ebene="hinten" lehne={LEHNE} puls={Math.min(1, pu * 1.5)} tropfen={(t * 0.8) % 1} /></Svg>
+    <Svg><KrankenzimmerG ebene="hinten" lehne={LEHNE} puls={pu} tropfen={(t * 0.8) % 1} /></Svg>
     {forscherin < 1 && <div style={{position: 'absolute', left: 0, top: 0, width: 2200, height: 1920, clipPath: `inset(0px 0px ${(1920 - bettKante).toFixed(1)}px 0px)`}}>
       <Forscherin x={BA.forscherin.fuss[0] + 700 * forscherin} y={BA.forscherin.fuss[1]} s={fs} f={f} spricht={red} flip /></div>}
     <Svg>
@@ -432,7 +437,7 @@ const Stempel: React.FC<{t: number; a: number; text: string}> = ({t, a, text}) =
   if (t < a) return null;
   const s = mix(1.5, 1, federSchwing(t - a, 16, 24)), w = textBreite(text, 110, 800) + 76;
   return (
-    <Svg o={cl((t - a) * 22)}><g transform={`translate(540 306) rotate(-4) scale(${s.toFixed(4)})`}>
+    <Svg o={cl((t - a) * 22)}><g transform={`translate(540 276) rotate(-4) translate(0 74) scale(${s.toFixed(4)}) translate(0 -74)`}>
       <rect x={-w / 2} y={-74} width={w} height={148} rx={16} fill={P} stroke={K} strokeWidth={10} /><rect x={-w / 2 + 13} y={-61} width={w - 26} height={122} rx={8} fill="none" stroke={K} strokeWidth={3} />
       <text x={0} y={40} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={110} letterSpacing={0} fill={K}>{text}</text>
     </g></Svg>
@@ -475,10 +480,13 @@ const T7: React.FC<{t: number; f: number}> = ({t, f}) => {
   const deck = seg(p, 0.04, 0.42, io); // schwarze Fläche läuft von oben über die Finger, solange die Fahrt schnell ist
   const rot = 11 * (1 - io(cl(p * 1.15)));
   const weg = seg(p, 0.5, 1, ein), frei = 1500 * seg(p, 0.5, 0.97, (v) => Math.pow(cl(v), 1.7)); // Hand und Fahrer fahren an den Rändern hinaus, dahinter ist Papier
+  // Die Bildkante wandert mit bis KANTE und bleibt dort: darunter ist immer Papier, der Untertitel steht frei
+  const gr = 1 + 1.3 * weg, yk = Math.min(KANTE, m[1] + (insBild(k, [0, FK])[1] - m[1]) * gr), lb = 1080 * (1 - seg(p, 0.55, 0.95, io));
   return (
     <AbsoluteFill style={{background: P}}>
-      <div style={{position: 'absolute', inset: 0, transformOrigin: `${m[0]}px ${m[1]}px`, transform: `scale(${(1 + 1.3 * weg).toFixed(3)})`}}><FahrerBild t={T7A} f={T7A * FPS} du k={k} /></div>
-      {frei > 0 && <Svg><circle cx={m[0]} cy={m[1]} r={frei} fill={P} /></Svg>}
+      {imRahmen(<>{frei < 1100 && <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: `${m[0]}px ${m[1]}px`, transform: `scale(${(1 + 1.3 * weg).toFixed(3)})`}}><FahrerBild t={T7A} f={T7A * FPS} du k={k} /></div>}
+      {frei > 0 && frei < 1100 && <Svg><circle cx={m[0]} cy={m[1]} r={frei} fill={P} /></Svg>}</>, yk, false)}
+      {lb > 160 && <div style={{position: 'absolute', left: 540 - lb / 2, width: lb, top: yk - 3, height: 6, background: K}} />}
       <div style={{position: 'absolute', left: m[0] - w / 2, top: m[1] - h / 2, width: w, height: h, transform: `rotate(${rot.toFixed(2)}deg)`, clipPath: `inset(0px 0px ${((1 - deck) * 100).toFixed(1)}% 0px)`}}>
         <div style={{position: 'absolute', inset: 0, borderRadius: mix(15 * FA.s, 67, u), background: K}} />
       </div>
@@ -508,73 +516,63 @@ const Spiegel: React.FC<{t: number; f: number}> = ({t, f}) => {
   );
 };
 const STOPP = JEMAND - T8A - 0.12;
-const Nacht: React.FC<{t: number}> = ({t}) => <Svg><StrasseNachtG weg={nachtWeg(t - T8A, STOPP, 0.42)} kreuz={seg(t, STIRBT, STIRBT + 0.55, lin)} /></Svg>;
+// Vor T9 ziehen sich beide Linien des Kreuzes in ihren Schnittpunkt zurück, erst danach schrumpft das Schwarz
+const KX: Pt = [529, 669];
+const Nacht: React.FC<{t: number}> = ({t}) => {
+  const u = seg(t, T9A - 3 / FPS, T9S, io);
+  return (
+    <Svg>
+      <rect width={1080} height={1920} fill={K} />
+      {u > 0 && <clipPath id="kzw"><rect x={KX[0] - 40} y={mix(500, KX[1], u)} width={80} height={mix(990, KX[1], u) - mix(500, KX[1], u)} /><rect x={mix(370, KX[0], u)} y={KX[1] - 30} width={mix(690, KX[0], u) - mix(370, KX[0], u)} height={60} /></clipPath>}
+      {u < 1 && <g clipPath={u > 0 ? 'url(#kzw)' : undefined}><StrasseNachtG weg={nachtWeg(t - T8A, STOPP, 0.42)} kreuz={seg(t, STIRBT, STIRBT + 0.55, lin)} /></g>}
+    </Svg>
+  );
+};
 
 // =====================================================================================================
-// S6 DIE ANGST SITZT IM AUTO. T9: das Schwarz schrumpft auf ihren Umriss. T10: durch die Heckscheibe.
+// S6 DIE HECKSCHEIBE IST DERSELBE SCHWARZE SPIEGEL. T9: das Schwarz schrumpft auf die Scheibe, darin zeichnet sich dein Gesicht.
+// T10: Augen zu, das Schwarz sinkt wie eine Scheibe weg, Fahrt hinein.
 // =====================================================================================================
 const AU = {x: 600, y: 1130, s: 2.1};
-const KOPF: Pt = [AU.x + HECK.fahrerKopf[0] * AU.s, AU.y + HECK.fahrerKopf[1] * AU.s];
-// Die Angst als Schattengestalt. Eigener Umriss (Kopf, Hals, Schultern, Rauchfahnen) und leere Augen ohne Pupillen:
-// Der glatte Umriss mit schmalen Augen aus AutoFiguren las sich im fertigen Bild als Mensch mit Gesichtsschleier, das darf nicht passieren.
-// Koordinaten wie Angst: (0, 0) = HECK.fahrerKopf, eine Einheit = eine Einheit von AutoHeck.
-const schatten = (f: number, rauch = 1): string => {
-  const z = (k: number) => noise2D('ra' + k, f * 0.06, 0) * 5 * rauch;
-  const q: Pt[] = [
-    [32, -30], [30, -8], [21, 5], [16, 13], [30, 18], [56, 25], [70, 44], [74, 100], [0, 104], [-74, 100], [-70, 44], [-56, 25], [-30, 18], [-16, 13], [-21, 5], [-30, -8], [-32, -30], [-27, -50],
-    [-15, -62], [-6 + z(1) * 0.5, -66], [4 + z(2), -78 + z(3)], [16 + z(4), -82 + z(5)], [8, -68], [16, -64], [30 + z(6), -70 + z(7)], [24, -56], [29, -47],
-  ];
-  const m = (a: Pt, b: Pt) => `${((a[0] + b[0]) / 2).toFixed(2)} ${((a[1] + b[1]) / 2).toFixed(2)}`;
-  return `M ${m(q[q.length - 1], q[0])} ` + q.map((a, i) => `Q ${a[0].toFixed(2)} ${a[1].toFixed(2)} ${m(a, q[(i + 1) % q.length])}`).join(' ') + ' Z';
-};
-const Schatten: React.FC<{t: number; f: number; auf: number; ducken: number; hand: number}> = ({t, f, auf, ducken, hand}) => {
-  const d = ducken < 0.22 ? -4 * Math.sin((ducken / 0.22) * Math.PI) : 104 * Math.pow((ducken - 0.22) / 0.78, 1.6);
-  const br = 1.1 * Math.sin((t * 2 * Math.PI) / 2.6), nah = 0.84 * mix(1, 1.09, seg(t, T9E, T10A - 0.27, lin)); // sie kommt ganz langsam näher
-  const finger = [[-15, -21, -24], [-6, -31, -12], [4, -33, 2], [13, -28, 14], [20, -9, 40]];
-  return (
-    <g clipPath="url(#sg)"><clipPath id="sg"><path d={HECK_SCHEIBE} /></clipPath>
-      <g transform={`translate(${HECK.fahrerKopf[0]} ${HECK.fahrerKopf[1] + 6 + d + br}) scale(${nah.toFixed(4)})`}>
-        <path d={schatten(f)} fill={K} />
-        {[-1, 1].map((q) => <path key={q} d="M 9 -5.5 C 5 -5 -2 -2 -7 2 C -6 7 0 9 4.5 7 C 9 5 10.5 0 9 -5.5 Z" fill={P} transform={`translate(${q * 12} -28) scale(${q} ${Math.max(0.01, auf).toFixed(3)})`} />)}
-      </g>
-      {/* Hand legt sich von innen an die Scheibe */}
-      {hand > 0 && <g transform={`translate(${HECK.fahrerKopf[0] + 72} ${HECK.fahrerKopf[1] - 6 + 62 * (1 - hand) + d}) rotate(${6 + 10 * (1 - hand)})`}>
-        <path d="M -12 8 C -14 -6 -8 -13 2 -13 C 13 -13 17 -5 14 8 C 12 20 12 40 14 80 L -9 80 C -8 40 -9 22 -12 8 Z" fill={K} />
-        {finger.map(([x, y], i) => <path key={i} d={`M ${i === 4 ? 9 : -9 + i * 7} ${i === 4 ? 4 : -8} Q ${x * 0.75} ${y * 0.55} ${x} ${y}`} stroke={K} strokeWidth={i === 4 ? 6.2 : 5.6} strokeLinecap="round" fill="none" />)}
-      </g>}
+const GLAS_M: Pt = [AU.x, AU.y - 228 * AU.s];
+// Spiegelbild in der Heckscheibe, Einheiten wie AutoHeckG. Immer nur Linien auf der ganz schwarzen Scheibe, nie eine freistehende Figur.
+const HeckSpiegel: React.FC<{t: number; f: number}> = ({t, f}) => {
+  const da = seg(t, T9E - 1 / FPS, T9E + 0.3, io), nah = mix(1, 1.05, seg(t, T9E, T10A, lin));
+  const blink = Math.max(lid(t, E.du8 ?? wortZeit(8, 'du') - 0.1), seg(t, T10A - 6 / FPS, T10A - 1 / FPS, io));
+  const x = mix(-150, 170, da);
+  return da <= 0 ? null : (
+    <g clipPath="url(#hsw)"><clipPath id="hsw"><path d={`M -150 -290 L ${x + 20} -290 L ${x - 20} -160 L -150 -160 Z`} /></clipPath>
+      {/* Glas: dünne Innenkante wie am Handydisplay und Lichtstreifen, die auch über das Gesicht laufen */}
+      <path d="M -96.5 -186 L -83 -244 C -80 -255 -76 -259 -66 -260 C -30 -264 30 -264 66 -260 C 76 -259 80 -255 83 -244 L 96.5 -186 C 60 -181 -60 -181 -96.5 -186 Z" transform="translate(0 -228) scale(1.17 1.06) translate(0 225)" stroke={G} strokeWidth={1.3} fill="none" />
+      <g transform={`translate(-8 -223) scale(${(nah / AU.s).toFixed(4)})`}><SpiegelKopf x={0} y={0} s={1.12} f={f} weit={seg(t, T9E + 0.1, T9E + 0.35, io)} blink={blink} /></g>
+      <path d="M 78 -262 L 54 -188 M 91 -256 L 70 -192" stroke={G} strokeWidth={1.8} strokeLinecap="round" fill="none" />
+      <path d="M -40 -270 L -66 -186 M -31 -270 L -46 -222" stroke={P} strokeWidth={1.5} strokeLinecap="round" fill="none" />
     </g>
   );
 };
-const AngstAuto: React.FC<{t: number; f: number; angst?: boolean; du?: boolean}> = ({t, f, angst = true, du = true}) => {
-  const zu = seg(t, EIN8 - 4 / FPS, EIN8 + 1 / FPS, ein);
-  const wipp = t > EIN8 ? 1.6 * Math.exp(-6 * (t - EIN8)) * Math.sin((t - EIN8) * 26) : 0;
-  const auf = seg(t, T9E - 0.06, T9E + 0.16, io);
-  const ducken = seg(t, T10A - 0.27, T10A, lin);
+const HeckAuto: React.FC<{t: number; f: number; spiegel?: boolean; du?: boolean}> = ({t, f, spiegel = true, du = true}) => {
+  const zu = seg(t, TUER - 6 / FPS, TUER, (v) => Math.pow(cl(v), 2.2)); // langsam los, schnell ins Schloss
+  const n = (t - TUER) * FPS, wipp = n > 0 && n < 16 ? 4.6 * Math.exp(-0.25 * n) * Math.sin((2 * Math.PI * n) / 8) : 0; // federt 6 px nach
   const komm = seg(t, T9A + 0.3, T9E + 0.12, aus), zur = seg(t, NICHT8 - 0.03, NICHT8 + 0.25, aus);
   return (
     <>
-      <Svg><AutoHeckG x={AU.x} y={AU.y} s={AU.s} tuer={zu} wippen={wipp} fenster="offen" glanz={false} kennzeichen="DU">
-        {angst && <Schatten t={t} f={f} auf={auf} ducken={ducken} hand={seg(t, STEIGST - 0.1, STEIGST + 0.22, aus)} />}
+      <Svg><AutoHeckG x={AU.x} y={AU.y} s={AU.s} tuer={zu} wippen={wipp} fenster="dunkel" glanz={false} wischer={false} kennzeichen="DU">
+        {spiegel && <HeckSpiegel t={t} f={f} />}
       </AutoHeckG></Svg>
       {du && <DuVonHinten x={150 - 620 * (1 - komm) - 40 * zur} y={1990 + 260 * (1 - komm) + 40 * zur} s={0.75} f={f} blick={0.35} neig={-2.5 * zur} />}
     </>
   );
 };
-const S_VOLL = 74; // so groß deckt der Umriss das ganze Bild
+const S_VOLL = 32; // so groß deckt die Scheibenform das ganze Bild
 const T9: React.FC<{t: number; f: number}> = ({t, f}) => {
-  const p = seg(t, T9A, T9E, lin), u = 1 - Math.pow(1 - p, 1.7); // gleichmäßig schrumpfen, sonst springt Schwarz in einem Bild auf Papier
-  const s = mixZ(S_VOLL, AU.s * 0.84, u), kr = s / S_VOLL;
-  const auf = seg(p, 0.34, 1, (v) => cl(v) * cl(v)) * 1500;
-  const id = 'gl9', kreuzO = 1 - seg(p, 0.35, 0.6, io);
+  if (t < T9S) return <Nacht t={t} />;
+  const p = seg(t, T9S - 0.5 / FPS, T9E, lin), u = 1 - Math.pow(1 - p, 1.7); // gleichmäßig schrumpfen, sonst springt Schwarz in einem Bild auf Papier
+  const s = mixZ(S_VOLL, AU.s, u), auf = seg(p, 0.6, 0.92, (v) => Math.pow(cl(v), 1.2)) * 1250;
   return (
     <AbsoluteFill style={{background: P}}>
-      {auf > 0 && <Vollbild clip={`circle(${auf.toFixed(0)}px at ${KOPF[0]}px ${KOPF[1]}px)`}><AngstAuto t={t} f={f} angst={false} du={false} /></Vollbild>}
+      {auf > 0 && <Vollbild clip={`circle(${auf.toFixed(0)}px at ${GLAS_M[0]}px ${GLAS_M[1]}px)`}><HeckAuto t={t} f={f} spiegel={false} du={false} /></Vollbild>}
       <AngstDu t={t} f={f} />
-      <Svg>
-        <defs><clipPath id={id}><path d={HECK_SCHEIBE} transform={`translate(${KOPF[0]} ${KOPF[1]}) scale(${s / 0.84}) translate(${-HECK.fahrerKopf[0]} ${-HECK.fahrerKopf[1]})`} /></clipPath></defs>
-        <g clipPath={`url(#${id})`}><path d={schatten(f, u)} fill={K} transform={`translate(${KOPF[0]} ${KOPF[1] + 6 * AU.s * u}) scale(${s})`} /></g>
-        {kreuzO > 0 && <g transform={`translate(${KOPF[0] - KOPF[0] * kr} ${KOPF[1] - KOPF[1] * kr}) scale(${kr})`}><g transform={`translate(540 760) scale(${kreuzO}) translate(-540 -760)`}><StrasseNachtG weg={nachtWeg(3, STOPP, 0.42)} kreuz={1} grund={false} /></g></g>}
-      </Svg>
+      <Svg><path d={HECK_SCHEIBE} fill={K} transform={`translate(${GLAS_M[0]} ${GLAS_M[1]}) scale(${s.toFixed(4)}) translate(0 228)`} /></Svg>
     </AbsoluteFill>
   );
 };
@@ -582,7 +580,6 @@ const AngstDu: React.FC<{t: number; f: number}> = ({t, f}) => {
   const komm = seg(t, T9A + 0.3, T9E + 0.12, aus);
   return komm <= 0 ? null : <DuVonHinten x={150 - 620 * (1 - komm)} y={1990 + 260 * (1 - komm)} s={0.75} f={f} blick={0.35} />;
 };
-const GLAS_M: Pt = [AU.x, AU.y - 228 * AU.s];
 const T10: React.FC<{t: number; f: number}> = ({t, f}) => {
   const p = seg(t, T10A, T10E, lin), u = 0.5 * ein(p) + 0.5 * io(p), v = 0.5 * io(p) + 0.5 * sanft(p);
   const z = mixZ(1, 26, u), ps = mixP(GLAS_M, [540, 700], io(p));
@@ -590,12 +587,15 @@ const T10: React.FC<{t: number; f: number}> = ({t, f}) => {
   // Der Innenraum liegt weiter weg als die Scheibe, darum wächst er langsamer (Tiefe statt Ausschnitt)
   const q = 0.5 * z, si = p <= 0 ? 0.5 : q / Math.pow(1 + Math.pow(q, 10), 0.1), ki = umPunkt([540, 560], mixP(ps, [540, 560], v), si);
   const clip = `translate(${ps[0]} ${ps[1]}) scale(${z * AU.s}) translate(0 228)`;
-  const links = 620 * ein(cl(p * 1.5));
+  const links = 620 * ein(cl(p * 1.5)), sink = seg(p, 0.02, 0.46, (v) => Math.pow(cl(v), 1.5)), lb = 1080 * seg(p, 0.16, 0.44, aus);
   return (
     <AbsoluteFill style={{background: P}}>
-      {p < 0.97 && <Kamera k={ks}><AngstAuto t={T10A} f={f} angst={false} du={false} /></Kamera>}
+      {imRahmen(<><div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}}>{p < 0.97 && <Kamera k={ks}><HeckAuto t={T10A} f={f} spiegel={false} du={false} /></Kamera>}
       <Svg><defs><clipPath id="gl10"><path d={HECK_SCHEIBE} transform={clip} /></clipPath></defs></Svg>
       <div style={{position: 'absolute', inset: 0, clipPath: p < 0.97 ? 'url(#gl10)' : undefined}}><AbsoluteFill style={{background: P}} /><Kamera k={ki}><Rueckbank t={t} f={f} kanteY={KANTE} /></Kamera></div>
+      {/* Das Schwarz mit deinem Gesicht sinkt weg wie eine Scheibe und gibt den Innenraum frei */}
+      {sink < 1 && <Svg><g clipPath="url(#gl10)"><g transform={`${clip} translate(0 ${(108 * sink).toFixed(2)})`}><path d={HECK_SCHEIBE} fill={K} stroke={K} strokeWidth={2} /><clipPath id="sk10"><path d={HECK_SCHEIBE} /></clipPath><g clipPath="url(#sk10)" opacity={1 - seg(p, 0.02, 0.2, lin)}><HeckSpiegel t={T10A} f={f} /></g></g></g></Svg>}</div></>, KANTE, false)}
+      {lb > 160 && <div style={{position: 'absolute', left: 540 - lb / 2, width: lb, top: KANTE - 3, height: 6, background: K}} />}
       {links < 620 && <DuVonHinten x={110 - links * 1.4} y={2030 + links} s={0.75 * mixZ(1, 1.6, cl(p * 1.5))} f={f} blick={0.35} neig={-2.5} />}
     </AbsoluteFill>
   );
@@ -605,8 +605,8 @@ const T10: React.FC<{t: number; f: number}> = ({t, f}) => {
 // S7 GLÜCKSBRINGER und S8 SPIEGEL
 // =====================================================================================================
 const augenBlick = (t: number): Pt => { const u = seg(t, 27.72, 27.88, io); return [mix(-0.75, 0, u), mix(0.35, 0, u)]; };
-const Augen: React.FC<{t: number; f: number}> = ({t, f}) => (
-  <SpiegelAugen x={0} y={0} b={728} h={198} f={f} blick={augenBlick(t)} blink={lid(t, 27.68, 28.72)} weit={0.12 * seg(t, E.steuer10, E.steuer10 + 0.2)} />
+const Augen: React.FC<{t: number; f: number; zu?: number}> = ({t, f, zu = 0}) => (
+  <SpiegelAugen x={0} y={0} b={728} h={198} f={f} blick={augenBlick(t)} blink={Math.max(zu, lid(t, 27.68, 28.72))} weit={0.12 * seg(t, E.steuer10, E.steuer10 + 0.2)} />
 );
 const Rueckbank: React.FC<{t: number; f: number; kanteY: number; strich?: number}> = ({t, f, kanteY, strich = 6}) => {
   const pendel = glueckPendel(t - T10E + 0.12, 8) * (1 - seg(t, EINFACH, EINFACH + 0.3, io));
@@ -633,12 +633,18 @@ const SPIEGEL_LOCH = "path(evenodd, 'M 0 0 H 1080 V 1920 H 0 Z M 90 470 H 990 V 
 const T11: React.FC<{t: number; f: number}> = ({t, f}) => {
   const p = seg(t, T11A, T11E, lin), u = 0.5 * io(p) + 0.5 * sanft(p);
   const s = SC.w * HS * 0.86;
+  const augenZu = seg(t, T11A - 1 / FPS, T11A + 5 / FPS, io); // Augen zu, dann füllt sich das Glas von unten mit Schwarz, zuletzt geht das Display an
+  const schwarz = seg(t, T11A + 4.5 / FPS, T11A + 9 / FPS, lin), an = seg(t, T11A + 12.5 / FPS, T11E - 0.5 / FPS, lin);
   return (
     <AbsoluteFill style={{background: P}}>
       {imRahmen(<><div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${Math.round(-1920 * u)}px)`, clipPath: p > 0 ? SPIEGEL_LOCH : undefined}}>
         <Kamera k={zoomUm(KS, [540, 640], 1.02)}><Svg><AutoRueckbankG abstand={null} tempo={0} spiegel={<Augen t={t} f={f} />} /></Svg></Kamera></div>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${1920 - Math.round(1920 * u)}px)`}}><Kamera k={KW0}><Svg><AutoInnenG weg={0} tempo={0} abstand={null} /></Svg></Kamera></div></>, mix(KANTE, 1940, seg(p, 0, 0.5, io)))}
-      <Svg><InnenspiegelG s={1.02} morph={p} inhalt={<g transform={`scale(${s / SC.w})`}><foreignObject x={-SC.w / 2} y={-SC.h / 2} width={SC.w} height={SC.h}><TikTok tz={t} /></foreignObject></g>}><Augen t={t} f={f} /></InnenspiegelG></Svg>
+      <Svg><InnenspiegelG s={1.02} morph={p} glas={schwarz <= 0}>
+        {schwarz < 1 && <Augen t={t} f={f} zu={augenZu} />}
+        {schwarz > 0 && <rect x={-900} y={mix(460, -900, schwarz)} width={1800} height={1900} fill={K} />}
+        {an > 0 && <g transform={`scale(${s / SC.w})`} opacity={an}><foreignObject x={-SC.w / 2} y={-SC.h / 2} width={SC.w} height={SC.h}><TikTok tz={t} /></foreignObject></g>}
+      </InnenspiegelG></Svg>
       <Kamera k={KH0}><PovHandyLinks x={HANDY[0]} y={HANDY[1]} s={HS} f={fAtem(f)} geraet={false} greif={seg(p, 0.45, 1, lin) * 0.62} /></Kamera>
     </AbsoluteFill>
   );
@@ -692,7 +698,7 @@ const Welt: React.FC = () => {
   if (t < T8E) return <Tuscheflaeche p={(t - T8A) / (T8E - T8A)} alt={<Spiegel t={t} f={f} />} neu={<Nacht t={t} />} von={[540, 720]} start={200} />;
   if (t < T9A) return <Nacht t={t} />;
   if (t < T9E) return <T9 t={t} f={f} />;
-  if (t < T10A) return <AbsoluteFill style={{background: P}}><AngstAuto t={t} f={f} /></AbsoluteFill>;
+  if (t < T10A) return <AbsoluteFill style={{background: P}}><HeckAuto t={t} f={f} /></AbsoluteFill>;
   if (t < T10E) return <T10 t={t} f={f} />;
   if (t < T11A) return <Gluecksbringer t={t} f={f} />;
   if (t < T11E) return <T11 t={t} f={f} />;
@@ -705,7 +711,7 @@ const wortNorm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß]/g, '');
 // Bildwörter stehen groß im Bild und fehlen im Untertitel
 const imBildwort = (w: Wd) => (w.line === 5 && ['idiot', 'wichtig'].includes(wortNorm(w.text))) || (w.line === 9 && ['glück', 'einfach', 'können'].includes(wortNorm(w.text)));
 const PLAKETTE = new Set([10, 11, 12]);
-const SCHMAL = new Set([11]);
+const SCHMAL = new Set([11, 12]);
 const chunk = (ws: Wd[], max: number): Wd[][] => {
   const len = (a: Wd[]) => a.map((w) => w.text).join(' ').length;
   if (len(ws) <= max || ws.length < 2) return [ws];
@@ -717,6 +723,13 @@ const chunk = (ws: Wd[], max: number): Wd[][] => {
   return [...chunk(ws.slice(0, best), max), ...chunk(ws.slice(best), max)];
 };
 // Zwei Zeilen möglichst gleich lang, nie ein einzelnes kurzes Wort in der zweiten
+// Lage der Zeile (x, Breite): am Steuer und auf dem Handy rechts neben Ärmel und Daumen, in der Folgen-Szene links neben der App-Leiste
+const lage = (c: {li: number; ws: Wd[]}): [number, number] => {
+  if (c.li === 1) return [455, 425];
+  if (c.li === 10 && c.ws[0].start > T11A - 0.1) return [250, 630];
+  if (c.li === 11) return c.ws[0].start < RUECKA ? [100, 540] : [430, 450];
+  return c.li === 12 ? [460, 420] : [100, 780];
+};
 const umbruch2 = (ws: Wd[], max: number): (Wd | null)[] => {
   const b = (a: Wd[]) => textBreite(a.map((w) => w.text).join(' '), 56, 600);
   if (b(ws) <= max) return ws;
@@ -727,7 +740,7 @@ const umbruch2 = (ws: Wd[], max: number): (Wd | null)[] => {
 // Ein ausgelassenes Bildwort trennt die Sätze, sonst liefen sie im Untertitel ineinander
 const saetze = (ws: Wd[]): Wd[][] => ws.reduce<Wd[][]>((a, w) => { if (imBildwort(w)) a.push([]); else a[a.length - 1].push(w); return a; }, [[]]).filter((q) => q.length > 0);
 const LINES = [...new Set(WORDS.map((w) => w.line))];
-const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => chunk(q, SCHMAL.has(li) ? 16 : li === 12 ? 24 : 40)).map((ws) => ({li, ws}))));
+const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => li === 12 ? [q.slice(0, 3), q.slice(3, 5), q.slice(5)] : chunk(q, SCHMAL.has(li) ? 16 : 40)).map((ws) => ({li, ws}))));
 const ZEILE_BIS: Record<number, number> = {9: GLUECK9, 12: LT - 0.25};
 const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ab = (c: (typeof CHUNKS)[number]) => (c.li === 8 ? T9A + 0.2 : c.ws[0].start - 0.08); // Zeile 8 wartet, bis das Schwarz weg ist
@@ -737,13 +750,14 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const weiter = next && next.li === c.li && next.ws[0].start - c.ws[c.ws.length - 1].end < 0.5;
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, ZEILE_BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
+  const [lx, lw] = lage(c);
   const plakette = PLAKETTE.has(c.li) && t >= T11A;
   const nacht = c.li === 7 && t >= T8A + 0.22; // Umkehrung: Papier auf Tusche
   const o = plakette && c.li > 10 ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   return (
-    <div style={{position: 'absolute', left: 100, width: SCHMAL.has(c.li) ? 540 : 780, top: 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: c.li >= 11 ? 'flex-start' : 'center', opacity: o}}>
-      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 0, maxWidth: 780, padding: plakette ? '12px 26px' : '10px 24px', boxSizing: 'border-box', background: nacht ? K : P, borderRadius: 18}}>
-        {umbruch2(c.ws, SCHMAL.has(c.li) ? 480 : 730).map((w, k) => w === null ? <span key={k} style={{flexBasis: '100%', height: 0}} /> : <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? (nacht ? P : K) : G}}>{w.text}</span>)}
+    <div style={{position: 'absolute', left: lx, width: lw, top: 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: c.li >= 11 ? 'flex-start' : 'center', opacity: o}}>
+      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, rowGap: 0, maxWidth: lw, padding: plakette ? '10px 24px' : '10px 0px', boxSizing: 'border-box', background: plakette ? P : undefined, borderRadius: 24}}>
+        {umbruch2(c.ws, lw - 48).map((w, k) => w === null ? <span key={k} style={{flexBasis: '100%', height: 0}} /> : <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? (nacht ? P : K) : G}}>{w.text}</span>)}
       </div>
     </div>
   );

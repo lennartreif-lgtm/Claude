@@ -597,7 +597,7 @@ export const TikTokKommentare: React.FC<{
               {zeilen.map((z, zi) => <text key={zi} x={72} y={fy + 7 + TT_EIN.pt * 0.9 + zi * TT_EIN.zeile} fontFamily={F.sans} fontWeight={400} fontSize={TT_EIN.pt} fill={tc.text}>{z}</text>)}
               {!eingabe && <text x={78} y={fy + 25.5} fontFamily={F.sans} fontWeight={400} fontSize={15} fill={tc.grau}>Kommentar hinzufügen {'\u2026'}</text>}
               {cursor && (eingabe
-                ? <rect x={72 + letzte + 2} y={fy + 9 + (zeilen.length - 1) * TT_EIN.zeile} width={2.4} height={27} rx={1.2} fill="#FE2C55" />
+                ? <rect x={72 + letzte + (zeilen.length > 1 ? 6 : 4)} y={fy + 9 + (zeilen.length - 1) * TT_EIN.zeile} width={2.4} height={27} rx={1.2} fill="#FE2C55" />
                 : <rect x={73} y={fy + 10} width={2} height={20} rx={1} fill="#FE2C55" />)}
               {eingabe ? <g transform={`translate(357 ${fy + fh - 20})`}>
                 <circle cx={0} cy={0} r={15} fill="#FE2C55" />

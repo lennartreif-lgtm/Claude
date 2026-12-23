@@ -1,5 +1,5 @@
 {
- "duration": 36.576,
+ "duration": 36.921,
  "platzhalter": false,
  "words": [
   {
@@ -586,116 +586,116 @@
   },
   {
    "text": "Folg",
-   "start": 31.25,
-   "end": 31.69,
+   "start": 31.707,
+   "end": 32.035,
    "line": 11
   },
   {
    "text": "mir,",
-   "start": 31.69,
-   "end": 31.85,
+   "start": 32.035,
+   "end": 32.195,
    "line": 11
   },
   {
    "text": "wenn",
-   "start": 31.93,
-   "end": 32.01,
+   "start": 32.275,
+   "end": 32.355,
    "line": 11
   },
   {
    "text": "du",
-   "start": 32.01,
-   "end": 32.11,
+   "start": 32.355,
+   "end": 32.455,
    "line": 11
   },
   {
    "text": "wissen",
-   "start": 32.11,
-   "end": 32.37,
+   "start": 32.455,
+   "end": 32.715,
    "line": 11
   },
   {
    "text": "willst,",
-   "start": 32.37,
-   "end": 32.69,
+   "start": 32.715,
+   "end": 33.035,
    "line": 11
   },
   {
    "text": "warum",
-   "start": 32.857,
-   "end": 32.997,
+   "start": 33.202,
+   "end": 33.342,
    "line": 11
   },
   {
    "text": "du",
-   "start": 32.997,
-   "end": 33.177,
+   "start": 33.342,
+   "end": 33.522,
    "line": 11
   },
   {
    "text": "tust,",
-   "start": 33.177,
-   "end": 33.557,
+   "start": 33.522,
+   "end": 33.902,
    "line": 11
   },
   {
    "text": "was",
-   "start": 33.625,
-   "end": 33.865,
+   "start": 33.97,
+   "end": 34.21,
    "line": 11
   },
   {
    "text": "du",
-   "start": 33.865,
-   "end": 34.005,
+   "start": 34.21,
+   "end": 34.35,
    "line": 11
   },
   {
    "text": "tust.",
-   "start": 34.005,
-   "end": 34.305,
+   "start": 34.35,
+   "end": 34.65,
    "line": 11
   },
   {
    "text": "Und",
-   "start": 34.505,
-   "end": 34.763,
+   "start": 34.85,
+   "end": 35.108,
    "line": 12
   },
   {
    "text": "bevor",
-   "start": 34.763,
-   "end": 35.023,
+   "start": 35.108,
+   "end": 35.368,
    "line": 12
   },
   {
    "text": "du",
-   "start": 35.023,
-   "end": 35.163,
+   "start": 35.368,
+   "end": 35.508,
    "line": 12
   },
   {
    "text": "das",
-   "start": 35.163,
-   "end": 35.363,
+   "start": 35.508,
+   "end": 35.708,
    "line": 12
   },
   {
    "text": "nächste",
-   "start": 35.363,
-   "end": 35.563,
+   "start": 35.708,
+   "end": 35.908,
    "line": 12
   },
   {
    "text": "Mal",
-   "start": 35.563,
-   "end": 35.783,
+   "start": 35.908,
+   "end": 36.128,
    "line": 12
   },
   {
    "text": "sagst:",
-   "start": 35.783,
-   "end": 36.183,
+   "start": 36.128,
+   "end": 36.528,
    "line": 12
   }
  ],
@@ -769,18 +769,18 @@
   {
    "art": "fakt",
    "text": "Folg mir, wenn du wissen willst, warum du tust, was du tust.",
-   "start": 31.25,
-   "end": 34.305
+   "start": 31.707,
+   "end": 34.65
   },
   {
    "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 34.505,
-   "end": 36.183
+   "start": 34.85,
+   "end": 36.528
   }
  ],
  "ev": {
-  "end": 36.576,
+  "end": 36.921,
   "fresse0": 0.42,
   "ich0": 0.95,
   "guter0": 1.67,
@@ -826,12 +826,12 @@
   "handy10": 29.341,
   "ja10": 30.001,
   "nein10": 30.63,
-  "folg11": 31.25,
-  "warum11": 32.857,
-  "was11": 33.625,
-  "und12": 34.505,
-  "bevor12": 34.763,
-  "sagst12": 35.783,
+  "folg11": 31.707,
+  "warum11": 33.202,
+  "was11": 33.97,
+  "und12": 34.85,
+  "bevor12": 35.108,
+  "sagst12": 36.128,
   "z0": 0.0,
   "z1": 3.01,
   "z2": 5.694,
@@ -843,7 +843,7 @@
   "z8": 22.64,
   "z9": 24.771,
   "z10": 27.381,
-  "z11": 31.25,
-  "z12": 34.505
+  "z11": 31.707,
+  "z12": 34.85
  }
 }

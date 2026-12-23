@@ -237,8 +237,8 @@ const TuerG: React.FC<{auf: number; lw: (v: number) => number}> = ({auf, lw}) =>
     </g>
   );
 };
-export const AutoHeckG: React.FC<{x: number; y: number; s?: number; tuer?: number; bremse?: number; blinker?: number; fenster?: 'dunkel' | 'offen'; glanz?: boolean; kennzeichen?: string; wippen?: number; children?: React.ReactNode}> =
-  ({x, y, s = 1, tuer, bremse = 0, blinker = 0, fenster = 'dunkel', glanz = true, kennzeichen = 'LAHM 0', wippen = 0, children}) => {
+export const AutoHeckG: React.FC<{x: number; y: number; s?: number; tuer?: number; bremse?: number; blinker?: number; fenster?: 'dunkel' | 'offen'; glanz?: boolean; kennzeichen?: string; wippen?: number; wischer?: boolean; children?: React.ReactNode}> =
+  ({x, y, s = 1, tuer, bremse = 0, blinker = 0, fenster = 'dunkel', glanz = true, kennzeichen = 'LAHM 0', wippen = 0, wischer = true, children}) => {
     // Linienstärke wächst langsamer als das Auto: klein nicht unsichtbar, groß nicht klobig
     const lw = (v: number) => (v * Math.pow(s, 0.4)) / s;
     const id = useUid('hk'), sid = useUid('hs');
@@ -283,7 +283,7 @@ export const AutoHeckG: React.FC<{x: number; y: number; s?: number; tuer?: numbe
           </>}
           <L d={scheibe} s={lw(5)} seed="hf" />
           {/* Heckwischer */}
-          <Gl d="M 8 -181 L 74 -199" w={lw(4)} c={fenster === 'dunkel' ? P : K} /><circle cx={8} cy={-180} r={5} fill={K} />
+          {wischer && <><Gl d="M 8 -181 L 74 -199" w={lw(4)} c={fenster === 'dunkel' ? P : K} /><circle cx={8} cy={-180} r={5} fill={K} /></>}
           {/* Klappe: Fugen, Griffmulde, Kennzeichen */}
           <Gl d="M -122 -172 C -118 -140 -122 -110 -118 -82 M 122 -172 C 118 -140 122 -110 118 -82" w={lw(2.4)} />
           <Gl d="M -122 -158 C -60 -150 60 -150 122 -158" w={lw(2.4)} />
@@ -683,7 +683,11 @@ export const KrankenzimmerG: React.FC<{lehne?: number; ebene?: 'alle' | 'hinten'
   const [mx, my] = q(-0.2, 1.8, zw - 0.25);
   const lauf = cl(puls);
   const ekg = [[-46, 0], [-26, 0], [-20, -7], [-14, 0], [-8, 4], [-2, -24], [5, 15], [11, 0], [22, -6], [30, 0], [46, 0]] as Pt[];
-  const ekgL = ekg.filter((p) => p[0] <= -46 + 92 * lauf);
+  // Wie auf echten Monitoren: die neue Spur schiebt eine kleine Lücke vor sich her, die alte bleibt rechts davon stehen.
+  // Die Kurve ist nie weg, auch nicht beim Neubeginn (Abnahme 3, Punkt 12).
+  const ekgY = (x: number) => { const i = Math.max(1, ekg.findIndex((p) => p[0] >= x)); const [a, b] = [ekg[i - 1], ekg[i]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); };
+  const ekgTeil = (von: number, bis: number) => (bis - von < 0.5 ? '' : 'M ' + [[von, ekgY(von)] as Pt, ...ekg.filter((p) => p[0] > von && p[0] < bis), [bis, ekgY(bis)] as Pt].map((p) => `${n1(mx + p[0])} ${n1(my - 6 + p[1])}`).join(' L '));
+  const kopf = -46 + 92 * lauf, luecke = 14 * Math.min(1, lauf * 8);
   return (
     <g>
       {ebene !== 'vorne' && <>
@@ -707,7 +711,7 @@ export const KrankenzimmerG: React.FC<{lehne?: number; ebene?: 'alle' | 'hinten'
         {/* Monitor: dunkler Nebenfleck mit Herzkurve */}
         <Gl d={`M ${n1(mx)} ${n1(my + 40)} L ${n1(mx)} ${n1(q(0, 1.49, zw)[1])}`} w={6} />
         <path d={rr(mx - 66, my - 46, 132, 92, 10)} fill={K} />
-        <path d={'M ' + ekgL.map((p) => `${n1(mx + p[0])} ${n1(my - 6 + p[1])}`).join(' L ')} fill="none" stroke={P} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />
+        <path d={lauf >= 1 ? ekgTeil(-46, 46) : `${ekgTeil(-46, kopf)} ${ekgTeil(Math.min(46, kopf + luecke), 46)}`} fill="none" stroke={P} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />
         <Gl d={`M ${n1(mx - 46)} ${n1(my + 30)} L ${n1(mx - 10)} ${n1(my + 30)} M ${n1(mx + 4)} ${n1(my + 30)} L ${n1(mx + 28)} ${n1(my + 30)}`} w={4} c={G} />
 
         {/* Tropf: Ständer, Beutel, Kammer, Schlauch bis an die Matratze */}
@@ -1008,8 +1012,8 @@ export const spiegelZuHandy = (t: number, nach: Geraet = HANDY_FRAME0, von: {x: 
   const u = weich(t), m = (a: number, b: number) => mix(a, b, u), I = INNENSPIEGEL, s = von.s;
   return {x: m(von.x, nach.x), y: m(von.y, nach.y), w: m(I.w * s, nach.w), h: m(I.h * s, nach.h), r: m(I.r * s, nach.r), rot: nach.rot * u, rand: m(I.rand * s, nach.rand)};
 };
-export const InnenspiegelG: React.FC<{x?: number; y?: number; s?: number; morph?: number; nach?: Geraet; halter?: number; children?: React.ReactNode; inhalt?: React.ReactNode}> =
-  ({x = INNENSPIEGEL.x, y = INNENSPIEGEL.y, s = 1, morph = 0, nach = HANDY_FRAME0, halter = 700, children, inhalt}) => {
+export const InnenspiegelG: React.FC<{x?: number; y?: number; s?: number; morph?: number; nach?: Geraet; halter?: number; glas?: boolean; children?: React.ReactNode; inhalt?: React.ReactNode}> =
+  ({x = INNENSPIEGEL.x, y = INNENSPIEGEL.y, s = 1, morph = 0, nach = HANDY_FRAME0, halter = 700, glas = true, children, inhalt}) => {
     const id = useUid('is'), t = cl(morph);
     const g = spiegelZuHandy(t, nach, {x, y, s});
     const k = t <= 0 ? s : 1, weg = weich(t * 2.2); // Halter fährt zu Beginn nach oben aus dem Bild
@@ -1037,7 +1041,7 @@ export const InnenspiegelG: React.FC<{x?: number; y?: number; s?: number; morph?
             {/* Spiegelbild dreht nicht mit: Augen bleiben waagerecht */}
             {wisch < 1 && <g transform={`rotate(${n1(-g.rot)})`}>{children}</g>}
             {/* Glas: zwei Lichtstreifen links oben, Schatten an der Unterkante */}
-            {t < 0.5 && <g opacity={1}>
+            {t < 0.5 && glas && <g>
               <Gl d="M -352 40 L -262 -96 M -322 66 L -214 -96" w={5} c={G} />
               <Feder box={[60, 74, 330, 40]} winkel={0} abstand={11} w={3} c={G} locker={0.4} seed="isg" />
             </g>}

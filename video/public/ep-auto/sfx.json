@@ -20,7 +20,7 @@
    "args": {
     "dur": 5.4
    },
-   "gain": 0.09,
+   "gain": 0.162,
    "was": "Fahrtwind kommt mit der Rückfahrt",
    "bett": true
   },
@@ -28,7 +28,7 @@
    "t": 3.03,
    "synth": "wisch",
    "args": {},
-   "gain": 0.12,
+   "gain": 0.26,
    "was": "App-Wechsel"
   },
   {
@@ -37,7 +37,7 @@
    "args": {
     "n": 1
    },
-   "gain": 0.4,
+   "gain": 0.578,
    "was": "Tipp-Klick 1 an Schatz"
   },
   {
@@ -46,7 +46,7 @@
    "args": {
     "n": 1
    },
-   "gain": 0.4,
+   "gain": 0.481,
    "was": "Tipp-Klick 2 an Schatz"
   },
   {
@@ -55,7 +55,7 @@
    "args": {
     "n": 1
    },
-   "gain": 0.4,
+   "gain": 0.481,
    "was": "Tipp-Klick 3 an Schatz"
   },
   {
@@ -64,7 +64,7 @@
    "args": {
     "n": 1
    },
-   "gain": 0.4,
+   "gain": 0.592,
    "was": "Tipp-Klick 4 an Schatz"
   },
   {
@@ -74,7 +74,7 @@
     "dur": 0.42,
     "hi": 3200
    },
-   "gain": 0.17,
+   "gain": 0.385,
    "was": "Handy fällt aus dem Bild"
   },
   {
@@ -91,7 +91,7 @@
     "dur": 0.4,
     "hi": 2800
    },
-   "gain": 0.11,
+   "gain": 0.423,
    "was": "Schild fliegt in die Mitte"
   },
   {
@@ -100,7 +100,7 @@
    "args": {
     "dur": 0.3
    },
-   "gain": 0.12,
+   "gain": 0.206,
    "was": "Ring reißt auf"
   },
   {
@@ -114,14 +114,14 @@
    "t": 9.77,
    "synth": "herzton",
    "args": {},
-   "gain": 0.07,
+   "gain": 0.114,
    "was": "zweiter Herzton"
   },
   {
    "t": 11.24,
    "synth": "wisch",
    "args": {},
-   "gain": 0.09,
+   "gain": 0.416,
    "was": "Fragebogen schiebt sich herein"
   },
   {
@@ -132,7 +132,7 @@
     "dt": 0.05,
     "f": 2100
    },
-   "gain": 0.24,
+   "gain": 2.373,
    "was": "Regler ratscht"
   },
   {
@@ -148,7 +148,7 @@
    "args": {
     "dur": 0.35
    },
-   "gain": 0.1,
+   "gain": 0.452,
    "was": "Seite blättert"
   },
   {
@@ -179,7 +179,7 @@
     "dur": 0.42,
     "hi": 3200
    },
-   "gain": 0.13,
+   "gain": 0.451,
    "was": "durch die Heckscheibe"
   },
   {
@@ -198,7 +198,7 @@
     "dur": 0.4,
     "hi": 2600
    },
-   "gain": 0.08,
+   "gain": 0.44,
    "was": "Kamera auf den Spiegel"
   },
   {
@@ -208,7 +208,7 @@
     "dur": 0.38,
     "hi": 3000
    },
-   "gain": 0.1,
+   "gain": 0.457,
    "was": "Spiegel dreht sich zum Handy"
   },
   {
@@ -219,7 +219,7 @@
     "dt": 0.14,
     "f": 2400
    },
-   "gain": 0.18,
+   "gain": 2.373,
    "was": "drei Kommentare rücken ein"
   },
   {
@@ -232,78 +232,78 @@
    "was": "Rotkreis um das leere Feld"
   },
   {
-   "t": 31.17,
+   "t": 31.567,
    "synth": "wisch",
    "args": {},
-   "gain": 0.09,
+   "gain": 0.38,
    "was": "Kommentare gleiten weg"
   },
   {
-   "t": 31.7,
+   "t": 32.033,
    "synth": "klick",
    "args": {},
    "gain": 0.42,
    "was": "Tipp auf Folgen"
   },
   {
-   "t": 33.58,
+   "t": 33.922,
    "synth": "wisch",
    "args": {},
-   "gain": 0.1,
+   "gain": 0.368,
    "was": "Kommentarfeld öffnet sich"
   },
   {
-   "t": 34.42,
+   "t": 34.765,
    "synth": "tipp",
    "args": {
     "n": 1
    },
-   "gain": 0.3,
+   "gain": 0.695,
    "was": "Tipp ins Feld"
   },
   {
-   "t": 35.05,
+   "t": 35.395,
    "synth": "tipp",
    "args": {
     "n": 1
    },
-   "gain": 0.36,
+   "gain": 0.718,
    "was": "Vorschlag \"Ich\""
   },
   {
-   "t": 35.371,
+   "t": 35.713,
    "synth": "tipp",
    "args": {
     "n": 1
    },
-   "gain": 0.36,
+   "gain": 0.694,
    "was": "Vorschlag \"bin\""
   },
   {
-   "t": 35.692,
+   "t": 36.031,
    "synth": "tipp",
    "args": {
     "n": 1
    },
-   "gain": 0.36,
+   "gain": 0.678,
    "was": "Vorschlag \"ein\""
   },
   {
-   "t": 36.012,
+   "t": 36.349,
    "synth": "tipp",
    "args": {
     "n": 1
    },
-   "gain": 0.36,
+   "gain": 0.727,
    "was": "Vorschlag \"guter\""
   },
   {
-   "t": 36.333,
+   "t": 36.667,
    "synth": "tipp",
    "args": {
     "n": 1
    },
-   "gain": 0.36,
+   "gain": 0.744,
    "was": "Vorschlag \"Autofahrer\""
   }
  ]

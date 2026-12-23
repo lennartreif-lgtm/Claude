@@ -31,7 +31,7 @@ GAPMAX = 0.1    # längste Pause zwischen zwei Wörtern im Satz (0.2 klang an Z�
 SATZGAP = 0.26   # nach Satzende innerhalb einer Zeile
 LINEGAP = 0.34   # zwischen zwei Zeilen: Luft zum Atmen, der Schnitt sitzt hier
 # Spannungspausen vor bestimmten Wörtern: (Wort, Zeile) -> Pause in Sekunden
-SPANNUNG = {("den", 2): 0.32, ("forscher", 3): 0.45, ("warum", 6): 0.6, ("weil", 7): 0.5, ("mit", 8): 0.8, ("also", 9): 0.45, ("ehrlich", 10): 0.85}  # nur zwischen Zeilen: Pausen mitten im Satz klangen wie ein Hänger (16.12.2026)
+SPANNUNG = {("den", 2): 0.32, ("forscher", 3): 0.45, ("warum", 6): 0.6, ("weil", 7): 0.5, ("mit", 8): 0.8, ("also", 9): 0.45, ("ehrlich", 10): 0.85, ("folg", 11): 0.7}  # nur zwischen Zeilen: Pausen mitten im Satz klangen wie ein Hänger (16.12.2026)
 
 
 def norm(w):
@@ -51,6 +51,39 @@ for l in open(TEXT, encoding="utf-8"):
     art, s = (m.group(1), m.group(2)) if m else ("fakt", l)
     lines.append((art, s.split("||")[0].strip()))
     paras.append(p)
+# Echte Stille vor bestimmten Zeilen nachmessen: Whisper legte "ich." und "Wie" aneinander,
+# obwohl die Stimme nur 0,1 s Luft ließ (17.12.2026). Fehlende Stille an der leisesten Stelle einfügen.
+MINLINE = {2: 0.32, 3: 0.45, 6: 0.6, 7: 0.5, 8: 0.8, 9: 0.45, 10: 0.85, 11: 0.7}
+
+
+def stille_vor_zeilen(voice, zeilen):
+    env4 = np.sqrt(np.convolve(voice ** 2, np.ones(480) / 480, mode="same"))
+    for li, want in zeilen.items():
+        ws = [w for w in words if w["line"] == li]
+        pv = [w for w in words if w["line"] == li - 1]
+        a0, b0 = int((pv[-1]["start"] + 0.08) * SR), int(ws[0]["end"] * SR)
+        q = np.concatenate([[False], env4[a0:b0] < 0.03 * env4.max(), [False]]).astype(np.int8)
+        d_ = np.diff(q)
+        runs = list(zip(np.where(d_ == 1)[0], np.where(d_ == -1)[0]))
+        if not runs:
+            continue
+        st, en = max(runs, key=lambda r: r[1] - r[0])
+        have = (en - st) / SR
+        if have >= want:
+            continue
+        at_, n_ = a0 + (st + en) // 2, int((want - have) * SR)
+        voice = np.concatenate([voice[:at_], np.zeros(n_, np.float32), voice[at_:]])
+        for w in words:
+            for k_ in ("start", "end"):
+                if w[k_] * SR >= at_:
+                    w[k_] = round(w[k_] + n_ / SR, 3)
+        for w in ws:  # Whisper setzte den Zeilenanfang zu früh: an das Ende der Stille legen
+            w["start"] = max(w["start"], round((at_ + n_) / SR + (en - st) / SR / 2, 3))
+            w["end"] = max(w["end"], w["start"] + 0.05)
+        print(f"Zeile {li}: Stille {have:.2f} s auf {want:.2f} s verlängert")
+    return voice
+
+
 script = [(w, li) for li, (_, s) in enumerate(lines) for w in s.split()]
 
 if VOICE == "-":
@@ -68,6 +101,11 @@ elif VOICE.endswith(".npy"):
     # ---------- fertige Stimmspur: kein Whisper, keine Pausenarbeit, Zeiten bleiben exakt ----------
     voice = np.load(VOICE).astype(np.float32)
     words = json.load(open(f"{OUT}/timeline.json", encoding="utf-8"))["words"]
+    alt = json.load(open(f"{OUT}/timeline.json", encoding="utf-8"))["duration"]
+    if abs(len(voice) / SR - alt) > 0.02:
+        sys.exit(f"Stimmspur ({len(voice) / SR:.3f} s) passt nicht zur timeline.json ({alt} s): die Pausen kämen doppelt hinein. Bitte die zuletzt mit NUR_STIMME gespeicherte Spur nehmen.")
+    # Nur ausdrücklich genannte Zeilen verlängern, zum Beispiel PAUSE_ZEILEN=11 (Paket 36, Runde 2). Danach mit NUR_STIMME neu speichern.
+    voice = stille_vor_zeilen(voice, {int(z): MINLINE[int(z)] for z in os.environ.get("PAUSE_ZEILEN", "").split(",") if z})
     total = len(voice) / SR
 else:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", VOICE, "-af", f"atempo={TEMPO}", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
@@ -218,33 +256,7 @@ else:
         total = len(voice) / SR
         print("Zögerer gekürzt:", len(kurz), "neue Dauer", round(total, 2))
 
-    # Echte Stille vor bestimmten Zeilen nachmessen: Whisper legte "ich." und "Wie" aneinander,
-    # obwohl die Stimme nur 0,1 s Luft ließ (17.12.2026). Fehlende Stille an der leisesten Stelle einfügen.
-    MINLINE = {2: 0.32, 3: 0.45, 6: 0.6, 7: 0.5, 8: 0.8, 9: 0.45, 10: 0.85}
-    env4 = np.sqrt(np.convolve(voice ** 2, np.ones(480) / 480, mode="same"))
-    for li, want in MINLINE.items():
-        ws = [w for w in words if w["line"] == li]
-        pv = [w for w in words if w["line"] == li - 1]
-        a0, b0 = int((pv[-1]["start"] + 0.08) * SR), int(ws[0]["end"] * SR)
-        q = np.concatenate([[False], env4[a0:b0] < 0.03 * env4.max(), [False]]).astype(np.int8)
-        d_ = np.diff(q)
-        runs = list(zip(np.where(d_ == 1)[0], np.where(d_ == -1)[0]))
-        if not runs:
-            continue
-        st, en = max(runs, key=lambda r: r[1] - r[0])
-        have = (en - st) / SR
-        if have >= want:
-            continue
-        at_, n_ = a0 + (st + en) // 2, int((want - have) * SR)
-        voice = np.concatenate([voice[:at_], np.zeros(n_, np.float32), voice[at_:]])
-        for w in words:
-            for k_ in ("start", "end"):
-                if w[k_] * SR >= at_:
-                    w[k_] = round(w[k_] + n_ / SR, 3)
-        for w in ws:  # Whisper setzte den Zeilenanfang zu früh: an das Ende der Stille legen
-            w["start"] = max(w["start"], round((at_ + n_) / SR + (en - st) / SR / 2, 3))
-            w["end"] = max(w["end"], w["start"] + 0.05)
-        print(f"Zeile {li}: Stille {have:.2f} s auf {want:.2f} s verlängert")
+    voice = stille_vor_zeilen(voice, MINLINE)
     total = len(voice) / SR
 
 segs = []
@@ -581,9 +593,36 @@ if voice is not None:
     mix = voice + sfx * 0.36
     mix /= max(1e-6, np.abs(mix).max())
     mix *= 0.93
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                    "-af", "loudnorm=I=-14:TP=-1.0:LRA=9", "-ar", str(SR), "-ac", "2", f"{OUT}/mix.wav"],
-                   input=mix.astype(np.float32).tobytes(), check=True)
+    # Lautheit in zwei Schritten: loudnorm regelt, danach wird gemessen und genau auf -14 LUFS gestellt (Spitze höchstens -1,2 dB)
+    roh = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-14:TP=-1.0:LRA=9",
+                          "-ar", str(SR), "-ac", "2", "-f", "f32le", "-"], input=mix.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    aus = np.frombuffer(roh, np.float32).copy()
+
+    def messen(x):
+        m = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af", "ebur128=peak=true", "-f", "null", "-"],
+                           input=x.tobytes(), capture_output=True).stderr.decode().split("Summary:")[1]
+        return float(re.search(r"I:\s+(-?[\d.]+)", m).group(1)), float(re.search(r"Peak:\s+(-?[\d.]+)", m).group(1))
+    for _ in range(3):
+        laut, spitze = messen(aus)
+        hub = min(-14.0 - laut, -1.2 - spitze)
+        if abs(hub) < 0.05:
+            break
+        aus *= 10 ** (hub / 20)
+    print("Lautheit, True Peak:", *messen(aus))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", f"{OUT}/mix.wav"], input=aus.tobytes(), check=True)
+
+    # Pegelliste: lautestes 50-ms-Fenster jedes Geräuschs gegen den Pegel der Stimme (Effektivwert, Pausen ausgenommen)
+    fen = int(0.05 * SR)
+    pegel = lambda x: np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(fen) / fen, mode="same"))
+    vp = pegel(voice)
+    ref = np.sqrt(np.mean(vp[vp > 0.1 * vp.max()] ** 2))
+    sp = pegel(sfx * 0.36)
+    for e in liste["sfx"]:
+        i0 = int(e["t"] * SR)
+        i1 = i0 + int((0.4 if not e.get("bett") else 0.6) * SR)
+        naechst = [int(q["t"] * SR) for q in liste["sfx"] if not q.get("bett") and q["t"] > e["t"] + 0.01]
+        i1 = min([i1] + naechst)
+        print(f"PEGEL {round(e['t'] * 30):5d} {20 * np.log10(sp[i0:max(i1, i0 + 10)].max() / ref + 1e-9):6.1f} dB  {e['was']}")
 
 json.dump({"duration": round(total, 3), "platzhalter": voice is None, "words": words, "segs": segs,
            "ev": {k: round(v, 3) for k, v in ev.items()}},
