@@ -27,6 +27,7 @@ Pflichtlektüre vor jeder Figur. Farben, Schrift und Bewegung regelt video/ci/CI
 ## Hals, Schulter, Ellbogen
 - Trapez geht vom Hinterhaupt zum äußeren Drittel des Schlüsselbeins und zum Acromion [Q12]. Die Schulter ist darum eine Schräge, keine Waagrechte, und der Delta sitzt wie eine gerundete Pyramide darüber [Q13].
 - Kopfwender: V von hinter dem Ohr zur Drosselgrube. Hals im Halbprofil nach vorn geneigt [Q13]. Kinnschatten liegt immer auf dem Hals.
+- Vom Hals bis zum Oberarm eine fallende Linie ohne Absatz, höchster Punkt am Hals. Eine Kuppel auf dem Schulterpunkt liest sich als Puffärmel. Hals kurz halten: Kragen sitzt am Halsansatz, Kinnschatten reicht fast bis dorthin.
 - Von hinten: Hals, Trapezschräge, Delta, dann erst Arm. Innenkanten der Schulterblätter und Wirbelrinne nur als kurze, offene Schatten. Geht der Arm hoch, wandert der untere Winkel nach außen vorn [Q12].
 - Ellbogen: gestreckt liegen beide Knochenhöcker und die Spitze auf einer Linie, gebeugt bilden sie ein Dreieck. Beugung bis etwa 145 Grad [Q14]. Gebeugt also Spitze außen zeigen, nie einen runden Schlauch.
 - Schulter- und Beckenlinie kippen gegenläufig, Standbeinseite: Becken hoch, Schulter tief.
@@ -67,7 +68,8 @@ Blick zuerst, dann Lid, dann Kopf, jeweils 2 bis 4 Frames versetzt. Oberlid ist 
 ## Haar und Bart als Masse
 - Erst dunkelste und hellste Fläche, dann wenige Strähnen. Haar beschreibt die Kopfform und folgt demselben Licht wie das Gesicht [Q18].
 - Haaransatz als kurze, ungleiche Striche, nie als Linie. Umriss leicht wellig, sonst wirkt das Haar wie ein Helm.
-- Hinterkopf: Wirbel sitzt oben und seitlich der Mitte, alle Strähnen laufen von dort. Büschel ungleich breit, Schattenkeil nur an der Unterseite.
+- Hinterkopf: Wirbel sitzt oben und seitlich der Mitte, alle Strähnen laufen von dort. Eine ruhige Masse mit weichem Nackenrand aus feinen Härchen, Strähnen nur im Schatten, keine Zacken.
+- "du": offene Augen, weiche Wange, keine Schraffur um den Mund, sie liest sich als Stoppeln. Stolz lächelt mit beiden Mundwinkeln, ein einzelner wirkt hämisch.
 - Vollbart: dunkle Masse mit gezacktem Rand, helle Striche in Wuchsrichtung an der Lichtseite, Lippe klein und grau. Wange über dem Bart bleibt frei.
 
 ## Stoff
@@ -107,10 +109,9 @@ Doppelte Linie, wo der Ärmel den Rumpf deckt. Nackenlinie steht heraus, wenn de
 10. Zwischenstellungen (0,3 und 0,6 jeder Bewegung) gerendert und ohne Lücken?
 
 ## Eigene Schwächen (Selbstkritik an Realfiguren, 23.12.2026)
-- Rumpf bleibt frontal, nur der Kopf dreht. Handlungslinie und gedrehte Hüfte fehlen noch.
-- Faust am Kinn verdeckt den Kiefer. In Zwischenständen kreuzen Hände den Rumpf ohne Schlagschatten.
+- Rumpf dreht leicht mit, die Hüfte noch nicht. Eine Handlungslinie durch den ganzen Körper fehlt.
+- Faust am Kinn verdeckt den Kiefer.
 - "du" gibt es nur im Dreiviertel nach rechts (15 bis 34 Grad). Frontal und nach links fehlen.
-- Haar von hinten in Papierfarbe wirkt strähnig, in Grau oder Tusche besser.
 - Stoff hat nur eine Sorte Falten, Hemd und Strick unterscheiden sich kaum. Es gibt noch keine Frau, kein Kind, keine alte Person in dieser Qualität.
 
 ## Quellen

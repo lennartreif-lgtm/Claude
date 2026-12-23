@@ -49,5 +49,8 @@ const BLAETTER: Record<string, [number, number, React.ReactNode]> = {
     {([[30, 0, 0], [30, 0.5, 0], [30, 1, 0], [30, 0, 0.5], [30, 0, 1], [34, 0, 0], [15, 0, 0], [24, 0, 0]] as const).map(([d, b, m], i) => <g key={i}><DuReal x={170 + i * 295} y={200} s={0.9} dreh={d} blink={b} sprich={m} haltung="haengt" ausdruck="neutral" blick={[0, 0]} k={'m' + i} /><rect x={i * 295} y={560} width={300} height={940} fill="#F3EEE4" /></g>)}
     {([[0, 0, 0], [0, 1, 0], [0, 0, 1], [26, 0.5, 0], [26, 0, 1], [-26, 0, 0], [-26, 0, 0], [35, 0, 0]] as const).map(([d, b, m], i) => <g key={i}><MannKapuze x={170 + i * 295} y={860} s={0.9} dreh={d} blink={b} sprich={m} kapuze={i % 2 === 0} blick={[0, 0]} k={'n' + i} /></g>)}
   </>],
+  rbew: [2400, 1700, <>{([0, 0.2, 0.4, 0.6, 0.8, 1]).map((t, i) => <g key={i}>
+    <RueckenReal x={200 + i * 400} y={130} s={0.6} beine={false} kopf={t} k={'rk' + i} /><RueckenReal x={200 + i * 400} y={690} s={0.6} beine={false} dreh={-1 + 2 * t} haar="mittel" haarFarbe="#8E877C" farbe="#F3EEE4" k={'rd' + i} /><RueckenReal x={200 + i * 400} y={1250} s={0.6} beine={false} schulter={t} haltung="taschen" haarFarbe="#F3EEE4" k={'rs' + i} /></g>)}</>],
+  habew: [2400, 1300, <>{([0, 0.2, 0.4, 0.6, 0.8, 1]).map((t, i) => <g key={i}><HandReal x={160 + i * 390} y={190} s={0.9} art="foto" auf={t} lang={180} k={'hf' + i} /><HandReal x={70 + i * 390} y={560} s={1.1} art="zeigt" auf={t} lang={120} k={'hz' + i} /><HandReal x={190 + i * 390} y={900} s={1.4} art="faust" auf={t} lang={130} k={'hx' + i} /></g>)}</>],
 };
 export const blatt = (n: string) => { const [w, h, c] = BLAETTER[n]; return {w, h, svg: renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>{c}</svg>)}; };
