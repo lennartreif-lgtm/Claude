@@ -18,9 +18,12 @@ def weichrand(w, h):
     k = max(10, min(w, h) * .07); q = lambda n: np.clip((np.minimum(np.arange(n), np.arange(n)[::-1]) - 2) / k, 0, 1)
     s = lambda v: v * v * (3 - 2 * v)
     return (s(q(h))[:, None] * s(q(w))[None])[..., None].astype(np.float32)
-def nachtrand(im, seite=True):  # gerissener weißer Papierrand wird dunkle Lavur
+def nachtrand(im, opt=True):  # gerissener weißer Papierrand wird dunkle Lavur
     from scipy import ndimage as nd
-    a = np.asarray(im).astype(np.float32) / 255; L = a.mean(2); lab, n = nd.label(nd.binary_closing(L > .42, iterations=1)); rand = set(np.unique(np.concatenate([q.ravel() for q in (lab[:, :26], lab[:, -26:], lab[:26], lab[-34:])]))) - {0}
+    a = np.asarray(im).astype(np.float32) / 255; L = a.mean(2); hell = nd.binary_closing(L > (opt.get('schwelle', .42) if isinstance(opt, dict) else .42), iterations=1)
+    if isinstance(opt, dict):  # nur ein Streifen am Rand darf gefüllt werden: links/rechts, oben, unten in Punkten
+        sx, so, su = opt['streifen']; z = np.ones_like(hell); z[so:L.shape[0] - su, sx:L.shape[1] - sx] = False; hell &= z
+    lab, n = nd.label(hell); rand = set(np.unique(np.concatenate([q.ravel() for q in (lab[:, :26], lab[:, -26:], lab[:26], lab[-34:])]))) - {0}
     m = nd.gaussian_filter(nd.binary_dilation(np.isin(lab, list(rand)), iterations=5).astype(np.float32), 3)[..., None]; g = np.random.default_rng(3)
     r = nd.zoom(g.random((21, 13)), (L.shape[0] / 21, L.shape[1] / 13), order=3); r = .07 + .07 * r + .02 * g.random(L.shape)
     return Image.fromarray((np.clip(a * (1 - m) + r[..., None] * m, 0, 1) * 255).astype(np.uint8))
@@ -29,7 +32,7 @@ for name, b in J['bilder'].items():
     if nur and name not in nur: continue
     t = time.time(); roh = Image.open(f"{R}/{b['datei']}.png").convert('RGB')
     if b.get('spiegeln'): roh = roh.transpose(Image.FLIP_LEFT_RIGHT)
-    if b.get('nachtrand'): roh = nachtrand(roh)
+    if b.get('nachtrand'): roh = nachtrand(roh, b['nachtrand'])
     f, par = farbe(roh, b.get('rot', True), [tuple(o) for o in b.get('ohne', [])]); ziel = f'{Z}/{name}.png'
     if not os.path.exists(ziel): Image.fromarray(hoch(f)).save(ziel)
     G = np.asarray(Image.open(ziel).convert('RGB'))

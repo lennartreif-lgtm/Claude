@@ -40,7 +40,7 @@ const Zeile: React.FC<{y: number; x?: number; b?: number; children: React.ReactN
 // ---------- PLATZHALTER: fehlt noch in der Welt (illustrator) ----------
 
 // ---------- Folgen (Zeile 13): der Film läuft als Video im gemalten Handy ----------
-const D = {x: 300, y: 300, w: 480, h: 1000, r: 40}; // Display im gemalten Bild, 1080 x 1920
+const D = {x: 266, y: 204, w: 552, h: 1244, r: 0}; // Display im gemalten Bild, 1080 x 1920
 const UI = 390, US = D.w / UI, UH = D.h / US;
 const KN_BILD: Pt = [D.x + 358 * US, D.y + (UH - 330 + 22) * US];
 const K_KNOPF: Kam = umPunkt(KN_BILD, [690, 900], 1.5);
@@ -52,15 +52,19 @@ const Handy: React.FC<{t: number}> = ({t}) => {
   const k0 = kamMix(kamMix(K_VOLL, RUHE, p9), K_KNOPF, n), k = p10 > 0 ? kamMix(k0, K_VOLL, p10) : zoomUm(k0, [690, 900], mix(1, 1.02, n));
   const dt = t - TAP, punkt = dt > -0.08 && dt < 0.4 ? {r: 26 + 20 * seg(dt, 0, 0.4, io), o: 0.42 * (dt < 0 ? (dt + 0.08) / 0.08 : 1 - seg(dt, 0.05, 0.4, io))} : null;
   const ui = seg(t, T9A + 0.55 * (T9E - T9A), T9E + 0.06, io) * (1 - seg(t, T10A, T10A + 0.22, io)), neig = 1.4 * Math.sin(Math.PI * seg(t, WENDE, WENDE + 0.9, sanft));
+  const da = Math.min(p9, 1 - p10), rahmen = seg(da, 0.45, 0.75, io), bw = mix(1080 * FS, D.w, seg(da, 0.1, 0.7, io));
   const video = (bw: number, bh: number) => { const s = Math.max(bw / 1080, bh / 1920); return <div style={{position: 'relative', width: bw, height: bh, overflow: 'hidden', background: '#1D1A16'}}><div style={{position: 'absolute', left: bw / 2 - 540 * s, top: bh / 2 - 960 * s, width: 1080, height: 1920, transformOrigin: '0 0', transform: `scale(${s.toFixed(5)})`}}><Film /></div></div>; };
   return <Kamera k={k}><div style={{position: 'absolute', inset: 0, transformOrigin: '540px 900px', transform: `rotate(${n2(neig)}deg)`}}>
     <Img src={staticFile('ep-familie/handy.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />
-    <div style={{position: 'absolute', left: D.x, top: D.y, width: D.w, height: D.h, borderRadius: D.r * (1 - p10) * p9, overflow: 'hidden'}}>
-      <div style={{width: UI, height: UH, transformOrigin: '0 0', transform: `scale(${US.toFixed(5)})`}}>
-        {ui > 0 && <TikTokKommentare w={UI} h={UH} offen={0} thema="dunkel" insel={false} eigen folgen={dt >= 0 ? dt : undefined} kanal={KANAL.name} beschreibung="Dreht er um? #psychofalle" video={video} />}
-        {ui < 1 && <div style={{position: 'absolute', left: 0, top: 0, width: UI, height: UH, clipPath: `inset(0 ${n2(100 * ui)}% 0 0)`}}>{video(UI, UH)}</div>}
-      </div>
-    </div></div>
+    {/* Das Bild ist breiter als das Display: der Ausschnitt schließt sich beim Schrumpfen, erst dann liegen Kerbe und Finger darüber */}
+    <div style={{position: 'absolute', left: DM[0] - bw / 2, top: D.y, width: bw, height: D.h, overflow: 'hidden', background: '#1D1A16'}}>
+      <div style={{position: 'absolute', left: bw / 2 - 540 * FS, top: D.h / 2 - 960 * FS, width: 1080, height: 1920, transformOrigin: '0 0', transform: `scale(${FS.toFixed(5)})`}}><Film /></div>
+    </div>
+    {ui > 0 && <div style={{position: 'absolute', left: D.x, top: D.y, width: UI, height: UH, transformOrigin: '0 0', transform: `scale(${US.toFixed(5)})`, overflow: 'hidden', clipPath: `inset(${n2(100 * (1 - ui))}% 0 0 0)`}}>
+      <TikTokKommentare w={UI} h={UH} offen={0} thema="dunkel" insel={false} eigen folgen={dt >= 0 ? dt : undefined} kanal={KANAL.name} beschreibung="Dreht er um? #psychofalle" video={video} />
+    </div>}
+    <Img src={staticFile('ep-familie/handy.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: rahmen}} />
+    </div>
     {punkt && <div style={{position: 'absolute', left: KN_BILD[0] - punkt.r, top: KN_BILD[1] - punkt.r, width: punkt.r * 2, height: punkt.r * 2, borderRadius: '50%', background: '#FFFFFF', opacity: punkt.o}} />}
   </Kamera>;
 };

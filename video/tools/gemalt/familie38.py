@@ -58,7 +58,7 @@ def s3b(t):
 # ---- Zeile 3: zwei Tage, fünf Töne ----
 SCH = [8.70, 8.867, 9.033, 9.2, 9.367]
 def s4(t):
-    b = B('De'); T = b.mit(mild=1) if 'mild' in b.z else b.b.clone(); boxen = [(0, 1100, 336, 330), (318, 1050, 462, 390), (770, 1010, 310, 200), (762, 1160, 318, 280)]
+    b = B('De'); la = seg(t, 9.12, 9.5); T = b.mit(mild=la) if la > 0 else b.b.clone(); boxen = [(0, 1100, 336, 330), (318, 1050, 462, 390), (770, 1010, 310, 200), (762, 1160, 318, 280)]
     for i, bx in enumerate(boxen):
         q = t - SCH[i]
         if q > -.1: T = lege(T, gegenstand('De', 'voll', bx, schwelle=.05), dy=-150 * (1 - cl((q + .1) / .1)) ** 1.5 - 9 * abs(fed(q, 12, 22)) * (q > 0), schatten=.12)
@@ -122,8 +122,8 @@ def s6b(t):
     u = seg(t, 17.3, 18.9, lin); return kamera(T, b.d, z=mix(1.16, 1.1, u), c=(547, 787), ziel=(555, 787), par=(mix(-12, 12, u), 0.), dolly=.05, atem=atem(t))
 # ---- Zeile 7: Zündung, die Tür ----
 def s7a(t):
-    b = B('Z0'); u = seg(t, 18.3, 19.8, lin); q = fed(t - 18.95, 7, 60) * (t > 18.95) * 2.5
-    return kamera(b.b, b.d, z=mix(1.1, 1.24, u), c=(540, 900), ziel=(540 + q, 900 + q), par=(mix(-20, 20, u), 0.), dolly=.06)
+    b = B('Z1x'); u = seg(t, 18.3, 19.8, lin); q = fed(t - 18.95, 7, 60) * (t > 18.95) * 2.5
+    return kamera(b.b, b.d, z=mix(1.2, 1.36, u), c=(560, 930), ziel=(540 + q, 940 + q), par=(mix(-20, 20, u), 0.), dolly=.06)
 WK = lambda t: 11 * math.sin(2 * math.pi * 1.55 * t)
 def tuer(t, w, z, c=(557, 940), ziel=None, par=(0., 0.), dolly=0.):
     b = B('H1'); g, leer = handschnitt('H1', (676, 590, 122, 190), (745, 768), 768); T = lege(leer, g, dreh=w, um=(745, 768)); return kamera(T, b.d, z=z, c=c, ziel=ziel, par=par, dolly=dolly, atem=atem(t))
@@ -145,10 +145,18 @@ def s8(t):
         v = ((-200 + 2300 * (t - 22.84) / .62 + 200 - (yy + .25 * xx)) / 260).clamp(0, 1); r = ((r - .115) / .885).clamp(0, 1) * v * (.72 + .04 * math.sin(t * 3)) * ((690 - xx) / 160).clamp(0, 1) * ((1240 - yy) / 160).clamp(0, 1); X = 1 - (1 - X) * (1 - r)
     return SW(X, t - 15, .85)
 # ---- Zeile 9: wie früher ----
+KH = [(6.5, 59), (9, 56.5), (13, 56), (18, 58), (23, 64), (28, 73), (32, 66), (34, 59), (34, 48), (33, 38), (32.6, 28), (34, 22.5), (38, 20.5), (41, 21), (43, 26), (43, 36), (44.5, 46), (47, 51), (49.5, 47), (52.5, 33), (56, 19), (59, 13), (62.5, 11.8), (66, 14), (67, 20), (65.5, 32), (63.5, 42), (63, 52), (65.5, 51), (71, 37), (75.5, 25), (78, 18), (81, 17), (84.5, 21), (84.5, 25), (81.5, 37), (79, 45), (80, 45.5), (85, 35), (87.5, 30), (90, 28.5), (93.5, 31), (93, 36), (90.5, 46), (85, 59), (82.5, 68), (81, 80), (79, 90), (75.5, 98.5), (70, 107), (62, 106), (33, 104), (33, 100.5), (27, 97.5), (19.5, 90), (15.5, 79), (11, 66)]
+KB = [(33, 101), (40, 97.5), (50, 96.5), (58, 98.5), (65, 102.5), (71, 108), (75.5, 114), (75.5, 122), (72, 137), (28, 124), (30.5, 106)]
+def maske(punkte, o, weich=.9):
+    m = Image.new('L', (W * 2, H * 2), 0); ImageDraw.Draw(m).polygon([((x + o[0]) * 3, (y + o[1]) * 3) for x, y in punkte], 255)
+    return torch.from_numpy(np.asarray(m.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(weich))).copy()).float()[None] / 255
 def s9(t):
-    b = B('J1x'); u = seg(t, 24.1, 26.8, lin); w = 13 * math.sin(2 * math.pi * 1.5 * (t - 25.1)) * seg(t, 25.0, 25.3)
-    X = kamera(b.b, b.d, z=mix(1.1, 1.24, sanft(u)), c=(700, 700), par=(mix(20, -20, u), 0.), dolly=.06, atem=atem(t), extra=winke((840, 790), (840, 690), 120, w))
-    return X
+    """die Kinderhand liegt als eigenes Stück unter dem Bündchen und winkt um das Handgelenk"""
+    b = B('J1y'); u = seg(t, 24.1, 26.8, lin); w = 14 * math.sin(2 * math.pi * 1.5 * (t - 25.0)) * seg(t, 24.7, 25.1)
+    if 'kh' not in G_: v = B('J1x').b; G_['kh'] = (v, maske(KH, (508, 410)), (0, 0)); G_['kb'] = (v, maske(KB, (508, 410)), (0, 0))
+    T = lege(b.b.clone(), G_['kh'], dreh=w, um=(840, 775)); T = lege(T, G_['kb'])
+    X = kamera(T, b.d, z=mix(1.14, 1.55, sanft(u)), c=(760, 640), ziel=(mix(760, 700, sanft(u)), mix(640, 720, sanft(u))), par=(mix(8, -8, u), 0.), dolly=.02, atem=atem(t))
+    L = X.mean(0); ro = ((X[0] - X[1]) / .3).clamp(0, 1); return X * (1 - .34 * (1 - ((L - .55) / .3).clamp(0, 1)) * (1 - .55 * ro))  # Nacht im Auto, Tür und Schnee bleiben hell
 # ---- Zeile 10, 11: Rückspiegel ----
 _sp = Image.new('L', (720, 1280), 0); ImageDraw.Draw(_sp).polygon([(112, 360), (400, 354), (608, 368), (643, 387), (660, 422), (676, 640), (678, 692), (671, 744), (650, 772), (608, 783), (330, 771), (130, 757), (94, 741), (79, 702), (77, 640), (83, 480), (91, 402), (100, 372)], 255)
 SPM = torch.from_numpy(np.asarray(_sp.resize((W, H), Image.LANCZOS).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2.5))).copy()).float() / 255
@@ -169,9 +177,9 @@ def s10(t):
     return SK(X, 30 + t - .9 * halt, .55 * halt, .8, 1 - .85 * maske_sp(hoch))
 def maske_sp(h): return F.grid_sample(SPM[None, None], torch.stack(((560 + (xx - 540) / 1.1) * 2 / W - 1, (850 + (yy - mix(850, 610, h)) / 1.1) * 2 / H - 1), -1)[None], align_corners=False)[0, 0]
 # ---- Zeile 12, 13: Wende, Tür, zurück an den Tisch ----
-WE = E['warum12']; TL = (545, 822)
+WE = E['warum12']; TL = (500, 730)
 def s12(t, hin=0.):
-    b = B('L1'); z = 1.08 * (9 / 1.08) ** hin; X = kamera(b.b, b.d, z=z, c=TL, ziel=(mix(545, 540, hin), mix(822, 900, hin)), par=(mix(12, -8, seg(t, 36, 38, lin)), 0.), dolly=.1 * (1 - hin))
+    b = B('L1'); z = 1.08 * (9 / 1.08) ** hin; X = kamera(b.b, b.d, z=z, c=TL, ziel=(mix(500, 540, hin), mix(730, 900, hin)), par=(mix(12, -8, seg(t, 36, 38, lin)), 0.), dolly=.1 * (1 - hin), extra=winke((602, 786), (604, 758), 34, WK(t)))
     return SW(X, t - 24, .12 + .5 * hin, 1 - hin)
 def szene(t):
     T = [(3.02, 3.42, s1, s2, (420, 1000)), (5.72, 6.10, s2, s3a, (200, 900)), (7.02, 7.40, s3a, s3b, (900, 900)), (8.30, 8.68, s3b, s4, (800, 700)), (9.70, 9.98, s4, s4b, (430, 1500)), (11.55, 11.95, s4b, s5, (900, 300)),
@@ -183,9 +191,9 @@ def szene(t):
         v = neu
     if t < WE: return s10(t) if t < E['mir12'] else (s10(t) * (1 + .12 * seg(t, E['mir12'], E['mir12'] + .1))).clamp(0, 1)
     if t < WE + .9:  # die Wende: Reißschwenk mit Bewegungsunschärfe
-        n = 9; X = 0; A_, B_ = s10(t) * 1.12, s12(t); u = lambda q: sehr(cl((q - WE) / .9))
+        n = 27; X = 0; A_, B_ = s10(t) * 1.12, s12(t); u = lambda q: sehr(cl((q - WE) / .9))
         for i in range(n):
-            x = 1080 * 1.6 * u(t + (i / n - .5) / 30); q = xx + x; X = X + torch.where(q < 1080, probe(A_, q.clamp(max=1079), yy), torch.where(q > 1728, probe(B_, (q - 1728).clamp(min=0), yy), K * 1.5 + .05 * probe(NA[None], (q * .3) % W, yy)))
+            x = 1080 * 1.25 * u(t + (i / n - .5) / 30); q = xx + x; X = X + torch.where(q < 1080, probe(A_, q.clamp(max=1079), yy), torch.where(q > 1350, probe(B_, (q - 1350).clamp(min=0), yy), K * 1.5 + .05 * probe(NA[None], (q * .3) % W, yy)))
         return (X / n).clamp(0, 1)
     if t < 37.3: return s12(t)
     if t < 38.45:
