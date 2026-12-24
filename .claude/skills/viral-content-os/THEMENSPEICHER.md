@@ -203,7 +203,7 @@ So ist es gemeint:
 
 ## Themen, die man meidet
 
-- **Schon benutzt oder geplant:** Tiere essen, Chancen und Leiter, "Das war schon immer so", Lügen, Wegschauen, Neid, Doomscrolling, Einsamkeit, Kinder und Social Media, Konformität, Optimismus, Autofahren, Lästern (Paket 22), Stille und Stromschlag (Paket 19), Zeit für die Eltern, Auslandsjahr, Körpergröße. In Notion als Idee: Hochstapler, Aufschieben, Bereuen, Freunde, Gewöhnung an Gehalt.
+- **Schon benutzt oder geplant:** Mobbing im Gruppenchat, "War doch nur Spaß" (Paket 39), Tiere essen, Chancen und Leiter, "Das war schon immer so", Lügen, Wegschauen, Neid, Doomscrolling, Einsamkeit, Kinder und Social Media, Konformität, Optimismus, Autofahren, Lästern (Paket 22), Stille und Stromschlag (Paket 19), Zeit für die Eltern, Auslandsjahr, Körpergröße. In Notion als Idee: Hochstapler, Aufschieben, Bereuen, Freunde, Gewöhnung an Gehalt.
 - **Vom Nutzer abgelehnt:** Dating-Fotos und Entscheidungsblindheit, Diamantring, Spenden, Monopoly und Erbe, Milgram mit dem Knopf, Planungsfehlschluss, Ende-der-Geschichte-Illusion.
 - **Lagerthemen** (Parteien, Migration, Gendern, Impfen, Religion, Mann gegen Frau): Sie werden vor allem in der eigenen Blase geteilt, und ein Lager wird zum Feind.
 - **Schwache Gruppen als Pointe** (Armut, Krankheit, Behinderung, Gewicht): Das verletzt, ohne dass der Zuschauer etwas über sich lernt.

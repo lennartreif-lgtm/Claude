@@ -202,8 +202,8 @@ const sti = (n: StickerName, von: 'ich' | 'du', zeit: string, an: number, datum?
 const txt = (text: string, name: string, farbe: string, zeit: string, an: number, zeilen = 1): Ein => ({von: 'du', text, name, farbe, zeit, an, h: 24 + 34 * zeilen + 32});
 const Z2 = E.z2, m2 = (i: number) => fr(mix(Z2 - 0.1, E.fertig2 + 0.3, Math.pow(i / 8, 0.8)));
 const CHAT: Ein[] = [
-  {von: 'du', text: 'wer hat mathe', name: 'Can', farbe: '#E26A2C', zeit: '12:41', an: -9, h: 90, datum: '12. September'},
-  sti('er0', 'ich', '12:48', FLUG_E - 0.02), txt('😂😂😂', 'Mia', '#B14AC9', '12:48', m2(0)), sti('er1', 'ich', '13:02', m2(1), '4. Oktober'), txt('ich kann nicht mehr', 'Can', '#E26A2C', '13:03', m2(2)),
+  {von: 'du', text: 'wer hat mathe', name: 'Can', farbe: '#E26A2C', zeit: '12:41', an: -9, h: 90, datum: '15. September'},
+  sti('er0', 'ich', '12:48', FLUG_E - 0.02), txt('😂😂😂', 'Mia', '#B14AC9', '12:48', m2(0)), sti('er1', 'ich', '13:02', m2(1), '6. Oktober'), txt('ich kann nicht mehr', 'Can', '#E26A2C', '13:03', m2(2)),
   sti('er2', 'du', '09:15', m2(3), '11. November'), sti('er5', 'ich', '09:16', m2(4)), txt('neues Profilbild 💀', 'Mia', '#B14AC9', '09:17', m2(5)), sti('er3', 'ich', '20:33', m2(6), 'Gestern'), sti('er1', 'du', '20:33', m2(7)), sti('er4', 'ich', '12:50', m2(8), 'Heute'),
   txt('😂 hahaha', 'Ben', '#0C8F7E', '12:51', BEN)];
 const chatBei = (alle: Ein[], t: number) => { const da = alle.filter((m) => t >= m.an), versatz = da.reduce((s, m) => s + m.h * (1 - seg(t, m.an, m.an + 0.2, aus)), 0); return {da: da.slice(-6).map(({an, h, ...m}) => ({...m, pop: t - an > 1 ? undefined : Math.max(0.03, t - an)})), versatz}; };
@@ -235,7 +235,7 @@ const NOTIZ: {an: number; wer: string; text: string; n: StickerName}[] = [{an: V
 const ruettel = (t: number) => VIB.reduce((m, a) => Math.max(m, t > a && t < a + 0.36 ? Math.sin((Math.PI * (t - a)) / 0.36) ** 0.4 : 0), 0);
 const Sperre: React.FC<{t: number}> = ({t}) => { const an = seg(t, VIB[0] - 0.02, VIB[0] + 0.08, lin), gross = federSchwing(t - GESICHT8, 9, 16); return <Bild hg="#0B0A09">
   <g opacity={0.12 + 0.88 * an}><rect width={390} height={HPT} fill="#1D1A16" /><circle cx={320} cy={90 + 6 * Math.sin(t)} r={220} fill="#2B2721" /><circle cx={60} cy={640} r={260} fill="#26221D" />
-    <text x={195} y={118} textAnchor="middle" fontFamily={F.sans} fontSize={21} fontWeight={600} fill="#D9D2C4">Dienstag, 16. Dezember</text><text x={195} y={214} textAnchor="middle" fontFamily={F.sans} fontSize={98} fontWeight={700} letterSpacing={-3} fill="#F3EEE4">23:47</text></g>
+    <text x={195} y={118} textAnchor="middle" fontFamily={F.sans} fontSize={21} fontWeight={600} fill="#D9D2C4">Mittwoch, 16. Dezember</text><text x={195} y={214} textAnchor="middle" fontFamily={F.sans} fontSize={98} fontWeight={700} letterSpacing={-3} fill="#F3EEE4">23:47</text></g>
   {NOTIZ.map((q, i) => { if (t < q.an) return null; const u = federSchwing(t - q.an, 9, 14), unten = NOTIZ.filter((o, j) => j > i).reduce((s, o) => s + 88 * seg(t, o.an, o.an + 0.22, aus), 0), y = 262 + unten; return <g key={i} transform={`translate(195 ${n2(y + 38 - 60 * (1 - u))}) scale(${n2(mix(0.8, 1, u))})`} opacity={cl((t - q.an) * 14)}>
     <rect x={-181} y={-38} width={362} height={78} rx={22} fill="#F3EEE4" opacity={0.94} /><rect x={-168} y={-24} width={48} height={48} rx={11} fill="#25D366" /><path d="M -144 -15 a 15 15 0 1 1 -8 28 l -8 3 l 3 -8 a 15 15 0 0 1 13 -23 Z" fill="#fff" />
     <text x={-108} y={-6} fontFamily={F.sans} fontSize={18.5} fontWeight={700} fill="#1B1916">Die Gang 🔥</text><text x={-108} y={20} fontFamily={F.sans} fontSize={18.5} fill="#1B1916">{q.wer}: {q.text}</text><text x={168} y={-8} textAnchor="end" fontFamily={F.sans} fontSize={13} fill="#6F695F">jetzt</text>
