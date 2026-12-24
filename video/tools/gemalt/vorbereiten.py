@@ -15,9 +15,9 @@ def hoch(im):  # halb scharfer Strich, halb Papierstruktur
     a = np.asarray(schaerfen.gross(netz, im, FAK)).astype(np.float32); b = np.asarray(im.resize((round(im.width * FAK), round(im.height * FAK)), Image.LANCZOS)).astype(np.float32)
     return np.clip(a * .55 + b * .45, 0, 255).round().astype(np.uint8)
 def weichrand(w, h):
-    x = np.minimum(np.arange(w), np.arange(w)[::-1]) / w; y = np.minimum(np.arange(h), np.arange(h)[::-1]) / h
-    s = lambda v: np.clip((v - .02) / .12, 0, 1) ** 2 * (3 - 2 * np.clip((v - .02) / .12, 0, 1))
-    return (s(y)[:, None] * s(x)[None])[..., None].astype(np.float32)
+    k = max(10, min(w, h) * .07); q = lambda n: np.clip((np.minimum(np.arange(n), np.arange(n)[::-1]) - 2) / k, 0, 1)
+    s = lambda v: v * v * (3 - 2 * v)
+    return (s(q(h))[:, None] * s(q(w))[None])[..., None].astype(np.float32)
 def ten(a): return torch.from_numpy(a.copy()).float().permute(2, 0, 1)[None] / 255
 for name, b in J['bilder'].items():
     if nur and name not in nur: continue
