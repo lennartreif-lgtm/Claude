@@ -4,6 +4,7 @@
 import React from 'react';
 import {AbsoluteFill, Composition, registerRoot, useCurrentFrame} from 'remotion';
 import {F} from '../theme';
+import {Familie38, FAMILIE_FRAMES} from '../Familie38';
 import {Pt, cl, io, seg, drift} from '../components/Kamera';
 import {
   DAUER, FormWird, Teil, ZoomDurch, InOeffnung, Oeffnung, Vorbeifahrt, Faden, ZeichenWirdZahl, ZeichenStriche, Umblaettern, ObjektBleibt, Tuscheflaeche, Weichzug, Strich, Versinken,
@@ -208,6 +209,7 @@ const Probe: React.FC = () => {
 const Wurzel: React.FC = () => (
   <>
     <Composition id="Probe" component={Probe} durationInFrames={LAENGE} fps={30} width={1080} height={1920} />
+    <Composition id="Familie38" component={Familie38} durationInFrames={FAMILIE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Bogen" component={Bogen} durationInFrames={STUDIEN.length} fps={30} width={274 * 8 - 4} height={480} defaultProps={{ps: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1]}} />
   </>
 );

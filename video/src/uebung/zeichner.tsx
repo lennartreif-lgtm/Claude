@@ -1,4 +1,8 @@
 import React from 'react';
+// @ts-expect-error react-dom liegt ohne Typen vor
+import {renderToStaticMarkup} from 'react-dom/server';
+import {FamKopfDu, DuTisch, MutterTisch, MutterArm, MutterTuer, MutterLinie, JungeHinten, DuSteuer, SpiegelAugen as AugenDu, Kellner} from '../components/FamilieFiguren';
+import {MIENE, Licht} from '../components/Realfiguren';
 import {Composition, registerRoot, AbsoluteFill} from 'remotion';
 import {Kopf34, Fahrer, HaendeAmSteuer, Unfallfahrer, LenkHand, HupenHand, SpiegelKopf, SpiegelAugen, Angst, angstUmriss, Ausdruck} from '../components/AutoFiguren';
 import {AutoInnen, AutoInnenG, AutoHeckG, HECK, Krankenzimmer, LENKRAD, bettAnker} from '../components/AutoWelt';
@@ -118,3 +122,40 @@ const Wurzel: React.FC = () => (
   </>
 );
 registerRoot(Wurzel);
+
+// Paket 38, Familie: fertige SVG-Blätter für die schnelle Vorschau ohne Remotion. blatt(name)
+const Kante: React.FC<{y: number; b: number; h: number}> = ({y, b, h}) => <g><path d={`M 0 ${y} H ${b} V ${h} H 0 Z`} fill="#E4DDCF" /><path d={`M 0 ${y} H ${b}`} stroke="#1B1916" strokeWidth={4} /></g>;
+const FAM: Record<string, [number, number, React.ReactNode]> = {
+  dreh: [2100, 760, <Licht.Provider value={{von: [-0.35, -0.94], schatten: 0.85, nacht: 0, kante: 0}}>{[0, 1].map((z) => [-26, -13, 0, 10, 20, 30].map((d, i) => <g key={d} transform={`translate(${190 + i * 345} ${190 + z * 370})`}><FamKopfDu g={MIENE.neutral} dreh={d} nick={0} blick={[d / 45, 0]} alter={z} k={'d' + i + z} /></g>))}</Licht.Provider>],
+  du1: [1080, 1000, <><Kante y={800} b={1080} h={1000} /><DuTisch x={500} y={800} s={1.3} ausdruck="selbstsicher" blick={[0, 0]} dreh={14} k="a" /></>],
+  du2: [1080, 1000, <><Kante y={800} b={1080} h={1000} /><DuTisch x={500} y={800} s={1.3} ausdruck="laechelt" haltung="ruht" blick={[-0.9, 0]} dreh={-24} k="a" /></>],
+  du3: [1080, 1000, <><Kante y={800} b={1080} h={1000} /><DuTisch x={500} y={800} s={1.3} ausdruck="genervt" haltung="handy" handy blick={[0.4, 0.75]} dreh={24} nick={6} k="a" /></>],
+  kind1: [1080, 1000, <><Kante y={800} b={1080} h={1000} /><DuTisch x={500} y={800} s={1.3} alter={1} ausdruck="schmollt" haltung="verschraenkt" blick={[0.2, 0.5]} dreh={20} k="a" /></>],
+  kind2: [1080, 1000, <><Kante y={700} b={1080} h={1000} /><DuTisch x={500} y={700} s={1.5} alter={1} tisch={175} ausdruck="zoegernd" haltung="klammert" blick={[0.5, -0.6]} dreh={16} nick={-8} k="a" /></>],
+  morph: [2700, 1500, <>{[0, 0.2, 0.4, 0.6, 0.8, 1].map((z, i) => <DuTisch key={i} x={230 + i * 450} y={600} s={0.8} alter={z} weite={1} gesenkt={1} haltung="ruht" dreh={12} k={'m' + i} />)}{[0, 0.3, 0.5, 0.7, 0.85, 1].map((z, i) => <DuTisch key={i} x={230 + i * 450} y={1300} s={0.8} alter={1} weite={1 - z} gesenkt={1 - z} haltung="ruht" dreh={12} blick={[0.3, -0.5]} k={'n' + i} />)}</>],
+  roll: [2700, 1000, <>{[0, 1].map((a) => [0.1, 0.25, 0.4, 0.5, 0.65, 0.8, 0.95].map((t, i) => <g key={i + '-' + a} ><DuTisch x={200 + i * 385} y={(a ? 940 : 460)} s={1.05} nurKopf tisch={260} alter={a} ausdruck="genervt" rollen={t} dreh={14} k={'r' + i + a} /></g>))}</>],
+  mutter1: [1080, 1200, <><Kante y={1000} b={1080} h={1200} /><MutterTisch x={620} y={1000} s={1.2} k="a" /></>],
+  mutter2: [1080, 1200, <><Kante y={1000} b={1080} h={1200} /><MutterTisch x={640} y={1000} s={1.2} ausdruck="getroffen" teller={1} sinken={1} k="a" /></>],
+  mutter3: [1080, 1200, <><Kante y={1000} b={1080} h={1200} /><MutterTisch x={620} y={1000} s={1.2} kelle={1} kloss dreh={-10} blick={[-0.4, 0.3]} k="a" /></>],
+  arme: [1600, 900, <>{(['kelle', 'schuessel', 'gabel', 'leer'] as const).map((a, i) => <MutterArm key={a} x={160 + i * 380} y={[640, 640, 640, 560][i]} art={a} kloss k={'a' + i} />)}</>],
+  tuer: [2000, 1150, <>{[0, 0.35, 0.7, 1].map((w, i) => <MutterTuer key={i} x={230 + i * 380} y={1100} s={1} linie={5} f={8 + i * 5} winkt={w} k={'t' + i} />)}<MutterTuer x={1720} y={1100} s={1} linie={5} f={10} winkt={0} gehen={0.4} k="g" /></>],
+  tuerklein: [900, 460, <>{[0, 0.5, 1].map((w, i) => <g key={i}><rect x={60 + i * 280} y={60} width={170} height={350} fill="#F4EFE4" stroke="#1B1916" strokeWidth={4} /><MutterTuer x={145 + i * 280} y={406} s={0.3} f={8 + i * 5} winkt={w} k={'t' + i} /></g>)}</>],
+  linie: [700, 600, <><rect width={700} height={600} fill="#2A2621" /><MutterLinie x={350} y={560} /></>],
+  junge: [1080, 1100, <><rect width={1080} height={1100} fill="#4A443B" /><JungeHinten x={500} y={300} s={1} f={8} winkt={1} nacht={0.55} kante={0.7} lichtRichtung={[0.3, -0.95]} /></>],
+  junge2: [1080, 1100, <><rect width={1080} height={1100} fill="#4A443B" /><JungeHinten x={500} y={300} s={1} f={8} winkt={0} nacht={0.55} kante={0.7} lichtRichtung={[0.3, -0.95]} /></>],
+  steuer: [1080, 1300, <><rect width={1080} height={1300} fill="#2A2621" /><DuSteuer x={540} y={330} s={1.3} /></>],
+  steuer2: [1080, 1300, <><rect width={1080} height={1300} fill="#2A2621" /><DuSteuer x={540} y={330} s={1.3} uebergang={1} sprich={0.12} kante={0.2} /></>],
+  augen: [1000, 1080, <><rect width={1000} height={1080} fill="#1B1916" /><AugenDu x={500} y={180} blick={[-0.9, 0.15]} blink={0} /><AugenDu x={500} y={530} blink={0} k="b" /><AugenDu x={500} y={880} weich={1} blink={0} k="c" /></>],
+  kellner: [1080, 1200, <><Kante y={1000} b={1080} h={1200} /><Kellner x={500} y={1000} s={1.1} k="a" /></>],
+  kellner2: [1080, 1200, <><Kante y={1000} b={1080} h={1200} /><Kellner x={460} y={1000} s={1.1} teller={1} tablett={false} nicken={0.5} k="a" /></>],
+  haende: [3240, 1000, <>{([['drueber', 'schluessel', 0], ['drueber', 'schluessel', 0.5], ['drueber', 'schluessel', 1], ['ruht', 'handy', 0.5], ['ruht', 'faengt', 1], ['ruht', 'verschraenkt', 0.5]] as const).map(([a, b, t], i) => <g key={i}><g transform={`translate(${i * 540} 0)`}><Kante y={760} b={540} h={1000} /><g transform="translate(-160 0)"><DuTisch x={330} y={760} s={1} haltung={a} haltungNach={b} haltungT={t} handy={b === 'handy'} dreh={10} k={'h' + i} /></g></g></g>)}</>],
+  frame0: [1080, 1300, <><Kante y={1050} b={1080} h={1300} /><MutterTisch x={1010} y={1050} s={0.92} k="m" /><DuTisch x={430} y={1050} s={0.98} ausdruck="selbstsicher" haltung="drueber" haltungNach="schluessel" haltungT={0.4} dreh={13} k="d" /></>],
+  gehen: [2300, 1150, <>{[0.05, 0.12, 0.25, 0.4, 0.55, 0.7].map((g, i) => <MutterTuer key={g} x={200 + i * 330} y={1100} s={0.95} linie={5} f={i * 6} winkt={0} gehen={g} k={'g' + i} />)}</>],
+  k1: [2000, 900, <>{[[1, 'schmollt', 'verschraenkt', 385, 20, -0.35, 9], [1, 'neutral', 'ruht', 385, -20, 0, 0], [1, 'ruhig', 'klammert', 175, 14, -0.7, -8]].map(([a, m, h, ti, d, bl, ni], i) => <g key={i} transform={`translate(${i * 660} 0)`}><Kante y={760} b={660} h={900} /><DuTisch x={330} y={760} s={1.25} alter={a as number} ausdruck={m as 'neutral'} haltung={h as 'ruht'} tisch={ti as number} dreh={d as number} blick={[0.1, bl as number]} nick={ni as number} blink={0} k={'q' + i} /></g>)}</>],
+  k2: [2100, 1240, <>{Array.from({length: 12}, (_, i) => { const u = i / 11, a = Math.max(0, Math.min(1, (u - 0.3) / 0.3)), se = Math.min(1, u / 0.3) * (1 - Math.max(0, Math.min(1, (u - 0.62) / 0.25))), we = 1 - Math.max(0, Math.min(1, (u - 0.7) / 0.3)); return <g key={i} transform={`translate(${(i % 6) * 350} ${Math.floor(i / 6) * 620})`}><clipPath id={'kk' + i}><rect width={346} height={616} /></clipPath><g clipPath={`url(#kk${i})`}><DuTisch x={173} y={500} s={0.62} alter={a} weite={we} gesenkt={se} haltung="ruht" ausdruck="ruhig" dreh={14} blick={[0.1, u > 0.7 ? -0.6 : 0]} blink={0} k={'u' + i} /></g></g>; })}</>],
+  t1: [2100, 1260, <>{[[1, 0, 8], [0, 0, 14], [0, 0.3, 10]].map(([w, g, f], i) => <g key={i} transform={`translate(${330 + i * 700} 1200)`}><rect x={-268} y={-1144} width={566} height={1170} fill="#F6F1E6" stroke="#1B1916" strokeWidth={8} /><MutterTuer s={1} linie={5} f={f} winkt={w} gehen={g} k={'t' + i} /></g>)}</>],
+  t2: [2100, 1330, <>{Array.from({length: 12}, (_, i) => <g key={i} transform={`translate(${(i % 6) * 350 + 170} ${Math.floor(i / 6) * 660 + 630}) scale(0.53)`}><rect x={-268} y={-1144} width={566} height={1170} fill="#F6F1E6" stroke="#1B1916" strokeWidth={8} /><MutterTuer s={1} linie={5} f={i * 5} winkt={1 - Math.max(0, Math.min(1, (i - 5) / 5))} k={'w' + i} /></g>)}</>],
+  t3: [400, 420, <g transform="translate(200 385) scale(0.3)"><rect x={-268} y={-1144} width={566} height={1170} fill="#F6F1E6" stroke="#1B1916" strokeWidth={8} /><MutterTuer s={1} linie={2.6 / 0.3} f={8} k="z" /></g>],
+  j1: [1700, 760, <>{[[0, 0.12], [1, 0.12], [1, -0.2]].map(([w, d], i) => <JungeHinten key={i} x={300 + i * 560} y={260} s={1} f={8 + i * 6} winkt={w} dreh={d} k={'j' + i} />)}</>],
+};
+export const blatt = (n: string) => { const [w, h, c] = FAM[n]; return {w, h, svg: renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>{c}</svg>)}; };

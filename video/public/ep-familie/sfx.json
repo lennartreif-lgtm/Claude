@@ -1,0 +1,341 @@
+{
+ "hinweis": "Geräuschliste Paket 38 (Cutter, 24.12.2026), gelesen von tools/build_audio_familie.py. t in Sekunden, synth = Funktion im Skript, gain linear vor dem Summenfaktor 0,36, ziel = angestrebter Pegel zur Stimme in dB, bett = leiser Grund. stille: nach Motor aus bis Ehrlich liegt nur die Stimme.",
+ "stille": [
+  26.95,
+  29.235
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "synth": "schluessel",
+   "args": {
+    "art": "holz"
+   },
+   "gain": 0.4755,
+   "was": "Schlüssel schlägt auf (Frame 0)",
+   "ziel": -9
+  },
+  {
+   "t": 0.4,
+   "synth": "plakette",
+   "args": {},
+   "gain": 0.6125,
+   "was": "Schlag FRESSE",
+   "ziel": -8
+  },
+  {
+   "t": 0.65,
+   "synth": "kante",
+   "args": {
+    "dur": 0.2
+   },
+   "gain": 0.3178,
+   "was": "Rotstift unter FRESSE",
+   "ziel": -17
+  },
+  {
+   "t": 2.367,
+   "synth": "verriegeln",
+   "args": {},
+   "gain": 0.1767,
+   "was": "Auto schließt auf, zweimal",
+   "ziel": -16
+  },
+  {
+   "t": 4.033,
+   "synth": "doppelteller",
+   "args": {},
+   "gain": 0.7449,
+   "was": "zwei Teller im selben Moment",
+   "ziel": -9
+  },
+  {
+   "t": 8.18,
+   "synth": "stoff",
+   "args": {
+    "dur": 0.48
+   },
+   "gain": 0.1982,
+   "was": "Schüssel und Ärmel ziehen vorbei (T1)",
+   "ziel": -17
+  },
+  {
+   "t": 8.7,
+   "synth": "schuessel",
+   "args": {
+    "k": 0
+   },
+   "gain": 0.4141,
+   "was": "Schüssel 1",
+   "ziel": -13
+  },
+  {
+   "t": 8.867,
+   "synth": "schuessel",
+   "args": {
+    "k": 1
+   },
+   "gain": 0.3289,
+   "was": "Schüssel 2",
+   "ziel": -13
+  },
+  {
+   "t": 9.033,
+   "synth": "schuessel",
+   "args": {
+    "k": 2
+   },
+   "gain": 0.4238,
+   "was": "Schüssel 3",
+   "ziel": -13
+  },
+  {
+   "t": 9.2,
+   "synth": "schuessel",
+   "args": {
+    "k": 3
+   },
+   "gain": 0.3484,
+   "was": "Schüssel 4",
+   "ziel": -13
+  },
+  {
+   "t": 9.367,
+   "synth": "schuessel",
+   "args": {
+    "k": 4
+   },
+   "gain": 0.4238,
+   "was": "Schüssel 5",
+   "ziel": -13
+  },
+  {
+   "t": 9.633,
+   "synth": "gabel",
+   "args": {},
+   "gain": 0.2302,
+   "was": "Gabel wird gerade gerückt",
+   "ziel": -16
+  },
+  {
+   "t": 10.1,
+   "synth": "schluessel",
+   "args": {
+    "art": "holz",
+    "var": 2
+   },
+   "gain": 0.6794,
+   "was": "Schlüssel landet neben dem Teller",
+   "ziel": -9
+  },
+  {
+   "t": 11.55,
+   "synth": "stoff",
+   "args": {
+    "dur": 0.42
+   },
+   "gain": 0.2124,
+   "was": "am Ärmel hinauf (T2)",
+   "ziel": -17
+  },
+  {
+   "t": 13.35,
+   "synth": "knarren",
+   "args": {
+    "dur": 1.15
+   },
+   "gain": 0.4238,
+   "was": "Tisch und Stuhl wachsen, Holz knarrt",
+   "ziel": -14
+  },
+  {
+   "t": 14.633,
+   "synth": "schluessel",
+   "args": {
+    "art": "haken"
+   },
+   "gain": 0.2768,
+   "was": "Schlüssel hängt am Haken",
+   "ziel": -14
+  },
+  {
+   "t": 16.3,
+   "synth": "kloss",
+   "args": {},
+   "gain": 0.3821,
+   "was": "Kloß 1",
+   "ziel": -12
+  },
+  {
+   "t": 16.6,
+   "synth": "kloss",
+   "args": {
+    "var": 1
+   },
+   "gain": 0.391,
+   "was": "Kloß 2",
+   "ziel": -12
+  },
+  {
+   "t": 18.333,
+   "synth": "schluessel",
+   "args": {
+    "art": "hand",
+    "var": 1
+   },
+   "gain": 0.4189,
+   "was": "Schlüssel fällt in die Hand (T4)",
+   "ziel": -13
+  },
+  {
+   "t": 18.833,
+   "synth": "schluessel",
+   "args": {
+    "art": "schloss"
+   },
+   "gain": 0.1195,
+   "was": "Schlüssel steckt im Zündschloss",
+   "ziel": -17
+  },
+  {
+   "t": 19.0,
+   "synth": "zuendung",
+   "args": {},
+   "gain": 0.2736,
+   "was": "Zündung, Motor springt an",
+   "ziel": -13
+  },
+  {
+   "t": 19.5,
+   "synth": "motor",
+   "args": {
+    "dur": 3.1,
+    "weg": 1.5
+   },
+   "gain": 0.3035,
+   "was": "Motor läuft, wird leiser",
+   "ziel": -20,
+   "bett": true
+  },
+  {
+   "t": 20.2,
+   "synth": "wind",
+   "args": {
+    "dur": 6.35,
+    "weg": 0.35
+   },
+   "gain": 0.1264,
+   "was": "Wind",
+   "ziel": -22,
+   "bett": true
+  },
+  {
+   "t": 21.75,
+   "synth": "reifen",
+   "args": {
+    "dur": 4.905,
+    "licht": [
+     1.11,
+     1.91,
+     2.71,
+     3.51,
+     4.31
+    ],
+    "weg": 0.12
+   },
+   "gain": 0.2027,
+   "was": "Reifen auf Schnee, gedämpft",
+   "ziel": -19,
+   "bett": true
+  },
+  {
+   "t": 26.633,
+   "synth": "motor_aus",
+   "args": {},
+   "gain": 0.5651,
+   "was": "Motor aus auf Dabei",
+   "ziel": -15
+  },
+  {
+   "t": 32.3,
+   "synth": "blinker",
+   "args": {},
+   "gain": 0.3328,
+   "was": "Blinker links, JA",
+   "ziel": -16
+  },
+  {
+   "t": 32.9,
+   "synth": "blinker",
+   "args": {
+    "tief": 1
+   },
+   "gain": 0.307,
+   "was": "Blinker rechts, NEIN, tiefer",
+   "ziel": -16
+  },
+  {
+   "t": 33.05,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.28
+   },
+   "gain": 0.1539,
+   "was": "Rotkreis um beide",
+   "ziel": -17
+  },
+  {
+   "t": 34.45,
+   "synth": "wind",
+   "args": {
+    "dur": 3.717,
+    "weg": 0.008,
+    "auf": 1.2
+   },
+   "gain": 0.1503,
+   "was": "Wind draußen, reißt an der Türschwelle ab",
+   "ziel": -20,
+   "bett": true
+  },
+  {
+   "t": 34.667,
+   "synth": "tipp",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.5095,
+   "was": "Tipp auf Folgen",
+   "ziel": -18
+  },
+  {
+   "t": 34.787,
+   "synth": "zuendung",
+   "args": {},
+   "gain": 0.1168,
+   "was": "Motor an",
+   "ziel": -19
+  },
+  {
+   "t": 35.3,
+   "synth": "motor",
+   "args": {
+    "dur": 2.867,
+    "weg": 0.008
+   },
+   "gain": 0.2412,
+   "was": "Motor bis zur Türschwelle",
+   "ziel": -22,
+   "bett": true
+  },
+  {
+   "t": 35.667,
+   "synth": "wende",
+   "args": {
+    "dur": 1.0
+   },
+   "gain": 0.28,
+   "was": "Wende auf Schnee",
+   "ziel": -15
+  }
+ ]
+}

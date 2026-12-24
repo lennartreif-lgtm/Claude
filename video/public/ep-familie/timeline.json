@@ -1,0 +1,930 @@
+{
+ "duration": 39.152,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.42,
+   "end": 0.82,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.82,
+   "end": 1.06,
+   "line": 0
+  },
+  {
+   "text": "„Familie",
+   "start": 1.28,
+   "end": 1.84,
+   "line": 0
+  },
+  {
+   "text": "geht",
+   "start": 1.84,
+   "end": 2.14,
+   "line": 0
+  },
+  {
+   "text": "über",
+   "start": 2.14,
+   "end": 2.38,
+   "line": 0
+  },
+  {
+   "text": "alles.“",
+   "start": 2.38,
+   "end": 2.72,
+   "line": 0
+  },
+  {
+   "text": "Du",
+   "start": 3.24,
+   "end": 3.32,
+   "line": 1
+  },
+  {
+   "text": "behandelst",
+   "start": 3.32,
+   "end": 3.8,
+   "line": 1
+  },
+  {
+   "text": "jeden",
+   "start": 3.8,
+   "end": 4.06,
+   "line": 1
+  },
+  {
+   "text": "Kellner",
+   "start": 4.06,
+   "end": 4.42,
+   "line": 1
+  },
+  {
+   "text": "besser",
+   "start": 4.42,
+   "end": 4.72,
+   "line": 1
+  },
+  {
+   "text": "als",
+   "start": 4.72,
+   "end": 5.0,
+   "line": 1
+  },
+  {
+   "text": "deine",
+   "start": 5.0,
+   "end": 5.2,
+   "line": 1
+  },
+  {
+   "text": "Mutter.",
+   "start": 5.2,
+   "end": 5.42,
+   "line": 1
+  },
+  {
+   "text": "Er",
+   "start": 5.925,
+   "end": 6.02,
+   "line": 2
+  },
+  {
+   "text": "kriegt",
+   "start": 6.02,
+   "end": 6.28,
+   "line": 2
+  },
+  {
+   "text": "ein",
+   "start": 6.28,
+   "end": 6.44,
+   "line": 2
+  },
+  {
+   "text": "Danke.",
+   "start": 6.44,
+   "end": 6.72,
+   "line": 2
+  },
+  {
+   "text": "Sie",
+   "start": 7.165,
+   "end": 7.32,
+   "line": 2
+  },
+  {
+   "text": "kriegt",
+   "start": 7.32,
+   "end": 7.62,
+   "line": 2
+  },
+  {
+   "text": "ein",
+   "start": 7.62,
+   "end": 7.76,
+   "line": 2
+  },
+  {
+   "text": "Jaja.",
+   "start": 7.76,
+   "end": 8.08,
+   "line": 2
+  },
+  {
+   "text": "Sie",
+   "start": 8.64,
+   "end": 8.74,
+   "line": 3
+  },
+  {
+   "text": "kocht",
+   "start": 8.74,
+   "end": 8.96,
+   "line": 3
+  },
+  {
+   "text": "zwei",
+   "start": 8.96,
+   "end": 9.16,
+   "line": 3
+  },
+  {
+   "text": "Tage.",
+   "start": 9.16,
+   "end": 9.52,
+   "line": 3
+  },
+  {
+   "text": "Dein",
+   "start": 9.94,
+   "end": 10.1,
+   "line": 3
+  },
+  {
+   "text": "Autoschlüssel",
+   "start": 10.1,
+   "end": 10.66,
+   "line": 3
+  },
+  {
+   "text": "liegt",
+   "start": 10.66,
+   "end": 10.84,
+   "line": 3
+  },
+  {
+   "text": "neben",
+   "start": 10.84,
+   "end": 11.04,
+   "line": 3
+  },
+  {
+   "text": "dem",
+   "start": 11.04,
+   "end": 11.26,
+   "line": 3
+  },
+  {
+   "text": "Teller.",
+   "start": 11.26,
+   "end": 11.5,
+   "line": 3
+  },
+  {
+   "text": "Warum",
+   "start": 11.995,
+   "end": 12.22,
+   "line": 4
+  },
+  {
+   "text": "tust",
+   "start": 12.22,
+   "end": 12.48,
+   "line": 4
+  },
+  {
+   "text": "du",
+   "start": 12.48,
+   "end": 12.56,
+   "line": 4
+  },
+  {
+   "text": "das?",
+   "start": 12.56,
+   "end": 12.8,
+   "line": 4
+  },
+  {
+   "text": "Weil",
+   "start": 13.22,
+   "end": 13.36,
+   "line": 5
+  },
+  {
+   "text": "du",
+   "start": 13.36,
+   "end": 13.5,
+   "line": 5
+  },
+  {
+   "text": "an",
+   "start": 13.5,
+   "end": 13.64,
+   "line": 5
+  },
+  {
+   "text": "diesem",
+   "start": 13.64,
+   "end": 13.84,
+   "line": 5
+  },
+  {
+   "text": "Tisch",
+   "start": 13.84,
+   "end": 14.06,
+   "line": 5
+  },
+  {
+   "text": "wieder",
+   "start": 14.06,
+   "end": 14.26,
+   "line": 5
+  },
+  {
+   "text": "zwölf",
+   "start": 14.26,
+   "end": 14.56,
+   "line": 5
+  },
+  {
+   "text": "bist.",
+   "start": 14.56,
+   "end": 14.72,
+   "line": 5
+  },
+  {
+   "text": "Sie",
+   "start": 15.515,
+   "end": 15.64,
+   "line": 6
+  },
+  {
+   "text": "sagt:",
+   "start": 15.64,
+   "end": 15.98,
+   "line": 6
+  },
+  {
+   "text": "Iss",
+   "start": 16.305,
+   "end": 16.44,
+   "line": 6
+  },
+  {
+   "text": "doch",
+   "start": 16.44,
+   "end": 16.6,
+   "line": 6
+  },
+  {
+   "text": "noch",
+   "start": 16.6,
+   "end": 16.76,
+   "line": 6
+  },
+  {
+   "text": "was.",
+   "start": 16.76,
+   "end": 17.0,
+   "line": 6
+  },
+  {
+   "text": "Du",
+   "start": 17.22,
+   "end": 17.38,
+   "line": 6
+  },
+  {
+   "text": "verdrehst",
+   "start": 17.38,
+   "end": 17.78,
+   "line": 6
+  },
+  {
+   "text": "die",
+   "start": 17.78,
+   "end": 17.9,
+   "line": 6
+  },
+  {
+   "text": "Augen.",
+   "start": 17.9,
+   "end": 18.12,
+   "line": 6
+  },
+  {
+   "text": "Dann",
+   "start": 18.77,
+   "end": 18.96,
+   "line": 7
+  },
+  {
+   "text": "fährst",
+   "start": 18.96,
+   "end": 19.36,
+   "line": 7
+  },
+  {
+   "text": "du.",
+   "start": 19.36,
+   "end": 19.5,
+   "line": 7
+  },
+  {
+   "text": "Sie",
+   "start": 19.875,
+   "end": 19.98,
+   "line": 7
+  },
+  {
+   "text": "steht",
+   "start": 19.98,
+   "end": 20.2,
+   "line": 7
+  },
+  {
+   "text": "in",
+   "start": 20.2,
+   "end": 20.3,
+   "line": 7
+  },
+  {
+   "text": "der",
+   "start": 20.3,
+   "end": 20.42,
+   "line": 7
+  },
+  {
+   "text": "Tür",
+   "start": 20.42,
+   "end": 20.66,
+   "line": 7
+  },
+  {
+   "text": "und",
+   "start": 20.66,
+   "end": 20.92,
+   "line": 7
+  },
+  {
+   "text": "winkt.",
+   "start": 20.92,
+   "end": 21.26,
+   "line": 7
+  },
+  {
+   "text": "Und",
+   "start": 21.92,
+   "end": 22.2,
+   "line": 8
+  },
+  {
+   "text": "auf",
+   "start": 22.2,
+   "end": 22.34,
+   "line": 8
+  },
+  {
+   "text": "dem",
+   "start": 22.34,
+   "end": 22.46,
+   "line": 8
+  },
+  {
+   "text": "Heimweg",
+   "start": 22.46,
+   "end": 22.84,
+   "line": 8
+  },
+  {
+   "text": "vermisst",
+   "start": 22.84,
+   "end": 23.16,
+   "line": 8
+  },
+  {
+   "text": "du",
+   "start": 23.16,
+   "end": 23.24,
+   "line": 8
+  },
+  {
+   "text": "plötzlich",
+   "start": 23.24,
+   "end": 23.58,
+   "line": 8
+  },
+  {
+   "text": "alles.",
+   "start": 23.58,
+   "end": 23.9,
+   "line": 8
+  },
+  {
+   "text": "Du",
+   "start": 24.42,
+   "end": 24.5,
+   "line": 9
+  },
+  {
+   "text": "wünschst",
+   "start": 24.5,
+   "end": 24.82,
+   "line": 9
+  },
+  {
+   "text": "dir,",
+   "start": 24.82,
+   "end": 24.98,
+   "line": 9
+  },
+  {
+   "text": "es",
+   "start": 25.16,
+   "end": 25.21,
+   "line": 9
+  },
+  {
+   "text": "wäre",
+   "start": 25.2,
+   "end": 25.38,
+   "line": 9
+  },
+  {
+   "text": "wie",
+   "start": 25.38,
+   "end": 25.54,
+   "line": 9
+  },
+  {
+   "text": "früher.",
+   "start": 25.54,
+   "end": 25.84,
+   "line": 9
+  },
+  {
+   "text": "Dabei",
+   "start": 26.655,
+   "end": 26.94,
+   "line": 10
+  },
+  {
+   "text": "steht",
+   "start": 26.94,
+   "end": 27.3,
+   "line": 10
+  },
+  {
+   "text": "sie",
+   "start": 27.3,
+   "end": 27.44,
+   "line": 10
+  },
+  {
+   "text": "noch",
+   "start": 27.44,
+   "end": 27.58,
+   "line": 10
+  },
+  {
+   "text": "in",
+   "start": 27.58,
+   "end": 27.7,
+   "line": 10
+  },
+  {
+   "text": "der",
+   "start": 27.7,
+   "end": 27.8,
+   "line": 10
+  },
+  {
+   "text": "Tür.",
+   "start": 27.8,
+   "end": 28.0,
+   "line": 10
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 29.235,
+   "end": 29.56,
+   "line": 11
+  },
+  {
+   "text": "Würdest",
+   "start": 30.08,
+   "end": 30.36,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 30.36,
+   "end": 30.46,
+   "line": 11
+  },
+  {
+   "text": "dir",
+   "start": 30.46,
+   "end": 30.58,
+   "line": 11
+  },
+  {
+   "text": "deine",
+   "start": 30.58,
+   "end": 30.78,
+   "line": 11
+  },
+  {
+   "text": "Familie",
+   "start": 30.78,
+   "end": 31.18,
+   "line": 11
+  },
+  {
+   "text": "nochmal",
+   "start": 31.18,
+   "end": 31.4,
+   "line": 11
+  },
+  {
+   "text": "aussuchen?",
+   "start": 31.4,
+   "end": 31.96,
+   "line": 11
+  },
+  {
+   "text": "Ja",
+   "start": 32.33,
+   "end": 32.54,
+   "line": 11
+  },
+  {
+   "text": "oder",
+   "start": 32.54,
+   "end": 32.9,
+   "line": 11
+  },
+  {
+   "text": "nein.",
+   "start": 32.9,
+   "end": 33.18,
+   "line": 11
+  },
+  {
+   "text": "Folg",
+   "start": 34.28,
+   "end": 34.66,
+   "line": 12
+  },
+  {
+   "text": "mir,",
+   "start": 34.66,
+   "end": 34.78,
+   "line": 12
+  },
+  {
+   "text": "wenn",
+   "start": 34.86,
+   "end": 34.94,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 34.94,
+   "end": 35.02,
+   "line": 12
+  },
+  {
+   "text": "wissen",
+   "start": 35.02,
+   "end": 35.28,
+   "line": 12
+  },
+  {
+   "text": "willst,",
+   "start": 35.28,
+   "end": 35.56,
+   "line": 12
+  },
+  {
+   "text": "warum",
+   "start": 35.68,
+   "end": 35.78,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 35.78,
+   "end": 35.94,
+   "line": 12
+  },
+  {
+   "text": "tust,",
+   "start": 35.94,
+   "end": 36.26,
+   "line": 12
+  },
+  {
+   "text": "was",
+   "start": 36.38,
+   "end": 36.44,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 36.44,
+   "end": 36.58,
+   "line": 12
+  },
+  {
+   "text": "tust.",
+   "start": 36.58,
+   "end": 36.9,
+   "line": 12
+  },
+  {
+   "text": "Und",
+   "start": 37.33,
+   "end": 37.46,
+   "line": 13
+  },
+  {
+   "text": "bevor",
+   "start": 37.46,
+   "end": 37.74,
+   "line": 13
+  },
+  {
+   "text": "du",
+   "start": 37.74,
+   "end": 37.86,
+   "line": 13
+  },
+  {
+   "text": "das",
+   "start": 37.86,
+   "end": 38.06,
+   "line": 13
+  },
+  {
+   "text": "nächste",
+   "start": 38.06,
+   "end": 38.28,
+   "line": 13
+  },
+  {
+   "text": "Mal",
+   "start": 38.28,
+   "end": 38.5,
+   "line": 13
+  },
+  {
+   "text": "sagst:",
+   "start": 38.5,
+   "end": 38.865,
+   "line": 13
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Familie geht über alles.“",
+   "start": 0.0,
+   "end": 2.72
+  },
+  {
+   "art": "provokation",
+   "text": "Du behandelst jeden Kellner besser als deine Mutter.",
+   "start": 3.24,
+   "end": 5.42
+  },
+  {
+   "art": "ertappt",
+   "text": "Er kriegt ein Danke. Sie kriegt ein Jaja.",
+   "start": 5.925,
+   "end": 8.08
+  },
+  {
+   "art": "ertappt",
+   "text": "Sie kocht zwei Tage. Dein Autoschlüssel liegt neben dem Teller.",
+   "start": 8.64,
+   "end": 11.5
+  },
+  {
+   "art": "frage",
+   "text": "Warum tust du das?",
+   "start": 11.995,
+   "end": 12.8
+  },
+  {
+   "art": "staunen",
+   "text": "Weil du an diesem Tisch wieder zwölf bist.",
+   "start": 13.22,
+   "end": 14.72
+  },
+  {
+   "art": "ertappt",
+   "text": "Sie sagt: Iss doch noch was. Du verdrehst die Augen.",
+   "start": 15.515,
+   "end": 18.12
+  },
+  {
+   "art": "fakt",
+   "text": "Dann fährst du. Sie steht in der Tür und winkt.",
+   "start": 18.77,
+   "end": 21.26
+  },
+  {
+   "art": "fakt",
+   "text": "Und auf dem Heimweg vermisst du plötzlich alles.",
+   "start": 21.92,
+   "end": 23.9
+  },
+  {
+   "art": "fakt",
+   "text": "Du wünschst dir, es wäre wie früher.",
+   "start": 24.42,
+   "end": 25.84
+  },
+  {
+   "art": "staunen",
+   "text": "Dabei steht sie noch in der Tür.",
+   "start": 26.655,
+   "end": 28.0
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Würdest du dir deine Familie nochmal aussuchen? Ja oder nein.",
+   "start": 29.235,
+   "end": 33.18
+  },
+  {
+   "art": "fakt",
+   "text": "Folg mir, wenn du wissen willst, warum du tust, was du tust.",
+   "start": 34.28,
+   "end": 36.9
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 37.33,
+   "end": 38.865
+  }
+ ],
+ "ev": {
+  "end": 39.152,
+  "halt0": 0.0,
+  "deine0": 0.24,
+  "fresse0": 0.42,
+  "mit0": 0.82,
+  "familie0": 1.28,
+  "geht0": 1.84,
+  "ueber0": 2.14,
+  "alles0": 2.38,
+  "du1": 3.24,
+  "behandelst1": 3.32,
+  "jeden1": 3.8,
+  "kellner1": 4.06,
+  "besser1": 4.42,
+  "als1": 4.72,
+  "deine1": 5.0,
+  "mutter1": 5.2,
+  "er2": 5.925,
+  "kriegt2": 6.02,
+  "ein2": 6.28,
+  "danke2": 6.44,
+  "sie2": 7.165,
+  "jaja2": 7.76,
+  "sie3": 8.64,
+  "kocht3": 8.74,
+  "zwei3": 8.96,
+  "tage3": 9.16,
+  "dein3": 9.94,
+  "autoschluessel3": 10.1,
+  "liegt3": 10.66,
+  "neben3": 10.84,
+  "dem3": 11.04,
+  "teller3": 11.26,
+  "warum4": 11.995,
+  "tust4": 12.22,
+  "du4": 12.48,
+  "das4": 12.56,
+  "weil5": 13.22,
+  "du5": 13.36,
+  "an5": 13.5,
+  "diesem5": 13.64,
+  "tisch5": 13.84,
+  "wieder5": 14.06,
+  "zwoelf5": 14.26,
+  "bist5": 14.56,
+  "sie6": 15.515,
+  "sagt6": 15.64,
+  "iss6": 16.305,
+  "doch6": 16.44,
+  "noch6": 16.6,
+  "was6": 16.76,
+  "du6": 17.22,
+  "verdrehst6": 17.38,
+  "die6": 17.78,
+  "augen6": 17.9,
+  "dann7": 18.77,
+  "faehrst7": 18.96,
+  "du7": 19.36,
+  "sie7": 19.875,
+  "steht7": 19.98,
+  "in7": 20.2,
+  "der7": 20.3,
+  "tuer7": 20.42,
+  "und7": 20.66,
+  "winkt7": 20.92,
+  "und8": 21.92,
+  "auf8": 22.2,
+  "dem8": 22.34,
+  "heimweg8": 22.46,
+  "vermisst8": 22.84,
+  "du8": 23.16,
+  "ploetzlich8": 23.24,
+  "alles8": 23.58,
+  "du9": 24.42,
+  "wuenschst9": 24.5,
+  "dir9": 24.82,
+  "es9": 25.16,
+  "waere9": 25.2,
+  "wie9": 25.38,
+  "frueher9": 25.54,
+  "dabei10": 26.655,
+  "steht10": 26.94,
+  "sie10": 27.3,
+  "noch10": 27.44,
+  "in10": 27.58,
+  "der10": 27.7,
+  "tuer10": 27.8,
+  "ehrlich11": 29.235,
+  "wuerdest11": 30.08,
+  "du11": 30.36,
+  "dir11": 30.46,
+  "deine11": 30.58,
+  "familie11": 30.78,
+  "nochmal11": 31.18,
+  "aussuchen11": 31.4,
+  "ja11": 32.33,
+  "oder11": 32.54,
+  "nein11": 32.9,
+  "folg12": 34.28,
+  "mir12": 34.66,
+  "wenn12": 34.86,
+  "du12": 34.94,
+  "wissen12": 35.02,
+  "willst12": 35.28,
+  "warum12": 35.68,
+  "tust12": 35.94,
+  "was12": 36.38,
+  "und13": 37.33,
+  "bevor13": 37.46,
+  "du13": 37.74,
+  "das13": 37.86,
+  "naechste13": 38.06,
+  "mal13": 38.28,
+  "sagst13": 38.5,
+  "z0": 0.0,
+  "z1": 3.24,
+  "z2": 5.925,
+  "z3": 8.64,
+  "z4": 11.995,
+  "z5": 13.22,
+  "z6": 15.515,
+  "z7": 18.77,
+  "z8": 21.92,
+  "z9": 24.42,
+  "z10": 26.655,
+  "z11": 29.235,
+  "z12": 34.28,
+  "z13": 37.33
+ }
+}

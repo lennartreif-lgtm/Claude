@@ -4,6 +4,8 @@ import * as A from '../components/AutoWelt';
 import * as Z from '../components/TellerFiguren';
 import {Vorbeifahrt} from '../components/Uebergaenge';
 import * as T from '../components/TellerWelt';
+import * as W from '../components/FamilieWelt';
+import * as FF from '../components/FamilieFiguren';
 
 const Blatt: React.FC<{children: React.ReactNode}> = ({children}) => <AbsoluteFill style={{background: '#F3EEE4', overflow: 'hidden'}}>{children}</AbsoluteFill>;
 // Kamera wie im Storyboard: Welt (zx, zy) liegt auf Bild (bx, by), Zoom z
@@ -36,6 +38,33 @@ const S: Record<string, React.FC> = {
 };
 const V: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>{children}</svg>;
 const V2: React.FC<{children: React.ReactNode}> = ({children}) => <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{children}</svg>;
+// ---------- Paket 38 ----------
+const mu = (z: number, o: object = {}) => <FF.MutterTuer x={-8} y={296} s={0.53} f={8} linie={2.6 / z} {...o} />;
+const duF = (o: object = {}) => <W.Sv><FF.DuTisch x={430} y={1060} s={1.05} f={10} tisch={257} haltung="schluessel" ausdruck="ruhig" {...o} /></W.Sv>;
+const UtN: React.FC<{t: string}> = ({t}) => <div style={{position: 'absolute', left: 100, width: 780, top: 1290, textAlign: 'center', fontFamily: 'Inter Tight', fontWeight: 600, fontSize: 58, color: '#F3EEE4'}}>{t}</div>;
+const raumK = <W.RaumInTuer><W.Esszimmer offen f={10} gross={{tisch: -1}} figur={duF()} unter={<W.Schluessel y={1130} />} /></W.RaumInTuer>;
+Object.assign(S, {
+  F0: () => <Blatt><W.Esszimmer f={10} gross={{tisch: -1}} blinker={1} figur={duF()} unter={<W.Schluessel y={1130} />} /><Ut t="Halt deine Fresse mit" /></Blatt>,
+  FWeit: () => <Blatt><W.Esszimmer f={10} kam={{zx: 540, zy: 860, bx: 540, by: 800, z: 0.74}} figur={duF()} unter={<W.Schluessel y={1130} />} /></Blatt>,
+  FLeer: () => <Reihe b={[0.5, 1.6, 2.7, 4.4, 5, 5].map((n, i) => <W.Esszimmer key={i} f={10 + i * 5} kam={{zx: 440, zy: 1090, bx: 440, by: 900, z: 1.3}} schuesseln={n} tag={i % 2} voll={false} gabel={i === 5 ? -24 : 0} haken={false} unter={i === 5 ? <W.Schluessel /> : null} />)} />,
+  FGross: () => <Reihe b={[0, 0.25, 0.5, 0.75, 1, 1.04].map((g, i) => <W.Esszimmer key={i} f={10} gross={{tisch: g, teller: g, lehne: Math.min(1, g * 1.2), lampe: g}} />)} />,
+  FKind: () => <Blatt><W.Esszimmer f={10} gross={1} figur={<W.Sv><FF.DuTisch x={470} y={960} s={0.9} f={10} alter={1} haltung="klammert" ausdruck="ruhig" blick={[0.3, -0.5]} /></W.Sv>} hinten={<W.Schluessel {...W.SCHLUESSEL.haken} art="haengt" pendel={6} />} vorn={<W.Kelle x={640} y={820} kloss />} /></Blatt>,
+  FZuend: () => <Reihe b={[[0.4, 0], [1, 0], [1, 0.5], [1, 1]].map(([st, d], i) => <W.Zuendung key={i} steckt={st} dreh={d} />)} />,
+  FFlut: () => <Reihe dunkel b={[0.12, 0.27, 0.42, 0.56, 0.72, 0.9].map((v, i) => <W.Flut key={i} wert={v} hell={<W.Zuendung dreh={1} />} nacht={<W.Hof x={600} y={640} z={1} f={20} mutter={mu(1)} />} />)} />,
+  FHof: () => <Blatt><W.Hof x={600} y={640} z={1} f={20} mutter={mu(1)} /><UtN t="Dann fährst du." /></Blatt>,
+  FHofK: () => <Blatt><W.Hof x={600} y={640} z={0.5} f={50} mutter={mu(0.5)} fahrt={0.4} weg={300} /><UtN t="Sie steht in der Tür" /></Blatt>,
+  FFahrer: () => <Blatt><W.AutoVorn f={20} spiegel={1} streif={0.35} weg={400} mutterTuer={mu(0.3)} mutter={<FF.MutterLinie x={300} y={760} s={0.55} f={10} />} fahrer={<W.Sv><FF.DuSteuer x={650} y={640} s={0.7} f={10} lenkrad={<W.LenkradG />} /></W.Sv>} /><UtN t="vermisst du plötzlich alles." /></Blatt>,
+  FRueck: () => <Blatt><W.Rueckbank f={20} mutter={mu(0.371)} junge={<W.Sv><FF.JungeHinten x={400} y={800} s={0.9} f={10} winkt={1} /></W.Sv>} /><UtN t="wie früher." /></Blatt>,
+  FSpiegel: () => <Blatt><W.NachtLavur /><W.Rueckspiegel f={20} mutter={mu(0.567)} /><W.Schnee f={20} tiefen={[2]} menge={0.5} /><UtN t="noch in der Tür." /></Blatt>,
+  FFrage: () => <Blatt><W.NachtLavur /><W.Rueckspiegel f={20} kipp={1} mutter={mu(0.24)} augen={<FF.SpiegelAugen x={-90} y={0} b={760} h={440} f={10} />} /><W.Pfeil x={270} /><W.Pfeil x={690} rechts an={false} /></Blatt>,
+  FWende: () => <Reihe dunkel b={[0, 0.3, 0.5, 0.7, 0.85, 1].map((v, i) => <W.NachVorn key={i} f={20 + i * 5} wende={v} mutter={mu(0.6)} spiegelMutter={mu(0.26)} raum={raumK} />)} />,
+  FRein: () => <Reihe dunkel b={[0.6, 1.1, 1.9, 2.7, 3.3, 3.6].map((z, i) => <W.Hof key={i} x={540} y={960 - 200 * (3.6 - z) / 3} z={z} f={10} raum={raumK} />)} />,
+  FZ1: () => <Blatt><W.Zuendung dreh={0.4} pendel={-6} /></Blatt>,
+  FNah: () => <Blatt><W.Esszimmer f={10} kam={{zx: 690, zy: 1105, bx: 540, by: 800, z: 2}} gross={{tisch: -1}} figur={duF()} unter={<W.Schluessel y={1130} />} /></Blatt>,
+  FWende1: () => <Blatt><W.NachVorn f={30} wende={1} mutter={mu(0.6, {winkt: 0})} raum={raumK} /></Blatt>,
+  FKlein: () => <AbsoluteFill style={{background: '#fff'}}>{[0.33, 0.2, 0.12].map((z, i) => <div key={i} style={{position: 'absolute', left: [20, 420, 680][i], top: 20, width: 1080, height: 1920, transform: `scale(${z})`, transformOrigin: '0 0'}}><W.CoverFamilie /></div>)}</AbsoluteFill>,
+  CoverFamilie: W.CoverFamilie,
+});
 const TT = {ansicht: 'vorn' as const, text: 'HILF/MIR', textHinten: 'SIEH/MICH'};
 Object.assign(S, {
   TSeite: () => <Blatt><V><T.TellerG x={300} y={300} b={437} /><T.TellerG x={760} y={300} b={345} schmutz={1} neige={-12} />
