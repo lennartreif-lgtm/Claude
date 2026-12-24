@@ -749,8 +749,8 @@ export const DuVonHinten: React.FC<{x: number; y: number; s?: number; f: number;
 export const POV_LINKS = {w: 600, h: 1240, r: 92, rand: 16, screen: {w: 568, h: 1208, r: 78}};
 export const PovHandyLinks: React.FC<{
   x?: number; y?: number; s?: number; f?: number; wisch?: number; tipp?: number; ziel?: Pt; greif?: number; kipp?: number;
-  geraet?: boolean; insel?: boolean; o?: number; children?: React.ReactNode; rutschMax?: number;
-}> = ({x = 520, y = 980, s = 1, f = 0, wisch = 0, tipp = 0, ziel, greif = 1, kipp = 0, geraet = true, insel = true, o = 1, children, rutschMax = 200}) => {
+  geraet?: boolean; insel?: boolean; o?: number; children?: React.ReactNode; rutschMax?: number; aermel?: string;
+}> = ({x = 520, y = 980, s = 1, f = 0, wisch = 0, tipp = 0, ziel, greif = 1, kipp = 0, geraet = true, insel = true, o = 1, children, rutschMax = 200, aermel = ROT}) => {
   const {w: PW, h: PH, r: PR, rand: RD, screen: SC} = POV_LINKS;
   const br = atem(f, 4.6, 0.7);
   const L1 = 128, L2 = 112;
@@ -835,7 +835,7 @@ export const PovHandyLinks: React.FC<{
     <g transform={`translate(${P(handV)})`}>
       {/* Ärmel */}
       {/* Ärmel: Pflicht, Bündchen direkt unter dem Gerät (lokal y 700 bis 780), damit Rot in jeder Ich-Sicht im Bild ist */}
-      <Fl d="M -480 1500 C -446 1160 -408 900 -370 702 L -48 752 C -62 920 -78 1200 -90 1500 Z" c={ROT} />
+      <Fl d="M -480 1500 C -446 1160 -408 900 -370 702 L -48 752 C -62 920 -78 1200 -90 1500 Z" c={aermel} />
       <Schraffur d="M -370 702 L -48 752 L -54 800 L -378 752 Z" box={[-380, 700, -46, 802]} winkel={70} abstand={11} k="pa5" />
       <S d="M -480 1500 C -446 1160 -408 900 -370 702 M -48 752 C -62 920 -78 1200 -90 1500" w={7} k="pa1" />
       <S d="M -376 704 C -262 720 -152 736 -44 754 M -384 742 C -268 758 -158 774 -52 792" w={5} k="pa2" />

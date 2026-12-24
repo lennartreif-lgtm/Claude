@@ -20,7 +20,8 @@ const SCHMAL = "iljtfrI.,:;!'|()[]\u201E\u201C\u2019";
 export const textBreite = (s: string, size: number, gewicht = 400) => {
   let w = 0;
   for (const ch of s) {
-    if (ch === ' ') w += 0.25;
+    if (/\p{Extended_Pictographic}/u.test(ch)) w += 1.32; // Emoji sind breiter als Buchstaben
+    else if (ch === ' ') w += 0.25;
     else if (SCHMAL.includes(ch)) w += 0.27;
     else if ('mwMW'.includes(ch)) w += 0.8;
     else if (/[A-ZÄÖÜ]/.test(ch)) w += 0.64;
@@ -92,8 +93,9 @@ export const AppZeichen: React.FC<{app: AppName; x: number; y: number; size: num
 // =====================================================================================================
 // PROFILBILDER als gezeichnete Porträts in gedeckten Farben (keine Fotos). In SVG einsetzen, (cx, cy) Mitte, r Radius.
 // =====================================================================================================
-export type AvatarArt = 'mama' | 'schatz' | 'lena' | 'tom' | 'aylin' | 'ich';
+export type AvatarArt = 'gruppe' | 'mama' | 'schatz' | 'lena' | 'tom' | 'aylin' | 'ich';
 const AV: Record<AvatarArt, {grund: string; haut: string; haar: string; kleid: string; lang?: boolean; bart?: boolean; brille?: boolean; dutt?: boolean}> = {
+  gruppe: {grund: '#B9BEC4', haut: '#FFFFFF', haar: '#FFFFFF', kleid: '#FFFFFF'},
   mama: {grund: '#D8CDBF', haut: '#EED6C2', haar: '#B4ADA3', kleid: '#7B8A6C', brille: true},
   schatz: {grund: '#A9BCC6', haut: '#E7C6A8', haar: '#4A3A2E', kleid: '#3F5468', bart: true},
   lena: {grund: '#E8C9B9', haut: '#F0D5C0', haar: '#7A4B2C', kleid: '#C7A27A', lang: true},
@@ -105,6 +107,7 @@ export const Avatar: React.FC<{art: AvatarArt; cx: number; cy: number; r: number
   const id = useUid('av');
   const a = AV[art];
   const k = r / 50;
+  if (art === 'gruppe') return <g><circle cx={cx} cy={cy} r={r} fill={a.grund} /><g transform={`translate(${n1(cx - 50 * k)} ${n1(cy - 50 * k)}) scale(${n1(k * 100) / 100})`} fill="#FFFFFF"><circle cx={27} cy={42} r={8} opacity={0.8} /><path d="M 12 68 C 12 52 42 52 42 68 Z" opacity={0.8} /><circle cx={73} cy={42} r={8} opacity={0.8} /><path d="M 58 68 C 58 52 88 52 88 68 Z" opacity={0.8} /><circle cx={50} cy={38} r={11} stroke={a.grund} strokeWidth={3} /><path d="M 28 73 C 28 50 72 50 72 73 Z" stroke={a.grund} strokeWidth={3} /></g></g>;
   return (
     <g>
       <clipPath id={id}><circle cx={cx} cy={cy} r={r} /></clipPath>
@@ -247,7 +250,11 @@ export const IosTastatur: React.FC<{y: number; hell: boolean; vorschlaege?: stri
 // =====================================================================================================
 export type WaNachricht = {von: 'ich' | 'du'; text: string; zeit: string;
   /** Sekunden seit dem Eintreffen (Pop-Feder). undefined oder groß = steht ruhig. < 0 = noch nicht da. */
-  pop?: number; gelesen?: boolean};
+  pop?: number; gelesen?: boolean;
+  /** Sticker statt Text: Inhalt in einer Fläche 100 x 100, seite in pt. wackel 0..1 */
+  sticker?: React.ReactNode; seite?: number;
+  /** Gruppenchat: Name über der Nachricht */
+  name?: string; farbe?: string; datum?: string};
 export type WaThema = 'hell' | 'dunkel';
 const WA = {
   hell: {kopf: '#F6F6F6', linie: '#D1D1D6', name: '#000000', sub: '#8A8A8E', ico: '#007AFF', ich: '#D9FDD3', du: '#FFFFFF', text: '#111B21', zeit: '#667781', zeitIch: '#667781',
@@ -270,15 +277,24 @@ export const waLayout = (w: number, h: number, nachrichten: WaNachricht[], tasta
   let y = waLeisteY(H, tastatur, gross) - 10;
   for (let i = nachrichten.length - 1; i >= 0; i--) {
     const m = nachrichten[i];
+    if (m.sticker) {
+      const sz = m.seite ?? 170, naechste = nachrichten[i + 1];
+      if (naechste) y -= (naechste.von === m.von ? WA_PT.gruppe : WA_PT.wechsel) + (naechste.datum ? 40 : 0);
+      y -= sz + 4;
+      const bx = m.von === 'ich' ? 390 - WA_PT.rand - sz : WA_PT.rand;
+      res[i] = {x: bx * k, y: y * k, w: sz * k, h: sz * k, zeilen: [], zeitImText: false, pt: {x: bx, y, w: sz, h: sz}};
+      continue;
+    }
+    const nh = m.name ? 24 : 0;
     const zeitW = textBreite(m.zeit, WA_PT.zeitText) + (m.von === 'ich' ? 21 : 0) + 10;
     const zeilen = umbruch(m.text, WA_PT.text, WA_PT.maxB - 2 * WA_PT.padX);
     const letzte = textBreite(zeilen[zeilen.length - 1], WA_PT.text);
     const breitest = Math.max(...zeilen.map((z) => textBreite(z, WA_PT.text)));
     const zeitImText = letzte + zeitW <= WA_PT.maxB - 2 * WA_PT.padX;
-    const bw = Math.min(WA_PT.maxB, Math.max(breitest, letzte + (zeitImText ? zeitW : 0), zeitW) + 2 * WA_PT.padX);
-    const bh = zeilen.length * WA_PT.zeile + (zeitImText ? 0 : 18) + 2 * WA_PT.padY;
+    const bw = Math.min(WA_PT.maxB, Math.max(Math.max(breitest, letzte + (zeitImText ? zeitW : 0), zeitW) + 2 * WA_PT.padX, m.name ? textBreite(m.name, 17, 600) + 2 * WA_PT.padX + 8 : 0));
+    const bh = nh + zeilen.length * WA_PT.zeile + (zeitImText ? 0 : 18) + 2 * WA_PT.padY;
     const naechste = nachrichten[i + 1];
-    if (naechste) y -= naechste.von === m.von ? WA_PT.gruppe : WA_PT.wechsel;
+    if (naechste) y -= (naechste.von === m.von && !naechste.name ? WA_PT.gruppe : WA_PT.wechsel) + (naechste.datum ? 40 : 0);
     y -= bh;
     const bx = m.von === 'ich' ? 390 - WA_PT.rand - bw : WA_PT.rand;
     res[i] = {x: bx * k, y: y * k, w: bw * k, h: bh * k, zeilen, zeitImText, pt: {x: bx, y, w: bw, h: bh}};
@@ -313,9 +329,11 @@ export const WhatsAppChat: React.FC<{
   tastatur?: boolean;
   /** Große Schrift für kurze Chats (Nachricht 40 pt, Eingabe 28 pt) */
   gross?: boolean;
+  /** Nachrichten um so viele pt nach unten geschoben (sanftes Nachrutschen) */
+  versatz?: number;
   /** Wortvorschläge der Tastatur, passend zum getippten Text */
   vorschlaege?: string[];
-}> = ({w, h, thema = 'hell', name, avatar = 'mama', herz, status = 'online', nachrichten, uhr = '21:47', datum = 'Heute', ungelesen, eingabe = '', cursor, ohne, insel = true, tastatur = false, gross = false, vorschlaege}) => {
+}> = ({w, h, thema = 'hell', name, avatar = 'mama', herz, status = 'online', nachrichten, uhr = '21:47', datum = 'Heute', ungelesen, eingabe = '', cursor, ohne, insel = true, tastatur = false, gross = false, vorschlaege, versatz = 0}) => {
   const WA_PT = gross ? WA_GROSS : WA_NORMAL;
   const eg = gross ? 28 : 16, eh = gross ? 50 : 34, em = 8 + eh / 2; // Eingabe: Schriftgröße, Feldhöhe, Mitte
   const hell = thema === 'hell';
@@ -329,6 +347,7 @@ export const WhatsAppChat: React.FC<{
   return (
     <svg width={w} height={h} viewBox={`0 0 390 ${n1(H)}`} style={{position: 'absolute', left: 0, top: 0, overflow: 'hidden', display: 'block'}}>
       <Tapete w={390} h={H} hell={hell} />
+      <g transform={versatz ? `translate(0 ${n1(versatz)})` : undefined}>
       {/* Datums-Chip über der ersten Nachricht */}
       {datum && (() => {
         const dw = textBreite(datum, 12, 600) + 22;
@@ -345,6 +364,9 @@ export const WhatsAppChat: React.FC<{
         const s = m.pop === undefined ? 1 : 0.55 + 0.45 * feder(m.pop, 10, 19);
         const o = m.pop === undefined ? 1 : cl(m.pop * 12);
         const ox = ich ? b.x + b.w : b.x, oy = b.y + b.h;
+        const chip = m.datum ? (() => { const dw = textBreite(m.datum, 13, 600) + 24; return <g><rect x={195 - dw / 2} y={b.y - 34} width={dw} height={26} rx={8} fill={c.datum} opacity={hell ? 0.92 : 1} /><text x={195} y={b.y - 16.5} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={13} fill={c.datumText}>{m.datum}</text></g>; })() : null;
+        if (m.sticker) return <g key={i} opacity={o}>{chip}<g transform={`translate(${n1(b.x + b.w / 2)} ${n1(b.y + b.h / 2)}) scale(${n1(s * (b.w / 100) * 100) / 100}) translate(-50 -50)`}>{m.sticker}</g>
+          <g transform={`translate(${n1(ich ? b.x + b.w - 58 : b.x + b.w - 40)} ${n1(b.y + b.h - 20)})`}><rect width={ich ? 58 : 40} height={18} rx={9} fill={hell ? '#FFFFFF' : '#0B141A'} opacity={0.72} /><text x={ich ? 6 : 20} y={13} textAnchor={ich ? 'start' : 'middle'} fontFamily={F.sans} fontSize={11.5} fill={c.zeit}>{m.zeit}</text>{ich && <Haken x={43} y={9} farbe="#53BDEB" />}</g></g>;
         const d = waBlasePfad(b.w, b.h, ich ? 'rechts' : 'links', schwanz, WA_PT.r);
         const zx = b.x + b.w - WA_PT.padX;
         const zy = b.y + b.h - WA_PT.padY - 1.5;
@@ -352,14 +374,17 @@ export const WhatsAppChat: React.FC<{
           <g key={i} opacity={o} transform={`translate(${n1(ox)} ${n1(oy)}) scale(${n1(s)}) translate(${n1(-ox)} ${n1(-oy)})`}>
             <path d={d} transform={`translate(${b.x} ${b.y + 1})`} fill="#0B141A" opacity={c.schatten} />
             <path d={d} transform={`translate(${b.x} ${b.y})`} fill={ich ? c.ich : c.du} />
+            {m.name && <text x={b.x + WA_PT.padX} y={b.y + WA_PT.padY + 14} fontFamily={F.sans} fontWeight={600} fontSize={17} fill={m.farbe ?? '#1F7AEC'}>{m.name}</text>}
+            {chip}
             {lay[i].zeilen.map((z, j) => (
-              <text key={j} x={b.x + WA_PT.padX} y={b.y + WA_PT.padY + WA_PT.text * 0.93 + j * WA_PT.zeile} fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.text} letterSpacing={0.1} fill={c.text}>{z}</text>
+              <text key={j} x={b.x + WA_PT.padX} y={b.y + (m.name ? 24 : 0) + WA_PT.padY + WA_PT.text * 0.93 + j * WA_PT.zeile} fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.text} letterSpacing={0.1} fill={c.text}>{z}</text>
             ))}
             <text x={ich ? zx - 21 : zx} y={zy} textAnchor="end" fontFamily={F.sans} fontWeight={400} fontSize={WA_PT.zeitText} fill={ich ? c.zeitIch : c.zeit}>{m.zeit}</text>
             {ich && <Haken x={zx - 15} y={zy - 4} farbe={m.gelesen === false ? c.zeitIch : '#53BDEB'} />}
           </g>
         );
       })}
+      </g>
       {/* Kopfzeile */}
       <rect x={0} y={0} width={390} height={WA_PT.kopf} fill={c.kopf} />
       <rect x={0} y={WA_PT.kopf - 0.5} width={390} height={0.5} fill={c.linie} />

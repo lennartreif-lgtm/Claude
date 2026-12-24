@@ -194,8 +194,8 @@ const lichtSchraff = (F: Form, w: Blickwinkel, linie: (i: number) => (t: number)
   return d;
 };
 
-export type AusdruckReal = 'selbstsicher' | 'ertappt' | 'zoegernd' | 'nachdenklich' | 'neutral' | 'freundlich' | 'laechelt' | 'genervt' | 'schmollt' | 'ruhig' | 'weich' | 'warm' | 'getroffen' | 'abschied';
-type Miene = {bi: number; bm: number; ba: number; lid: number; unter: number; mn: number; mf: number; press: number; spitz: number; auf: number; wange: number; zorn: number; stirn: number; nick: number; dreh: number; roll: number; schulter: number; einseit: number};
+export type AusdruckReal = 'selbstsicher' | 'ertappt' | 'zoegernd' | 'nachdenklich' | 'neutral' | 'freundlich' | 'laechelt' | 'genervt' | 'schmollt' | 'ruhig' | 'weich' | 'warm' | 'getroffen' | 'abschied' | 'lacht' | 'gequaelt' | 'leer' | 'feige' | 'schnappschuss';
+type Miene = {zahn?: number; bi: number; bm: number; ba: number; lid: number; unter: number; mn: number; mf: number; press: number; spitz: number; auf: number; wange: number; zorn: number; stirn: number; nick: number; dreh: number; roll: number; schulter: number; einseit: number};
 // bi, bm, ba Braue innen, Mitte, außen (minus = höher) · lid Öffnung oben · unter Unterlid hoch · mn, mf Mundwinkel nah, fern (minus = höher)
 // press Lippen schmal · spitz Mund schmaler · auf Kiefer · einseit hebt nur die nahe Braue · nick, dreh, roll Kopf in Grad · schulter hochgezogen
 const MIENE: Record<AusdruckReal, Miene> = {
@@ -212,9 +212,15 @@ const MIENE: Record<AusdruckReal, Miene> = {
   weich: {bi: -8, bm: -1, ba: 4, lid: 0.8, unter: 0.42, mn: 2.5, mf: 2, press: 0.42, spitz: 0.1, auf: 0, wange: 0, zorn: 0.16, stirn: 0.35, nick: 4, dreh: 0, roll: -3, schulter: -0.1, einseit: 0},
   warm: {bi: -4, bm: -3, ba: 1, lid: 0.86, unter: 0.55, mn: -7, mf: -7, press: 0, spitz: -0.25, auf: 0, wange: 0.7, zorn: 0, stirn: 0, nick: 2, dreh: 0, roll: 3, schulter: 0, einseit: 0},
   getroffen: {bi: -9, bm: -2, ba: 4, lid: 1.08, unter: 0.05, mn: 1.5, mf: 1, press: 0.3, spitz: 0.12, auf: 0, wange: 0, zorn: 0, stirn: 0.4, nick: 1, dreh: 0, roll: 1, schulter: 0, einseit: 0},
+  // Paket 39: lautes Lachen, aufgesetztes Lachen, danach, und das Lachen, das stecken bleibt. zahn 0..1 zeigt die obere Zahnreihe
+  lacht: {bi: -3, bm: -8, ba: -3, lid: 0.6, unter: 0.95, mn: -13, mf: -13, press: 0, spitz: -0.62, auf: 1.75, wange: 1.15, zorn: 0, stirn: 0, nick: -7, dreh: 0, roll: 3, schulter: 0.4, einseit: 0, zahn: 1},
+  gequaelt: {bi: -11, bm: -2, ba: 4, lid: 0.95, unter: 0.25, mn: -8, mf: -7, press: 0, spitz: -0.42, auf: 0.42, wange: 0.45, zorn: 0, stirn: 0.45, nick: 2, dreh: 0, roll: 0, schulter: 0.75, einseit: 0, zahn: 1.5},
+  schnappschuss: {bi: -13, bm: -15, ba: -7, lid: 0.42, unter: 0.35, mn: 7, mf: -5, press: 0, spitz: -0.05, auf: 1.25, wange: 0.5, zorn: 0, stirn: 0.8, nick: -5, dreh: 0, roll: 7, schulter: 0.6, einseit: 0, zahn: 1},
+  leer: {bi: -7, bm: 1, ba: 4, lid: 0.66, unter: 0.1, mn: 3.5, mf: 3.5, press: 0.2, spitz: 0.1, auf: 0, wange: 0, zorn: 0, stirn: 0.15, nick: 6, dreh: 0, roll: -2, schulter: -0.1, einseit: 0},
+  feige: {bi: -13, bm: -10, ba: -2, lid: 1.5, unter: -0.1, mn: -5, mf: 3, press: 0, spitz: -0.15, auf: 0.55, wange: 0.2, zorn: 0, stirn: 1, nick: 3, dreh: 0, roll: -3, schulter: 1, einseit: 0, zahn: 1},
   abschied: {bi: -9, bm: -3, ba: 4, lid: 0.84, unter: 0.6, mn: -6, mf: -6, press: 0.2, spitz: -0.18, auf: 0, wange: 0.6, zorn: 0, stirn: 0.25, nick: 3, dreh: 0, roll: 5, schulter: 0, einseit: 0},
 };
-const mischM = (a: Miene, b: Miene, t: number): Miene => Object.fromEntries((Object.keys(a) as (keyof Miene)[]).map((s) => [s, mix(a[s], b[s], t)])) as Miene;
+const mischM = (a: Miene, b: Miene, t: number): Miene => Object.fromEntries((Object.keys({...a, ...b}) as (keyof Miene)[]).map((s) => [s, mix(a[s] ?? 0, b[s] ?? 0, t)])) as Miene;
 
 // Auge als Kugel im Schädel, Lider als Kurven auf der Kugel. blickG = Blick in Grad im Kopf (x nach rechts, y nach unten)
 const Auge: React.FC<{s: 1 | -1; w: Blickwinkel; g: Miene; blickG: Pt; blink: number; gross?: number; detail?: number; wimper?: number; rund?: number; k: string}> = ({s, w, g, blickG, blink, gross = 1, detail = 0, wimper = 0, rund = 0, k}) => { // rund 0..1: Kinderauge, höher als breit gebaut, feine Linie
@@ -328,6 +334,10 @@ const Zuege: React.FC<GesichtProps> = ({w, g, blickG, blink, sprich, bart, braue
       {as < 0.5 && !(jung && g.wange < 0.2 && !falten) && <Z d={naso(fern)} w={mix(1.7, 3, g.wange)} a={0.35} e={0.05} m={0.35} k={k + 'na2'} />}
       {/* Mund */}
       {auf > 1.2 && <Fl d={mundInnen} c={TU} />}
+      {auf > 1.2 && (g.zahn ?? 0) > 0.05 && (() => { const h = Math.min(9.5, auf * 0.62) * g.zahn!, sp = [ecke(nah), ...mitteO, ecke(fern)], q = mitteO.map((p, i) => add(p, [0, h * [0.75, 1, 1.05, 1, 0.75][i]])); return <>
+        <Fl d={`${K(sp)} L ${K([...q].reverse()).slice(2)} Z`} c={PAP} />
+        {auf > 12 && <Fl d={K([b(-13, 77 + auf * 1.1, 90), b(-6, 74 + auf * 0.86, 94), b(0, 75.5 + auf * 0.86, 95), b(6, 74 + auf * 0.86, 94), b(13, 77 + auf * 1.1, 90), b(0, 78.5 + auf * 1.2, 95)], true)} c={GR} />}
+      </>; })()}
       {!bart && !jung && <Z d={schraff(oberK.slice(1, -1), mitteO, 13, k + 'ol')} w={1.5} a={0.6} e={0.5} k={k + 'olh'} />}
       <Z d={K(spalt)} w={4.8} a={0.45} e={0.45} m={0.5} k={k + 'mu'} />
       {!bart && <Z d={K(oberK)} w={1.7} a={0.1} e={0.1} m={0.5} k={k + 'lo'} />}
@@ -1216,5 +1226,5 @@ const UnterArm: React.FC<{e: Pt; h: Pt; fill: string; bund: Bund; k: string}> = 
 };
 
 // Bausteine für FamilieFiguren.tsx
-export {UnterArm, HinterKopf, PAP, TU, GR, ROT, n1, P, add, sub, mul, len, nrm, perp, c01, mix, mixP, smooth, RAD, atem, blinzeln, K, Z, Fl, Teil, schraff, feder, raum, bild, spiegel, lin3, kurveAn, form, GESICHT, FG, rand, YS, MIENE, mischM, mieneVon, Zuege, Ohr, Schaedel, DuHaar, blickImKopf, plus, norm3, kreuz, mischPose, huelle2, rund, my, mb, falte, faltSchatten, ArmReal, ARM_W, BundReal, HandAn, mischH, Hals, ArmSchatten, schulterPunkte, Rumpf, KragenInnen, KragenVorn, Ausschnitt, HemdKragen, HALS_KURZ, SCHATTEN, poly, hohl, tonVon, ringBild, bogen, RING};
+export {HAAR_M, FH, YH, MannHaar, kuppel, GLIED, UnterArm, HinterKopf, PAP, TU, GR, ROT, n1, P, add, sub, mul, len, nrm, perp, c01, mix, mixP, smooth, RAD, atem, blinzeln, K, Z, Fl, Teil, schraff, feder, raum, bild, spiegel, lin3, kurveAn, form, GESICHT, FG, rand, YS, MIENE, mischM, mieneVon, Zuege, Ohr, Schaedel, DuHaar, blickImKopf, plus, norm3, kreuz, mischPose, huelle2, rund, my, mb, falte, faltSchatten, ArmReal, ARM_W, BundReal, HandAn, mischH, Hals, ArmSchatten, schulterPunkte, Rumpf, KragenInnen, KragenVorn, Ausschnitt, HemdKragen, HALS_KURZ, SCHATTEN, poly, hohl, tonVon, ringBild, bogen, RING};
 export type {Pt, V, Blickwinkel, Miene, Haende, Schnitt, Form, KopfReal, GesichtProps, Bund};

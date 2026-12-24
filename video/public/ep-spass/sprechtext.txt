@@ -1,0 +1,15 @@
+[provokation] Halt deine Fresse mit „War doch nur Spaß.“
+[ertappt] Du hast aus seinem Gesicht einen Sticker gemacht.
+Seit Monaten macht ihr ihn damit fertig.
+Und du sagst: Er lacht doch selber mit.
+[frage] Warum tust du das?
+[staunen] Weil in jeder Gruppe einer der Witz ist.
+Und solange er es ist, bist du es nicht.
+[provokation] Du lachst am lautesten, weil du feige bist.
+[ertappt] Abends vibriert sein Handy. Wieder sein Gesicht.
+Er schickt einen Lachsmiley. Und lacht nicht.
+[staunen] Weil es schlimmer wird, wenn er was sagt.
+[provokation] Ihr habt beide Angst. Nur er bezahlt dafür.
+[frage] Ehrlich: Würdest du noch lachen, wenn es dein Gesicht wäre? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:
