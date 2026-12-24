@@ -10,7 +10,7 @@ def farbe(im,rot=True,ohne=(),par=None):
     L=(.3*r+.59*g+.11*b);lo,hi=par[:2] if par else (np.percentile(L,.3),np.percentile(L,97));l=np.clip((L-lo)/(hi-lo),0,1)
     grau=K+(P-K)*l[...,None]
     # Haut behält einen Hauch Wärme
-    grau=grau*(1-.16*np.clip(s*1.6,0,1)[...,None])+a*(.16*np.clip(s*1.6,0,1)[...,None])
+    if rot: grau=grau*(1-.16*np.clip(s*1.6,0,1)[...,None])+a*(.16*np.clip(s*1.6,0,1)[...,None])
     if not rot: return Image.fromarray((np.clip(grau,0,1)*255).astype(np.uint8)),(lo,hi,.3)
     rt0=(r-np.maximum(g,b))/(r+1e-5);rt0=nd.gaussian_filter(rt0,1.2)
     kern=(rt0>.17)&(np.abs(g-b)/(r+1e-5)<.2)&(r>.12)

@@ -97,7 +97,8 @@ def blinz(t, *ab, d=.2): return max([math.sin(math.pi * cl((t - a) / d)) for a i
 def rausschnitt(voll, leer, box, schwelle=.045):
     """Gegenstand aus zwei Bildern (mit und ohne) als Bild + Maske"""
     x, y, w, h = box; a, b = voll[:, y:y + h, x:x + w], leer[:, y:y + h, x:x + w]; m = ((a - b).abs().amax(0)[None, None] - schwelle).clamp(0, .05) / .05
-    m = -F.max_pool2d(-F.max_pool2d(m, 9, 1, 4), 7, 1, 3); m = F.avg_pool2d(m, 5, 1, 2)[0]; return a, m, (x, y)
+    m = -F.max_pool2d(-F.max_pool2d(m, 9, 1, 4), 7, 1, 3); m = F.avg_pool2d(m, 5, 1, 2)[0]
+    ra = lambda n: (torch.minimum(torch.arange(n), torch.arange(n).flip(0)).float() / 14).clamp(0, 1); return a, m * ra(h)[:, None] * ra(w)[None], (x, y)
 def lege(b, g, dx=0., dy=0., dreh=0., um=None, s=1., o=1., schatten=0.):
     """Gegenstand aus rausschnitt versetzt, gedreht (um Punkt im Bild) auflegen"""
     a, m, (x, y) = g; h, w = a.shape[1:]; ux, uy = um or (x + w / 2, y + h / 2); r = math.radians(-dreh)
