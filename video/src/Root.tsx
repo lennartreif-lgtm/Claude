@@ -36,6 +36,7 @@ import {Auto36, AUTO_FRAMES} from './Auto36';
 import {CoverTeller} from './components/TellerWelt';
 import {Teller37, TELLER_FRAMES} from './Teller37';
 import {Familie38V} from './Familie38V';
+import {CoverFamilie as CoverFamilieFlach} from './components/FamilieWelt';
 import {Familie38, Familie38Strich, CoverFamilie, FAMILIE_FRAMES} from './Familie38';
 import {TestFolgen} from './components/Folgen';
 import {Story35, STORY35_FRAMES, StoryBild35, StoryBeipack, StoryMarke, StoryFolgen} from './Story35';
@@ -81,6 +82,7 @@ export const Root: React.FC = () => (
     <Composition id="Familie38Strich" component={Familie38Strich} durationInFrames={FAMILIE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="Familie38V" component={Familie38V} durationInFrames={FAMILIE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverFamilie" component={CoverFamilie} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="CoverFamilieFlach" component={CoverFamilieFlach} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CoverTiere" component={CoverTiere} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="TestSchonWelt" component={TestSchonWelt} durationInFrames={190} fps={FPS} width={W} height={H} />
     <Composition id="Test31Welt" component={Test31Welt} durationInFrames={300} fps={FPS} width={W} height={H} />

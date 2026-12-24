@@ -177,6 +177,17 @@
    "ziel": -12
   },
   {
+   "t": 18.333,
+   "synth": "schluessel",
+   "args": {
+    "art": "hand",
+    "var": 1
+   },
+   "gain": 0.4189,
+   "was": "Schlüssel fällt in die Hand (T4)",
+   "ziel": -13
+  },
+  {
    "t": 18.833,
    "synth": "schluessel",
    "args": {
