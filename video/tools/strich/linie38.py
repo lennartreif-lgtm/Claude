@@ -20,7 +20,10 @@ def da(n): return os.path.exists(f'{A.posen}/{n}.png')
 def pose(n, grund, box, leer=()):
     """zweite Haltung: nur im Rechteck box aus dem Posenbild, der Rest bleibt die Grundzeichnung"""
     k = n + '*'
-    if k not in _B: b = B(grund, leer).clone(); x0, y0, x1, y1 = box; b[:, y0:y1, x0:x1] = B(n)[:, y0:y1, x0:x1]; _B[k] = b
+    if k not in _B:
+        b = B(grund, leer).clone(); x0, y0, x1, y1 = box; b[:, y0:y1, x0:x1] = B(n)[:, y0:y1, x0:x1]
+        if grund == 'A0': b[:2, y1:1374, 545:655] = B(n)[:2, y1:1374, 545:655]; b[2:, y1:1374, 545:655] = 0
+        _B[k] = b
     return _B[k]
 def striche(linien, breite=6, zack=True):
     """freie Tuschestriche: Liste von Punktlisten, an den Enden spitz"""
@@ -73,11 +76,12 @@ def rotstift(x, y):
 A0W = [(0, 1650, W, H)]; F0 = E['fresse0']
 LAMPE = [(520, 0), (537, 0), (538, 104), (556, 118), (570, 158), (625, 178), (660, 215), (682, 272), (668, 300), (600, 318), (530, 324), (450, 316), (398, 294), (383, 270), (400, 225), (440, 180), (494, 158), (504, 118), (521, 104)]
 LNEU = [[(380, 170), (447, 193)], [(447, 193), (640, 134)], [(447, 193), (447, 330)], [(497, 322), (690, 268)], [(530, 335), (545, 312)], [(570, 330), (570, 305)], [(605, 330), (606, 296)]]
+ARM = [(618, 1092), (640, 1030), (655, 1003), (638, 930), (652, 893), (666, 878), (676, 790), (690, 764), (706, 780), (705, 858), (728, 862), (760, 905), (752, 960), (737, 1008), (738, 1060), (730, 1150), (738, 1182), (692, 1272), (650, 1310), (606, 1294), (600, 1180)]
 SCHLUESSEL = [(718, 1440), (800, 1440), (830, 1485), (890, 1510), (970, 1590), (965, 1618), (900, 1600), (830, 1590), (775, 1640), (745, 1625), (775, 1570), (762, 1535), (718, 1505)]
 def blatt1(t):
     q = takt(t); st = F0; k = t - st                     # k: Zeit seit dem Knall
     schock = seg(q, st - .02, st + .06, lin) * (1 - seg(q, 1.18, 1.36)); redet = q > 1.36 and q < 2.92
-    b = B('A0', A0W); n_ = 'ruhe'; box = (0, 470, 770, 1338)
+    b = B('A0', A0W); n_ = 'ruhe'; box = (0, 470, 770, 1330)
     if schock > .5 and da('A0_schreck'): b = pose('A0_schreck', 'A0', box, A0W); n_ = 'schreck'
     elif redet and da('A0_rede'): b = pose('A0_rede', 'A0', box, A0W); n_ = 'rede'
     ruck = feder(k, 24, 6); x, y = zittern(xx, yy, t)
@@ -85,12 +89,17 @@ def blatt1(t):
     gl, b = teil('lampe' + n_, b, LAMPE, LNEU); gs, b = teil('schl' + n_, b, SCHLUESSEL)
     sil = [E.get(n, 9) for n in ('familie0', 'geht0', 'ueber0', 'alles0')]; nick = sum(math.sin(math.pi * cl((q - s) / .26)) for s in sil)
     if n_ == 'rede':  # Mund geht mit den Silben auf und zu, der Finger pocht
-        x, y = gelenk(x, y, (404, 846), 46, s=1.12 if nick > .35 else .62, hart=2); x, y = gelenk(x, y, ((655, 1290), (690, 960)), 235, dreh=-9 * nick + 5 * math.sin(q * 11), dy=-16 * nick, rx=135, hart=3)
+        x, y = gelenk(x, y, (404, 846), 46, s=1.12 if nick > .35 else .62, hart=2)
     neu_ = max(math.sin(math.pi * cl((t - a) / .13)) for a in (F0, 1.36, 2.92)); x, y = gelenk(x, y, ((340, 1330), (340, 1000)), 520, s=1 + .05 * neu_, dy=-18 * neu_, rx=420, hart=3)  # Schwung beim Wechsel der Haltung
     x, y = gelenk(x, y, ((340, 900), (355, 735)), 215, dreh=-9 * ruck + 3.2 * math.sin(q * 2.1) * (1 - schock) + 3.5 * nick, dy=-26 * max(0, ruck) + 9 * nick, dx=6 * math.sin(q * 1.7))
     x, y = gelenk(x, y, ((890, 1000), (880, 665)), 235, dreh=7 * ruck + 3 * math.sin(q * 1.3 + 1) - 5 * seg(t, 1.5, 2.0) + 6 * seg(t, 2.5, 2.9), dy=-18 * max(0, ruck) + 10 * seg(t, 1.5, 2.0))
     if k > 0: x, y = gelenk(x, y, (470, 1450), 230, dy=-46 * abs(math.sin(9 * k)) * math.exp(-5 * k), dreh=5 * feder(k, 17, 5), hart=3)
+    if n_ == 'rede':
+        if 'arm' not in _T:
+            m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon(ARM, fill=255); m = torch.from_numpy(nd.gaussian_filter(np.asarray(m).astype(np.float32) / 255, .8))[None]; o = m * ((1075 - yy) / 12).clamp(0, 1); _T['arm'] = (torch.cat((b * m, m)), b * (1 - o) + B('A0', A0W) * o)
+        ga, b = _T['arm']
     b = probe(b, x, y); kk = max(0, k); hp = abs(math.sin(7.5 * kk)) * math.exp(-2.6 * kk)
+    if n_ == 'rede': b = auf(b, ga, *dreh(x0, y0, (650, 1285), -7 * nick + 3 * math.sin(q * 11) + 3))
     b = auf(b, gs, *dreh(x0, y0, (840, 1540), 360 * seg(kk, 0, .42, lin) + 16 * feder(kk - .42, 14, 5) if kk > 0 else 0, dy=-190 * hp))
     b = auf(b, gl, *dreh(x0, y0, (528, -60), 2.2 * math.sin(q * 2.6) + 17 * feder(kk, 6.5, .9)))
     X = farbe(b); X = tinte(X, dampf(t, 480, 1330) * .8)

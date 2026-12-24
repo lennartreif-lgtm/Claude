@@ -27,9 +27,12 @@ def blatt(datei, groesse=(W, H), schraff=1., ausschnitt=None):
     if ausschnitt: im = im.crop(ausschnitt)
     w, h = groesse; a = np.asarray(im.resize((w, h), Image.LANCZOS)).astype(np.float32); L = a.mean(2) / 255
     rot = np.clip((a[..., 0] - np.maximum(a[..., 1], a[..., 2]) - 14) / 80, 0, 1); lr, n = nd.label(rot > .4); gr = nd.sum(np.ones_like(L), lr, range(n + 1)); rot = rot * ((gr[lr] > 2500) & (lr > 0))  # kleine rote Flecken sind kein Pullover
+    if (rot > .5).any():  # Löcher im Rot (Spritzer, Körnung) schließen
+        zu = nd.binary_closing(rot > .3, iterations=3); lo, n = nd.label(~zu); gl = nd.sum(np.ones_like(L), lo, range(n + 1)); zu = zu | ((gl[lo] < 1500) & (lo > 0)); rot = np.maximum(rot, zu * (L > .16) * .9 + zu * .0)
     Lk = np.where(rot > .3, a[..., 0] / 255 * 1.05, L); G = nd.gaussian_filter; g1 = G(Lk, 1.1)
     linie = np.clip((.97 * G(Lk, 5.5) - g1 - .022) / .05, 0, 1); linie = np.maximum(linie, np.clip((.27 - g1) / .07, 0, 1) * (G(Lk, 3) < .3))
     lab, n = nd.label(linie > .35); gr = nd.sum(np.ones_like(L), lab, range(n + 1)); linie = linie * ((gr[lab] > 60) | (linie <= .35)) * np.clip(linie * 3 - .4, 0, 1)
+    im_rot = nd.binary_erosion(rot > .35, iterations=2); la, n = nd.label(linie > .3); gr = nd.sum(np.ones_like(L), la, range(n + 1)); inn = nd.mean(im_rot, la, range(n + 1)); linie = np.where((gr[la] < 420) & (inn[la] > .8) & (la > 0), 0, linie)
     ton = G(Lk, 7); kein = rot < .3; s = np.maximum.reduce([schraffur(h, w, -52, 11, 1.15, 1) * (ton < .70), schraffur(h, w, -60, 8.5, 1.35, 2) * (ton < .50), schraffur(h, w, 28, 10, 1.2, 3) * (ton < .36)]) * kein * .8 * schraff
     rm = G((rot > .35).astype(np.float32), 1.5); dunkel = G(a[..., 0] / 255, 6) < .66
     r = np.maximum(schraffur(h, w, -38, 9, 4.6, 4, 260), .35) * np.clip(1.05 + .13 * _weich((h, w), .8, 9), 0, 1); r = np.maximum(r, schraffur(h, w, -30, 8, 4.2, 6, 200) * dunkel) * rm
