@@ -183,7 +183,8 @@ def hof_breit(w, z, cx, cy):
     """Türbild kleiner als der Spiegel: außerhalb laufen die Ziegel versetzt weiter, damit nichts gespiegelt aussieht"""
     g, leer = handschnitt('H1', (676, 590, 122, 190), (745, 768), 768); T = lege(leer, g, dreh=w, um=(745, 768)); u, v = 557 + (xx - cx) / z, 940 + (yy - cy) / z
     v = torch.where(u < 12, v + 372, torch.where(u > 1068, v - 330, v)); aussen = (u < 12) | (u > 1068); v = torch.where(aussen & (v > 1500), v - 700, torch.where(aussen & (v < 60), v + 700, v)); u = torch.where(u < 12, 24 - u, torch.where(u > 1068, 2136 - u, u))
-    return probe(T, u, v, 'bicubic').clamp(0, 1)
+    weg = ((((xx - cx) / z).abs() - 330) / 190).clamp(0, 1); weg = weg * weg * (3 - 2 * weg)  # das Türlicht reicht nur bis kurz hinter den Rahmen
+    return probe(T, u, v, 'bicubic').clamp(0, 1) * (1 - .93 * weg)
 def spiegel(t, auge=0., tw=0.):
     b = B('K2'); cx = mix(566, 852, auge); hof = hof_breit(tw, mix(.62, .44, auge), cx, mix(895, 862, auge)); hof = hof * (.34 + .66 * torch.exp(-(((xx - cx) / mix(230, 190, auge)) ** 4)))
     if auge > 0:
@@ -191,7 +192,7 @@ def spiegel(t, auge=0., tw=0.):
         vx = -900 * (1 - auge); sk = 1.18; q = probe(g, 547 + (xx - 426 - vx) / sk, 787 + (yy - 835) / sk)
         q = (q ** 1.25) * (.34 + .5 * torch.exp(-(((xx - 560 - vx) / 400) ** 2 + ((yy - 860) / 330) ** 2)))[None]  # Licht kommt von der Tür rechts
         kante = 712 + vx + 5 * (NB - .5); m = ((kante - xx) / 2.5).clamp(0, 1); hof = hof * (1 - .75 * torch.exp(-((xx - kante).clamp(min=0) / 16))); q = q * (1 - .8 * torch.exp(-((kante - xx).clamp(min=0) / 10))); hof = hof * (1 - m) + q * m
-    i = hof * (1 - .75 * SPR); return b.b * (1 - SPM) + i * SPM
+    i = torch.maximum(hof * (1 - .75 * SPR), K * .82); return b.b * (1 - SPM) + i * SPM
 def s10(t):
     b = B('K2'); hoch = seg(t, 28.7, 29.6, sehr); auge = seg(t, 29.12, 29.75, sehr); halt = 1 - seg(t, 26.7, 27.4); ruck = 7 * math.exp(-6 * max(0, t - 26.85)) * math.sin(22 * (t - 26.85)) * (t > 26.85)
     T = spiegel(t, auge, WK(t) * (1 - seg(t, 27.1, 27.95)))
@@ -206,7 +207,7 @@ def s12(t, hin=0.):
     b = B('L1'); z = 1.08 * (9 / 1.08) ** hin; X = kamera(b.b, b.d, z=z, c=TL, ziel=(mix(500, 540, hin), mix(730, 900, hin)), par=(mix(12, -8, seg(t, 36, 38, lin)), 0.), dolly=.1 * (1 - hin), extra=winke((602, 786), (604, 758), 34, WK(t)))
     return SW(X, t - 24, .12 + .5 * hin, 1 - hin)
 def szene(t):
-    T = [(3.02, 3.36, s1, s2, (560, 1640)), (5.72, 6.10, s2, s3a, (200, 900)), (7.02, 7.40, s3a, s3b, (900, 900)), (8.30, 8.68, s3b, s4, (800, 700)), (9.70, 9.98, s4, s4b, (430, 1500)), (11.55, 11.95, s4b, s5, (900, 300)),
+    T = [(3.02, 3.36, s1, s2, (560, 1640)), (5.72, 6.10, s2, s3a, (200, 900)), (7.02, 7.40, s3a, s3b, (900, 900)), (8.30, 8.68, s3b, s4, (540, 420)), (9.70, 9.98, s4, s4b, (430, 1500)), (11.55, 11.95, s4b, s5, (900, 300)),
          (13.98, 14.22, s5, s6, (545, 330)), (17.36, 17.58, s6, s6b, (555, 790)), (18.50, 18.78, s6b, s7a, (700, 1500)), (19.0, 19.75, s7a, s7, (545, 560)), (21.62, 22.05, s7, s8, (557, 900)), (24.12, 24.55, s8, s9, (300, 800)), (26.28, 26.66, s9, s10, (850, 600))]
     v = s1
     for a, e, alt, neu, von in T:

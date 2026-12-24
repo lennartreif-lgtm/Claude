@@ -59,7 +59,7 @@ const Handy: React.FC<{t: number}> = ({t}) => {
     <div style={{position: 'absolute', left: DM[0] - 540 * FS, top: D.y, width: 1080 * FS, height: D.h, overflow: 'hidden', background: '#1D1A16'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: '0 0', transform: `scale(${FS.toFixed(5)})`}}><Film /></div>
     </div>
-    {ui > 0 && <div style={{position: 'absolute', left: D.x, top: D.y, width: UI, height: UH, transformOrigin: '0 0', transform: `scale(${US.toFixed(5)})`, overflow: 'hidden', clipPath: `inset(${n2(100 * (1 - ui))}% 0 0 0)`}}>
+    {ui > 0 && <div style={{position: 'absolute', left: D.x, top: D.y, width: UI, height: UH, transformOrigin: '0 0', transform: `scale(${US.toFixed(5)})`, overflow: 'hidden', opacity: ui}}>
       <TikTokKommentare w={UI} h={UH} offen={0} thema="dunkel" insel={false} eigen folgen={dt >= 0 ? dt : undefined} kanal={KANAL.name} beschreibung="Dreht er um? #psychofalle" video={video} />
     </div>}
     <Img src={staticFile('ep-familie/handy.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: rahmen}} />
@@ -112,7 +112,7 @@ const BildText: React.FC<{t: number}> = ({t}) => {
     return <div style={{position: 'absolute', inset: 0, transform: `translateY(${n2(runter)}px)`}}>
       <Zeile x={130} b={270} y={1100}><span style={{display: 'inline-block', fontSize: 186, letterSpacing: -6, color: P, transform: `scale(${knall(t, JA).toFixed(4)})`}}>JA</span></Zeile>
       {t >= NEIN && <Zeile x={420} b={470} y={1100}><span style={{display: 'inline-block', fontSize: 186, letterSpacing: -6, color: P, transform: `scale(${knall(t, NEIN).toFixed(4)})`}}>NEIN</span></Zeile>}
-      <Rot d={rotKreisPfad({x: 160, y: 1108, w: 700, h: 170}, 'jn', 62)} p={seg(t, KREIS, KREIS + KREIS_D, aus)} size={16} seed="jn" />
+      <Rot d={rotKreisPfad({x: 138, y: 1108, w: 736, h: 170}, 'jn', 62)} p={seg(t, KREIS, KREIS + KREIS_D, aus)} size={16} seed="jn" />
     </div>;
   }
   if (t > MAL - 0.05) { const dt = t - MAL, g = mix(federSchwing(dt, 9, 13), 1, seg(t, LT - 0.35, LT - 0.12, io)); return dt <= 0 ? null : <Blase s={Math.max(0.02, t > LT - 0.1 ? 1 : g)} />; }
@@ -151,7 +151,7 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
   const oben = c.li === 12 ? 1090 : 1250; // im Handy über der Kanalzeile
-  const plakette = true, [lx, lw] = c.li === 12 ? [200, 520] : c.li === 13 ? [195, 600] : [100, 780];
+  const plakette = true, [lx, lw] = c.li === 12 ? [c.ws[0].start < 36.3 ? 145 : 200, 520] : c.li === 13 ? [195, 600] : [100, 780];
   const folge = idx > 0 && CHUNKS[idx - 1].li === c.li, o = plakette && folge ? (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1)) : plakette ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   const rein = plakette && !folge ? seg(t, ab(c) - 0.02, ab(c) + 0.06, aus) : 1; // blendet auf, wird nie angeschnitten
   const text = (an: string, noch: string, clip?: string) => (
@@ -169,7 +169,7 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
 export const Familie38: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS;
   return (
-    <AbsoluteFill style={{background: P}}>
+    <AbsoluteFill style={{background: t >= T9A && t < VOLL ? K : P}}>
       {t < T9A || t >= VOLL ? <Film /> : <Handy t={t} />}
       <BildText t={t} />
       <Untertitel t={t} />
