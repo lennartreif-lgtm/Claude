@@ -23,6 +23,8 @@ def pose(n, grund, box, leer=()):
     if k not in _B:
         b = B(grund, leer).clone(); x0, y0, x1, y1 = box; b[:, y0:y1, x0:x1] = B(n)[:, y0:y1, x0:x1]
         if grund == 'A0': b[:2, y1:1374, 545:655] = B(n)[:2, y1:1374, 545:655]; b[2:, y1:1374, 545:655] = 0
+        if n == 'A0_schreck':  # beide Hände sind oben, die alte linke Hand am Teller muss weg
+            m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(0, 1330), (455, 1330), (440, 1370), (335, 1386), (303, 1432), (232, 1452), (0, 1452)], fill=255); b = torch.where(torch.from_numpy(np.asarray(m) > 0)[None], B(n), b)
         _B[k] = b
     return _B[k]
 def striche(linien, breite=6, zack=True):
