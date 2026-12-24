@@ -20,7 +20,7 @@ def weichrand(w, h):
     return (s(q(h))[:, None] * s(q(w))[None])[..., None].astype(np.float32)
 def nachtrand(im, seite=True):  # gerissener weißer Papierrand wird dunkle Lavur
     from scipy import ndimage as nd
-    a = np.asarray(im).astype(np.float32) / 255; L = a.mean(2); lab, n = nd.label(nd.binary_closing(L > .42, iterations=1)); rand = set(np.unique(np.concatenate([lab[:, 0], lab[:, -1], lab[0], lab[-1]]))) - {0}
+    a = np.asarray(im).astype(np.float32) / 255; L = a.mean(2); lab, n = nd.label(nd.binary_closing(L > .42, iterations=1)); rand = set(np.unique(np.concatenate([q.ravel() for q in (lab[:, :26], lab[:, -26:], lab[:26], lab[-34:])]))) - {0}
     m = nd.gaussian_filter(nd.binary_dilation(np.isin(lab, list(rand)), iterations=5).astype(np.float32), 3)[..., None]; g = np.random.default_rng(3)
     r = nd.zoom(g.random((21, 13)), (L.shape[0] / 21, L.shape[1] / 13), order=3); r = .07 + .07 * r + .02 * g.random(L.shape)
     return Image.fromarray((np.clip(a * (1 - m) + r[..., None] * m, 0, 1) * 255).astype(np.uint8))

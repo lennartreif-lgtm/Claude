@@ -17,9 +17,9 @@ def gegenstand(name, zustand, box=None, umg=False, schwelle=.045):
     if k not in G_:
         b = B(name); v = b.mit(**{zustand: 1}); G_[k] = rausschnitt(b.b if umg else v, v if umg else b.b, box, schwelle)
     return G_[k]
-def zwei(mit, ohne, box, schwelle=.045):
+def zwei(mit, ohne, box, schwelle=.045, fuell=False):
     k = (mit, ohne, box)
-    if k not in G_: G_[k] = rausschnitt(B(mit).b, B(ohne).b, box, schwelle)
+    if k not in G_: G_[k] = rausschnitt(B(mit).b, B(ohne).b, box, schwelle, fuell)
     return G_[k]
 def fed(t, d=9, w=30): return math.exp(-d * t) * math.cos(w * t) if t >= 0 else 0
 atem = lambda t, p=0: 3 * math.sin(2 * math.pi * (t / LT * 9 + p))  # neun Atemzüge, damit Anfang und Ende passen
@@ -85,6 +85,16 @@ def s5(t):
     if s > 0:  # der Mann wird zum Jungen: Tusche läuft aus der Haartolle über das Gesicht
         T = tusche(T, B('F0j').b, s, (520, 420), .4)
     return kamera(T, b.d, z=mix(1.13, 1.2, sanft(u)), c=(500, 800), par=(mix(-16, 14, u), 0.), dolly=.05, atem=atem(t))
+def handschnitt(name, box, um, unten):
+    """Hand vor hellem Grund ausschneiden: Umriss füllen, Grund darunter Papier. box in Bildpunkten, unten = Schnittkante am Bündchen"""
+    k = ('hand', name)
+    if k not in G_:
+        from scipy import ndimage as nd
+        x, y, w, h = box; a = B(name).b[:, y:y + h, x:x + w]; L = a.mean(0).numpy(); L0 = np.percentile(L, 92); v = L < L0 - .07; v[unten - y - 2:unten - y] |= (np.abs(np.arange(w) - (um[0] - x)) < 46)[None]
+        v = nd.binary_fill_holes(nd.binary_closing(v, iterations=2)); v[unten - y:] = False; lab, n = nd.label(v); v = lab == (1 + np.argmax(nd.sum(v, lab, range(1, n + 1)))); v = nd.binary_dilation(v, iterations=2)
+        m = torch.from_numpy(nd.gaussian_filter(v.astype(np.float32), 1.1))[None]; weg = torch.from_numpy(nd.gaussian_filter(nd.binary_dilation(v, iterations=4).astype(np.float32), 1.6))[None]
+        weg[:, unten - y - 6:] *= 0; grund = torch.quantile(a.reshape(3, -1), .9, 1)[:, None, None]; leer = B(name).b.clone(); leer[:, y:y + h, x:x + w] = a * (1 - weg) + grund * weg; G_[k] = ((a, m, (x, y)), leer)
+    return G_[k]
 def winke(um, hand, r, w):
     """dreht nur die Hand um das Gelenk, der Rand läuft weich aus"""
     c, n = math.cos(math.radians(w)), math.sin(math.radians(w))
@@ -94,10 +104,14 @@ def winke(um, hand, r, w):
     return f
 # ---- Zeile 5 Ende und 6: der Junge ----
 def s6(t):
-    b = B('G0'); auf = 1 - seg(t, 14.5, 14.72); z0 = max(auf, blinz(t, 15.62, 16.98)); T = b.mit(zu=z0) if z0 > 0 else (b.mit(roll=seg(t, 17.3, 17.5)) if 'roll' in b.z else b.b.clone())
+    b = B('G0')
+    if 'arm' not in G_:  # Umriss von Hand nachgezogen, Punkte im Malbild 720 x 1280
+        q = [(327, 742), (331, 716), (350, 697), (380, 687), (412, 687), (440, 694), (462, 684), (449, 672), (447, 650), (462, 624), (487, 603), (515, 601), (534, 604), (540, 592), (640, 552), (724, 514), (724, 668), (640, 694), (563, 719), (553, 692), (524, 704), (500, 706), (478, 697), (453, 706), (448, 735), (438, 768), (416, 792), (385, 802), (352, 791), (332, 768)]
+        m = Image.new('L', (W, H), 0); ImageDraw.Draw(m).polygon([(x * 1.5, y * 1.5) for x, y in q], 255); G_['arm'] = (B('G1').b, torch.from_numpy(np.asarray(m.filter(ImageFilter.GaussianBlur(1.6))).copy()).float()[None] / 255, (0, 0))
+    auf = 1 - seg(t, 14.5, 14.72); z0 = max(auf, blinz(t, 15.62, 16.98)); T = b.mit(zu=z0) if z0 > 0 else b.b.clone()
     arm = seg(t, 15.5, 16.05, aus) * (1 - seg(t, 16.8, 17.25, ein))
     if arm > 0:
-        tief = blinz(t, 16.18, 16.48, d=.24); T = lege(T, zwei('G1', 'G0', ARM), dx=620 * (1 - arm), dy=-520 * (1 - arm) + 46 * tief, dreh=-5 * tief, um=(1080, 300))
+        tief = blinz(t, 16.18, 16.48, d=.24); T = lege(T, G_['arm'], dx=640 * (1 - arm), dy=-300 * (1 - arm) + 44 * tief, dreh=-5 * tief, um=(1080, 300))
     ru = seg(t, 14.3, 15.3, sehr); rein = seg(t, 16.75, 17.4, sehr); z = mix(2.36, 1.08, ru); c = (mix(545, 540, ru), mix(691, 960, ru)); zi = (mix(580, 540, ru), mix(812, 960, ru))
     if rein > 0: z = 1.08 * (2.25 / 1.08) ** rein; c = (545, mix(960, 691, rein)); zi = (mix(545, 555, rein), mix(960, 787, rein))
     s = fed(t - 14.633, 2.2, 11) * (t > 14.633) * 9
@@ -112,7 +126,7 @@ def s7a(t):
     return kamera(b.b, b.d, z=mix(1.1, 1.24, u), c=(540, 900), ziel=(540 + q, 900 + q), par=(mix(-20, 20, u), 0.), dolly=.06)
 WK = lambda t: 11 * math.sin(2 * math.pi * 1.55 * t)
 def tuer(t, w, z, c=(557, 940), ziel=None, par=(0., 0.), dolly=0.):
-    b = B('H1'); return kamera(b.b, b.d, z=z, c=c, ziel=ziel, par=par, dolly=dolly, atem=atem(t), extra=winke((745, 765), (738, 670), 125, w))
+    b = B('H1'); g, leer = handschnitt('H1', (676, 590, 122, 190), (745, 768), 768); T = lege(leer, g, dreh=w, um=(745, 768)); return kamera(T, b.d, z=z, c=c, ziel=ziel, par=par, dolly=dolly, atem=atem(t))
 def s7(t):
     u = seg(t, 19.0, 22.2, lin); X = tuer(t, WK(t) * seg(t, 20.0, 20.3), mix(1.34, 1.07, aus(u)), par=(mix(14, -10, u), 0.), dolly=mix(.05, 0, u))
     return SW(X, t - 19, .15 * u)
@@ -120,14 +134,15 @@ def s7(t):
 STR = [22.84, 23.62, 24.4]
 def s8(t):
     b = B('I0'); k = blinz(t, 22.62, 23.9, d=.24); T = b.mit(zu=k) if k > 0 else b.mit(strasse=1); u = seg(t, 21.6, 24.6, lin)
+    T = T * (.5 + .5 * ((yy - 60) / 260).clamp(0, 1))
     X = kamera(T, b.d, z=mix(1.1, 1.17, u), c=(540, 860), par=(mix(-16, 16, u) + 2 * math.sin(t * 9), 1.6 * math.sin(t * 13)), dolly=.05, atem=atem(t))
     for a in [22.06] + STR:  # Laternen
         q = (t - a) / .62
-        if -.2 < q < 1.2: X = (X * (1 + .75 * torch.exp(-(((yy + .25 * xx) - (-200 + 2300 * q)) / 300) ** 2))).clamp(0, 1)
+        if -.2 < q < 1.2: X = (X * (1 + .5 * torch.exp(-(((yy + .25 * xx) - (-200 + 2300 * q)) / 300) ** 2))).clamp(0, 1)
     g = seg(t, 22.84, 23.4)
     if g > 0:
         m = B('I1').b; s = .62; r = probe(m, (xx - (-105 + 14 * u)) / s, (yy - 110) / s) * ((xx - (-105 + 14 * u)) / s < 1080).float() * ((yy - 110) / s < 1900).float()
-        v = ((-200 + 2300 * (t - 22.84) / .62 + 200 - (yy + .25 * xx)) / 260).clamp(0, 1); r = r * v * (.66 + .04 * math.sin(t * 3)) * ((690 - xx) / 160).clamp(0, 1) * ((1240 - yy) / 160).clamp(0, 1); X = 1 - (1 - X) * (1 - r)
+        v = ((-200 + 2300 * (t - 22.84) / .62 + 200 - (yy + .25 * xx)) / 260).clamp(0, 1); r = ((r - .115) / .885).clamp(0, 1) * v * (.72 + .04 * math.sin(t * 3)) * ((690 - xx) / 160).clamp(0, 1) * ((1240 - yy) / 160).clamp(0, 1); X = 1 - (1 - X) * (1 - r)
     return SW(X, t - 15, .85)
 # ---- Zeile 9: wie früher ----
 def s9(t):
@@ -135,11 +150,11 @@ def s9(t):
     X = kamera(b.b, b.d, z=mix(1.1, 1.24, sanft(u)), c=(700, 700), par=(mix(20, -20, u), 0.), dolly=.06, atem=atem(t), extra=winke((840, 790), (840, 690), 120, w))
     return X
 # ---- Zeile 10, 11: Rückspiegel ----
-_sp = Image.new('L', (720, 1280), 0); ImageDraw.Draw(_sp).polygon([(112, 360), (400, 354), (608, 368), (643, 387), (660, 422), (676, 640), (677, 690), (669, 738), (648, 764), (608, 775), (330, 763), (132, 749), (97, 735), (81, 700), (77, 640), (83, 480), (91, 402), (100, 372)], 255)
-SPM = torch.from_numpy(np.asarray(_sp.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))).copy()).float() / 255
+_sp = Image.new('L', (720, 1280), 0); ImageDraw.Draw(_sp).polygon([(112, 360), (400, 354), (608, 368), (643, 387), (660, 422), (676, 640), (678, 692), (671, 744), (650, 772), (608, 783), (330, 771), (130, 757), (94, 741), (79, 702), (77, 640), (83, 480), (91, 402), (100, 372)], 255)
+SPM = torch.from_numpy(np.asarray(_sp.resize((W, H), Image.LANCZOS).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2.5))).copy()).float() / 255
 SPR = (1 - F.avg_pool2d(SPM[None, None], 81, 1, 40)[0, 0]).clamp(0, 1)  # Schatten am Spiegelrand
 def spiegel(t, auge=0., tw=0.):
-    b = B('K2'); w = tw; hof = tuer(t, w, .62, c=(557, 870), ziel=(566 + 330 * auge, 850)); hof = hof * (.62 + .38 * torch.exp(-(((xx - 566 - 330 * auge) / 230) ** 2)))
+    b = B('K2'); w = tw; hof = tuer(t, w, .62 - .08 * auge, c=(557, 870), ziel=(566 + 318 * auge, 850 - 20 * auge)); hof = hof * (.62 + .38 * torch.exp(-(((xx - 566 - 318 * auge) / 230) ** 2)))
     if auge > 0:
         n = B('F0'); k = blinz(t, 30.86, 32.75, 34.9); g = n.mit(zu=k) if k > 0 else n.mit(runter=1 - seg(t, 30.0, 30.32))  # erst weggeschaut, bei "du" trifft er uns
         vx = -900 * (1 - auge); sk = 1.36; q = probe(g, 547 + (xx - 500 - vx) / sk, 787 + (yy - 815) / sk)
@@ -150,6 +165,7 @@ def s10(t):
     b = B('K2'); hoch = seg(t, 28.7, 29.6, sehr); auge = seg(t, 29.12, 29.75, sehr); halt = 1 - seg(t, 26.7, 27.4); ruck = 7 * math.exp(-6 * max(0, t - 26.85)) * math.sin(22 * (t - 26.85)) * (t > 26.85)
     T = spiegel(t, auge, WK(t) * (1 - seg(t, 27.1, 27.95)))
     X = kamera(T, b.d, z=mix(mix(1.16, 1.08, seg(t, 26.3, 27.5)), 1.1, hoch), c=(560, 850), ziel=(540, mix(850, 610, hoch) + ruck), par=(mix(10, -10, seg(t, 26.3, 34, lin)), 0.))
+    X = X * (1 - .6 * ((yy - 1560) / 240).clamp(0, 1)) + K * .6 * ((yy - 1560) / 240).clamp(0, 1)
     return SK(X, 30 + t - .9 * halt, .55 * halt, .8, 1 - .85 * maske_sp(hoch))
 def maske_sp(h): return F.grid_sample(SPM[None, None], torch.stack(((560 + (xx - 540) / 1.1) * 2 / W - 1, (850 + (yy - mix(850, 610, h)) / 1.1) * 2 / H - 1), -1)[None], align_corners=False)[0, 0]
 # ---- Zeile 12, 13: Wende, Tür, zurück an den Tisch ----

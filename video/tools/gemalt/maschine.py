@@ -25,7 +25,7 @@ class Bild:
         """st: zustand = 0..1. Mehrere Stellen gleichzeitig möglich. Reihenfolge: letzter gewinnt"""
         b = s.b.clone()
         for n, u in st.items():
-            if u <= 0: continue
+            if u <= 0 or n not in s.z: continue
             r, x, y = s.z[n]; k = cl(u) * (len(r) - 1); i = min(int(k), len(r) - 2); a = k - i
             b[:, y:y + r.shape[2], x:x + r.shape[3]] = r[i] * (1 - a) + r[i + 1] * a if a > .02 else r[i]
         return b
@@ -94,11 +94,15 @@ def lichtfleck(b, x, y, r, st, farbe=P):
 def licht(b, st):  # multiplikativ, warm bleibt Papier
     return (b * st).clamp(0, 1)
 def blinz(t, *ab, d=.2): return max([math.sin(math.pi * cl((t - a) / d)) for a in ab] + [0])
-def rausschnitt(voll, leer, box, schwelle=.045):
+def rausschnitt(voll, leer, box, schwelle=.045, fuell=False):
     """Gegenstand aus zwei Bildern (mit und ohne) als Bild + Maske"""
     x, y, w, h = box; a, b = voll[:, y:y + h, x:x + w], leer[:, y:y + h, x:x + w]; m = ((a - b).abs().amax(0)[None, None] - schwelle).clamp(0, .05) / .05
     m = -F.max_pool2d(-F.max_pool2d(m, 9, 1, 4), 7, 1, 3); m = F.avg_pool2d(m, 5, 1, 2)[0]
-    ra = lambda n: (torch.minimum(torch.arange(n), torch.arange(n).flip(0)).float() / 14).clamp(0, 1); return a, m * ra(h)[:, None] * ra(w)[None], (x, y)
+    if fuell:
+        from scipy import ndimage as nd
+        v = np.pad(m[0].numpy() > .5, 1, constant_values=False); v[:, -1] = x + w >= W; v = nd.binary_fill_holes(nd.binary_closing(v, iterations=5))[1:-1, 1:-1]; lab, n = nd.label(v); v = lab == 1 + np.argmax(nd.sum(v, lab, range(1, n + 1))); m = torch.from_numpy(nd.gaussian_filter(v.astype(np.float32), 1.2))[None]
+    ra = lambda n, a0, b0: torch.minimum(torch.arange(n).float() / 14 if a0 else torch.ones(n), torch.arange(n).flip(0).float() / 14 if b0 else torch.ones(n)).clamp(0, 1)
+    return a, m * ra(h, y > 0, y + h < H)[:, None] * ra(w, x > 0, x + w < W)[None], (x, y)
 def lege(b, g, dx=0., dy=0., dreh=0., um=None, s=1., o=1., schatten=0.):
     """Gegenstand aus rausschnitt versetzt, gedreht (um Punkt im Bild) auflegen"""
     a, m, (x, y) = g; h, w = a.shape[1:]; ux, uy = um or (x + w / 2, y + h / 2); r = math.radians(-dreh)
