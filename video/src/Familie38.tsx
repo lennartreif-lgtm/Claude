@@ -150,11 +150,12 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const c = CHUNKS[idx], next = CHUNKS[idx + 1], weiter = next && next.li === c.li && next.ws[0].start - c.ws[c.ws.length - 1].end < 0.5;
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
+  const oben = c.li === 12 ? 1090 : 1250; // im Handy über der Kanalzeile
   const plakette = true, [lx, lw] = c.li === 12 ? [100, 540] : c.li === 13 ? [195, 600] : [100, 780];
   const folge = idx > 0 && CHUNKS[idx - 1].li === c.li, o = plakette && folge ? (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1)) : plakette ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   const rein = plakette && !folge ? seg(t, ab(c), ab(c) + 0.1, aus) : 1;
   const text = (an: string, noch: string, clip?: string) => (
-    <div style={{position: 'absolute', left: lx, width: lw, top: 1250, height: 170, display: 'flex', justifyContent: 'center', alignItems: plakette ? 'flex-start' : 'center', opacity: o, clipPath: clip}}>
+    <div style={{position: 'absolute', left: lx, width: lw, top: oben, height: 170, display: 'flex', justifyContent: 'center', alignItems: plakette ? 'flex-start' : 'center', opacity: o, clipPath: clip}}>
       <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, maxWidth: lw, padding: plakette ? '10px 24px' : '10px 0px', boxSizing: 'border-box', background: plakette ? P : undefined, borderRadius: 24, clipPath: rein < 1 ? `inset(0 ${n2((1 - rein) * 100)}% 0 0 round 24px)` : undefined}}>
         {umbruch2(c.ws, lw - 48).map((w, k) => w === null ? <span key={k} style={{flexBasis: '100%', height: 0}} /> : <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? an : noch}}>{w.text}</span>)}
       </div>

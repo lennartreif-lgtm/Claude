@@ -16,11 +16,11 @@ def probe(b, x, y, art='bilinear'):  # b: C,h,w  x,y in Bildpunkten
 class Bild:
     """Gemaltes Bild mit Tiefe und Zuständen"""
     def __init__(s, ordner, name, karten):
-        s.b = lade(f'{ordner}/{name}.png'); d = torch.from_numpy(np.asarray(Image.open(f'{karten}/{name}.png').convert('L')).copy()).float()[None] / 255
+        s.b = lade(f'{ordner}/{name}.png'); s.b[1:] = torch.minimum(s.b[1:], s.b[:1]); d = torch.from_numpy(np.asarray(Image.open(f'{karten}/{name}.png').convert('L')).copy()).float()[None] / 255
         s.d = F.interpolate(d[None], size=s.b.shape[1:], mode='bilinear', align_corners=False)[0]; s.z = {}
         for f in os.listdir(ordner):
             if f.startswith(name + '_') and f.endswith('.npz'):
-                q = np.load(f'{ordner}/{f}'); s.z[f[len(name) + 1:-4]] = (torch.from_numpy(q['r']).float().permute(0, 3, 1, 2) / 255, *map(int, q['o']))
+                q = np.load(f'{ordner}/{f}'); s.z[f[len(name) + 1:-4]] = (rr := torch.from_numpy(q['r']).float().permute(0, 3, 1, 2) / 255, *map(int, q['o'])); rr[:, 1:] = torch.minimum(rr[:, 1:], rr[:, :1])
     def mit(s, **st):
         """st: zustand = 0..1. Mehrere Stellen gleichzeitig möglich. Reihenfolge: letzter gewinnt"""
         b = s.b.clone()
@@ -87,8 +87,8 @@ def dampf(b, t, x, y, h=420, br=70, st=.5, hell=False):
     X, Y = xx[y0:y1, x0:x1], yy[y0:y1, x0:x1]; v = (y - Y) / h; mx = x + br * .8 * torch.sin(v * 5 + t * 1.1) * v
     n = probe(DN[None], X * 1.3 + 40 * torch.sin(v * 4 + t), (Y * .9 + t * 170) % H)[0]
     f = torch.exp(-((X - mx) / (br * (.35 + .9 * v))) ** 2) * (v * 7).clamp(0, 1) * (1 - v).clamp(0, 1) * ((n - .38) * 3.2).clamp(0, 1) * st
-    z = P if hell else torch.tensor([150, 143, 133.])[:, None, None] / 255; b = b.clone()
-    b[:, y0:y1, x0:x1] = b[:, y0:y1, x0:x1] * (1 - f) + z * f; return b
+    z = P if hell else torch.tensor([150, 143, 133.])[:, None, None] / 255; b = b.clone(); q = b[:, y0:y1, x0:x1]; f = f * (1 - .8 * ((q[0] - q[1]) / .3).clamp(0, 1))  # auf dem roten Pullover sähe Dampf wie ein Fleck aus
+    b[:, y0:y1, x0:x1] = q * (1 - f) + z * f; return b
 def lichtfleck(b, x, y, r, st, farbe=P):
     f = torch.exp(-(((xx - x) / r) ** 2 + ((yy - y) / r) ** 2)) * st; return b * (1 - f) + farbe * f
 def licht(b, st):  # multiplikativ, warm bleibt Papier

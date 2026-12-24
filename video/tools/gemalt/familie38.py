@@ -58,7 +58,7 @@ def s3b(t):
 # ---- Zeile 3: zwei Tage, fünf Töne ----
 SCH = [8.70, 8.867, 9.033, 9.2, 9.367]
 def s4(t):
-    b = B('De'); la = seg(t, 9.12, 9.5); T = b.mit(mild=la) if la > 0 else b.b.clone(); boxen = [(0, 1100, 336, 330), (318, 1050, 462, 390), (770, 1010, 310, 200), (762, 1160, 318, 280)]
+    b = B('De'); la = seg(t, 9.0, 9.36); T = b.mit(mild=la) if la > 0 else b.b.clone(); boxen = [(0, 1100, 336, 330), (318, 1050, 462, 390), (770, 1010, 310, 200), (762, 1160, 318, 280)]
     for i, bx in enumerate(boxen):
         q = t - SCH[i]
         if q > -.1: T = lege(T, gegenstand('De', 'voll', bx, schwelle=.05), dy=-150 * (1 - cl((q + .1) / .1)) ** 1.5 - 9 * abs(fed(q, 12, 22)) * (q > 0), schatten=.12)
@@ -133,7 +133,7 @@ def s7(t):
 # ---- Zeile 8: Heimweg ----
 STR = [22.84, 23.62, 24.4]
 def s8(t):
-    b = B('I0'); k = blinz(t, 22.62, 23.9, d=.24); T = b.mit(zu=k) if k > 0 else b.mit(strasse=1); u = seg(t, 21.6, 24.6, lin)
+    b = B('I0'); k = blinz(t, 22.62, 23.9, d=.24); T = b.mit(zu=k) if k > 0 else b.b.clone(); u = seg(t, 21.6, 24.6, lin)
     T = T * (.5 + .5 * ((yy - 60) / 260).clamp(0, 1))
     X = kamera(T, b.d, z=mix(1.1, 1.17, u), c=(540, 860), par=(mix(-16, 16, u) + 2 * math.sin(t * 9), 1.6 * math.sin(t * 13)), dolly=.05, atem=atem(t))
     for a in [22.06] + STR:  # Laternen
@@ -142,7 +142,7 @@ def s8(t):
     g = seg(t, 22.84, 23.4)
     if g > 0:
         m = B('I1').b; s = .62; r = probe(m, (xx - (-105 + 14 * u)) / s, (yy - 110) / s) * ((xx - (-105 + 14 * u)) / s < 1080).float() * ((yy - 110) / s < 1900).float()
-        v = ((-200 + 2300 * (t - 22.84) / .62 + 200 - (yy + .25 * xx)) / 260).clamp(0, 1); r = ((r - .115) / .885).clamp(0, 1) * v * (.72 + .04 * math.sin(t * 3)) * ((690 - xx) / 160).clamp(0, 1) * ((1240 - yy) / 160).clamp(0, 1); X = 1 - (1 - X) * (1 - r)
+        v = ((-200 + 2300 * (t - 22.84) / .62 + 200 - (yy + .25 * xx)) / 260).clamp(0, 1); r = ((r - .115) / .885).clamp(0, 1) * v * (.72 + .04 * math.sin(t * 3)) * ((548 - xx) / 190).clamp(0, 1) * ((1240 - yy) / 160).clamp(0, 1); X = 1 - (1 - X) * (1 - r)
     return SW(X, t - 15, .85)
 # ---- Zeile 9: wie früher ----
 KH = [(6.5, 59), (9, 56.5), (13, 56), (18, 58), (23, 64), (28, 73), (32, 66), (34, 59), (34, 48), (33, 38), (32.6, 28), (34, 22.5), (38, 20.5), (41, 21), (43, 26), (43, 36), (44.5, 46), (47, 51), (49.5, 47), (52.5, 33), (56, 19), (59, 13), (62.5, 11.8), (66, 14), (67, 20), (65.5, 32), (63.5, 42), (63, 52), (65.5, 51), (71, 37), (75.5, 25), (78, 18), (81, 17), (84.5, 21), (84.5, 25), (81.5, 37), (79, 45), (80, 45.5), (85, 35), (87.5, 30), (90, 28.5), (93.5, 31), (93, 36), (90.5, 46), (85, 59), (82.5, 68), (81, 80), (79, 90), (75.5, 98.5), (70, 107), (62, 106), (33, 104), (33, 100.5), (27, 97.5), (19.5, 90), (15.5, 79), (11, 66)]
@@ -162,7 +162,7 @@ _sp = Image.new('L', (720, 1280), 0); ImageDraw.Draw(_sp).polygon([(112, 360), (
 SPM = torch.from_numpy(np.asarray(_sp.resize((W, H), Image.LANCZOS).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(2.5))).copy()).float() / 255
 SPR = (1 - F.avg_pool2d(SPM[None, None], 81, 1, 40)[0, 0]).clamp(0, 1)  # Schatten am Spiegelrand
 def spiegel(t, auge=0., tw=0.):
-    b = B('K2'); w = tw; hof = tuer(t, w, .62 - .08 * auge, c=(557, 870), ziel=(566 + 318 * auge, 850 - 20 * auge)); hof = hof * (.62 + .38 * torch.exp(-(((xx - 566 - 318 * auge) / 230) ** 2)))
+    b = B('K2'); w = tw; hof = tuer(t, w, .62 - .08 * auge, c=(557, 870), ziel=(566 + 318 * auge, 850 - 20 * auge)); hof = hof * (.34 + .66 * torch.exp(-(((xx - 566 - 318 * auge) / 230) ** 2)))
     if auge > 0:
         n = B('F0'); k = blinz(t, 30.86, 32.75, 34.9); g = n.mit(zu=k) if k > 0 else n.mit(runter=1 - seg(t, 30.0, 30.32))  # erst weggeschaut, bei "du" trifft er uns
         vx = -900 * (1 - auge); sk = 1.36; q = probe(g, 547 + (xx - 500 - vx) / sk, 787 + (yy - 815) / sk)
