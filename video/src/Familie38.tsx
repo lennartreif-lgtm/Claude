@@ -24,7 +24,7 @@ const kamMix = (a: Kam, b: Kam, u: number): Kam => ({cx: mix(a.cx, b.cx, u), cy:
 const n2 = (v: number) => +v.toFixed(2);
 const FRESSE = auf(E.fresse0), MIT = E.mit0, Z2 = E.z1, DANKE = E.danke2, JAJA = E.jaja2;
 const JA = auf(E.ja11), NEIN = auf(E.nein11), KREIS = fr(33.05), KREIS_D = 0.28;
-const T9A = fr(KREIS + KREIS_D + 0.8), T9E = T9A + 15 / FPS, WEG = T9A - 0.06;
+const T9A = fr(KREIS + KREIS_D + 0.55), T9E = T9A + 15 / FPS, WEG = T9A - 0.06;
 const TAP = fr(E.mir12 + 0.01), WENDE = fr(E.warum12), RUECK_E = WENDE + 26 / FPS;
 const T10A = 37.17, VOLL = 37.72; // das Handy wächst wieder zum ganzen Bild, danach fährt der Film durch die Tür
 const MAL = E.mal13;
@@ -52,13 +52,12 @@ const Handy: React.FC<{t: number}> = ({t}) => {
   const k0 = kamMix(kamMix(K_VOLL, RUHE, p9), K_KNOPF, n), k = p10 > 0 ? kamMix(k0, K_VOLL, p10) : zoomUm(k0, [690, 900], mix(1, 1.02, n));
   const dt = t - TAP, punkt = dt > -0.08 && dt < 0.4 ? {r: 26 + 20 * seg(dt, 0, 0.4, io), o: 0.42 * (dt < 0 ? (dt + 0.08) / 0.08 : 1 - seg(dt, 0.05, 0.4, io))} : null;
   const ui = seg(t, T9A + 0.55 * (T9E - T9A), T9E + 0.06, io) * (1 - seg(t, T10A, T10A + 0.22, io)), neig = 1.4 * Math.sin(Math.PI * seg(t, WENDE, WENDE + 0.9, sanft));
-  const da = Math.min(p9, 1 - p10), rahmen = seg(da, 0.45, 0.75, io), bw = mix(1080 * FS, D.w, seg(da, 0.1, 0.7, io));
+  const da = Math.min(p9, 1 - p10), rahmen = seg(da, 0.005, 0.16, io);
   const video = (bw: number, bh: number) => { const s = Math.max(bw / 1080, bh / 1920); return <div style={{position: 'relative', width: bw, height: bh, overflow: 'hidden', background: '#1D1A16'}}><div style={{position: 'absolute', left: bw / 2 - 540 * s, top: bh / 2 - 960 * s, width: 1080, height: 1920, transformOrigin: '0 0', transform: `scale(${s.toFixed(5)})`}}><Film /></div></div>; };
   return <Kamera k={k}><div style={{position: 'absolute', inset: 0, transformOrigin: '540px 900px', transform: `rotate(${n2(neig)}deg)`}}>
-    <Img src={staticFile('ep-familie/handy.png')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920}} />
-    {/* Das Bild ist breiter als das Display: der Ausschnitt schließt sich beim Schrumpfen, erst dann liegen Kerbe und Finger darüber */}
-    <div style={{position: 'absolute', left: DM[0] - bw / 2, top: D.y, width: bw, height: D.h, overflow: 'hidden', background: '#1D1A16'}}>
-      <div style={{position: 'absolute', left: bw / 2 - 540 * FS, top: D.h / 2 - 960 * FS, width: 1080, height: 1920, transformOrigin: '0 0', transform: `scale(${FS.toFixed(5)})`}}><Film /></div>
+    {/* Der Film liegt immer unter dem gemalten Handy. Kerbe, runde Ecken und Finger verdecken ihn, das Handy selbst blendet in wenigen Bildern ein */}
+    <div style={{position: 'absolute', left: DM[0] - 540 * FS, top: D.y, width: 1080 * FS, height: D.h, overflow: 'hidden', background: '#1D1A16'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: '0 0', transform: `scale(${FS.toFixed(5)})`}}><Film /></div>
     </div>
     {ui > 0 && <div style={{position: 'absolute', left: D.x, top: D.y, width: UI, height: UH, transformOrigin: '0 0', transform: `scale(${US.toFixed(5)})`, overflow: 'hidden', clipPath: `inset(${n2(100 * (1 - ui))}% 0 0 0)`}}>
       <TikTokKommentare w={UI} h={UH} offen={0} thema="dunkel" insel={false} eigen folgen={dt >= 0 ? dt : undefined} kanal={KANAL.name} beschreibung="Dreht er um? #psychofalle" video={video} />
@@ -85,7 +84,7 @@ const Blase: React.FC<{t?: number; h?: number; s?: number; zip?: number; sp?: Pt
   const W: React.FC<{a: number; last?: boolean; children: React.ReactNode}> = ({a, last, children}) => <span style={{display: 'inline-block', fontSize: BL.fs, letterSpacing: -3, color: K, marginRight: last ? 0 : BL.fs * 0.22, transform: `scale(${huepf(t, a).toFixed(4)})`, transformOrigin: '50% 60%'}}>{children}</span>;
   return <div style={{position: 'absolute', inset: 0, transformOrigin: `${n2(sp[0])}px ${n2(sp[1])}px`, transform: `scale(${s.toFixed(4)})`}}>
     <Svg><path d={pf} fill={P} stroke={K} strokeWidth={6} strokeLinejoin="round" /><Ink d={pf} size={8} color={K} seed="blase" /></Svg>
-    {u > 0.24 && <div style={{position: 'absolute', inset: 0, transformOrigin: `${BL.x}px ${BL.y + BL.h / 2}px`, transform: `translateY(${n2(unten - BL.y - BL.h / 2)}px) scaleY(${u.toFixed(4)})`}}>
+    {u > 0.1 && <div style={{position: 'absolute', inset: 0, transformOrigin: `${BL.x}px ${BL.y + BL.h / 2}px`, transform: `translateY(${n2(unten - BL.y - BL.h / 2)}px) scaleY(${u.toFixed(4)})`}}>
       <Zeile y={BL.y - 112}><W a={E.familie0}>FAMILIE</W><W a={E.geht0} last>GEHT</W></Zeile><Zeile y={BL.y - 2}><W a={E.ueber0}>ÜBER</W><W a={E.alles0} last>ALLES.</W></Zeile></div>}
   </div>;
 };
@@ -111,9 +110,9 @@ const BildText: React.FC<{t: number}> = ({t}) => {
   if (t >= JA && t < T9A + 0.12) {
     const runter = 1000 * seg(t, WEG, T9A + 0.12, ein);
     return <div style={{position: 'absolute', inset: 0, transform: `translateY(${n2(runter)}px)`}}>
-      <Zeile x={120} b={300} y={1072}><span style={{display: 'inline-block', fontSize: 150, letterSpacing: -4, color: P, transform: `scale(${knall(t, JA).toFixed(4)})`}}>JA</span></Zeile>
-      {t >= NEIN && <Zeile x={490} b={440} y={1072}><span style={{display: 'inline-block', fontSize: 150, letterSpacing: -4, color: P, transform: `scale(${knall(t, NEIN).toFixed(4)})`}}>NEIN</span></Zeile>}
-      <Rot d={rotKreisPfad({x: 175, y: 1086, w: 730, h: 128}, 'jn', 52)} p={seg(t, KREIS, KREIS + KREIS_D, aus)} size={16} seed="jn" />
+      <Zeile x={130} b={270} y={1100}><span style={{display: 'inline-block', fontSize: 186, letterSpacing: -6, color: P, transform: `scale(${knall(t, JA).toFixed(4)})`}}>JA</span></Zeile>
+      {t >= NEIN && <Zeile x={420} b={470} y={1100}><span style={{display: 'inline-block', fontSize: 186, letterSpacing: -6, color: P, transform: `scale(${knall(t, NEIN).toFixed(4)})`}}>NEIN</span></Zeile>}
+      <Rot d={rotKreisPfad({x: 160, y: 1108, w: 700, h: 170}, 'jn', 62)} p={seg(t, KREIS, KREIS + KREIS_D, aus)} size={16} seed="jn" />
     </div>;
   }
   if (t > MAL - 0.05) { const dt = t - MAL, g = mix(federSchwing(dt, 9, 13), 1, seg(t, LT - 0.35, LT - 0.12, io)); return dt <= 0 ? null : <Blase s={Math.max(0.02, t > LT - 0.1 ? 1 : g)} />; }
@@ -143,6 +142,7 @@ const saetze = (ws: Wd[]): Wd[][] => ws.reduce<Wd[][]>((a, w, i) => { if (imBild
 const LINES = [...new Set(WORDS.map((w) => w.line))];
 const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => chunk(q, li === 12 ? 16 : 38)).map((ws) => ({li, ws}))));
 const BIS: Record<number, number> = {13: LT - 0.25, 11: E.ja11 - 0.05};
+const zeilen = (ws: (Wd | null)[]): Wd[][] => ws.reduce<Wd[][]>((z, w) => { if (w === null) z.push([]); else z[z.length - 1].push(w); return z; }, [[]]);
 const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ab = (c: (typeof CHUNKS)[number]) => c.ws[0].start - 0.08;
   const idx = CHUNKS.reduce((m, c, k) => (t >= ab(c) ? k : m), -1);
@@ -151,13 +151,15 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
   const oben = c.li === 12 ? 1090 : 1250; // im Handy über der Kanalzeile
-  const plakette = true, [lx, lw] = c.li === 12 ? [100, 540] : c.li === 13 ? [195, 600] : [100, 780];
+  const plakette = true, [lx, lw] = c.li === 12 ? [200, 520] : c.li === 13 ? [195, 600] : [100, 780];
   const folge = idx > 0 && CHUNKS[idx - 1].li === c.li, o = plakette && folge ? (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1)) : plakette ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
-  const rein = plakette && !folge ? seg(t, ab(c), ab(c) + 0.1, aus) : 1;
+  const rein = plakette && !folge ? seg(t, ab(c) - 0.02, ab(c) + 0.06, aus) : 1; // blendet auf, wird nie angeschnitten
   const text = (an: string, noch: string, clip?: string) => (
-    <div style={{position: 'absolute', left: lx, width: lw, top: oben, height: 170, display: 'flex', justifyContent: 'center', alignItems: plakette ? 'flex-start' : 'center', opacity: o, clipPath: clip}}>
-      <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 14, maxWidth: lw, padding: plakette ? '10px 24px' : '10px 0px', boxSizing: 'border-box', background: plakette ? P : undefined, borderRadius: 24, clipPath: rein < 1 ? `inset(0 ${n2((1 - rein) * 100)}% 0 0 round 24px)` : undefined}}>
-        {umbruch2(c.ws, lw - 48).map((w, k) => w === null ? <span key={k} style={{flexBasis: '100%', height: 0}} /> : <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? an : noch}}>{w.text}</span>)}
+    <div style={{position: 'absolute', left: lx, width: lw, top: oben, height: 170, display: 'flex', justifyContent: 'center', alignItems: plakette ? 'flex-start' : 'center', opacity: o * rein, clipPath: clip}}>
+      <div style={{padding: '10px 24px', boxSizing: 'border-box', background: P, borderRadius: 24}}>
+        {zeilen(umbruch2(c.ws, lw - 48)).map((z, i) => <div key={i} style={{display: 'flex', justifyContent: 'center', columnGap: 14, whiteSpace: 'nowrap'}}>
+          {z.map((w, k) => <span key={k} style={{fontFamily: F.sans, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: t >= w.start - 0.04 ? an : noch}}>{w.text}</span>)}
+        </div>)}
       </div>
     </div>
   );
