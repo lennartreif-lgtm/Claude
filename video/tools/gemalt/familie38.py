@@ -83,15 +83,29 @@ def gesicht(t):
 def s5(t):
     b = B('F0'); u = seg(t, 11.4, 14.4, lin); T = gesicht(t)
     return kamera(T, b.d, z=mix(1.13, 1.2, sanft(u)), c=(500, 800), par=(mix(-16, 14, u), 0.), dolly=.05, atem=atem(t))
+HAND = [(250, 520), (258, 508), (295, 510), (330, 533), (354, 570), (371, 606), (386, 575), (392, 480), (402, 380), (412, 335), (430, 311), (458, 309), (480, 325), (478, 380), (472, 470), (470, 512), (480, 470), (488, 390), (498, 340), (516, 311), (545, 311), (561, 330), (557, 385), (578, 358), (600, 353), (616, 370), (608, 430), (592, 500), (577, 562), (598, 535), (638, 465), (660, 443), (683, 450), (688, 478), (662, 552), (613, 632), (608, 680), (592, 750), (574, 806), (592, 816), (592, 920), (368, 920), (366, 806), (342, 770), (317, 722), (304, 655), (283, 582)]  # Umriss der winkenden Hand in H1, Vierfachmaß ab (620, 540)
+def flaeche(p, form, ab):
+    from PIL import ImageDraw
+    m = Image.new('L', (form[1] * 4, form[0] * 4), 0); ImageDraw.Draw(m).polygon([(X + (620 - ab[0]) * 4, Y + (540 - ab[1]) * 4) for X, Y in p], fill=255)
+    return np.asarray(m.resize((form[1], form[0]), Image.BOX)) > 100
+def schulter(b, weg, ab):
+    """malt die Schulterkontur dort weiter, wo die Hand sie verdeckt hat"""
+    from PIL import ImageDraw
+    h, w = weg.shape[1:]; q = lambda P_: [(X + (620 - ab[0]) * 4, Y + (540 - ab[1]) * 4) for X, Y in P_]
+    L_ = [(270, 672), (290, 693), (308, 717), (324, 748), (342, 788), (358, 830), (372, 872), (384, 916)]; f = Image.new('L', (w * 4, h * 4), 0); l = f.copy()
+    ImageDraw.Draw(f).polygon(q(L_ + [(300, 916), (270, 800)]), fill=255); ImageDraw.Draw(l).line(q(L_[2:]), fill=255, width=7, joint='curve')
+    f, l = (torch.from_numpy(np.asarray(z.resize((w, h), Image.LANCZOS)).astype(np.float32) / 255)[None] for z in (f, l))
+    s = (slice(None), slice(ab[1], ab[1] + h), slice(ab[0], ab[0] + w)); t = b[s]; t = t * (1 - f * weg) + torch.tensor([.70, .69, .655])[:, None, None] * f * weg; b[s] = t * (1 - .93 * l) + K * .93 * l
+    return b
 def handschnitt(name, box, um, unten):
     """Hand vor hellem Grund ausschneiden: Umriss füllen, Grund darunter Papier. box in Bildpunkten, unten = Schnittkante am Bündchen"""
     k = ('hand', name)
     if k not in G_:
         from scipy import ndimage as nd
-        x, y, w, h = box; a = B(name).b[:, y:y + h, x:x + w]; L = a.mean(0).numpy(); L0 = np.percentile(L, 92); v = L < L0 - .07; vy, vx = np.mgrid[0:h, 0:w]; v[(vy + y > 690 + (vx + x - 676) * 1.55) & (vx + x < 712)] = False; v[unten - y - 2:unten - y] |= (np.abs(np.arange(w) - (um[0] - x)) < 46)[None]
+        x, y, w, h = box; a = B(name).b[:, y:y + h, x:x + w]; L = a.mean(0).numpy(); L0 = np.percentile(L, 92); v = L < L0 - .07; v &= flaeche(HAND, a.shape[1:], (x, y)); v[unten - y - 2:unten - y] |= (np.abs(np.arange(w) - (um[0] - x)) < 46)[None]
         v = nd.binary_fill_holes(nd.binary_closing(v, iterations=2)); v[unten - y:] = False; lab, n = nd.label(v); v = lab == (1 + np.argmax(nd.sum(v, lab, range(1, n + 1)))); v = nd.binary_dilation(v, iterations=2)
         m = torch.from_numpy(nd.gaussian_filter(v.astype(np.float32), 1.1))[None]; weg = torch.from_numpy(nd.gaussian_filter(nd.binary_dilation(v, iterations=4).astype(np.float32), 1.6))[None]
-        weg[:, unten - y - 6:] *= 0; grund = torch.quantile(a.reshape(3, -1), .9, 1)[:, None, None]; leer = B(name).b.clone(); leer[:, y:y + h, x:x + w] = a * (1 - weg) + grund * weg; G_[k] = ((a, m, (x, y)), leer)
+        weg[:, unten - y - 6:] *= 0; grund = torch.quantile(a.reshape(3, -1), .9, 1)[:, None, None]; leer = B(name).b.clone(); leer[:, y:y + h, x:x + w] = a * (1 - weg) + grund * weg; leer = schulter(leer, weg, (x, y)); G_[k] = ((a, m, (x, y)), leer)
     return G_[k]
 def winke(um, hand, r, w):
     """dreht nur die Hand um das Gelenk, der Rand läuft weich aus"""
@@ -126,7 +140,7 @@ def s6(t):
         e = cl(q); x, y = mix(KX + n[0], ziel[0], e), mix(1104 + 40 + n[1], ziel[1], e * e); st = fed(t - land, 11, 30) * (t > land)
         return lege(T, G_['kloss'], um=(298, 1482), dx=x - 298, dy=y - 1482 + 8 * abs(st), dreh=dr + 14 * e + 4 * st, s=1.02, schatten=.3 * e)
     def beide(T, liegt):  # erst was auf dem Teller liegt oder fällt, dann der Arm, dann was noch in der Kelle liegt
-        for n, frei, land, ziel, dr in (((8, -26), 16.46, 16.60, (664, 1268), 150), ((-6, 6), 16.16, 16.30, (420, 1290), 0)):
+        for n, frei, land, ziel, dr in (((8, -26), 16.46, 16.60, (664, 1268), 62), ((-6, 6), 16.16, 16.30, (420, 1290), 0)):
             if (t > frei) == liegt: T = kloss(T, n, frei, land, ziel, dr)
         return T
     T = beide(T, True)
@@ -146,7 +160,8 @@ def s7a(t):
     return kamera(b.b, b.d, z=mix(1.2, 1.36, u), c=(560, 930), ziel=(540 + q, 940 + q), par=(mix(-20, 20, u), 0.), dolly=.06)
 WK = lambda t: 15 * math.sin(2 * math.pi * 1.55 * t)
 def tuer(t, w, z, c=(557, 940), ziel=None, par=(0., 0.), dolly=0.):
-    b = B('H1'); g, leer = handschnitt('H1', (676, 590, 122, 190), (745, 768), 768); T = lege(leer, g, dreh=w, um=(745, 768)); return kamera(T, b.d, z=z, c=c, ziel=ziel, par=par, dolly=dolly, atem=atem(t))
+    b = B('H1'); g, leer = handschnitt('H1', (676, 590, 122, 190), (745, 768), 768); T = lege(leer, g, dreh=w, um=(745, 768)); gl = torch.exp(-((((xx - 740) / 125) ** 2 + ((yy - 690) / 125) ** 2) ** 3)); d = b.d * (1 - gl) + float(b.d[0, 740, 745]) * gl  # die Tiefe folgt der Hand nicht, also hier flach
+    return kamera(T, d, z=z, c=c, ziel=ziel, par=par, dolly=dolly, atem=atem(t))
 def s7(t):
     u = seg(t, 19.0, 22.2, lin); X = tuer(t, WK(t) * seg(t, 20.0, 20.3), mix(1.34, 1.07, aus(u)), par=(mix(14, -10, u), 0.), dolly=mix(.05, 0, u))
     return SW(X, t - 19, .15 * u)
