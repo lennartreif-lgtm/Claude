@@ -282,13 +282,13 @@ const S4: React.FC<{t: number}> = ({t}) => {
   return <AbsoluteFill style={{background: P}}><Svg>
     <Stube kam={t < T8Z_A ? kam : kamS8(t)} t={t} g={g} tag={cl(tagLicht(t)) * (t < T2M ? 1 : 0)} auto={t > T2A} haken={t > Z6} schlHaken={amHaken ? pend : undefined} voll={hinS} schuesseln={t < T2M ? sch : [1, 1, 1, 1, 1]}
       gabel={{r: t < T2M ? mix(mix(12, 0, gerade), -15, schub) : -15, dx: t < T2M ? 14 * (1 - schub) : 0}} dampf={t > Z5}
-      du={hinS ? <DuVerwandelt t={t} /> : null}
+      du={hinS && t < T8Z_A + 0.24 ? <g transform={`translate(${n2(1150 * seg(t, T8Z_A - 0.1, T8Z_A + 0.24, ein))} 0)`}><DuVerwandelt t={t} /></g> : null}
       aufTisch={<>{t > AUTOSCHL - 0.2 && !amHaken && t < z6(0.95) && <Autoschluessel x={s[0]} y={s[1] + sinkt} r={flug * 88} s={mix(1, 0.62, flug)} flach={mix(0.55, 1, flug)} />}</>}
       sinkt={sinkt} haende={t > ROLL_E ? [650, -130] : t > Z6 ? [560, 0] : undefined}
       vorn={<>
         {!hinS && SCHUESSELN.map((b, i) => { const a = SCHUESSEL_T[i], zurueck = seg(t, a + 1 / FPS, a + 7 / FPS, ein), her = seg(t, a - 6 / FPS, a, aus); return her <= 0 || zurueck >= 1 ? null : <MutterArm key={i} x={b.m[0] + b.arm * (70 + 380 * (1 - her) + 460 * zurueck)} y={b.m[1] - 40 - 380 * (1 - sch[i])} s={0.95} art="leer" links={b.arm < 0} winkel={-b.arm * 18} k={'ma' + i} />; })}
         {!hinS && t > GABEL - 0.2 && t < GABEL + 0.3 && <MutterArm x={GABELP[0] + 60 + 420 * (1 - seg(t, GABEL - 0.2, GABEL - 0.08, aus)) + 520 * seg(t, GABEL + 0.06, GABEL + 0.28, ein)} y={GABELP[1] - 30} s={0.95} art="leer" winkel={-18} k="mg" />}
-        {!hinS && t > AUTOSCHL - 0.2 && <HandReal x={SCHL[0] + 10} y={mix(SCHL[1] - 560, SCHL[1] - 30, lief)} s={0.95} f={t * FPS} art="faust" winkel={0} lang={900} k="hs" />}
+        {!hinS && t > AUTOSCHL - 0.2 && <HandReal x={SCHL[0] + 10} y={mix(SCHL[1] - 560, SCHL[1] - 30, lief) - 9 * Math.abs(Math.sin((t - AUTOSCHL) * 9)) * seg(t, AUTOSCHL + 0.12, AUTOSCHL + 0.2, lin)} s={0.95} f={t * FPS} art="faust" winkel={0} lang={900} k="hs" />}
         <Kelle t={t} sinkt={sinkt} />
         {t >= FALL_A && t < T8Z_A + 0.02 && <Autoschluessel x={mix(HAKEN[0] + 5, handP[0], fall)} y={mix(HAKEN[1] + 75, handP[1], fall)} r={90 - 60 * fall} s={0.62} flach={1} />}
         {t >= T8Z_A && <Faust t={t} p={faust} />}
@@ -309,8 +309,8 @@ const SL: Pt = [150, 1470]; // Platz des Schlosses in der Welt, unten auf dem le
 const K8 = umPunkt(SL, QUELLE, 2.2);
 const kamS8 = (t: number): Kam => kamMix(RUHE, K8, seg(t, T8Z_A, SCHLOSS, weich));
 const Faust: React.FC<{t: number; p: number}> = ({t, p}) => {
-  const x = mix(705, SL[0] + 34, p), y = mix(958, SL[1] + 20, p) - 60 * Math.sin(Math.PI * p);
-  return <><Tg x={SL[0]} y={SL[1]} s={0.62}><Zuendschloss steckt={t >= SCHLOSS ? 1 : 0} dreh={90 * seg(t, DREH, DREH + 5 / FPS, aus)} /></Tg>
+  const her = 1 - seg(t, T8Z_A, T8Z_A + 0.2, aus), x = mix(705, SL[0] + 34, p) + 620 * her, y = mix(958, SL[1] + 20, p) - 60 * Math.sin(Math.PI * p) - 420 * her;
+  return <><Tg x={SL[0]} y={SL[1]} s={0.001 + 0.619 * seg(t, T8Z_A + 0.12, T8Z_A + 0.24, aus)}><Zuendschloss steckt={t >= SCHLOSS ? 1 : 0} dreh={90 * seg(t, DREH, DREH + 5 / FPS, aus)} /></Tg>
     {t < SCHLOSS && <Autoschluessel x={x - 60} y={y - 8} r={0} s={0.55} flach={1} />}
     <HandReal x={x + 28} y={y - 78} s={0.62} f={t * FPS} art="faust" winkel={38 + 16 * seg(t, DREH, DREH + 5 / FPS, aus)} lang={1100} k="hz" /></>;
 };
