@@ -175,3 +175,20 @@ export const Familie38: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// Titelbild: Text oben, Rückspiegel mit der hellen Tür unten. Alles liegt im 3:4-Ausschnitt des Profils (y 240 bis 1680)
+export const CoverFamilie: React.FC = () => {
+  const zeile: React.CSSProperties = {fontFamily: F.sans, fontWeight: 800, fontSize: 158, lineHeight: 1.05, letterSpacing: -7, color: P, textAlign: 'center', whiteSpace: 'nowrap'};
+  return (
+    <AbsoluteFill style={{background: K}}>
+      <Img src={staticFile('ep-familie/cover_grund.png')} style={{position: 'absolute', width: 1080, height: 1920}} />
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 330, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 36, letterSpacing: 10, color: G}}>PSYCHO-FALLE #11</div>
+      <div style={{position: 'absolute', left: 40, width: 1000, top: 410}}>
+        <div style={{...zeile, color: R, marginBottom: 26}}>DU</div>
+        <div style={zeile}>BIST SCHON</div>
+        <div style={zeile}>FAST WEG.</div>
+      </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}><Ink d="M 424 584 C 480 576 580 574 664 570" size={20} color={R} seed="cva" /></svg>
+    </AbsoluteFill>
+  );
+};
