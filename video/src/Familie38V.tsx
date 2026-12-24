@@ -238,8 +238,8 @@ const DuTag: React.FC<{t: number}> = ({t: tEcht}) => {
   const drehT = ende ? 15 : mix(mix(15, -26, kopfL), 30, kopfR);
   const b: Pt = ende ? [0, 0] : [mix(mix(0.62 * raus, -0.85, kopfL), 0.42, kopfR), mix(-0.75 * hoch - 0.2 * raus + 0.75 * zuTeller, 0.72, kopfR)];
   const handy = seg(t, HANDY_AB, HANDY_AB + 0.36, io), takt = Math.sin(t * 15), w = seg(t, JAJA, JAJA + 0.1, lin) * (1 - seg(t, JAJA + 0.6, JAJA + 0.75, lin)), z = seg(t, E.familie0, E.familie0 + 0.15, lin) * (1 - seg(t, ALLES - 0.1, ALLES, lin));
-  const zuck = Math.sin(Math.PI * cl((t - FRESSE) / 0.22)); // fährt beim Schlag zusammen
-  return <DuTisch x={DU.x - 5 * zuck + 6 * takt * z} y={TH} s={DU.s} f={f} tisch={(TH - DU.ay - 9 * zuck) / DU.s} ausdruck={hoch > 0.5 ? 'ertappt' : 'selbstsicher'} nach="genervt" uebergang={kopfR} dreh={drehT + 5 * takt * z} nick={2 * zuTeller + 5 * handy - 3 * hoch + 4 * rede + 7 * Math.sin(Math.PI * cl((t - DANKE) / 0.4))} blick={b} sprich={cl(sagt) * 0.95} neigung={3 * kopfR - 3 * kopfL * (1 - kopfR) + 1.6 * takt * z}
+  const blickM = ende ? 0 : seg(t, MUTTER - 0.05, MUTTER + 0.2, io) * (1 - seg(t, MUTTER + 0.45, MUTTER + 0.7, io)), zuck = Math.sin(Math.PI * cl((t - FRESSE) / 0.22)); // fährt beim Schlag zusammen
+  return <DuTisch x={DU.x - 5 * zuck + 6 * takt * z} y={TH} s={DU.s} f={f} tisch={(TH - DU.ay - 9 * zuck) / DU.s} ausdruck={hoch > 0.5 ? 'ertappt' : 'selbstsicher'} nach="genervt" uebergang={kopfR} dreh={drehT + 5 * takt * z + 44 * blickM} nick={2 * zuTeller + 5 * handy - 3 * hoch + 4 * rede + 7 * Math.sin(Math.PI * cl((t - DANKE) / 0.4))} blick={[b[0] + 1.2 * blickM, b[1]]} sprich={cl(sagt) * 0.95} neigung={3 * kopfR - 3 * kopfL * (1 - kopfR) + 1.6 * takt * z}
     blink={ende ? 0 : lid(t, 1.9, 3.6, Z3 + 0.52 * (Z3E - Z3))} {...(ende ? {haltung: 'drueber' as const} : haltungBei(t, DU_FOLGE))} wipp={[[-34 * Math.sin((t - JAJA) * 17) * w, 0], [10 * takt * z, -26 * rede * z]]} handy={handy > 0.45} k="du" />;
 };
 const MutterTag: React.FC<{t: number}> = ({t}) => {
@@ -267,14 +267,14 @@ const DuVerwandelt: React.FC<{t: number}> = ({t}) => {
   const b: Pt = t < Z6 ? [0.3 * (1 - hebt), 0.85 * (1 - hebt)] : t < ROLL_A ? [mix(0, 0.62, hochS), mix(0.85 * runter, mix(-0.7, -0.5, zuKelle), hochS)] : t < T4A ? [-0.4, 0.1] : [mix(-0.4, 0.35, seg(t, T4A, T4E, io)), mix(0.1, -0.1, seg(t, T4A, T4E, io))];
   const klam = seg(t, z6(0.35), z6(0.75), io), faeng = seg(t, T4A - 0.05, FANG - 0.1, io), rollen = seg(t, ROLL_A, ROLL_E, lin);
   return <DuTisch x={w.x} y={y} s={w.s} f={f} tisch={(y - w.ay) / w.s} alter={alter} weite={weite} gesenkt={ges} ausdruck={t < Z6 ? 'ruhig' : 'schmollt'} nach="genervt" uebergang={seg(t, ISS, ROLL_A, io)}
-    dreh={16} nick={-7 * hochS * (1 - seg(t, NAH_A, NAH_E, io))} blick={b} rollen={rollen} blink={t < Z6 ? lid(t, E.das4) : t < T3A ? 0 : lid(t, 16.02)}
+    dreh={16 + (alter ? 9 * Math.sin((t - z6(0.6)) * 3.4) * seg(t, z6(0.6), z6(0.75), lin) * (1 - seg(t, NAH_A, NAH_E, lin)) : 0)} neigung={alter ? 3 * Math.sin(t * 4.2) * (1 - seg(t, NAH_A, NAH_E, lin)) : 0} nick={-7 * hochS * (1 - seg(t, NAH_A, NAH_E, io))} blick={b} rollen={rollen} blink={t < Z6 ? lid(t, E.das4) : t < T3A ? 0 : lid(t, 16.02)}
     haltung="verschraenkt" haltungNach={t > ROLL_A ? 'faengt' : 'klammert'} haltungT={t > ROLL_A ? faeng : klam} k="dv" />;
 };
 const tagLicht = (t: number) => { const a = SCHUESSEL_T; const w = (q: number) => seg(t, q, q + 4 / FPS, io); return w(a[0] - 0.2) - w(a[1]) + w(a[2]) - w(a[3]) + w(GABEL - 0.1); }; // hell, dunkel, hell, dunkel, dann Mittag am Festtag
 const S4: React.FC<{t: number}> = ({t}) => {
   const g = gross(t), kam = kamTisch(t), sch = SCHUESSEL_T.map((a) => seg(t, a - 5 / FPS, a, (u) => cl(u) ** 1.6)), hinS = t >= T2M;
   const gerade = seg(t, GABEL - 0.12, GABEL, io), schub = seg(t, AUTOSCHL, AUTOSCHL + 0.1, aus), lief = seg(t, AUTOSCHL - 0.2, AUTOSCHL, ein);
-  const flug = seg(t, z6(0.72), z6(0.95), io), pend = 26 * Math.exp(-(t - z6(0.95)) * 3.2) * Math.cos((t - z6(0.95)) * 9), amHaken = t >= z6(0.95) && t < FALL_A;
+  const flug = seg(t, z6(0.72), z6(0.95), io), pend = 26 * Math.exp(-(t - z6(0.95)) * 0.9) * Math.cos((t - z6(0.95)) * 9), amHaken = t >= z6(0.95) && t < FALL_A;
   const s: Pt = flug > 0 ? [mix(SCHL[0], HAKEN[0] + 10, flug), mix(SCHL[1], HAKEN[1] + 70, flug) - 170 * Math.sin(Math.PI * flug)] : [SCHL[0], SCHL[1] - 520 * (1 - lief)];
   const fall = seg(t, FALL_A, FANG, (u) => cl(u) ** 2), handP: Pt = [DU.x + 262 * DU.s * 0.98, TH - 52];
   const faust = seg(t, T8Z_A, SCHLOSS, io);
@@ -434,21 +434,37 @@ const Spiegelbild: React.FC<{t: number}> = ({t}) => {
   // Inhalt des Spiegels: Heckscheibe mit Tür, ab T8 deine Augen. Beim Kippen gleitet der Inhalt nach rechts
   const p = seg(t, T8A, T8E, weich), w = seg(t, WENDE + 0.05, WENDE + 0.5, ein), d = tuerBei(t);
   const zur = 1 - seg(t, E.wuerdest11, E.du11 + 0.1, io), strasse = seg(t, T9E, T9E + 0.3, io);
-  const b: Pt = [mix(-0.8 * zur, 0.05, strasse), mix(0.05, 0.4, strasse)];
+  const zuck = (a: number) => seg(t, a - 0.05, a + 0.1, io) * (1 - seg(t, a + 0.4, a + 0.55, io));
+  const b: Pt = [mix(-0.8 * zur, 0.05, strasse) - 0.6 * zuck(JA) + 0.6 * zuck(E.nein11), mix(0.05, 0.4, strasse)];
   return <Svg clip={spClip}>
     <g transform={`translate(${n2(700 * w)} 0)`}><Hof t={t} d={d} mutter schnee /></g>
     <g transform={`translate(${n2(330 * p)} 0)`}>{t >= T7A + 0.25 && <Eb n="spiegel_innen" />}</g>
     {p > 0 && <g transform={`translate(${n2(-900 * (1 - p))} 0)`}><SpiegelAugen x={455} y={640} s={0.94} b={760} h={440} f={t * FPS} blick={b} weich={seg(t, E.familie11, E.familie11 + 0.5, io)} blink={lid(t, E.familie11 - 0.04, 33.62, 35.3)} k="sa" /></g>}
   </Svg>;
 };
+// Scheibenwischer: alle 2 s hin und zurück, dazwischen bleiben Flocken auf der Scheibe liegen
+const WISCH = 2, HUB = 1.15;
+const Wischer: React.FC<{t: number}> = ({t}) => {
+  const ph = ((t - 27.15) % WISCH + WISCH) % WISCH, q = ph < HUB ? Math.sin((Math.PI * ph) / HUB) : 0, w = mix(-84, 16, q);
+  return <g strokeLinecap="round" fill="none">
+    {Array.from({length: 34}, (_, i) => { const x = (i * 397) % 1080, y = 330 + ((i * 263) % 800), da = HUB + ((i * 0.37) % 0.8), weg = ((i * 0.13) % 0.5); return ph > da || ph < weg ? <circle key={i} cx={x} cy={y} r={4 + (i % 4) * 1.5} fill={P} fillOpacity={0.85} /> : null; })}
+    {[150, 690].map((x) => <g key={x} transform={`translate(${x} 1215) rotate(${n2(w)})`}><path d="M 0 0 V -640" stroke={K} strokeWidth={26} /><path d="M 0 0 V -300" stroke={G} strokeWidth={13} /><path d="M 0 -120 V -640" stroke={G} strokeWidth={7} /></g>)}
+  </g>;
+};
+// deine Hände am Lenkrad, von oben gesehen
+const LenkHaende: React.FC<{t: number}> = ({t}) => {
+  const dreh = 3 * Math.sin(t * 1.3);
+  const weg = seg(t, T9A - 0.1, T9E, ein); // im Handy bleibt unten Platz für die Knöpfe
+  return weg >= 1 ? null : <g transform={`translate(0 ${n2(760 * weg)}) rotate(${n2(dreh)} 540 1885)`}>{[-1, 1].map((q) => <HandReal key={q} x={540 + q * 418} y={1690 + 3 * Math.sin(t * 5 + q)} s={0.95} f={t * FPS} art="faust" links={q < 0} winkel={180 - q * 14} lang={700} k={'lh' + q} />)}</g>;
+};
 // klein: 0 = Spiegel groß in der Mitte (Zeile 11, 12), 1 = oben in der Scheibe (Video im Handy)
 const S11: React.FC<{t: number; klein?: number}> = ({t, klein = 0}) => {
   const p7 = seg(t, T7A, T7E, weich), p8 = seg(t, T8A, T8E, weich), rein = mix(1.75, 1, p7);
-  const nick = 6 * Math.sin(Math.PI * cl((t - HALT_E + 0.1) / 0.3)), kipp = -4 * Math.sin(Math.PI * 0.5 * p8), z = mix(1, 1.03, seg(t, T8E, JA, sanft));
+  const nick = 6 * Math.sin(Math.PI * cl((t - HALT_E + 0.1) / 0.3)), kipp = -4 * Math.sin(Math.PI * 0.5 * p8), z = 1 + 0.05 * seg(t, T7E, T8A, sanft) + 0.02 * seg(t, T8E, JA, sanft), wiege = 0.9 * Math.sin((t - T7E) * 1.9) * seg(t, T7E, T7E + 0.6, lin);
   const sm = mix(1, 0.56, klein), sy = mix(0, -330, klein);
-  const rahmen = {transformOrigin: '540px 640px', transform: `translateY(${n2(nick + sy)}px) rotate(${n2(kipp)}deg) scale(${(rein * sm * z).toFixed(5)})`};
+  const rahmen = {transformOrigin: '540px 640px', transform: `translateY(${n2(nick + sy)}px) rotate(${n2(kipp + wiege)}deg) scale(${(rein * sm * z).toFixed(5)})`};
   return <AbsoluteFill style={{background: NACHT2}}>
-    <Svg><Strasse t={t} />{t < T9E && <rect x={-20} y={-20} width={1120} height={1960} fill={NACHT2} fillOpacity={0.55 * (1 - seg(t, T9A, T9E, io))} />}<g transform={`translate(0 ${n2(60 * klein)})`}><Eb n="cockpit" /></g></Svg>
+    <Svg><Strasse t={t} />{t < T9E && <rect x={-20} y={-20} width={1120} height={1960} fill={NACHT2} fillOpacity={0.55 * (1 - seg(t, T9A, T9E, io))} />}<g transform={`translate(0 ${n2(60 * klein)})`}><Wischer t={t} /><Eb n="cockpit" /><LenkHaende t={t} /></g></Svg>
     <AbsoluteFill style={rahmen}><Spiegelbild t={t} /><Svg><Eb n="spiegel" /></Svg></AbsoluteFill>
   </AbsoluteFill>;
 };
