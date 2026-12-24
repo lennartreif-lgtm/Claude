@@ -11,6 +11,9 @@ PAPIER = np.array([243, 238, 228], np.float32)
 TUSCHE = np.array([27, 25, 22], np.float32)
 WARM = np.array([24, 14, 2], np.float32)
 
+import os
+FLACH = os.environ.get('FLACH') == '1'; FLACH_AB = .34
+
 def _rauschen(h, w, z, rng):
     """weiches Rauschen mit Korngröße z (Pixel), Mittel 0, Streuung 1"""
     gh, gw = int(h / z) + 4, int(w / z) + 4
@@ -83,6 +86,7 @@ class Blatt:
     def lage(self, form, ton, rau=2.5, saum=.75, sw=3.2, wolke=.15, korn=.13, weich=0, kante=.3, verlauf=None, nur=None, nicht=None, licht=None, lw=26):
         """eine Wäsche. ton 0..1, rau = Ausfransung, saum = Pigmentrand, weich = nasse Kante in px, kante = wie stark sie ausfranst, nur / nicht = Formen zum Beschneiden,
         licht = (dx, dy): nur der Teil, der vom Licht abgewandt ist (Form minus verschobene Form), lw = Weichheit dieser Schattenkante"""
+        if FLACH: return self._flach(form, ton, nur, nicht, licht, weich, rau)
         polys = viele(form); f = self._fenster(polys, 14 + weich * 2 + rau * 2)
         if not f: return self
         d = self.abstand(polys, f) + rau * (.5 * self.mitt[f] + .22 * self.fein[f])
@@ -101,8 +105,23 @@ class Blatt:
         if nur is not None: a = a * self.maske(nur, f)
         if nicht is not None: a = a * (1 - self.maske(nicht, f))
         self.D[f] = 1 - (1 - self.D[f]) * (1 - np.clip(a * t, 0, .985)); return self
+    def _flach(self, form, ton, nur, nicht, licht, weich, rau):
+        """FLACH=1: Look der Pakete 35 bis 37. Keine Wäsche, nur glatte Flächen in Papier, Grau und Tusche. Schatten werden Schraffur"""
+        polys = viele(form); f = self._fenster(polys, 4)
+        if not f: return self
+        if licht:
+            if ton < .3 or weich: return self
+            g = self.maske(polys, f) * (1 - self.maske([[(q[0] + licht[0] * .8, q[1] + licht[1] * .8) for q in p] for p in polys], f)); Y, X = np.mgrid[f]
+            t = .9 * np.clip(1.6 - np.abs(((X + Y * .72) / self.s) % 11 - 5.5), 0, 1)
+        else:
+            if ton < FLACH_AB or weich > 12: return self
+            g = self.maske(polys, f); t = .95 if ton > .7 else .5
+        if nur is not None: g = g * self.maske(nur, f)
+        if nicht is not None: g = g * (1 - self.maske(nicht, f))
+        self.D[f] = np.maximum(self.D[f], g * t); return self
     def aussparen(self, form, kraft=1.0, weich=0, rau=2, nur=None):
         """nimmt Tusche weg: Papierlicht"""
+        if FLACH and (weich > 12 or kraft < .5): return self
         polys = viele(form); f = self._fenster(polys, 12 + 2 * weich)
         if not f: return self
         d = self.abstand(polys, f) + rau * (.6 * self.mitt[f] + .3 * self.fein[f])

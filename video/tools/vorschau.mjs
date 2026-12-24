@@ -10,10 +10,14 @@ fs.mkdirSync(out, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
 const browserExecutable = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const composition = await selectComposition({serveUrl, id, browserExecutable});
-for (const s of zeiten.split(',')) {
-  const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(s) * 30));
-  const file = path.join(out, `f${String(frame).padStart(5, '0')}.png`);
-  await renderStill({serveUrl, composition, frame, output: file, scale: Number(scale),
-    browserExecutable: '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell'});
-  console.log(file);
-}
+const liste = zeiten.split(',');
+const arbeiter = async () => {
+  for (let s = liste.shift(); s !== undefined; s = liste.shift()) {
+    const frame = Math.min(composition.durationInFrames - 1, Math.round(Number(s) * 30));
+    const file = path.join(out, `f${String(frame).padStart(5, '0')}.png`);
+    await renderStill({serveUrl, composition, frame, output: file, scale: Number(scale), browserExecutable});
+    console.log(file);
+  }
+};
+await Promise.all([0, 1, 2, 3].map(arbeiter));
+fs.rmSync(serveUrl, {recursive: true, force: true}); // sonst läuft /tmp voll

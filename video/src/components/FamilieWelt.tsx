@@ -40,7 +40,7 @@ type P2 = [number, number];
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const glatt = (t: number) => { const c = c01(t); return c * c * (3 - 2 * c); };
-const bildUrl = (n: string) => staticFile(`ep-familie/welt/${n}.webp`);
+const bildUrl = (n: string) => staticFile(`ep-familie/flach/${n}.webp`);
 const n2 = (v: number) => Math.round(v * 100) / 100;
 /** Zwischenstück ohne eigene Größe: verschiebt und skaliert um einen Punkt */
 export const Gr: React.FC<{x?: number; y?: number; s?: number; sx?: number; sy?: number; r?: number; ax?: number; ay?: number; children?: React.ReactNode}> = ({x = 0, y = 0, s = 1, sx = 1, sy = 1, r = 0, ax = 0, ay = 0, children}) =>

@@ -93,3 +93,13 @@ Nach 1 s sind noch etwa 73 % da, nach 3 s 55 %, nach 11 s 34 %, nach 30 s 17 %, 
 Paket 35 (Tiere) hat nach rund 32 Stunden 59,5K Aufrufe und 827 Kommentare, Paket 36 (Autofahrer) nach gut 7 Stunden 772 Aufrufe und 8 Kommentare. Die zwei Topkommentare bei Paket 35 kommen aus beiden Lagern und sind kurze Sätze über die eigene Person: "Ihr bekommt mich nicht vegan" (918 Likes) und "deswegen vegetarisch (vegan kommt noch)" (730 Likes).
 
 Vor jedem neuen Text zwei solche Kommentare aufschreiben, einen von jeder Seite, jeweils höchstens sechs Wörter und mit "ich" oder "mich". Fallen einem keine zwei ein, ist das Thema zu schwach. Bei "Ich bin ein guter Autofahrer" gab es keine zweite Seite.
+
+## Zielgruppe ab Paket 39 (Vorgabe des Nutzers, 24.12.2026)
+
+Wörtlich: "Die nächsten Texte auch an die Zielgruppe anpassen, sehr jung bis maximal 25".
+
+- "Du" im Text ist höchstens 25. Szenen aus Schule, Ausbildung, Studium, erstem Job, WG, Freundeskreis, Dating, Handy, Elternhaus.
+- Nichts, was Ehe, eigene Kinder, Hauskauf oder lange Berufsjahre voraussetzt.
+- Einfache, gesprochene Sprache. Keine Jugendwörter zur Schau, die altern schnell und wirken nachgemacht.
+- Themen aus dem THEMENSPEICHER vor der Auswahl darauf prüfen: Hat jemand mit 17 das diese Woche selbst erlebt? Wenn nein, andere Szene oder anderes Thema.
+- Inhalte müssen auch für Minderjährige passen.

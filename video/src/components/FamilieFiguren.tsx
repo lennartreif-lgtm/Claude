@@ -29,7 +29,7 @@ import type {Pt, V, Blickwinkel, Miene, Form, AusdruckReal, LichtWert, HandPose}
 
 // ---------- Licht ----------
 export type LichtProps = {schatten?: number; lichtRichtung?: Pt; nacht?: number; kante?: number};
-const lichtWert = (p: LichtProps): LichtWert => ({von: p.lichtRichtung ?? [-0.35, -0.94], schatten: p.schatten ?? 0.85, nacht: p.nacht ?? 0, kante: p.kante ?? 0});
+const lichtWert = (p: LichtProps): LichtWert => ({von: p.lichtRichtung ?? [-0.35, -0.94], schatten: p.schatten ?? 0, nacht: p.nacht ?? 0, kante: p.kante ?? 0});
 const r3 = (v: number) => +v.toFixed(3);
 const sicht = (d: number, w: Blickwinkel) => Math.sin(w.dreh * RAD) * d;
 
@@ -177,7 +177,7 @@ export const FamKopfDu: React.FC<KopfDuProps> = ({g: g0, dreh, nick, blick, roll
 
 // ---------- "du" am Tisch ----------
 // Ursprung ist die Mitte der Tischkante, an der er sitzt. Alles darunter ist abgeschnitten, Unterarme und Hände liegen davor auf der Platte.
-export type TischHaltung = 'drueber' | 'schluessel' | 'handy' | 'faengt' | 'verschraenkt' | 'klammert' | 'ruht' | 'steuer';
+export type TischHaltung = 'drueber' | 'schluessel' | 'handy' | 'faengt' | 'verschraenkt' | 'klammert' | 'ruht' | 'steuer' | 'zeigt' | 'schreck' | 'herz' | 'winktab';
 type ArmZiel = {e: Pt; h: Pt; pose: HandPose; v: V; n: V}; // vom Punkt auf der Tischkante aus
 const HP = HAND_POSEN;
 const FLACH: HandPose = {...HP.offen, finger: [[12, 16, 8], [14, 18, 10], [16, 20, 12], [20, 22, 12]], spreiz: [3, 0, -3, -7], daumen: [[50, 48, -14], [58, 78, -20], [56, 106, -24]]};
@@ -189,17 +189,21 @@ const TISCH: Record<TischHaltung, {l: ArmZiel; r: ArmZiel}> = {
   ruht: {l: LIEGT, r: {...LIEGT, e: [258, -20], h: [122, 34], v: [-0.93, 0.12, 0.3]}},
   drueber: {l: LIEGT, r: {e: [278, -36], h: [254, 30], pose: GREIFT, v: [-0.1, 0.82, 0.56], n: [0.06, -0.55, 0.83]}},
   schluessel: {l: LIEGT, r: {e: [278, -30], h: [250, 82], pose: DRUECKT, v: [-0.2, 0.72, 0.66], n: [0.06, -0.72, 0.7]}},
-  handy: {l: LIEGT, r: {e: [262, 14], h: [176, -76], pose: HP.haelt, v: [-0.2, -0.93, 0.1], n: [0.25, 0.02, 0.96]}},
+  handy: {l: LIEGT, r: {e: [276, 40], h: [196, 10], pose: HP.haelt, v: [-0.2, -0.93, 0.1], n: [0.25, 0.02, 0.96]}},
   faengt: {l: LIEGT, r: {e: [274, 0], h: [262, -44], pose: {...HP.offen, finger: [[22, 26, 14], [22, 28, 16], [26, 32, 18], [32, 34, 18]]}, v: [0.34, -0.72, 0.6], n: [0.1, 0.64, -0.76]}},
-  verschraenkt: {l: {e: [-256, 6], h: [66, 44], pose: HP.locker, v: [0.98, -0.1, 0.16], n: [0.05, -0.5, 0.86]}, r: {e: [250, -10], h: [-74, 2], pose: HP.locker, v: [-0.98, 0.05, 0.1], n: [0, -0.4, 0.9]}},
+  verschraenkt: {l: {e: [-256, -34], h: [66, -20], pose: HP.locker, v: [0.98, -0.1, 0.16], n: [0.05, -0.5, 0.86]}, r: {e: [250, -46], h: [-74, -58], pose: HP.locker, v: [-0.98, 0.05, 0.1], n: [0, -0.4, 0.9]}},
   steuer: {l: {e: [-246, -120], h: [-204, -284], pose: UMFASST, v: [-0.1, -0.62, 0.78], n: [-0.88, -0.22, 0.3]}, r: {e: [254, -126], h: [205, -290], pose: UMFASST, v: [0.1, -0.62, 0.78], n: [0.88, -0.22, 0.3]}},
+  zeigt: {l: {e: [-286, -30], h: [-262, -214], pose: HP.zeigt, v: [0.06, -0.98, 0.14], n: [-0.1, 0.05, 0.98]}, r: {e: [262, 6], h: [66, -96], pose: HP.locker, v: [-0.97, -0.16, 0.16], n: [0.05, -0.2, -0.97]}},
+  schreck: {l: {e: [-288, -40], h: [-284, -230], pose: HP.offen, v: [-0.16, -0.97, 0.16], n: [-0.06, 0.05, 0.98]}, r: {e: [286, -40], h: [284, -230], pose: HP.offen, v: [0.16, -0.97, 0.16], n: [0.06, 0.05, 0.98]}},
+  herz: {l: LIEGT, r: {e: [262, 6], h: [66, -96], pose: HP.locker, v: [-0.97, -0.16, 0.16], n: [0.05, -0.2, -0.97]}},
+  winktab: {l: {e: [-286, -40], h: [-250, -190], pose: HP.offen, v: [-0.1, -0.95, 0.3], n: [-0.1, 0.1, 0.98]}, r: {e: [276, 40], h: [196, 10], pose: HP.haelt, v: [-0.2, -0.93, 0.1], n: [0.25, 0.02, 0.96]}},
   klammert: {l: {...LIEGT, e: [-250, 90], h: [-150, 40]}, r: {...LIEGT, e: [250, 90], h: [156, 40]}},
 };
 const mischZ = (a: ArmZiel, b: ArmZiel, t: number): ArmZiel => ({e: mixP(a.e, b.e, t), h: mixP(a.h, b.h, t), pose: mischPose(a.pose, b.pose, t), v: lin3(a.v, b.v, t), n: lin3(a.n, b.n, t)});
 const KRALLE: HandPose = {finger: [[14, 30, 12], [12, 32, 14], [14, 32, 14], [18, 30, 12]], spreiz: [4, 1, -2, -6], daumen: [[44, 60, -26], [40, 86, -36], [34, 104, -46]]};
 export type DuTischProps = LichtProps & {
   x?: number; y?: number; s?: number; f?: number; alter?: number; weite?: number; tisch?: number; ausdruck?: AusdruckReal; nach?: AusdruckReal; uebergang?: number; haltung?: TischHaltung; haltungNach?: TischHaltung; haltungT?: number;
-  blick?: Pt; dreh?: number; nick?: number; gesenkt?: number; rollen?: number; rollSeite?: 1 | -1; blink?: number; sprich?: number; neigung?: number; detail?: number; handy?: boolean; nurKopf?: boolean; zwischen?: React.ReactNode; k?: string}; // zwischen: liegt zwischen Körper und Händen (Lenkrad), Koordinaten der Figur, Ursprung = Tischkante
+  blick?: Pt; dreh?: number; nick?: number; gesenkt?: number; rollen?: number; rollSeite?: 1 | -1; blink?: number; sprich?: number; neigung?: number; detail?: number; handy?: boolean; wipp?: [Pt, Pt]; nurKopf?: boolean; zwischen?: React.ReactNode; k?: string}; // zwischen: liegt zwischen Körper und Händen (Lenkrad), Koordinaten der Figur, Ursprung = Tischkante
 // Wäsche auf dem Pullover: Schattenseite, Mulde unter dem Kragen, Falten unter der Brust
 const RumpfWasch: React.FC<{L: ReturnType<typeof schulterPunkte>; R: ReturnType<typeof schulterPunkte>; tief: number; k: string}> = ({L, R, tief}) => {
   const l = React.useContext(Licht); if (!l) return null; const re = l.von[0] <= 0, S = re ? R : L, o = re ? 1 : -1, X = (d: number, y: number): Pt => [S.achsel[0] - o * d, y];
@@ -216,7 +220,7 @@ const HY = 40; // Kopf sitzt so viel tiefer als der Körperursprung
 const tischAbstand = (z: number, tisch?: number) => tisch ?? mix(478, 385, z); // Augen über der Tischkante
 /** Augenmitte im Bild, passend zu denselben Props. Damit legt der cutter Kopf auf Kopf und Bild auf Bild */
 export const duAugen = ({x = 0, y = 0, s = 1, alter = 0, tisch}: Pick<DuTischProps, 'x' | 'y' | 's' | 'alter' | 'tisch'>): Pt => [x, y - tischAbstand(smooth(alter), tisch) * s];
-export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alter = 0, weite, tisch, ausdruck = 'neutral', nach, uebergang = 0, haltung = 'schluessel', haltungNach, haltungT = 0, blick = [0, 0], dreh = 15, nick = 0, gesenkt = 0, rollen = 0, rollSeite = -1, blink, sprich = 0, neigung = 0, detail = 0, handy, nurKopf, zwischen, k = 'dt', ...licht}) => {
+export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alter = 0, weite, tisch, ausdruck = 'neutral', nach, uebergang = 0, haltung = 'schluessel', haltungNach, haltungT = 0, blick = [0, 0], dreh = 15, nick = 0, gesenkt = 0, rollen = 0, rollSeite = -1, blink, sprich = 0, neigung = 0, detail = 0, handy, wipp, nurKopf, zwischen, k = 'dt', ...licht}) => {
   const z = smooth(alter), sk = smooth(gesenkt), g1 = nach ? mischM(MIENE[ausdruck], MIENE[nach], smooth(uebergang)) : MIENE[ausdruck], g0 = {...g1, lid: g1.lid * (1 - 0.72 * sk)}, rollt = rollen > 0 && rollen < 1, r = augenrollen(rollen, rollSeite);
   const at = atem(f, 4.1), spaet = atem(f - 8, 4.1); // Kopf und Haar folgen dem Atem verspätet
   const bx = mix(1, 0.62, z), by = mix(1, 0.74, z), we = weite ?? 1 - z, ex = c01((we - (1 - z)) * 1.0), px = mix(bx, 0.88, ex), py = mix(by, 1, ex * 0.9); // p = Pullover, b = Körper darin
@@ -226,7 +230,7 @@ export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alt
   const sL = hoch * 40 + 5, sR = hoch * 40 - 6, L0 = schulterPunkte(wB, -1, sL), R0 = schulterPunkte(wB, 1, sR);
   const dreher = (S: typeof L0) => Object.fromEntries(Object.entries(S).map(([n, p]) => [n, dr(p as Pt)])) as typeof L0, L = dreher(L0), R = dreher(R0);
   const u = haltungNach ? smooth(haltungT) : 0, T = {l: mischZ(TISCH[haltung].l, TISCH[haltungNach ?? haltung].l, u), r: mischZ(TISCH[haltung].r, TISCH[haltungNach ?? haltung].r, u)}, jetzt = haltungNach && u > 0.5 ? haltungNach : haltung;
-  const ziel = (q: ArmZiel): ArmZiel => ({...q, e: [(q.e[0] * mix(bx, px, 0.7)) / px, yT + (q.e[1] * by) / py + at * 1.4], h: [(q.h[0] * bx) / px, yT + (q.h[1] * by) / py]}), qL = ziel(T.l), qR = ziel(T.r), id = 'dt' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const ziel = (q: ArmZiel): ArmZiel => ({...q, e: [(q.e[0] * mix(bx, px, 0.7)) / px, yT + (q.e[1] * by) / py + at * 1.4], h: [(q.h[0] * bx) / px, yT + (q.h[1] * by) / py]}), wi = (q: ArmZiel, w?: Pt): ArmZiel => w ? {...q, h: add(q.h, w), e: add(q.e, mul(w, 0.25)), v: lin3(q.v, [q.v[0] + w[0] / 60, q.v[1], q.v[2]], 1)} : q, qL = ziel(wi(T.l, wipp?.[0])), qR = ziel(wi(T.r, wipp?.[1])), id = 'dt' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const kDreh = dreh + 0.7 * noise2D('kd', f / 120, 2), kNick = nick + sk * 21 + 0.6 * noise2D('kn', f / 140, 3), bl = Math.max(sk > 0.6 ? c01((sk - 0.6) / 0.25) : 0, blink ?? blinzeln(f, 30));
   const rollG = lehn * 0.4 + g0.roll * (1 - sk) + (rollt ? r.roll : 0), kinnK = bild(FG(126, 0), {dreh: kDreh + g0.dreh, nick: kNick + g0.nick, ver: kindForm(z)}), kinn: Pt = [kinnK[0] / px, 200 + (kinnK[1] + HY - auf) / py];
   const body = `translate(0 ${n1(auf)}) scale(${px.toFixed(4)} ${py.toFixed(4)}) translate(0 -200)`;
@@ -263,7 +267,7 @@ export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alt
   </Feder.Provider></g></Licht.Provider>;
 };
 // Handy von hinten, liegt in der Hand
-const HandyG: React.FC<{h: Pt; v: V}> = ({h, v}) => { const a = (Math.atan2(v[1], v[0]) * 180) / Math.PI + 90; return <g transform={`translate(${P(add(h, mul(nrm([v[0], v[1]]), 84)))}) rotate(${n1(a - 6)})`}><Teil d="M -47 -102 Q -47 -112 -37 -112 H 37 Q 47 -112 47 -102 V 74 Q 47 84 37 84 H -37 Q -47 84 -47 74 Z" c={hexMix(GR, TU, 0.55)} lw={4.6} off={6} /><circle cx={-28} cy={-92} r={8} fill={TU} stroke={PAP} strokeWidth={1.6} /><circle cx={-28} cy={-69} r={8} fill={TU} stroke={PAP} strokeWidth={1.6} /></g>; };
+const HandyG: React.FC<{h: Pt; v: V}> = ({h, v}) => { const a = (Math.atan2(v[1], v[0]) * 180) / Math.PI + 90; return <g transform={`translate(${P(add(h, mul(nrm([v[0], v[1]]), 118)))}) rotate(${n1(a - 6)})`}><Teil d="M -47 -102 Q -47 -112 -37 -112 H 37 Q 47 -112 47 -102 V 74 Q 47 84 37 84 H -37 Q -47 84 -47 74 Z" c={hexMix(GR, TU, 0.55)} lw={4.6} off={6} /><circle cx={-28} cy={-92} r={8} fill={TU} stroke={PAP} strokeWidth={1.6} /><circle cx={-28} cy={-69} r={8} fill={TU} stroke={PAP} strokeWidth={1.6} /></g>; };
 
 // =====================================================================================================
 // MUTTER, Anfang 60. Eigene Maße: 7,2 Köpfe, schmale Schultern, weiche Mitte, Kopf leicht vorgeneigt.
@@ -447,7 +451,7 @@ export const MutterTuer: React.FC<MutterTuerProps> = ({x = 0, y = 0, s = 0.3, f 
   const hals = p(0, -846), kopfN = add(p(0, -932), [mix(-4, 14, los), 0]), drehK = mix(-9 + blick * 22, 44, los), kopfT = `translate(${P(kopfN)}) rotate(${n1(st * (9 + 0.8 * noise2D('mt', f / 90, 5)) + los * 2)} 0 60) scale(0.565)`, bl = blink ?? blinzeln(f + 22, 30), hv = at * 0.2 + wg2 * 0.12 * wi;
   const kopf = (ebene: 'hinten' | 'vorn') => <g transform={kopfT}><Feder.Provider value={q * 1.05}><TuerKopf dreh={drehK} nick={nick * 8 + 3 + at * 0.3} blick={mix(blick, 0.6, los)} blink={bl} mund={laecheln} schwung={hv} ebene={ebene} k={k + 'k'} /></Feder.Provider></g>;
   const saum = (d: string, w = 7) => <Z d={d} w={w} a={0.25} e={0.15} m={0.5} c={PAP} k={k + 'li' + d.length} />;
-  return <Licht.Provider value={lichtWert({schatten: 0.8, lichtRichtung: [-0.6, -0.8], ...licht})}><g transform={`translate(${n1(x + tx * s)} ${n1(y - Math.abs(hub) * 5 * s)}) scale(${s})`}><Feder.Provider value={q}>
+  return <Licht.Provider value={lichtWert({schatten: 0, lichtRichtung: [-0.6, -0.8], ...licht})}><g transform={`translate(${n1(x + tx * s)} ${n1(y - Math.abs(hub) * 5 * s)}) scale(${s})`}><Feder.Provider value={q}>
     {bein(hR, knR, gR, mixP([34, 6], [44, 0], los), 'br')}{bein(hL, knL, gL, mixP([-34, 5], [44, 0], los), 'bl')}
     {kopf('hinten')}
     {los > 0.5 && winkArm}
@@ -549,7 +553,7 @@ export type SpiegelAugenProps = LichtProps & {x?: number; y?: number; s?: number
 export const SpiegelAugen: React.FC<SpiegelAugenProps> = ({x = 0, y = 0, s = 1, f = 0, b = 800, h = 300, rund: rx = 60, blick = [0, 0], weich = 0, blink, k = 'sa', nacht = 0.5, ...licht}) => {
   const id = 'sa' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), at = atem(f, 4.1), haut = hexMix(PAP, TU, nacht * 0.56), haar = hexMix(GR, TU, nacht * 0.66), w = smooth(weich), bl = blink ?? blinzeln(f, 30);
   const stirn = (o: number, l: number, kk: string) => <Z d={`M ${-l} ${n1(o + 6)} C ${n1(-l * 0.5)} ${n1(o - 8)} ${n1(l * 0.4)} ${n1(o - 9)} ${l} ${n1(o + 3)}`} w={3.4 * w} a={0.1} e={0.1} k={k + kk} />;
-  return <Licht.Provider value={lichtWert({schatten: 1, ...licht})}><g transform={`translate(${n1(x)} ${n1(y)}) scale(${s})`}><clipPath id={id}><rect x={-b / 2} y={-h / 2} width={b} height={h} rx={rx} /></clipPath><g clipPath={`url(#${id})`}><Feder.Provider value={1 / Math.max(0.6, s)}>
+  return <Licht.Provider value={lichtWert({schatten: 0, ...licht})}><g transform={`translate(${n1(x)} ${n1(y)}) scale(${s})`}><clipPath id={id}><rect x={-b / 2} y={-h / 2} width={b} height={h} rx={rx} /></clipPath><g clipPath={`url(#${id})`}><Feder.Provider value={1 / Math.max(0.6, s)}>
     <rect x={-b / 2} y={-h / 2} width={b} height={h} fill={haut} />
     {/* Der Kopf dreht sich beim Wegsehen leicht mit */}
     <g transform={`translate(${n1(blick[0] * 16)} ${n1(at * 1.2)})`}>

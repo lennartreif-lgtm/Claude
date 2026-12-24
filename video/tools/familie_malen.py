@@ -4,7 +4,7 @@ Motive: familie_stube.py (Esszimmer), familie_tisch.py (Geschirr), familie_nacht
 import json, os, sys, time, importlib
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 from lavur import *
-V = os.path.join(HIER, '..'); ZIEL = os.path.join(V, 'public/ep-familie/welt'); os.makedirs(ZIEL, exist_ok=True)
+V = os.path.join(HIER, '..'); ZIEL = os.path.join(V, 'public/ep-familie/' + ('flach' if FLACH else 'welt')); os.makedirs(ZIEL, exist_ok=True)
 JS = os.path.join(V, 'src/components/familieEbenen.json')
 MALER = {}
 def ebene(name, x, y, w, h, s=1.5, seed=1, papier=False, q=88, neg=False):
@@ -30,4 +30,6 @@ if __name__ == '__main__':
             for i, n in enumerate(nur):
                 if n == teil: nur[i:i + 1] = [m for m in MALER if m not in vor]
     for n in (nur or list(MALER)):
-        l = MALER[n](); d = json.load(open(JS)) if os.path.exists(JS) else {}; d[n] = l; json.dump(d, open(JS, 'w'), indent=0)
+        l = MALER[n]()
+        if FLACH: continue
+        d = json.load(open(JS)) if os.path.exists(JS) else {}; d[n] = l; json.dump(d, open(JS, 'w'), indent=0)
