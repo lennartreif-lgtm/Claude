@@ -32,6 +32,8 @@ const Svg: React.FC<{children?: React.ReactNode; clip?: string}> = ({children, c
   <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: clip ? 'hidden' : 'visible', clipPath: clip}}>{children}</svg>
 );
 const Rot: React.FC<{d: string; p: number; size?: number; seed: string}> = ({d, p, size = 16, seed}) => p <= 0 ? null : <Svg><Ink d={d} p={p} size={size} color={R} seed={seed} /></Svg>;
+/** Zeichenhand mit Rotstift, Spitze bei x, y (Bild aus tools/strich/hand.py) */
+const Zeichenhand: React.FC<{x: number; y: number; dreh?: number; s?: number}> = ({x, y, dreh = 24, s = 0.8}) => <Img src={staticFile('ep-familie/hand_rot.png')} style={{position: 'absolute', left: x - 339, top: y - 447, width: 2250, height: 2850, maxWidth: 'none', transformOrigin: '339px 447px', transform: `rotate(${n2(dreh)}deg) scale(${s})`, filter: 'drop-shadow(26px 34px 0 rgba(27,25,22,0.12))'}} />;
 const knall = (t: number, a: number) => mix(1.3, 1, federSchwing(t - a, 13, 22));
 const Zeile: React.FC<{y: number; x?: number; b?: number; children: React.ReactNode}> = ({y, x = 70, b = 880, children}) => (
   <div style={{position: 'absolute', left: x, top: y, width: b, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, lineHeight: 1, whiteSpace: 'nowrap'}}>{children}</div>
@@ -46,7 +48,8 @@ const KN_BILD: Pt = [D.x + 358 * US, D.y + (UH - 330 + 22) * US];
 const K_KNOPF: Kam = umPunkt(KN_BILD, [690, 900], 1.5);
 const DM: Pt = [D.x + D.w / 2, D.y + D.h / 2], FS = Math.max(D.w / 1080, D.h / 1920);
 const K_VOLL: Kam = umPunkt(DM, [540, 960], 1 / FS);
-const Film: React.FC = () => <OffthreadVideo src={staticFile('ep-familie/film.mp4')} muted style={{width: 1080, height: 1920, display: 'block'}} />;
+const FilmQuelle = React.createContext('film.mp4');
+const Film: React.FC = () => <OffthreadVideo src={staticFile(`ep-familie/${React.useContext(FilmQuelle)}`)} muted style={{width: 1080, height: 1920, display: 'block'}} />;
 const Handy: React.FC<{t: number}> = ({t}) => {
   const p9 = seg(t, T9A, T9E, weich), p10 = seg(t, T10A, VOLL, sanft), hin = seg(t, T9E - 0.1, TAP - 0.02, io), zur = seg(t, WENDE, RUECK_E, sanft), n = hin * (1 - zur);
   const k0 = kamMix(kamMix(K_VOLL, RUHE, p9), K_KNOPF, n), k = p10 > 0 ? kamMix(k0, K_VOLL, p10) : zoomUm(k0, [690, 900], mix(1, 1.02, n));
@@ -101,6 +104,9 @@ const Hook: React.FC<{t: number}> = ({t}) => {
       <Zeile y={PLK.y0 + 100}>{t >= FRESSE && <span style={{display: 'inline-block', fontSize: FRESSE_PX, letterSpacing: -6, color: K, transform: `scale(${knall(t, FRESSE - 0.05).toFixed(4)})`, transformOrigin: '50% 70%'}}>FRESSE</span>}</Zeile>
       <Rot d={rotStrichPfad({x: 510 - FRESSE_W / 2, y: PLK.y0 + 100 + 0.865 * FRESSE_PX + 2, w: FRESSE_W, h: 30}, 'hk', 0.03)} p={strich} size={17} seed="hk" />
     </div>}
+    {React.useContext(FilmQuelle) !== 'film.mp4' && t > FRESSE - 0.2 && t < MIT + 0.1 && <Zeichenhand
+      x={510 - FRESSE_W * 0.56 + FRESSE_W * 1.12 * strich + 620 * (1 - seg(t, FRESSE - 0.2, FRESSE, aus)) + 640 * seg(t, FRESSE + 0.32, MIT + 0.08, ein)}
+      y={PLK.y0 + 100 + 0.865 * FRESSE_PX + 18 + 900 * (1 - seg(t, FRESSE - 0.2, FRESSE, aus)) + 1000 * seg(t, FRESSE + 0.32, MIT + 0.08, ein)} />}
   </>;
 };
 const BildText: React.FC<{t: number}> = ({t}) => {
@@ -179,6 +185,8 @@ export const Familie38: React.FC = () => {
 };
 
 // Titelbild: Text oben, Rückspiegel mit der hellen Tür unten. Alles liegt im 3:4-Ausschnitt des Profils (y 240 bis 1680)
+/** Fassung als bewegte Handzeichnung (tools/strich/linie38.py) */
+export const Familie38Strich: React.FC = () => <FilmQuelle.Provider value="strich.mp4"><Familie38 /></FilmQuelle.Provider>;
 export const CoverFamilie: React.FC = () => {
   const zeile: React.CSSProperties = {fontFamily: F.sans, fontWeight: 800, fontSize: 158, lineHeight: 1.05, letterSpacing: -7, color: P, textAlign: 'center', whiteSpace: 'nowrap'};
   return (
