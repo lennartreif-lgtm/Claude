@@ -15,3 +15,5 @@ Fixierter Kommentar: Für mich fängt es da an, wo du es verheimlichst. Und für
 Song in TikTok: SYNTHTOPIA, leise unter Stimme und Geräuschen. Geräusche: echte Aufnahmen (CC0), Liste in public/geraeusche/quellen.md.
 
 Bau: Komposition Treu42, Cover CoverTreu, Party und Handy in src/components/PartyWelt.tsx. Geräusche mit tools/sfx_treu.py aus timeline.json, dann tools/build_audio_witz.py. Die Zeitkonstanten stehen in beiden Dateien.
+
+Posten: am besten am 27.12.2026, das Datum steht im Video auf dem Handy.
