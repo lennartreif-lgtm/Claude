@@ -349,36 +349,8 @@
    "raum": 0.2
   },
   {
-   "t": 19.244,
-   "was": "Rotstift",
-   "ziel": -14,
-   "probe": "387927",
-   "start": 5.0,
-   "dur": 0.4,
-   "hp": 300,
-   "pan": [
-    -0.4,
-    0.4
-   ],
-   "weg": 0.06
-  },
-  {
-   "t": 19.514,
-   "was": "Rotstift",
-   "ziel": -14,
-   "probe": "387927",
-   "start": 2.6,
-   "dur": 0.3,
-   "hp": 300,
-   "pan": [
-    -0.4,
-    0.4
-   ],
-   "weg": 0.06
-  },
-  {
    "t": 19.867,
-   "was": "Etikett FEIERN drauf",
+   "was": "FEIERN schlägt auf das Etikett",
    "ziel": -7,
    "synth": "klatscher",
    "raum": 0.12
@@ -477,23 +449,6 @@
    "weg": 0.4
   },
   {
-   "t": 26.333,
-   "was": "Tippen auf Folgen",
-   "ziel": -9,
-   "treffer": 3.12,
-   "probe": "428634",
-   "start": 3.05,
-   "dur": 0.22,
-   "hp": 200
-  },
-  {
-   "t": 26.383,
-   "was": "gefolgt",
-   "ziel": -17,
-   "synth": "pling",
-   "raum": 0.2
-  },
-  {
    "t": 26.5,
    "was": "Partygemurmel",
    "ziel": -14,
@@ -507,7 +462,24 @@
    "duck": 6
   },
   {
-   "t": 26.533,
+   "t": 26.6,
+   "was": "Tippen auf Folgen",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200
+  },
+  {
+   "t": 26.65,
+   "was": "gefolgt",
+   "ziel": -17,
+   "synth": "pling",
+   "raum": 0.2
+  },
+  {
+   "t": 26.8,
    "was": "Schluck",
    "ziel": -13,
    "synth": "gurr",
