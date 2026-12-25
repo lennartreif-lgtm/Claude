@@ -54,6 +54,8 @@ for l in open(TEXT, encoding="utf-8"):
 # Echte Stille vor bestimmten Zeilen nachmessen: Whisper legte "ich." und "Wie" aneinander,
 # obwohl die Stimme nur 0,1 s Luft ließ (17.12.2026). Fehlende Stille an der leisesten Stelle einfügen.
 MINLINE = {1: 0.32, 2: 0.3, 3: 0.8, 4: 0.42, 5: 0.6, 6: 0.55, 7: 0.5, 8: 0.36, 9: 0.5, 10: 0.7, 11: 0.6, 12: 0.85, 13: 0.36}  # 3: der Witz bricht ab, alle warten
+if os.path.exists(f"{OUT}/pausen.json"):  # eigene Pausen je Paket, ab Paket 42
+    MINLINE = {int(k): v for k, v in json.load(open(f"{OUT}/pausen.json", encoding="utf-8")).items()}
 
 
 def stille_vor_zeilen(voice, zeilen):
@@ -922,6 +924,8 @@ if voice is not None:
     if liste.get("echt"):  # echte Aufnahmen aus public/geraeusche (25.12.2026)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import ton_echt
+        if os.environ.get("NUR_STIMME"):
+            np.save(os.environ["NUR_STIMME"], voice)
         ton_echt.mischen(voice, liste, locals(), OUT, f"{OUT}/../geraeusche")
     else:
         belegt, solo = [], {}

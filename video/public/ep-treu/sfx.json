@@ -1,0 +1,694 @@
+{
+ "echt": true,
+ "sfx": [
+  {
+   "t": 0,
+   "was": "Partygemurmel",
+   "ziel": -15,
+   "probe": "266191",
+   "start": 0.5,
+   "dur": 2.867,
+   "bett": true,
+   "breit": true,
+   "auf": 0.03,
+   "weg": 0.4,
+   "duck": 6
+  },
+  {
+   "t": 0.393,
+   "was": "Schild fällt",
+   "ziel": -7,
+   "synth": "plakette",
+   "raum": 0.12
+  },
+  {
+   "t": 0.84,
+   "was": "Schild fliegt weg",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 2.467,
+   "was": "Kamera weicht zurück",
+   "ziel": -19,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 2.467,
+   "was": "Partygemurmel",
+   "ziel": -12,
+   "probe": "266191",
+   "start": 3.5,
+   "dur": 2.967,
+   "bett": true,
+   "breit": true,
+   "auf": 0.3,
+   "weg": 0.3,
+   "duck": 6
+  },
+  {
+   "t": 2.692,
+   "was": "Party-Schild fällt an die Schnüre",
+   "ziel": -10,
+   "synth": "plakette",
+   "raum": 0.2
+  },
+  {
+   "t": 3.787,
+   "was": "Schild dreht sich",
+   "ziel": -14,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.5,
+   "weg": 0.25,
+   "pan": [
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "t": 4.147,
+   "was": "Schild schlägt an",
+   "ziel": -15,
+   "synth": "holz"
+  },
+  {
+   "t": 4.933,
+   "was": "Schwenk zur Kugel",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.2
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 5.233,
+   "was": "Partygemurmel",
+   "ziel": -8,
+   "probe": "266192",
+   "start": 1.0,
+   "dur": 4.217,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.3,
+   "duck": 6
+  },
+  {
+   "t": 5.353,
+   "was": "Kugel glitzert",
+   "ziel": -20,
+   "synth": "funkeln",
+   "raum": 0.4
+  },
+  {
+   "t": 5.92,
+   "was": "Schwenk auf die Party",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 6.387,
+   "was": "Gläser",
+   "ziel": -16,
+   "treffer": 0.14,
+   "probe": "404477",
+   "dur": 0.55,
+   "pan": 0.5,
+   "raum": 0.35
+  },
+  {
+   "t": 7.517,
+   "was": "sie lacht leise",
+   "ziel": -14,
+   "probe": "242910",
+   "pan": 0.4,
+   "raum": 0.2,
+   "weg": 0.1
+  },
+  {
+   "t": 8.15,
+   "was": "Uhr rast",
+   "ziel": -17,
+   "synth": "uhr",
+   "args": {
+    "n": 14,
+    "dt": 0.08
+   }
+  },
+  {
+   "t": 8.3,
+   "was": "Becher wird abgestellt",
+   "ziel": -15,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.0,
+   "pan": 0.35,
+   "raum": 0.2
+  },
+  {
+   "t": 8.52,
+   "was": "Becher wird abgestellt",
+   "ziel": -16,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.07,
+   "pan": 0.35,
+   "raum": 0.2
+  },
+  {
+   "t": 8.74,
+   "was": "Becher wird abgestellt",
+   "ziel": -15,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.1400000000000001,
+   "pan": 0.35,
+   "raum": 0.2
+  },
+  {
+   "t": 8.824,
+   "was": "sie lacht",
+   "ziel": -14,
+   "probe": "433921",
+   "start": 0.3,
+   "dur": 0.95,
+   "pan": 0.45,
+   "raum": 0.25,
+   "auf": 0.05,
+   "weg": 0.2
+  },
+  {
+   "t": 8.96,
+   "was": "Becher wird abgestellt",
+   "ziel": -16,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.0,
+   "pan": 0.35,
+   "raum": 0.2
+  },
+  {
+   "t": 9.1,
+   "was": "Partygemurmel",
+   "ziel": -14,
+   "probe": "266191",
+   "start": 5.0,
+   "dur": 3.267,
+   "bett": true,
+   "breit": true,
+   "auf": 0.3,
+   "weg": 0.3,
+   "duck": 6,
+   "lp": 1600
+  },
+  {
+   "t": 9.18,
+   "was": "Becher wird abgestellt",
+   "ziel": -15,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.07,
+   "pan": 0.35,
+   "raum": 0.2
+  },
+  {
+   "t": 9.5,
+   "was": "Satz bläht sich auf",
+   "ziel": -15,
+   "synth": "plopp"
+  },
+  {
+   "t": 10.417,
+   "was": "Satz wird verschluckt",
+   "ziel": -9,
+   "synth": "gurr",
+   "args": {
+    "dur": 0.4
+   }
+  },
+  {
+   "t": 11.233,
+   "was": "Handy brummt auf dem Tresen",
+   "ziel": -8,
+   "probe": "403565",
+   "start": 0.3,
+   "dur": 0.26,
+   "hp": 140,
+   "pan": 0.1,
+   "raum": 0.1,
+   "auf": 0.01,
+   "weg": 0.04
+  },
+  {
+   "t": 11.593,
+   "was": "Handy brummt auf dem Tresen",
+   "ziel": -8,
+   "probe": "403565",
+   "start": 0.3,
+   "dur": 0.26,
+   "hp": 140,
+   "pan": 0.1,
+   "raum": 0.1,
+   "auf": 0.01,
+   "weg": 0.04
+  },
+  {
+   "t": 12.067,
+   "was": "Bildschirm geht an",
+   "ziel": -15,
+   "synth": "pling",
+   "raum": 0.2
+  },
+  {
+   "t": 12.067,
+   "was": "Partygemurmel",
+   "ziel": -18,
+   "probe": "266191",
+   "start": 7.0,
+   "dur": 3.667,
+   "bett": true,
+   "breit": true,
+   "auf": 0.4,
+   "weg": 0.3,
+   "duck": 6,
+   "lp": 900
+  },
+  {
+   "t": 12.3,
+   "was": "Fahrt aufs Handy",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.1
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 12.84,
+   "was": "Nachricht brummt",
+   "ziel": -11,
+   "probe": "403565",
+   "start": 2.2,
+   "dur": 0.24,
+   "hp": 140,
+   "auf": 0.01,
+   "weg": 0.05
+  },
+  {
+   "t": 15.073,
+   "was": "Ärmel",
+   "ziel": -17,
+   "synth": "stoff"
+  },
+  {
+   "t": 15.453,
+   "was": "Handy dreht sich",
+   "ziel": -13,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.5,
+   "weg": 0.3,
+   "pan": [
+    0.4,
+    -0.2
+   ]
+  },
+  {
+   "t": 15.933,
+   "was": "Handy liegt auf dem Gesicht",
+   "ziel": -4,
+   "probe": "422649",
+   "treffer": 0.48,
+   "start": 0.4,
+   "dur": 0.4,
+   "raum": 0.15,
+   "duck": 1,
+   "weg": 0.15
+  },
+  {
+   "t": 16.733,
+   "was": "Sog in die Linse",
+   "ziel": -9,
+   "treffer": 1.95,
+   "probe": "208824",
+   "start": 1.4,
+   "dur": 0.6,
+   "auf": 0.2,
+   "weg": 0.05,
+   "raum": 0.2
+  },
+  {
+   "t": 16.733,
+   "was": "Partygemurmel",
+   "ziel": -21,
+   "probe": "266192",
+   "start": 1.5,
+   "dur": 5.1,
+   "bett": true,
+   "breit": true,
+   "auf": 0.4,
+   "weg": 0.3,
+   "duck": 6,
+   "lp": 420,
+   "hp": 140
+  },
+  {
+   "t": 16.753,
+   "was": "Strahl geht an",
+   "ziel": -9,
+   "treffer": 1.0,
+   "probe": "249931",
+   "start": 0.94,
+   "dur": 0.3,
+   "raum": 0.5
+  },
+  {
+   "t": 18.402,
+   "was": "Rotstift malt Verehrer",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 2.2619999999999996,
+   "dur": 0.5,
+   "hp": 300,
+   "pan": [
+    -0.4,
+    0.3
+   ],
+   "weg": 0.06
+  },
+  {
+   "t": 18.982,
+   "was": "Rotstift malt Verehrer",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 2.8420000000000014,
+   "dur": 0.4,
+   "hp": 300,
+   "pan": [
+    0.3,
+    0.5
+   ],
+   "weg": 0.06
+  },
+  {
+   "t": 19.281,
+   "was": "Rotstift malt Verehrer",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 3.141000000000001,
+   "dur": 0.6,
+   "hp": 300,
+   "pan": [
+    -0.4,
+    0.3
+   ],
+   "weg": 0.06
+  },
+  {
+   "t": 20.833,
+   "was": "Rotstift malt die Krone",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 5,
+   "dur": 0.55,
+   "hp": 300,
+   "weg": 0.06
+  },
+  {
+   "t": 21.433,
+   "was": "Krone glänzt",
+   "ziel": -18,
+   "synth": "funkeln",
+   "raum": 0.3
+  },
+  {
+   "t": 21.633,
+   "was": "Partygemurmel",
+   "ziel": -9,
+   "probe": "266191",
+   "start": 8.2,
+   "dur": 2.843,
+   "bett": true,
+   "breit": true,
+   "auf": 0.25,
+   "weg": 0.03,
+   "duck": 6
+  },
+  {
+   "t": 21.653,
+   "was": "Licht an",
+   "ziel": -11,
+   "treffer": 1.0,
+   "probe": "249931",
+   "start": 0.94,
+   "dur": 0.3,
+   "raum": 0.3
+  },
+  {
+   "t": 21.933,
+   "was": "sie kichert",
+   "ziel": -15,
+   "probe": "351170",
+   "pan": 0.45,
+   "raum": 0.2,
+   "weg": 0.1
+  },
+  {
+   "t": 22.687,
+   "was": "Rotstift malt die Ausrede",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 2.6,
+   "dur": 0.5,
+   "hp": 300,
+   "weg": 0.06
+  },
+  {
+   "t": 24.457,
+   "was": "Wolke platzt",
+   "ziel": -5,
+   "probe": "434143",
+   "start": 0.6,
+   "dur": 0.3,
+   "treffer": 0.69,
+   "raum": 0.3,
+   "duck": 0
+  },
+  {
+   "t": 24.827,
+   "was": "Krone fällt auf den Boden",
+   "ziel": -13,
+   "synth": "metall",
+   "raum": 0.3
+  },
+  {
+   "t": 25.433,
+   "was": "Handy wird aufgedeckt",
+   "ziel": -14,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.6,
+   "weg": 0.35,
+   "pan": [
+    -0.3,
+    0.2
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 26.16,
+   "was": "Wecker tickt in ihrem Zimmer",
+   "ziel": -15,
+   "probe": "418896",
+   "start": 0.0,
+   "dur": 0.12,
+   "raum": 0.35,
+   "pan": 0.4
+  },
+  {
+   "t": 26.78,
+   "was": "Wecker tickt in ihrem Zimmer",
+   "ziel": -15,
+   "probe": "418896",
+   "start": 1.0,
+   "dur": 0.12,
+   "raum": 0.35,
+   "pan": 0.4
+  },
+  {
+   "t": 26.989,
+   "was": "Bettdecke",
+   "ziel": -20,
+   "synth": "stoff"
+  },
+  {
+   "t": 27.4,
+   "was": "Wecker tickt in ihrem Zimmer",
+   "ziel": -15,
+   "probe": "418896",
+   "start": 0.0,
+   "dur": 0.12,
+   "raum": 0.35,
+   "pan": 0.4
+  },
+  {
+   "t": 27.6,
+   "was": "sie macht die Lampe aus",
+   "ziel": -7,
+   "treffer": 1.0,
+   "probe": "249931",
+   "start": 0.94,
+   "dur": 0.35,
+   "raum": 0.35,
+   "pan": 0.35
+  },
+  {
+   "t": 27.817,
+   "was": "Auge geht auf",
+   "ziel": -14,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.8,
+   "pan": [
+    -0.3,
+    0.3
+   ],
+   "weg": 0.4
+  },
+  {
+   "t": 27.867,
+   "was": "Partygemurmel",
+   "ziel": -16,
+   "probe": "266191",
+   "start": 0.2,
+   "dur": 4.533,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.6,
+   "duck": 6
+  },
+  {
+   "t": 29.9,
+   "was": "JA",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 30.467,
+   "was": "NEIN",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 30.827,
+   "was": "Stift kreist beides ein",
+   "ziel": -11,
+   "probe": "46629",
+   "start": 0.1,
+   "dur": 0.5,
+   "pan": [
+    -0.5,
+    0.5
+   ],
+   "weg": 0.08
+  },
+  {
+   "t": 31.4,
+   "was": "Bild wird Video im Handy",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 32.0,
+   "was": "Partygemurmel",
+   "ziel": -20,
+   "probe": "266192",
+   "start": 4.0,
+   "dur": 3.133,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.3,
+   "duck": 6,
+   "lp": 2200
+  },
+  {
+   "t": 32.033,
+   "was": "Tippen auf Folgen",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200
+  },
+  {
+   "t": 32.083,
+   "was": "gefolgt",
+   "ziel": -17,
+   "synth": "pling",
+   "raum": 0.2
+  },
+  {
+   "t": 34.733,
+   "was": "Video wird Bild",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 34.833,
+   "was": "Partygemurmel",
+   "ziel": -15,
+   "probe": "266191",
+   "start": 10.2,
+   "dur": 1.865,
+   "bett": true,
+   "breit": true,
+   "auf": 0.4,
+   "weg": 0.03,
+   "duck": 6
+  },
+  {
+   "t": 35.709,
+   "was": "Blase springt auf",
+   "ziel": -15,
+   "synth": "plopp"
+  }
+ ]
+}

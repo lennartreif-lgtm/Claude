@@ -1,5 +1,17 @@
-# Paket 42, zweiter Entwurf (25.12.2026, Freigabe offen): „Ich würde nie fremdgehen.“
+# Paket 42: Ich würde nie fremdgehen. (Psycho-Falle #15)
 
-Der erste Entwurf (Kinderarbeit, ep-etikett) polarisierte dem Nutzer zu wenig.
-Bild: das umgedrehte Handy auf der Party. Keine Studie im Text, die Erklärung ist ein eigener Gedanke und wird nicht als Forschung ausgegeben.
-Beide Geschlechter gleich zeigen, keine Rolle als Täter festlegen. Abstand zu Paket 40 (Handy des Partners lesen): Ort ist die Party, das Handy kommt nur kurz vor.
+Text am 25.12.2026 vom Nutzer freigegeben. Keine Studie im Text: Die Erklärung (du willst wissen, ob du noch jemanden kriegen könntest) ist ein eigener Gedanke und wird nicht als Forschung ausgegeben.
+
+Bildregel: Was nur in deinem Kopf ist (Verehrer, Krone, Ausrede), zeichnet der Rotstift. Echtes ist schwarze Tusche, rot ist sonst nur dein Hoodie.
+
+Abstand zu Paket 40 (heimlich das Handy lesen): Ort ist die Party, das Handy gehört dir und wird umgedreht.
+
+Cover: DU DREHST DAS HANDY UM.
+
+Caption: Treu sein ist leicht, solange dich keiner will. #psychologie #beziehung #treue #fremdgehen #haltdeinefresse
+
+Fixierter Kommentar: Für mich fängt es da an, wo du es verheimlichst. Und für dich?
+
+Song in TikTok: SYNTHTOPIA, leise unter Stimme und Geräuschen. Geräusche: echte Aufnahmen (CC0), Liste in public/geraeusche/quellen.md.
+
+Bau: Komposition Treu42, Cover CoverTreu, Party und Handy in src/components/PartyWelt.tsx. Geräusche mit tools/sfx_treu.py aus timeline.json, dann tools/build_audio_witz.py. Die Zeitkonstanten stehen in beiden Dateien.

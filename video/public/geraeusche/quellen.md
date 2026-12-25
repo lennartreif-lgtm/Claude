@@ -35,3 +35,13 @@ Alle Aufnahmen stammen von Freesound, geladen über den Datensatz FSD50K (Huggin
 | 344644 | paper bag ruffle.wav | Chubbers1995 | CC0 1.0, https://freesound.org/s/344644 |
 | 46629 | quick lines with marker on paper.wav | 123jorre456 | CC0 1.0, https://freesound.org/s/46629 |
 | 428634 | typing on a smartphone.mp3 | HochfeldOnline | CC0 1.0, https://freesound.org/s/428634 |
+| 266191 | chattering crowd.wav | cognito perceptu | CC0 1.0, https://freesound.org/s/266191 |
+| 266192 | chattering crowd 2.wav | cognito perceptu | CC0 1.0, https://freesound.org/s/266192 |
+| 403565 | Phone_Vibrating_Desk.wav | LamaMakesMusic | CC0 1.0, https://freesound.org/s/403565 |
+| 422649 | SFX Player Action: Phone Put Down | trullilulli | CC0 1.0, https://freesound.org/s/422649 |
+| 272022 | Cup set Down | aldenroth2 | CC0 1.0, https://freesound.org/s/272022 |
+| 418896 | Clock Tick-Tock.wav | Lynx_5969 | CC0 1.0, https://freesound.org/s/418896 |
+| 434143 | Cork pop.wav | mfearnley | CC0 1.0, https://freesound.org/s/434143 |
+| 242910 | small giggle.wav | Reitanna | CC0 1.0, https://freesound.org/s/242910 |
+| 351170 | quick giggle.wav | Reitanna | CC0 1.0, https://freesound.org/s/351170 |
+| 433921 | Woman laugh | Kalibrk | CC0 1.0, https://freesound.org/s/433921 |
