@@ -1,0 +1,12 @@
+[provokation] Halt deine Fresse mit „Deine Vergangenheit ist mir egal.“
+[ertappt] Eine Minute später fragst du: „Wie viele waren vor mir?“
+Sie sagt: „Sechs.“
+[ertappt] Du rückst ein Stück weg.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, dass einer besser war als du.
+[ertappt] Sie fragt: „Und bei dir?“ Du sagst: „Ist doch egal.“
+[fakt] Dabei nennen Frauen in Deutschland im Schnitt sechs. Männer zehn.
+[ertappt] Dein Kopf nennt ihre Zahl Vergangenheit und deine Erfahrung.
+[provokation] Sie war ehrlich. Du nicht. Und jetzt schämt sie sich.
+[frage] Ehrlich: Kann eine Zahl für dich zu hoch sein? Ja oder nein.
+[provokation] Und bevor du das nächste Mal sagst:
