@@ -1,0 +1,10 @@
+[provokation] Halt deine Fresse mit „Ich nehm keine Drogen.“
+[ertappt] Sagst du mit dem dritten Bier in der Hand.
+Den Kiffer nennst du süchtig. Dich nennst du gesellig.
+[fakt] Alkohol tötet in Deutschland rund hundertzwanzig Menschen. Jeden Tag.
+[ertappt] Und du trinkst auf ein gesundes neues Jahr.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, dass du nüchtern langweilig bist.
+[provokation] Deshalb nennt dein Kopf es Feiern. Und nicht Droge.
+[frage] Ehrlich: Schaffst du Silvester ohne Alkohol? Ja oder nein.
+[provokation] Und bevor du das nächste Mal sagst:

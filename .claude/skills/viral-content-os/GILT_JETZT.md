@@ -5,6 +5,7 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
 ## Text
 
 - Einstieg: `Halt deine Fresse mit „<Satz, auf den der Zuschauer stolz ist>.“` Zu jedem Text schreibt der autor fünf verschiedene zweite Sätze samt erstem Bild und begründet die Wahl in einer Zeile. Der zweite Satz trifft sofort, ohne Anlauf.
+- Masse und Provokation (Nutzer, 25.12.2026, zu "Die Eins hab ich mir verdient": "Ne was ist daran provokant wir müssen eine große Masse ansprechen"): Das Thema trifft fast jeden in Deutschland, egal ob 17 oder 45, wie bei "Ich liebe Tiere". Reine Schul-, Uni- oder Nischenthemen fallen raus. Die Figur bleibt jung. Der zweite Satz zeigt den Widerspruch sofort als Bild und tut weh. Probe: Würde jemand beleidigt zurückschreiben?
 - Sinnprobe (Nutzer, 25.12.2026, zu "Ich bin für Gleichberechtigung": "Der Text mach wenig Sinn"). Alle fünf Fragen mit Ja, sonst neu schreiben:
   1. Tut "du" in der Szene selbst etwas, das man filmen könnte? "Er" und "sie" allein reichen nicht.
   2. Eine Szene, ein Ort, ein Moment. Kein Sprung zu einem zweiten Beispiel oder "Jahre später".
