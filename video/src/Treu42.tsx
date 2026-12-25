@@ -322,6 +322,7 @@ export const Treu42: React.FC = () => {
 };
 export const TREU_ZEITEN = {FRESSE, WEIT, DREH, ZUR_KUGEL, RUNTER, ZU_IHR, REDEN, STUNDEN, STUNDEN_E, ZU_DIR, SATZ, SCHLUCK, SUMM, LEUCHT, OBEN_A, OBEN, KARTE, GREIF, UM, UM_E, LOS, LINSE, SPOT, KRONE, HELL, AUSREDE, DOCH, OBEN2, AUFD, AUFD_E, REIN, REIN_E, LICHTAUS, AUGE, JA, NEIN, KREIS, T9, TAP, WENDE, TLA, TLE, MAL, LT};
 export const CoverTreu: React.FC = () => { const z = (q: string) => <div style={{color: K}}>{q}</div>; return <AbsoluteFill style={{background: P}}>
-  <Svg><g transform="translate(500 1290) rotate(-7) scale(0.62) translate(-500 -800)"><HandyOben t={0} an={0} um={1} greif={1} ohneTisch schirm={null} /></g></Svg>
+  <Svg><g transform="translate(500 1290) rotate(-7) scale(0.52) translate(-500 -800)"><HandyOben t={0} an={0} um={1} greif={1} ohneTisch tusche schirm={null} /></g></Svg>
   <div style={{position: 'absolute', top: 310, width: 1080, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 36, letterSpacing: 10, color: G}}>PSYCHO-FALLE #15</div>
-  <div style={{position: 'absolute', left: 40, width: 1000, top: 384, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: 150, lineHeight: 1.03, letterSpacing: -7}}>{z('DU DREHST')}{z('DAS HANDY')}<div style={{color: R}}>UM.</div></div></AbsoluteFill>; };
+  <div style={{position: 'absolute', left: 40, width: 1000, top: 384, textAlign: 'center', fontFamily: F.sans, fontWeight: 800, fontSize: 151, lineHeight: 1.05, letterSpacing: -7}}><div style={{color: R, marginBottom: 26}}>DU</div>{z('DREHST DAS')}{z('HANDY UM.')}</div>
+  <Svg><Ink d="M 424 554 C 480 546 580 544 664 540" size={20} color={R} seed="cvt" /></Svg></AbsoluteFill>; };

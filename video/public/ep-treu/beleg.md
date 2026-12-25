@@ -6,7 +6,7 @@ Bildregel: Was nur in deinem Kopf ist (Verehrer, Krone, Ausrede), zeichnet der R
 
 Abstand zu Paket 40 (heimlich das Handy lesen): Ort ist die Party, das Handy gehört dir und wird umgedreht.
 
-Cover: DU DREHST DAS HANDY UM.
+Cover: DU DREHST DAS HANDY UM. (DU rot mit Rotstift-Strich, Zeichnung nur in Tusche, wie #8 bis #11 im Profil)
 
 Caption: Treu sein ist leicht, solange dich keiner will. #psychologie #beziehung #treue #fremdgehen #haltdeinefresse
 
