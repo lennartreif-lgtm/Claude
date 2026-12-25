@@ -107,15 +107,15 @@ const Rucksack: React.FC<{tisch: number}> = ({tisch}) => { const y = -tisch + 14
 const Weste: React.FC<{tisch: number}> = ({tisch}) => { const y = -tisch + 150; return <g>{[-1, 1].map((s) => <path key={s} d={`M ${s * 60} ${y + 30} L ${s * 96} ${y + 22} L ${s * 100} ${y + 300} H ${s * 62} Z`} fill={PAP} stroke={TU} strokeWidth={5} strokeLinejoin="round" />)}<path d={`M -170 ${y + 190} H 170 V ${y + 226} H -170 Z`} fill={PAP} stroke={TU} strokeWidth={5} /></g>; };
 export const Wand: React.FC<DuTischProps & {wer: WerWand}> = ({wer, ...p}) => { const T = p.tisch ?? 420, a = {tisch: T, ...p};
   if (wer === 'er') return <Er {...a} />;
-  if (wer === 'arzt') return <DuTisch alter={0.12} weite={0.75} farbe={PAP} {...a} Kopf={KOPF_ARZT} zwischen={<Stetho tisch={T} />} />;
+  if (wer === 'arzt') return <DuTisch alter={0.12} weite={0.75} farbe={PAP} {...a} Kopf={KOPF_ARZT} zwischen={<><Stetho tisch={T} />{p.zwischen}</>} />;
   if (wer === 'prof') return <DuTisch alter={0.12} weite={0.75} farbe="#6B6156" {...a} Kopf={KOPF_PROF} />;
   if (wer === 'lehrer') return <DuTisch alter={0.12} weite={0.75} farbe="#B9AF9E" {...a} Kopf={KOPF_LEHRER} />;
   if (wer === 'nachbar') return <DuTisch alter={0.05} farbe="#5D564B" {...a} Kopf={KOPF_NACHBAR} />;
   if (wer === 'bruder') return <DuTisch alter={0.35} hoodie farbe="#EDE8DC" {...a} Kopf={KOPF_BRUDER} />;
   if (wer === 'koch') return <DuTisch alter={0.05} farbe="#EDE8DC" {...a} Kopf={KOPF_KOCH} />;
-  if (wer === 'bau') return <DuTisch alter={0.05} farbe="#8E877C" {...a} Kopf={KOPF_HELM} zwischen={<Weste tisch={T} />} />;
+  if (wer === 'bau') return <DuTisch alter={0.05} farbe="#8E877C" {...a} Kopf={KOPF_HELM} zwischen={<><Weste tisch={T} />{p.zwischen}</>} />;
   if (wer === 'opa') return <DuTisch alter={0} farbe="#A79F92" {...a} Kopf={KOPF_OPA} />;
-  if (wer === 'schueler') return <DuTisch alter={0.42} hoodie farbe="#D9D2C4" {...a} Kopf={KOPF_LOCKEN} zwischen={<Rucksack tisch={T} />} />;
+  if (wer === 'schueler') return <DuTisch alter={0.42} hoodie farbe="#D9D2C4" {...a} Kopf={KOPF_LOCKEN} zwischen={<><Rucksack tisch={T} />{p.zwischen}</>} />;
   return <DuTisch alter={0.42} hoodie farbe="#6B6156" {...a} Kopf={KOPF_BEANIE} />; };
 // Der eine: schwarze Gestalt ohne Gesicht, Ursprung Schulterlinie unten Mitte
 export const Schatten: React.FC<{x: number; y: number; s?: number; c?: string}> = ({x, y, s = 1, c = TU}) => <path transform={`translate(${x} ${y}) scale(${s})`} fill={c} d="M -214 0 C -214 -150 -196 -196 -120 -222 C -76 -236 -44 -244 -42 -276 C -70 -300 -84 -338 -84 -384 C -96 -388 -98 -420 -84 -424 C -86 -500 -46 -532 0 -532 C 46 -532 86 -500 84 -424 C 98 -420 96 -388 84 -384 C 84 -338 70 -300 42 -276 C 44 -244 76 -236 120 -222 C 196 -196 214 -150 214 0 Z" />;
@@ -124,21 +124,22 @@ export const Schatten: React.FC<{x: number; y: number; s?: number; c?: string}> 
 const MANTEL = ['#6B6156', '#B9AF9E', '#4A453E', '#8E877C', '#D9D2C4', '#A79F92'];
 export type MenschProps = {x: number; y: number; s?: number; art?: number; t: number; dreh?: 1 | -1; becher?: boolean; hinten?: boolean; geht?: number; k?: number; nacht?: number};
 export const Mensch: React.FC<MenschProps> = ({x, y, s = 1, art = 0, t, dreh = 1, becher, hinten, geht = 0, k = 0, nacht = 0}) => {
-  const ph = k * 1.7, bob = 2.4 * Math.sin(t * 2.1 + ph), sw = Math.sin(t * 7 + ph) * geht, c = hexMix(MANTEL[(art + k) % MANTEL.length], TU, nacht), lw = 5 / Math.max(0.55, s), kind = art === 5, h = kind ? 0.66 : 1, kipp = 1.6 * Math.sin(t * 1.3 + ph);
+  const ph = k * 1.7, bob = 2.4 * Math.sin(t * 2.1 + ph), sw = Math.sin(t * 7 + ph) * geht, c = hexMix(MANTEL[(art + k) % MANTEL.length], TU, nacht), lw = 5 / Math.max(0.55, s), kind = art === 5, h = kind ? 0.66 : 1, kipp = 3.4 * Math.sin(t * 1.5 + ph) + (geht ? 4 : 0), sch = hinten ? 0 : Math.max(-1, Math.min(1, 1.7 * Math.sin(t * 1.25 + ph * 2.3))), tr = becher ? Math.max(0, Math.sin(t * 1.35 + ph * 1.9)) ** 3 : 0, hop = kind && !geht ? Math.abs(Math.sin(t * 5.2 + ph)) * 26 : 0, arm = 10 * Math.sin(t * 2.3 + ph);
   const hd = hexMix(PAP, TU, nacht * 0.5), ha = ['#3B352E', '#1B1916', '#6B6156', '#C4BDB0'][(art + k * 2) % 4];
-  return <g transform={`translate(${n2(x)} ${n2(y - Math.abs(sw) * 5)}) scale(${n2(s * h * dreh)} ${n2(s * h)})`} stroke={TU} strokeWidth={lw} strokeLinejoin="round" strokeLinecap="round">
+  return <g transform={`translate(${n2(x)} ${n2(y - Math.abs(sw) * 9 - hop * s)}) scale(${n2(s * h * dreh)} ${n2(s * h)})`} stroke={TU} strokeWidth={lw} strokeLinejoin="round" strokeLinecap="round">
     <path d={`M -22 -92 L ${n2(-24 + 20 * sw)} -8 L ${n2(-40 + 20 * sw)} 2 H ${n2(-6 + 20 * sw)} L 0 -90 Z M 22 -92 L ${n2(26 - 20 * sw)} -8 L ${n2(42 - 20 * sw)} 2 H ${n2(8 - 20 * sw)} L 0 -90 Z`} fill={TU} />
     <g transform={`rotate(${n2(kipp)} 0 -90) translate(0 ${n2(bob * 0.5)})`}>
       <path d={art % 2 ? 'M -44 -226 C -60 -190 -66 -120 -70 -78 C -30 -68 30 -68 70 -78 C 66 -120 60 -190 44 -226 C 20 -238 -20 -238 -44 -226 Z' : 'M -48 -226 C -60 -180 -56 -130 -56 -84 C -26 -76 26 -76 56 -84 C 56 -130 60 -180 48 -226 C 20 -238 -20 -238 -48 -226 Z'} fill={c} />
       {!hinten && <path d="M 2 -216 V -82 M 12 -186 v 1 M 12 -156 v 1 M 12 -126 v 1" fill="none" strokeWidth={lw * 0.8} />}
       {hinten && <path d="M 0 -200 C 4 -160 -2 -120 0 -80" fill="none" strokeWidth={lw * 0.6} />}
-      <path d={`M -46 -218 C -76 -190 -78 -160 -66 -128 L -48 -134 C -54 -160 -46 -180 -38 -194 Z`} fill={c} />
-      {becher ? <path d="M 46 -218 C 76 -196 82 -170 66 -154 L 26 -160 L 28 -178 L 52 -180 L 38 -196 Z" fill={c} /> : <path d="M 46 -218 C 76 -190 78 -160 66 -128 L 48 -134 C 54 -160 46 -180 38 -194 Z" fill={c} />}
-      {becher && <><path d="M 8 -184 H 34 L 30 -150 H 12 Z" fill={PAP} /><path d={`M 16 -192 c ${n2(4 * Math.sin(t * 3 + ph))} -10 -4 -16 2 -26 M 27 -192 c ${n2(4 * Math.sin(t * 3 + ph + 1))} -10 -4 -14 2 -22`} fill="none" stroke={PAP} strokeWidth={lw * 0.7} opacity={0.8} /></>}
-      <g transform={`translate(0 ${n2(bob * 0.4)})`}>
+      <path transform={`rotate(${n2(geht ? 26 * Math.sin(t * 7 + ph + 3) : arm)} -44 -214)`} d={`M -46 -218 C -76 -190 -78 -160 -66 -128 L -48 -134 C -54 -160 -46 -180 -38 -194 Z`} fill={c} />
+      {becher && <g transform={`translate(0 ${n2(-52 * tr)}) rotate(${n2(-14 * tr)} 40 -190)`}><path d="M 46 -218 C 76 -196 82 -170 66 -154 L 26 -160 L 28 -178 L 52 -180 L 38 -196 Z" fill={c} /><path d="M 8 -184 H 34 L 30 -150 H 12 Z" fill={PAP} /><path d={`M 16 -192 c ${n2(4 * Math.sin(t * 3 + ph))} -10 -4 -16 2 -26 M 27 -192 c ${n2(4 * Math.sin(t * 3 + ph + 1))} -10 -4 -14 2 -22`} fill="none" stroke={PAP} strokeWidth={lw * 0.7} opacity={0.8} /></g>}
+      {!becher && <path transform={`rotate(${n2(geht ? 26 * Math.sin(t * 7 + ph) : -arm)} 44 -214)`} d="M 46 -218 C 76 -190 78 -160 66 -128 L 48 -134 C 54 -160 46 -180 38 -194 Z" fill={c} />}
+      
+      <g transform={`translate(${n2(sch * 3)} ${n2(bob * 0.4)}) rotate(${n2(sch * 4 - 9 * tr)} 0 -226)`}>
         {art === 1 && <path d="M -36 -290 C -46 -250 -46 -222 -38 -200 C -10 -192 14 -192 38 -200 C 46 -222 46 -250 36 -290 Z" fill={ha} />}
         <path d="M -30 -276 C -32 -246 -16 -226 0 -226 C 16 -226 32 -246 30 -276 C 30 -304 -30 -304 -30 -276 Z" fill={hinten ? ha : hd} />
-        {!hinten && <><path d="M -11 -266 v 4 M 11 -266 v 4" strokeWidth={lw * 1.1} /><path d="M -9 -245 Q 0 -238 9 -245" fill="none" strokeWidth={lw * 0.8} /></>}
+        {!hinten && <><g transform={`translate(${n2(sch * 11)} 0)`}><path d="M -11 -266 v 4 M 11 -266 v 4" strokeWidth={lw * 1.1} /><path d="M -9 -245 Q 0 -238 9 -245" fill="none" strokeWidth={lw * 0.8} /></g></>}
         {(art % 3 === 0 || kind) ? <><path d="M -35 -276 C -38 -318 -18 -330 0 -330 C 18 -330 38 -318 35 -276 C 14 -286 -14 -286 -35 -276 Z" fill={hexMix(MANTEL[(art + k + 3) % 6], TU, nacht)} /><circle cx={0} cy={-334} r={10} fill={hd} /></>
           : <path d="M -33 -270 C -40 -312 -14 -322 4 -320 C 30 -318 38 -296 33 -270 C 26 -290 10 -298 -8 -296 C -22 -294 -30 -286 -33 -270 Z" fill={ha} />}
       </g>

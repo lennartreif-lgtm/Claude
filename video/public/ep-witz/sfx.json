@@ -21,6 +21,17 @@
    "raum": 0.12
   },
   {
+   "t": 0.84,
+   "was": "Schild fliegt weg",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.3
+   ],
+   "raum": 0.15
+  },
+  {
    "t": 2.62,
    "was": "Kamera weicht zurück",
    "ziel": -19,
@@ -152,6 +163,22 @@
    "weg": 0.3
   },
   {
+   "t": 9.46,
+   "was": "Onkel schlägt auf den Tisch",
+   "ziel": -10,
+   "synth": "plakette",
+   "raum": 0.2,
+   "pan": 0.1
+  },
+  {
+   "t": 9.5,
+   "was": "Geschirr hüpft",
+   "ziel": -17,
+   "probe": "406428",
+   "pan": -0.3,
+   "raum": 0.25
+  },
+  {
    "t": 9.72,
    "was": "kurzes Kichern, Tante",
    "ziel": -15,
@@ -161,6 +188,22 @@
    "pan": 0.45,
    "raum": 0.2,
    "weg": 0.15
+  },
+  {
+   "t": 9.9,
+   "was": "zweiter Schlag",
+   "ziel": -12,
+   "synth": "plakette",
+   "raum": 0.2,
+   "pan": 0.1
+  },
+  {
+   "t": 10.02,
+   "was": "Geschirr hüpft",
+   "ziel": -18,
+   "probe": "406432",
+   "pan": 0.5,
+   "raum": 0.25
   },
   {
    "t": 10.12,
@@ -322,6 +365,19 @@
    "weg": 0.06
   },
   {
+   "t": 17.08,
+   "was": "Hand wischt die Gedanken weg",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.5,
+   "pan": [
+    -0.2,
+    0.6
+   ],
+   "weg": 0.25
+  },
+  {
    "t": 17.23,
    "was": "Lichtschalter",
    "ziel": -9,
@@ -411,6 +467,17 @@
    "breit": true,
    "weg": 0.25,
    "lp": 5000
+  },
+  {
+   "t": 21.78,
+   "was": "Meldungen fliegen auseinander",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    -0.6,
+    0.6
+   ],
+   "raum": 0.25
   },
   {
    "t": 21.87,
@@ -571,6 +638,12 @@
    "auf": 0.03,
    "weg": 0.2,
    "hp": 250
+  },
+  {
+   "t": 28.55,
+   "was": "Mandel fliegt hoch",
+   "ziel": -19,
+   "synth": "plopp"
   },
   {
    "t": 29.02,

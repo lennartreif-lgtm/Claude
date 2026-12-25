@@ -53,7 +53,7 @@ import {W, H, FPS} from './theme';
 
 export const Root: React.FC = () => (
   <>
-    <Composition id="Witz41" component={Witz41} durationInFrames={WITZ_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Witz41" component={Witz41} durationInFrames={WITZ_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverWitz" component={CoverWitz} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="RateMalHook" component={RateMalHook} durationInFrames={FPS * 8} fps={FPS} width={W} height={H} />
     <Composition id="Mitlaeufer" component={Mitlaeufer} durationInFrames={MITLAEUFER_DURATION} fps={FPS} width={W} height={H} />
