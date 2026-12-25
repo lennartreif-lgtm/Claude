@@ -1,0 +1,15 @@
+[provokation] Halt deine Fresse mit „Ich bin gegen Kinderarbeit.“
+[ertappt] Sagst du in einem T-Shirt für fünf Euro.
+Im Nacken kratzt das Etikett: Made in Bangladesh.
+Du schneidest es raus.
+[ertappt] Wer das genäht hat, fragst du nicht. Du ahnst es ja.
+[frage] Warum tust du das?
+[staunen] Weil es dir eben nicht egal ist.
+Wüsstest du es sicher, müsstest du das Shirt zurückbringen.
+Du willst es aber behalten. Also fragst du lieber nicht.
+[fakt] Forscher zeigen Leuten eine Jeans, genäht von Kindern.
+[staunen] Genau das haben viele später vergessen.
+[provokation] Das Etikett ist weg. Und am Gewissen kratzt auch nichts mehr.
+[frage] Ehrlich: Würdest du es noch anziehen, wenn du wüsstest, dass ein Kind es genäht hat? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:
