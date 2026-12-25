@@ -1,0 +1,930 @@
+{
+ "duration": 38.983,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.26,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.26,
+   "end": 0.48,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.48,
+   "end": 0.86,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.86,
+   "end": 1.06,
+   "line": 0
+  },
+  {
+   "text": "„Ich",
+   "start": 1.043,
+   "end": 1.303,
+   "line": 0
+  },
+  {
+   "text": "hab",
+   "start": 1.303,
+   "end": 1.463,
+   "line": 0
+  },
+  {
+   "text": "keine",
+   "start": 1.463,
+   "end": 1.783,
+   "line": 0
+  },
+  {
+   "text": "Vorurteile.“",
+   "start": 1.783,
+   "end": 2.463,
+   "line": 0
+  },
+  {
+   "text": "Weihnachten.",
+   "start": 2.866,
+   "end": 3.346,
+   "line": 1
+  },
+  {
+   "text": "Dein",
+   "start": 3.506,
+   "end": 3.846,
+   "line": 1
+  },
+  {
+   "text": "Onkel",
+   "start": 3.846,
+   "end": 4.126,
+   "line": 1
+  },
+  {
+   "text": "erzählt",
+   "start": 4.126,
+   "end": 4.486,
+   "line": 1
+  },
+  {
+   "text": "am",
+   "start": 4.486,
+   "end": 4.626,
+   "line": 1
+  },
+  {
+   "text": "Tisch",
+   "start": 4.626,
+   "end": 4.826,
+   "line": 1
+  },
+  {
+   "text": "einen",
+   "start": 4.826,
+   "end": 5.066,
+   "line": 1
+  },
+  {
+   "text": "Witz:",
+   "start": 5.066,
+   "end": 5.346,
+   "line": 1
+  },
+  {
+   "text": "„Fährt",
+   "start": 5.857,
+   "end": 6.097,
+   "line": 2
+  },
+  {
+   "text": "ein",
+   "start": 6.097,
+   "end": 6.317,
+   "line": 2
+  },
+  {
+   "text": "Syrer",
+   "start": 6.317,
+   "end": 6.557,
+   "line": 2
+  },
+  {
+   "text": "mit",
+   "start": 6.557,
+   "end": 6.737,
+   "line": 2
+  },
+  {
+   "text": "dem",
+   "start": 6.737,
+   "end": 6.857,
+   "line": 2
+  },
+  {
+   "text": "Auto",
+   "start": 6.857,
+   "end": 7.097,
+   "line": 2
+  },
+  {
+   "text": "zum",
+   "start": 7.097,
+   "end": 7.297,
+   "line": 2
+  },
+  {
+   "text": "Weihnachtsmarkt.“",
+   "start": 7.297,
+   "end": 7.917,
+   "line": 2
+  },
+  {
+   "text": "Mehr",
+   "start": 8.775,
+   "end": 8.959,
+   "line": 3
+  },
+  {
+   "text": "sagt",
+   "start": 8.959,
+   "end": 9.259,
+   "line": 3
+  },
+  {
+   "text": "er",
+   "start": 9.259,
+   "end": 9.379,
+   "line": 3
+  },
+  {
+   "text": "nicht.",
+   "start": 9.379,
+   "end": 9.619,
+   "line": 3
+  },
+  {
+   "text": "Alle",
+   "start": 9.839,
+   "end": 10.099,
+   "line": 3
+  },
+  {
+   "text": "grinsen",
+   "start": 10.099,
+   "end": 10.479,
+   "line": 3
+  },
+  {
+   "text": "schon.",
+   "start": 10.479,
+   "end": 10.659,
+   "line": 3
+  },
+  {
+   "text": "Du",
+   "start": 11.107,
+   "end": 11.205,
+   "line": 4
+  },
+  {
+   "text": "auch.",
+   "start": 11.205,
+   "end": 11.545,
+   "line": 4
+  },
+  {
+   "text": "Weil",
+   "start": 11.785,
+   "end": 12.085,
+   "line": 4
+  },
+  {
+   "text": "du",
+   "start": 12.085,
+   "end": 12.185,
+   "line": 4
+  },
+  {
+   "text": "sofort",
+   "start": 12.185,
+   "end": 12.605,
+   "line": 4
+  },
+  {
+   "text": "wusstest,",
+   "start": 12.605,
+   "end": 13.045,
+   "line": 4
+  },
+  {
+   "text": "wie",
+   "start": 13.125,
+   "end": 13.185,
+   "line": 4
+  },
+  {
+   "text": "es",
+   "start": 13.185,
+   "end": 13.305,
+   "line": 4
+  },
+  {
+   "text": "ausgeht.",
+   "start": 13.305,
+   "end": 13.745,
+   "line": 4
+  },
+  {
+   "text": "Dabei",
+   "start": 14.32,
+   "end": 14.555,
+   "line": 5
+  },
+  {
+   "text": "ist",
+   "start": 14.555,
+   "end": 14.795,
+   "line": 5
+  },
+  {
+   "text": "noch",
+   "start": 14.795,
+   "end": 14.935,
+   "line": 5
+  },
+  {
+   "text": "gar",
+   "start": 14.935,
+   "end": 15.115,
+   "line": 5
+  },
+  {
+   "text": "nichts",
+   "start": 15.115,
+   "end": 15.295,
+   "line": 5
+  },
+  {
+   "text": "passiert.",
+   "start": 15.295,
+   "end": 15.715,
+   "line": 5
+  },
+  {
+   "text": "Nur",
+   "start": 15.955,
+   "end": 16.155,
+   "line": 5
+  },
+  {
+   "text": "in",
+   "start": 16.155,
+   "end": 16.335,
+   "line": 5
+  },
+  {
+   "text": "deinem",
+   "start": 16.335,
+   "end": 16.575,
+   "line": 5
+  },
+  {
+   "text": "Kopf.",
+   "start": 16.575,
+   "end": 16.815,
+   "line": 5
+  },
+  {
+   "text": "Warum",
+   "start": 17.434,
+   "end": 17.648,
+   "line": 6
+  },
+  {
+   "text": "tust",
+   "start": 17.648,
+   "end": 17.888,
+   "line": 6
+  },
+  {
+   "text": "du",
+   "start": 17.888,
+   "end": 17.968,
+   "line": 6
+  },
+  {
+   "text": "das?",
+   "start": 17.968,
+   "end": 18.188,
+   "line": 6
+  },
+  {
+   "text": "Weil",
+   "start": 18.758,
+   "end": 18.919,
+   "line": 7
+  },
+  {
+   "text": "du",
+   "start": 18.919,
+   "end": 19.019,
+   "line": 7
+  },
+  {
+   "text": "die",
+   "start": 19.019,
+   "end": 19.159,
+   "line": 7
+  },
+  {
+   "text": "Bilder",
+   "start": 19.159,
+   "end": 19.379,
+   "line": 7
+  },
+  {
+   "text": "aus",
+   "start": 19.379,
+   "end": 19.599,
+   "line": 7
+  },
+  {
+   "text": "den",
+   "start": 19.599,
+   "end": 19.739,
+   "line": 7
+  },
+  {
+   "text": "Nachrichten",
+   "start": 19.739,
+   "end": 20.159,
+   "line": 7
+  },
+  {
+   "text": "kennst.",
+   "start": 20.159,
+   "end": 20.479,
+   "line": 7
+  },
+  {
+   "text": "Und",
+   "start": 20.479,
+   "end": 20.779,
+   "line": 7
+  },
+  {
+   "text": "die",
+   "start": 20.779,
+   "end": 20.899,
+   "line": 7
+  },
+  {
+   "text": "machen",
+   "start": 20.899,
+   "end": 21.099,
+   "line": 7
+  },
+  {
+   "text": "Angst.",
+   "start": 21.099,
+   "end": 21.439,
+   "line": 7
+  },
+  {
+   "text": "Dafür",
+   "start": 21.858,
+   "end": 22.079,
+   "line": 8
+  },
+  {
+   "text": "kannst",
+   "start": 22.079,
+   "end": 22.319,
+   "line": 8
+  },
+  {
+   "text": "du",
+   "start": 22.319,
+   "end": 22.459,
+   "line": 8
+  },
+  {
+   "text": "nichts.",
+   "start": 22.459,
+   "end": 22.699,
+   "line": 8
+  },
+  {
+   "text": "Aber",
+   "start": 23.299,
+   "end": 23.5,
+   "line": 9
+  },
+  {
+   "text": "einer",
+   "start": 23.5,
+   "end": 23.76,
+   "line": 9
+  },
+  {
+   "text": "war's,",
+   "start": 23.76,
+   "end": 24.1,
+   "line": 9
+  },
+  {
+   "text": "und",
+   "start": 24.1,
+   "end": 24.415,
+   "line": 9
+  },
+  {
+   "text": "dein",
+   "start": 24.415,
+   "end": 24.635,
+   "line": 9
+  },
+  {
+   "text": "Kopf",
+   "start": 24.635,
+   "end": 24.955,
+   "line": 9
+  },
+  {
+   "text": "verhaftet",
+   "start": 24.955,
+   "end": 25.538,
+   "line": 9
+  },
+  {
+   "text": "alle.",
+   "start": 25.538,
+   "end": 25.738,
+   "line": 9
+  },
+  {
+   "text": "Der",
+   "start": 26.491,
+   "end": 26.572,
+   "line": 10
+  },
+  {
+   "text": "Mann",
+   "start": 26.572,
+   "end": 26.792,
+   "line": 10
+  },
+  {
+   "text": "aus",
+   "start": 26.792,
+   "end": 26.972,
+   "line": 10
+  },
+  {
+   "text": "dem",
+   "start": 26.972,
+   "end": 27.112,
+   "line": 10
+  },
+  {
+   "text": "Witz",
+   "start": 27.112,
+   "end": 27.312,
+   "line": 10
+  },
+  {
+   "text": "wollte",
+   "start": 27.312,
+   "end": 27.552,
+   "line": 10
+  },
+  {
+   "text": "übrigens",
+   "start": 27.552,
+   "end": 27.952,
+   "line": 10
+  },
+  {
+   "text": "nur",
+   "start": 27.952,
+   "end": 28.192,
+   "line": 10
+  },
+  {
+   "text": "gebrannte",
+   "start": 28.192,
+   "end": 28.652,
+   "line": 10
+  },
+  {
+   "text": "Mandeln.",
+   "start": 28.652,
+   "end": 28.972,
+   "line": 10
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 29.626,
+   "end": 29.917,
+   "line": 11
+  },
+  {
+   "text": "Hattest",
+   "start": 30.177,
+   "end": 30.497,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 30.497,
+   "end": 30.577,
+   "line": 11
+  },
+  {
+   "text": "sofort",
+   "start": 30.577,
+   "end": 30.937,
+   "line": 11
+  },
+  {
+   "text": "ein",
+   "start": 30.937,
+   "end": 31.117,
+   "line": 11
+  },
+  {
+   "text": "Bild",
+   "start": 31.117,
+   "end": 31.357,
+   "line": 11
+  },
+  {
+   "text": "im",
+   "start": 31.357,
+   "end": 31.497,
+   "line": 11
+  },
+  {
+   "text": "Kopf?",
+   "start": 31.497,
+   "end": 31.737,
+   "line": 11
+  },
+  {
+   "text": "Ja",
+   "start": 32.017,
+   "end": 32.417,
+   "line": 11
+  },
+  {
+   "text": "oder",
+   "start": 32.417,
+   "end": 32.616,
+   "line": 11
+  },
+  {
+   "text": "nein.",
+   "start": 32.616,
+   "end": 32.876,
+   "line": 11
+  },
+  {
+   "text": "Folg",
+   "start": 33.836,
+   "end": 34.123,
+   "line": 12
+  },
+  {
+   "text": "mir,",
+   "start": 34.123,
+   "end": 34.263,
+   "line": 12
+  },
+  {
+   "text": "wenn",
+   "start": 34.363,
+   "end": 34.422,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 34.422,
+   "end": 34.523,
+   "line": 12
+  },
+  {
+   "text": "wissen",
+   "start": 34.523,
+   "end": 34.782,
+   "line": 12
+  },
+  {
+   "text": "willst,",
+   "start": 34.782,
+   "end": 35.083,
+   "line": 12
+  },
+  {
+   "text": "warum",
+   "start": 35.282,
+   "end": 35.483,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 35.483,
+   "end": 35.663,
+   "line": 12
+  },
+  {
+   "text": "tust,",
+   "start": 35.663,
+   "end": 36.003,
+   "line": 12
+  },
+  {
+   "text": "was",
+   "start": 36.123,
+   "end": 36.203,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 36.203,
+   "end": 36.323,
+   "line": 12
+  },
+  {
+   "text": "tust.",
+   "start": 36.323,
+   "end": 36.623,
+   "line": 12
+  },
+  {
+   "text": "Und",
+   "start": 37.037,
+   "end": 37.14,
+   "line": 13
+  },
+  {
+   "text": "bevor",
+   "start": 37.14,
+   "end": 37.38,
+   "line": 13
+  },
+  {
+   "text": "du",
+   "start": 37.38,
+   "end": 37.52,
+   "line": 13
+  },
+  {
+   "text": "das",
+   "start": 37.52,
+   "end": 37.7,
+   "line": 13
+  },
+  {
+   "text": "nächste",
+   "start": 37.7,
+   "end": 37.98,
+   "line": 13
+  },
+  {
+   "text": "Mal",
+   "start": 37.98,
+   "end": 38.18,
+   "line": 13
+  },
+  {
+   "text": "sagst:",
+   "start": 38.18,
+   "end": 38.8,
+   "line": 13
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Ich hab keine Vorurteile.“",
+   "start": 0.0,
+   "end": 2.463
+  },
+  {
+   "art": "ertappt",
+   "text": "Weihnachten. Dein Onkel erzählt am Tisch einen Witz:",
+   "start": 2.866,
+   "end": 5.346
+  },
+  {
+   "art": "fakt",
+   "text": "„Fährt ein Syrer mit dem Auto zum Weihnachtsmarkt.“",
+   "start": 5.857,
+   "end": 7.917
+  },
+  {
+   "art": "fakt",
+   "text": "Mehr sagt er nicht. Alle grinsen schon.",
+   "start": 8.775,
+   "end": 10.659
+  },
+  {
+   "art": "ertappt",
+   "text": "Du auch. Weil du sofort wusstest, wie es ausgeht.",
+   "start": 11.107,
+   "end": 13.745
+  },
+  {
+   "art": "staunen",
+   "text": "Dabei ist noch gar nichts passiert. Nur in deinem Kopf.",
+   "start": 14.32,
+   "end": 16.815
+  },
+  {
+   "art": "frage",
+   "text": "Warum tust du das?",
+   "start": 17.434,
+   "end": 18.188
+  },
+  {
+   "art": "staunen",
+   "text": "Weil du die Bilder aus den Nachrichten kennst. Und die machen Angst.",
+   "start": 18.758,
+   "end": 21.439
+  },
+  {
+   "art": "fakt",
+   "text": "Dafür kannst du nichts.",
+   "start": 21.858,
+   "end": 22.699
+  },
+  {
+   "art": "provokation",
+   "text": "Aber einer war's, und dein Kopf verhaftet alle.",
+   "start": 23.299,
+   "end": 25.738
+  },
+  {
+   "art": "ertappt",
+   "text": "Der Mann aus dem Witz wollte übrigens nur gebrannte Mandeln.",
+   "start": 26.491,
+   "end": 28.972
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Hattest du sofort ein Bild im Kopf? Ja oder nein.",
+   "start": 29.626,
+   "end": 32.876
+  },
+  {
+   "art": "fakt",
+   "text": "Folg mir, wenn du wissen willst, warum du tust, was du tust.",
+   "start": 33.836,
+   "end": 36.623
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 37.037,
+   "end": 38.8
+  }
+ ],
+ "ev": {
+  "end": 38.983,
+  "halt0": 0.0,
+  "deine0": 0.26,
+  "fresse0": 0.48,
+  "mit0": 0.86,
+  "ich0": 1.043,
+  "hab0": 1.303,
+  "keine0": 1.463,
+  "vorurteile0": 1.783,
+  "weihnachten1": 2.866,
+  "dein1": 3.506,
+  "onkel1": 3.846,
+  "erzaehlt1": 4.126,
+  "am1": 4.486,
+  "tisch1": 4.626,
+  "einen1": 4.826,
+  "witz1": 5.066,
+  "faehrt2": 5.857,
+  "ein2": 6.097,
+  "syrer2": 6.317,
+  "mit2": 6.557,
+  "dem2": 6.737,
+  "auto2": 6.857,
+  "zum2": 7.097,
+  "weihnachtsmarkt2": 7.297,
+  "mehr3": 8.775,
+  "sagt3": 8.959,
+  "er3": 9.259,
+  "nicht3": 9.379,
+  "alle3": 9.839,
+  "grinsen3": 10.099,
+  "schon3": 10.479,
+  "du4": 11.107,
+  "auch4": 11.205,
+  "weil4": 11.785,
+  "sofort4": 12.185,
+  "wusstest4": 12.605,
+  "wie4": 13.125,
+  "es4": 13.185,
+  "ausgeht4": 13.305,
+  "dabei5": 14.32,
+  "ist5": 14.555,
+  "noch5": 14.795,
+  "gar5": 14.935,
+  "nichts5": 15.115,
+  "passiert5": 15.295,
+  "nur5": 15.955,
+  "in5": 16.155,
+  "deinem5": 16.335,
+  "kopf5": 16.575,
+  "warum6": 17.434,
+  "tust6": 17.648,
+  "du6": 17.888,
+  "das6": 17.968,
+  "weil7": 18.758,
+  "du7": 18.919,
+  "die7": 19.019,
+  "bilder7": 19.159,
+  "aus7": 19.379,
+  "den7": 19.599,
+  "nachrichten7": 19.739,
+  "kennst7": 20.159,
+  "und7": 20.479,
+  "machen7": 20.899,
+  "angst7": 21.099,
+  "dafuer8": 21.858,
+  "kannst8": 22.079,
+  "du8": 22.319,
+  "nichts8": 22.459,
+  "aber9": 23.299,
+  "einer9": 23.5,
+  "wars9": 23.76,
+  "und9": 24.1,
+  "dein9": 24.415,
+  "kopf9": 24.635,
+  "verhaftet9": 24.955,
+  "alle9": 25.538,
+  "der10": 26.491,
+  "mann10": 26.572,
+  "aus10": 26.792,
+  "dem10": 26.972,
+  "witz10": 27.112,
+  "wollte10": 27.312,
+  "uebrigens10": 27.552,
+  "nur10": 27.952,
+  "gebrannte10": 28.192,
+  "mandeln10": 28.652,
+  "ehrlich11": 29.626,
+  "hattest11": 30.177,
+  "du11": 30.497,
+  "sofort11": 30.577,
+  "ein11": 30.937,
+  "bild11": 31.117,
+  "im11": 31.357,
+  "kopf11": 31.497,
+  "ja11": 32.017,
+  "oder11": 32.417,
+  "nein11": 32.616,
+  "folg12": 33.836,
+  "mir12": 34.123,
+  "wenn12": 34.363,
+  "du12": 34.422,
+  "wissen12": 34.523,
+  "willst12": 34.782,
+  "warum12": 35.282,
+  "tust12": 35.663,
+  "was12": 36.123,
+  "und13": 37.037,
+  "bevor13": 37.14,
+  "du13": 37.38,
+  "das13": 37.52,
+  "naechste13": 37.7,
+  "mal13": 37.98,
+  "sagst13": 38.18,
+  "z0": 0.0,
+  "z1": 2.866,
+  "z2": 5.857,
+  "z3": 8.775,
+  "z4": 11.107,
+  "z5": 14.32,
+  "z6": 17.434,
+  "z7": 18.758,
+  "z8": 21.858,
+  "z9": 23.299,
+  "z10": 26.491,
+  "z11": 29.626,
+  "z12": 33.836,
+  "z13": 37.037
+ }
+}

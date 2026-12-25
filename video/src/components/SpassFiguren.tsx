@@ -37,7 +37,7 @@ const LOCKEN: {v: V; r: number}[] = (() => {
   for (const [x, y] of [[-52, -72], [-31, -80], [-8, -76], [16, -82], [38, -76], [57, -66]] as Pt[]) l.push({v: [x, y, 92 - Math.abs(x) * 0.62], r: 19 + 4 * noise2D('lp', x, y)}); // fallen in die Stirn
   return l;
 })();
-const Locken: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, schwung, k}) => {
+export const Locken: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, schwung, k}) => {
   const q = LOCKEN.map((l, i) => { const [x, y, z] = raum(l.v, w); return {x: x + schwung * 7 * c01((-y - 60) / 80), y, z, r: l.r, i}; }).filter((l) => l.z > -70).sort((a, b) => a.z - b.z);
   // Büschel: leicht unrunder Kreis
   const form = (l: {x: number; y: number; r: number; i: number}, r: number) => K(Array.from({length: 9}, (_, j): Pt => { const a = (j / 9) * 2 * Math.PI, d = r * (1 + 0.09 * noise2D('lf', l.i, j)); return [l.x + d * Math.cos(a), l.y + d * Math.sin(a) * 0.94]; }), true);

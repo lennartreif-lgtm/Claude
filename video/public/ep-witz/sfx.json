@@ -1,0 +1,692 @@
+{
+ "echt": true,
+ "sfx": [
+  {
+   "t": 0,
+   "was": "Kamin, Stube",
+   "ziel": -22,
+   "probe": "394754",
+   "start": 0.5,
+   "dur": 5.95,
+   "bett": true,
+   "breit": true,
+   "auf": 0.05,
+   "weg": 0.25
+  },
+  {
+   "t": 0.4,
+   "was": "Plakette fällt",
+   "ziel": -7,
+   "synth": "plakette",
+   "raum": 0.12
+  },
+  {
+   "t": 2.62,
+   "was": "Kamera weicht zurück",
+   "ziel": -19,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 2.8,
+   "was": "Schellen, Weihnachten",
+   "ziel": -15,
+   "probe": "369506",
+   "raum": 0.5,
+   "weg": 0.3,
+   "pan": 0.3,
+   "duck": 1
+  },
+  {
+   "t": 3.42,
+   "was": "Besteck",
+   "ziel": -17,
+   "probe": "406428",
+   "pan": -0.6,
+   "raum": 0.25
+  },
+  {
+   "t": 3.95,
+   "was": "Gläser klirren",
+   "ziel": -16,
+   "treffer": 0.14,
+   "probe": "404477",
+   "pan": 0.5,
+   "raum": 0.35,
+   "dur": 0.55
+  },
+  {
+   "t": 4.72,
+   "was": "Besteck",
+   "ziel": -19,
+   "probe": "406432",
+   "pan": 0.7,
+   "raum": 0.25
+  },
+  {
+   "t": 5.53,
+   "was": "Blase springt auf",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 5.76,
+   "was": "Fahrgeräusch",
+   "ziel": -12,
+   "probe": "152661",
+   "start": 4,
+   "dur": 1.45,
+   "lp": 1500,
+   "hp": 70,
+   "bett": true,
+   "breit": true,
+   "auf": 0.2,
+   "weg": 0.15
+  },
+  {
+   "t": 5.95,
+   "was": "Wischer quietscht",
+   "ziel": -19,
+   "probe": "50904",
+   "start": 0.25,
+   "dur": 0.95,
+   "pan": [
+    -0.5,
+    0.5
+   ],
+   "lp": 5000
+  },
+  {
+   "t": 6.86,
+   "was": "Auto zieht vorbei",
+   "ziel": -9,
+   "treffer": 0.32,
+   "probe": "402238",
+   "start": 0.05,
+   "dur": 1.1,
+   "pan": [
+    -0.7,
+    0.7
+   ],
+   "weg": 0.5
+  },
+  {
+   "t": 6.95,
+   "was": "Marktgemurmel",
+   "ziel": -12,
+   "probe": "346960",
+   "start": 1.5,
+   "dur": 1.03,
+   "bett": true,
+   "breit": true,
+   "auf": 0.2,
+   "weg": 0.03,
+   "duck": 6
+  },
+  {
+   "t": 6.95,
+   "was": "Schlittenschellen",
+   "ziel": -20,
+   "probe": "235465",
+   "start": 1,
+   "dur": 1.03,
+   "bett": true,
+   "pan": -0.4,
+   "auf": 0.2,
+   "weg": 0.03
+  },
+  {
+   "t": 8.5,
+   "was": "Kamin, Stube",
+   "ziel": -23,
+   "probe": "394754",
+   "start": 7,
+   "dur": 3.5,
+   "bett": true,
+   "breit": true,
+   "auf": 0.3,
+   "weg": 0.3
+  },
+  {
+   "t": 9.72,
+   "was": "kurzes Kichern, Tante",
+   "ziel": -15,
+   "probe": "242241",
+   "start": 0.1,
+   "dur": 0.62,
+   "pan": 0.45,
+   "raum": 0.2,
+   "weg": 0.15
+  },
+  {
+   "t": 10.12,
+   "was": "alle lachen",
+   "ziel": -13,
+   "probe": "399089",
+   "start": 0.75,
+   "dur": 1.0,
+   "pan": -0.25,
+   "raum": 0.25,
+   "auf": 0.06,
+   "weg": 0.3
+  },
+  {
+   "t": 12.1,
+   "was": "Sog in die Pupille",
+   "ziel": -10,
+   "treffer": 1.95,
+   "probe": "208824",
+   "start": 1.35,
+   "dur": 0.8,
+   "auf": 0.2,
+   "weg": 0.06,
+   "raum": 0.2
+  },
+  {
+   "t": 12.1,
+   "was": "Marktgemurmel",
+   "ziel": -13,
+   "probe": "346960",
+   "start": 4,
+   "dur": 2.34,
+   "bett": true,
+   "breit": true,
+   "auf": 0.15,
+   "weg": 0.02,
+   "duck": 6
+  },
+  {
+   "t": 12.15,
+   "was": "Motor zieht hoch",
+   "ziel": -8,
+   "probe": "152661",
+   "start": 4.1,
+   "dur": 1.75,
+   "bett": true,
+   "hp": 70,
+   "lp": 2600,
+   "auf": 0.5,
+   "weg": 0.05,
+   "tempo": 1.15
+  },
+  {
+   "t": 12.2,
+   "was": "Stift kratzt",
+   "ziel": -13,
+   "probe": "387927",
+   "start": 1.8,
+   "dur": 2.2,
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "auf": 0.05,
+   "weg": 0.02,
+   "hp": 300
+  },
+  {
+   "t": 12.98,
+   "was": "Reifen quietschen",
+   "ziel": -3,
+   "probe": "426021",
+   "start": 0.02,
+   "dur": 1.24,
+   "auf": 0.18,
+   "weg": 0.05,
+   "pan": [
+    -0.35,
+    0.25
+   ],
+   "raum": 0.25,
+   "duck": 5
+  },
+  {
+   "t": 13.3,
+   "was": "Menge schreit",
+   "ziel": -3,
+   "probe": "220817",
+   "start": 0.04,
+   "dur": 1.12,
+   "auf": 0.12,
+   "weg": 0.025,
+   "breit": true,
+   "raum": 0.3,
+   "duck": 7
+  },
+  {
+   "t": 14.43,
+   "was": "Rotstift wird ausradiert",
+   "ziel": -14,
+   "probe": "271470",
+   "start": 2,
+   "dur": 0.9,
+   "pan": [
+    0.4,
+    -0.4
+   ],
+   "hp": 250,
+   "weg": 0.1
+  },
+  {
+   "t": 14.7,
+   "was": "Marktgemurmel, friedlich",
+   "ziel": -15,
+   "probe": "346960",
+   "start": 7,
+   "dur": 1.35,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.2
+  },
+  {
+   "t": 15.36,
+   "was": "Blinker",
+   "ziel": -18,
+   "synth": "blinker"
+  },
+  {
+   "t": 15.62,
+   "was": "Blinker",
+   "ziel": -19,
+   "synth": "blinker",
+   "args": {
+    "tief": 1
+   }
+  },
+  {
+   "t": 15.9,
+   "was": "aus der Pupille heraus",
+   "ziel": -13,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.8,
+   "pan": [
+    0.3,
+    -0.3
+   ],
+   "weg": 0.4
+  },
+  {
+   "t": 16.2,
+   "was": "Stift malt die Gedankenblase",
+   "ziel": -16,
+   "probe": "387927",
+   "start": 5,
+   "dur": 0.62,
+   "hp": 300,
+   "weg": 0.06
+  },
+  {
+   "t": 17.23,
+   "was": "Lichtschalter",
+   "ziel": -9,
+   "treffer": 1.0,
+   "probe": "249931",
+   "start": 0.94,
+   "dur": 0.3,
+   "raum": 0.3
+  },
+  {
+   "t": 18.62,
+   "was": "Sirene, weit weg",
+   "ziel": -16,
+   "probe": "159755",
+   "start": 8.2,
+   "dur": 3.24,
+   "bett": true,
+   "lp": 1900,
+   "raum": 0.7,
+   "pan": [
+    -0.6,
+    0.3
+   ],
+   "auf": 0.8,
+   "weg": 0.03,
+   "duck": 4
+  },
+  {
+   "t": 18.767,
+   "was": "Eilmeldung 1",
+   "ziel": -13,
+   "probe": "398412",
+   "pan": -0.5,
+   "raum": 0.15,
+   "dur": 0.36,
+   "tempo": 1
+  },
+  {
+   "t": 19.133,
+   "was": "Eilmeldung 2",
+   "ziel": -13,
+   "probe": "398412",
+   "pan": 0.5,
+   "raum": 0.15,
+   "dur": 0.36,
+   "tempo": 1.06
+  },
+  {
+   "t": 19.567,
+   "was": "Eilmeldung 3",
+   "ziel": -13,
+   "probe": "398412",
+   "pan": -0.5,
+   "raum": 0.15,
+   "dur": 0.36,
+   "tempo": 0.97
+  },
+  {
+   "t": 19.933,
+   "was": "Eilmeldung 4",
+   "ziel": -13,
+   "probe": "398412",
+   "pan": 0.5,
+   "raum": 0.15,
+   "dur": 0.36,
+   "tempo": 1.03
+  },
+  {
+   "t": 20.167,
+   "was": "Eilmeldung 5",
+   "ziel": -10,
+   "probe": "398412",
+   "pan": 0,
+   "raum": 0.15,
+   "dur": 0.36,
+   "tempo": 0.88
+  },
+  {
+   "t": 21.1,
+   "was": "Menge erschrickt",
+   "ziel": -14,
+   "treffer": 1.15,
+   "probe": "324895",
+   "start": 0.75,
+   "dur": 0.85,
+   "raum": 0.4,
+   "breit": true,
+   "weg": 0.25,
+   "lp": 5000
+  },
+  {
+   "t": 21.87,
+   "was": "Lichtschalter",
+   "ziel": -10,
+   "treffer": 1.0,
+   "probe": "249931",
+   "start": 0.94,
+   "dur": 0.3,
+   "raum": 0.3
+  },
+  {
+   "t": 22.0,
+   "was": "Kamin, Stube",
+   "ziel": -22,
+   "probe": "394754",
+   "start": 11,
+   "dur": 1.1,
+   "bett": true,
+   "breit": true,
+   "auf": 0.3,
+   "weg": 0.15
+  },
+  {
+   "t": 23.15,
+   "was": "Bild kippt weg",
+   "ziel": -15,
+   "probe": "389458",
+   "raum": 0.2
+  },
+  {
+   "t": 23.52,
+   "was": "Zellentür, der eine",
+   "ziel": -5,
+   "treffer": 1.62,
+   "probe": "214232",
+   "start": 1.42,
+   "dur": 1.1,
+   "hp": 60,
+   "raum": 0.35,
+   "weg": 0.6,
+   "duck": 2
+  },
+  {
+   "t": 23.95,
+   "was": "Kamera weicht zurück",
+   "ziel": -20,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 24.93,
+   "was": "Gitter",
+   "ziel": -8,
+   "probe": "369924",
+   "start": 0,
+   "dur": 0.5,
+   "hp": 80,
+   "pan": -0.6,
+   "weg": 0.3,
+   "raum": 0.2
+  },
+  {
+   "t": 25.03,
+   "was": "Gitter",
+   "ziel": -8,
+   "probe": "369924",
+   "start": 2.18,
+   "dur": 0.5,
+   "hp": 80,
+   "pan": 0,
+   "weg": 0.3,
+   "raum": 0.2
+  },
+  {
+   "t": 25.13,
+   "was": "Gitter",
+   "ziel": -8,
+   "probe": "369924",
+   "start": 3.8,
+   "dur": 0.5,
+   "hp": 80,
+   "pan": 0.6,
+   "weg": 0.3,
+   "raum": 0.2
+  },
+  {
+   "t": 25.56,
+   "was": "Zellentür, alle",
+   "ziel": -5,
+   "treffer": 3.58,
+   "probe": "214232",
+   "start": 3.5,
+   "dur": 1.0,
+   "hp": 60,
+   "raum": 0.4,
+   "weg": 0.55,
+   "duck": 2
+  },
+  {
+   "t": 26.18,
+   "was": "Gitter wird ausradiert",
+   "ziel": -16,
+   "probe": "271470",
+   "start": 6,
+   "dur": 0.4,
+   "hp": 250,
+   "pan": 0.5,
+   "weg": 0.1
+  },
+  {
+   "t": 26.45,
+   "was": "Marktgemurmel",
+   "ziel": -14,
+   "probe": "346960",
+   "start": 2,
+   "dur": 2.95,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.15
+  },
+  {
+   "t": 26.6,
+   "was": "Mandeln brutzeln",
+   "ziel": -16,
+   "probe": "405756",
+   "start": 4,
+   "dur": 2.75,
+   "bett": true,
+   "pan": -0.5,
+   "auf": 0.4,
+   "weg": 0.15,
+   "hp": 400
+  },
+  {
+   "t": 26.7,
+   "was": "Schlittenschellen",
+   "ziel": -22,
+   "probe": "235465",
+   "start": 3,
+   "dur": 2.6,
+   "bett": true,
+   "pan": 0.5,
+   "auf": 0.4,
+   "weg": 0.15
+  },
+  {
+   "t": 27.9,
+   "was": "Papiertüte",
+   "ziel": -13,
+   "probe": "344644",
+   "start": 6.8,
+   "dur": 0.62,
+   "pan": 0.35,
+   "auf": 0.03,
+   "weg": 0.2,
+   "hp": 250
+  },
+  {
+   "t": 29.02,
+   "was": "er beißt in eine Mandel",
+   "ziel": -13,
+   "synth": "biss",
+   "pan": 0.1
+  },
+  {
+   "t": 29.24,
+   "was": "aus der Pupille heraus",
+   "ziel": -13,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.8,
+   "pan": [
+    -0.3,
+    0.3
+   ],
+   "weg": 0.4
+  },
+  {
+   "t": 29.4,
+   "was": "Kamin, Stube",
+   "ziel": -23,
+   "probe": "394754",
+   "start": 1,
+   "dur": 8.1,
+   "bett": true,
+   "breit": true,
+   "auf": 0.4,
+   "weg": 0.3
+  },
+  {
+   "t": 32.0,
+   "was": "JA",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 32.6,
+   "was": "NEIN",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 32.96,
+   "was": "Stift kreist beides ein",
+   "ziel": -11,
+   "probe": "46629",
+   "start": 0.1,
+   "dur": 0.5,
+   "pan": [
+    -0.5,
+    0.5
+   ],
+   "weg": 0.08
+  },
+  {
+   "t": 33.62,
+   "was": "Bild wird Video im Handy",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 34.17,
+   "was": "Tippen auf Folgen",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200
+  },
+  {
+   "t": 34.22,
+   "was": "gefolgt",
+   "ziel": -17,
+   "synth": "pling",
+   "raum": 0.2
+  },
+  {
+   "t": 37.08,
+   "was": "Video wird Bild",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 37.3,
+   "was": "Kamin, Stube",
+   "ziel": -22,
+   "probe": "394754",
+   "start": 8,
+   "dur": 1.75,
+   "bett": true,
+   "breit": true,
+   "auf": 0.4,
+   "weg": 0.03
+  },
+  {
+   "t": 37.98,
+   "was": "Blase springt auf",
+   "ziel": -15,
+   "synth": "plopp"
+  }
+ ],
+ "stille": [
+  [
+   7.98,
+   8.48
+  ]
+ ]
+}

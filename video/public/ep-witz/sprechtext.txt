@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Ich hab keine Vorurteile.“
+[ertappt] Weihnachten. Dein Onkel erzählt am Tisch einen Witz:
+„Fährt ein Syrer mit dem Auto zum Weihnachtsmarkt.“
+Mehr sagt er nicht. Alle grinsen schon.
+[ertappt] Du auch. Weil du sofort wusstest, wie es ausgeht.
+[staunen] Dabei ist noch gar nichts passiert. Nur in deinem Kopf.
+[frage] Warum tust du das?
+[staunen] Weil du die Bilder aus den Nachrichten kennst. Und die machen Angst.
+Dafür kannst du nichts.
+[provokation] Aber einer war's, und dein Kopf verhaftet alle.
+[ertappt] Der Mann aus dem Witz wollte übrigens nur gebrannte Mandeln.
+[frage] Ehrlich: Hattest du sofort ein Bild im Kopf? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:
