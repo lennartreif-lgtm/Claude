@@ -1,5 +1,7 @@
 # Kanal-Feedback: Pflichtprüfung für jedes neue Video
 
+Seit 25.12.2026 gilt bei Widerspruch `GILT_JETZT.md` im selben Ordner. Diese Datei ist das Protokoll, wie die Regeln entstanden sind.
+
 Stand 08.12.2026. Grundlage ist die Kanalanalyse einer Analyse-App, die der Nutzer als Screenshots geschickt hat, dazu die eigenen Zahlen vom 29.11.2026 (35 % weg bei 0:01, rund 80 % weg bis 0:06, Ende sehen 1 bis 1,7 %). Der Nutzer will, dass dieses Feedback bei allen folgenden Videos mitläuft.
 
 ## Was der Kanal ist
@@ -74,7 +76,7 @@ Themenprüfung vor jedem Text: (1) Das Thema trifft fast jeden Zuschauer selbst,
 Ergänzung des Nutzers vom 23.12.2026, gilt für alles (Videos, Stories, Bio): nicht zu polarisierend. Man folgt dem Kanal, weil man mehr über sich selbst lernt und sich hinterfragt. Der Kanal holt nicht nur ein Lager zu sich, sondern jeden, der nachdenkt. Jeder Zuschauer, egal von welcher Seite, soll am Ende denken: "Interessant, so habe ich das noch nicht gesehen." Die Du-Anklage trifft also eine Ausrede, die jeder kennt, und nie eine Gruppe als Feind. Ein Lager wird nie verhöhnt, auch die Gegenseite nicht (bei Paket 35 weder Fleischesser noch Veganer).
 Neuer Stand vom 23.12.2026 abends, gilt ab Paket 38: "für die folgenden bisschen polarisierender". Maßstab für die Reibung ist "Ich liebe Tiere" (Paket 35), nicht "Ich bin ein guter Autofahrer" (Paket 36). Der Satz in Anführungszeichen greift eine Überzeugung an, auf die der Zuschauer stolz ist, und die Ja-oder-nein-Frage löst Widerspruch aus. Weiter gilt: Ausreden angreifen, keine Gruppe zum Feind machen.
 Like-Kurve: Zwei Ertappt-Sätze gleich am Anfang (0 bis 10 s) bringen die meisten Likes. Experiment und Zahl halten die Zuschauer im Video.
-Folg-Satz (Nutzer, 23.12.2026): In jedem Video sagt der Sprecher während der Folgen-Animation, warum man folgen soll. Der feste Satz lautet "Folg mir, wenn du wissen willst, warum du tust, was du tust.". Er steht nach der Ja-oder-nein-Frage und vor dem Loop-Satz, und er spricht jeden an, nicht ein Lager.
+Folg-Satz (Nutzer, 23.12.2026; gestrichen am 25.12.2026, nachdem der Nutzer die Entscheidung übertragen hat, siehe GILT_JETZT.md): In jedem Video sagt der Sprecher während der Folgen-Animation, warum man folgen soll. Der feste Satz lautet "Folg mir, wenn du wissen willst, warum du tust, was du tust.". Er steht nach der Ja-oder-nein-Frage und vor dem Loop-Satz, und er spricht jeden an, nicht ein Lager.
 
 ## Textmuster ab Paket 36 (Nutzer, 23.12.2026: "genau so erwarte ich auch alle zukünftigen Videos")
 

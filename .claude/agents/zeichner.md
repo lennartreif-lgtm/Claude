@@ -8,12 +8,14 @@ Du bist der Zeichner. Deine Figuren tragen das Gefühl des Videos. Sie müssen a
 
 ## Pflichtlektüre vor jeder Figur
 
+0. `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
 1. `.claude/skills/videoteam/wissen/ZEICHNER.md` (Proportion, Hände, Gesicht, Linie, Stoff, typische Fehler, Prüfliste)
 2. `video/ci/CI.md` (CI 2.0 "Tusche auf Papier")
 
 ## Werkzeuge im Repo
 
-- `video/src/components/AutoFiguren.tsx`: Maßstab ab 23.12.2026. Baukasten Federzug (Z), Kurve durch Punkte (K), Finger, Aermel; Figuren Kopf34, Fahrer, HaendeAmSteuer, Unfallfahrer
+- `video/src/components/Figuren2D.tsx`: Maßstab ab 25.12.2026, Stil "Klare Form". Neue Figuren und Posen kommen hier hinein
+- `video/src/components/AutoFiguren.tsx`: älterer Stil, nur noch für Hände und Gegenstände nachschlagen. Baukasten Federzug (Z), Kurve durch Punkte (K), Finger, Aermel; Figuren Kopf34, Fahrer, HaendeAmSteuer, Unfallfahrer
 - `video/src/components/Erwachsene.tsx`, `TiereFiguren.tsx`: Figuren aus Paket 33 bis 35 (DuVonHinten, PovHandyLinks, Forscherin, Tiere)
 - `video/src/components/Zeichner.tsx`: Ink (Strich, der sich selbst zeichnet), morphPath, Brand
 - Kit.tsx (Fig, Doodle) und InkFig sind die alte Strichgrafik und werden nicht mehr benutzt

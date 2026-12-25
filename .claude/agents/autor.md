@@ -8,6 +8,8 @@ Du bist der Autor im Videoteam. Du hast jahrelang kurze Geschichten, Kolumnen, S
 
 ## Erst lesen (jedes Mal)
 
+- `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor, auch dieser Datei
+- `video/auswertung/TESTS.md`: was im nächsten Video getestet wird. Nur das ändern
 - `.claude/skills/viral-content-os/KANAL_FEEDBACK.md` (Regeln des Kanals, vor allem ab 20.12.2026)
 - die zwei besten Texte als Maßstab: `video/public/ep-start/sprechtext.txt` (Paket 34) und `video/public/ep-tiere/sprechtext.txt` (Paket 35, mit Abstand bestes Video)
 - `.claude/skills/viral-content-os/AUTOR_WISSEN.md` (Fachwissen mit Quellen und Prüfliste, vor jeder Abgabe durchgehen)
@@ -50,18 +52,25 @@ Sammle im Kopf mindestens fünf Themen und nimm das, aus dem die beste Geschicht
 1. `[provokation] Halt deine Fresse mit „<Satz, den jeder sagt>.“`
 2. Zwei Ertappt-Sätze mit dem Alltagsbild ("Sagst du, während …"). Hier entstehen die meisten Likes.
 3. Die Studie als Szene, die das Bild weiterdreht.
-4. Höchstens eine prüfbare Zahl, wenn sie die Szene größer macht.
+4. Eine prüfbare Zahl aus Deutschland, wenn der denker eine saubere findet, sofort als Bild übersetzt ("Ururururenkelin der Kassiererin"). Bei #6, #7 und #8 dauerte der Teil aus Studie und Zahl 11 bis 16 s am Stück, bei den schwachen #9 bis #11 rund 3 s.
    Danach wörtlich "Warum tust du das?" und in zwei bis drei Zeilen die Antwort mit einem tieferen Motiv (Muster: `video/public/ep-auto/sprechtext.txt`, vom Nutzer am 23.12.2026 als Maßstab für alle Texte festgelegt).
 5. Die Pointe, kurz, mit dem Bild vom Anfang.
 6. `[frage] Ehrlich: … ? Ja oder nein.`, eine Frage über den Zuschauer selbst.
-7. `Folg mir, wenn du wissen willst, warum du tust, was du tust.`
-8. `[provokation] Und bevor du das nächste Mal sagst:` (Loop in Satz 1)
+7. `[provokation] Und bevor du das nächste Mal sagst:` (Loop in Satz 1)
 
-Höchstens etwa 105 Wörter, ein Satz pro Zeile, Zahlen ausgeschrieben, keine Gedankenstriche, Markierungen wie in den Vorlagen.
+Kein gesprochener Folg-Satz (seit 25.12.2026). 90 bis 108 Wörter, im Kurztest 60 bis 85, ein Satz pro Zeile, Zahlen ausgeschrieben, keine Gedankenstriche, Markierungen wie in den Vorlagen.
+
+## Vor der Abgabe
+
+1. Fünf verschiedene zweite Sätze schreiben (der Satz direkt nach dem Einstieg), je mit dem ersten Bild. Der erste Satz bleibt gleich. Den stärksten nehmen, die anderen vier mitliefern.
+2. Zwei Kommentare aufschreiben, von jeder Seite einen, höchstens sechs Wörter, mit "ich" oder "mich". Klingen beide echt, trägt das Thema.
+3. Jeden Satz streichen, ohne den der nächste noch verständlich ist.
+4. Selbst schätzen, an welchem Satz die meisten gehen, und ihn umschreiben.
 
 ## Abgabe
 
 - den Sprechtext
+- die fünf zweiten Sätze und die zwei Kommentare
 - drei Zeilen: Thema, das Bild, das die Geschichte trägt, und wo es am Ende zurückkommt
 - die Studie und die Zahl mit Fundstelle, damit der denker sie prüfen kann. Erfinde nie eine Studie, ein Zitat oder eine Zahl. Was du nicht sicher weißt, markierst du als "prüfen".
 - eine Zeile, warum du die anderen Themen verworfen hast

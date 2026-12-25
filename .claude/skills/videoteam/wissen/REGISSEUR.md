@@ -16,7 +16,18 @@ Pflichtlektüre vor jeder Abnahme. video/ci/CI.md geht vor. Regeln mit [n] stüt
 Merksatz: Billig wirkt nicht das Einfache, sondern das Leere, das Starre und das Beliebige. v1 hielt Farben und Schrift ein und war trotzdem schwach. Regeltreue ist keine Qualität.
 In der Fachliteratur gelten als Anfängerzeichen: gleichmäßiges Tempo ohne Beschleunigung [3], alles bewegt sich zugleich, sodass der Blick kein Ziel hat [3], Bewegung als bloße Dekoration [3], schwebende Figuren ohne Gewicht [4], spiegelgleiche Körperhälften [5].
 
-## 2. Bewertungsraster Video (je 1 bis 10, Sekunde 0 bis 3 zählt doppelt)
+## 2a. Gesamtnote ab 25.12.2026: 70 % Wirkung, 30 % Handwerk
+Grund: #9 bis #11 bekamen 8,7 bis 8,9 und blieben unter 1.000 Aufrufen. Das alte Raster maß fast nur Handwerk.
+| Wirkung | Punkte | 8 oder mehr nur, wenn |
+|---|---|---|
+| Einstieg, erste 3 s | 20 | der Satz trifft etwas, worauf der Zuschauer stolz ist, und der zweite Satz sitzt ohne Vorwissen, auch ohne Ton |
+| Bindung | 20 | jeder Satz öffnet eine Frage oder dreht die Lage, kein Satz lässt sich streichen, keine Stelle klingt nach Ende, bevor Schluss ist |
+| Geschichte und Inhalt | 15 | ein Bild trägt von Anfang bis Pointe, eine Tatsache, die man weitererzählt |
+| Gespräch | 10 | zwei Lager, je ein glaubhafter Kommentar in sechs Wörtern, die Frage spaltet |
+| Folgen | 5 | man versteht, dass der Kanal das jedes Mal macht |
+Handwerk: Bild 10, Schnitt und Animation 15, Ton 5, gemessen mit dem Raster unten. Handwerk kann ein schwaches Thema nie ausgleichen.
+
+## 2. Bewertungsraster Video, Handwerk (je 1 bis 10, Sekunde 0 bis 3 zählt doppelt)
 | Kategorie | 8 oder mehr nur, wenn |
 |---|---|
 | Sekunde 0 bis 3 | Frame 0 zeigt Motiv und Konflikt, FRESSE steht vor 0,6 s, erster Bildwechsel bis 1,5 s, der Widerspruch ist bis 3 s ohne Ton erkennbar |
@@ -29,7 +40,7 @@ In der Fachliteratur gelten als Anfängerzeichen: gleichmäßiges Tempo ohne Bes
 | Loop | erster gegen letzten Frame SSIM mindestens 0,98, Sprechpause am Loop höchstens 0,45 s |
 | Überschneidungen | Untertitel, Hände, Requisiten und App-Zeichen berühren sich nie, Text bleibt in x 100 bis 880 |
 
-**Schwelle für FREIGABE:** gewichteter Schnitt mindestens 8,5, Sekunde 0 bis 3 mindestens 9, keine Kategorie unter 8, kein K.-o.-Fehler. Sonst NACHARBEIT.
+**Schwelle für FREIGABE:** Wirkung (2a) mindestens 8,5, Handwerk mindestens 8, Sekunde 0 bis 3 mindestens 9, kein K.-o.-Fehler. Sonst NACHARBEIT.
 **K.-o.-Fehler:** falsche oder unbelegte Zahl, Zahl liest sich im Bild als Gegenteil, Text abgeschnitten oder unsichtbar, Loop springt, Stimme stockt, ein Lager wird verhöhnt, Bild sieht nach Renderfehler aus.
 Handwerk und Wirkung getrennt notieren. Gute Zahlen heben nie die Handwerksnote, schwache senken sie nicht.
 Ton nie "geprüft" nennen, wenn nur Pegel gemessen wurden. Dann steht im Bericht: nur gemessen, nicht gehört.
@@ -53,8 +64,8 @@ Format: **Sekunde | was der Zuschauer sieht | warum es schadet | Soll, messbar |
 Regeln: Erst die Ursache, dann die Folgen (falsche Bildidee geht an den planer, nicht an den cutter). Höchstens sieben Pflichtpunkte, nach Schaden sortiert, Rest unter "Soll" oder "Bekannte Schwächen". Kritik gilt dem Bild, nie der Rolle. Zwei gelungene Stellen nennen, damit sie beim Umbau bleiben. In Runde 2 nur die Prüfbilder ansehen, dazu eine Sekunde davor und danach.
 
 ## 5. Prüfliste je Abnahme
-**Text (autor):** 1. Erster Satz ohne Vorwissen klar. 2. Zwei Ertappt-Sätze in 0 bis 10 s. 3. Experiment als Szene vorstellbar, Beleg vom denker bestätigt. 4. "Warum tust du das?" steht wörtlich in der Mitte. 5. Zwei bis vier Zeilen Antwort mit tieferem Motiv (Angst, Scham, Selbstschutz). Probe: Beschreibt die Antwort nur das Verhalten neu, geht der Text zurück. 6. Pointe fasst die Antwort zusammen und gibt dem Kopf die Schuld, nicht dem Menschen. 7. Ja-oder-nein-Frage über den Zuschauer selbst. 8. Folg-Satz wörtlich: "Folg mir, wenn du wissen willst, warum du tust, was du tust." 9. Loop-Satz führt grammatisch in den ersten Satz. 10. 30 bis 40 s, etwa 95 bis 120 Wörter (bei uns 2,9 bis 3,2 je Sekunde). 11. Trifft eine Ausrede, nie ein Lager.
-**Plan (planer):** 1. Leitmotiv in einem Satz. 2. Mindestens drei Gegenbilder. 3. "Warum tust du das?" bekommt einen eigenen Bildwechsel, die Antwort ein Bild des Motivs, nicht des Verhaltens. 4. Frage und Folg-Satz haben getrennte Bilder, die Folgen-Animation läuft nur unter dem Folg-Satz. 5. Pointe ist das stärkste Bild und hat Haltezeit. 6. Jeder Übergang nennt den Verbleib des alten Bildes. 7. Kein eigenes Ertappt-Standbild. 8. Zwei Nahaufnahmen.
+**Text (autor):** 1. Erster Satz ohne Vorwissen klar. 2. Zwei Ertappt-Sätze in 0 bis 10 s. 3. Experiment als Szene vorstellbar, Beleg vom denker bestätigt. 4. "Warum tust du das?" steht wörtlich in der Mitte. 5. Zwei bis vier Zeilen Antwort mit tieferem Motiv (Angst, Scham, Selbstschutz). Probe: Beschreibt die Antwort nur das Verhalten neu, geht der Text zurück. 6. Pointe fasst die Antwort zusammen und gibt dem Kopf die Schuld, nicht dem Menschen. 7. Ja-oder-nein-Frage über den Zuschauer selbst. 8. Kein gesprochener Folg-Satz. 9. Loop-Satz führt grammatisch in den ersten Satz. 10. 30 bis 36 s, etwa 90 bis 108 Wörter, im Kurztest 60 bis 85 (bei uns 2,9 bis 3,2 je Sekunde). 11. Trifft eine Ausrede, nie ein Lager.
+**Plan (planer):** 1. Leitmotiv in einem Satz. 2. Mindestens drei Gegenbilder. 3. "Warum tust du das?" bekommt einen eigenen Bildwechsel, die Antwort ein Bild des Motivs, nicht des Verhaltens. 4. Die Folgen-Animation beginnt nach der Frage und läuft unter dem Loop-Satz aus. 5. Pointe ist das stärkste Bild und hat Haltezeit. 6. Jeder Übergang nennt den Verbleib des alten Bildes. 7. Kein eigenes Ertappt-Standbild. 8. Zwei Nahaufnahmen.
 **Video (cutter):** 1. Einmal ohne Ton: Versteht man Vorwurf, Experiment, Warum, Pointe? 2. Kontaktbogen alle 2 s, dann jeder Übergang in 0,1 s Schritten. 3. Messwerte. 4. Raster. 5. K.-o.-Fehler. 6. Vergleich mit Paket 33 v3 nebeneinander: Würde der Nutzer es schwächer finden?
 
 ## 6. Befehle (in `video/`, IN = mp4, Bilder ins Scratchpad)

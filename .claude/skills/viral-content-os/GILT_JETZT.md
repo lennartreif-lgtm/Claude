@@ -1,0 +1,33 @@
+# Gilt jetzt (Stand 25.12.2026)
+
+Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTOR_WISSEN.md, MASTERPROMPT.md, den Wissensdateien oder einer Rollenbeschreibung gilt diese Seite. Die älteren Dateien erklären, wie es dazu kam. Geändert wird hier nur nach einem Wunsch des Nutzers oder nach einem ausgewerteten Test (`video/auswertung/TESTS.md`).
+
+## Text
+
+- Einstieg: `Halt deine Fresse mit „<Satz, auf den der Zuschauer stolz ist>.“` Zu jedem Text schreibt der autor fünf verschiedene zweite Sätze samt erstem Bild und begründet die Wahl in einer Zeile. Der zweite Satz trifft sofort, ohne Anlauf.
+- Zwei Lager: Vor dem Schreiben zwei mögliche Kommentare notieren, von jeder Seite einen, höchstens sechs Wörter, mit "ich" oder "mich". Stimmen fast alle dem Satz und der Schlussfrage gleich zu, ist das Thema zu schwach (Nutzer zu "Ich bin gegen Kinderarbeit": "Ist nicht angreifbar genug").
+- Möglichst eine harte, prüfbare Zahl aus Deutschland. Der denker sucht sie, der autor baut sie als Bild ein. Findet sich keine saubere Zahl, bleibt sie weg.
+- Länge: 30 bis 36 s. Nur das Testvideo aus TESTS.md hat 20 bis 30 s, also 60 bis 85 Wörter (die Stimme spricht 3 Wörter je Sekunde, Pausen eingerechnet).
+- Kein gesprochener Folg-Satz mehr. Nach der Ja-oder-nein-Frage läuft die Folgen-Animation in der Pause und unter dem Loop-Satz weiter. Vorlage: `video/src/Treu42.tsx`, ab `T9`.
+- Die Erklärung nennt ein Motiv (Angst, Scham, Selbstschutz). Der Satz "Warum tust du das?" bleibt, bis Test 3 etwas anderes zeigt.
+- Schluss: Ja-oder-nein-Frage über den Zuschauer selbst, danach `Und bevor du das nächste Mal sagst:`.
+- Zielgruppe höchstens 25, auch für Minderjährige passend. Eine Ausrede angreifen, nie eine Gruppe. Keine Parteien, keine Hilfe- oder Krisennummern.
+
+## Bild
+
+- Figuren im Stil "Klare Form" (`video/src/components/Figuren2D.tsx`). Alles 2D. Kein Mischen mit 3D, Fotos, KI-Clips oder gemalten Bildern.
+- Ruhige, natürliche Bewegung: eine große Geste je Person zugleich, 0,7 bis 1,1 s je Weg. Kein Standbild, keine Hektik.
+- Übergänge kommen aus der Handlung. Papier, Tusche, Grau, Rot. Rot gehört dem "du" und dem Rotstift (was nur im Kopf passiert).
+- Untertitel y 1250 bis 1420, x 100 bis 880. Cover im Profil sichtbar von y 243 bis 1677, rotes unterstrichenes "DU", Zeichnung nur in Tusche.
+
+## Ton
+
+- Stimme qwen_e, -14 LUFS, echte CC0-Geräusche aus `video/public/geraeusche/`. Keine Musik, der Nutzer legt in TikTok SYNTHTOPIA darunter.
+
+## Ablauf und Prüfung
+
+1. `python3 video/tools/textpruefung.py <sprechtext.txt>` vor Abnahme 1, ohne Fehler.
+2. Abnahme 1 bewertet nur die Wirkung. Unter 8 bei Einstieg oder Bindung wird nichts gezeichnet.
+3. Vor der Lieferung `video/tools/kontrolle.py`. Es misst Bild, Loop, Stillstand und Lautheit und schreibt die Stimme aus der fertigen Mischung mit.
+4. 24 Stunden nach dem Posten trägt der analyst die Zahlen in `video/auswertung/videos.json` ein.
+5. Je Video ändert sich nur eine Sache gegenüber dem vorigen. Was gerade getestet wird, steht in TESTS.md.

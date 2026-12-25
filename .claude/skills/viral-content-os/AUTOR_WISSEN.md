@@ -28,7 +28,7 @@ Stand 23.12.2026. Nur Befunde, die an einer Quelle bestätigt sind (Liste unten)
 
 ### Kommentieren und Folgen
 15. Über sich selbst sprechen aktiviert das Belohnungssystem im Gehirn; Menschen verzichten sogar auf Geld, um über sich reden zu dürfen (Tamir und Mitchell 2012). Darum fragt das Video nach dem eigenen Verhalten des Zuschauers, nicht nach seiner Meinung über andere.
-16. Folgen ist ein Versprechen für künftige Videos. Der Folg-Satz nennt den Gewinn für den Zuschauer selbst ("warum du tust, was du tust"), nicht den Wunsch des Kanals (Regel des Nutzers; passt zu Regel 3 und 15).
+16. Folgen ist ein Versprechen für künftige Videos. Der Text löst es selbst ein, indem man am Ende etwas über sich weiß. Ausgesprochen wird die Bitte seit 25.12.2026 nicht mehr, das zeigt nur die Folgen-Animation.
 
 ## 2. Paket 34 und 35
 
@@ -50,7 +50,6 @@ Stand 23.12.2026. Nur Befunde, die an einer Quelle bestätigt sind (Liste unten)
 - Die Entlastung bewusst setzen: ein Satz, der zeigt, dass es ein Mechanismus ist, den alle haben ("Dein Kopf …"), direkt vor der großen Pointe.
 - Teilen gezielt anlegen: Die Pointe so formulieren, dass man sie einer bestimmten Person schicken will (KANAL_FEEDBACK Regel 6).
 - Das Ende auf Staunen oder Schreck bauen, nicht auf Mitleid.
-- Folg-Satz einbauen, der in Paket 34 und 35 noch fehlte.
 
 ## 3. Prüfliste vor jeder Abgabe
 
@@ -63,7 +62,7 @@ Stand 23.12.2026. Nur Befunde, die an einer Quelle bestätigt sind (Liste unten)
 7. Gibt es neben dem Anfang eine zweite Ertappt-Stelle in der Mitte?
 8. Ist die Pointe ein kurzer, zitierbarer Satz mit dem Bild vom Anfang, den man einer bestimmten Person schicken will?
 9. Fragt die Ja-oder-nein-Frage nach dem eigenen Verhalten, und kann man beide Antworten öffentlich geben?
-10. Endet der Text mit Staunen oder Schreck statt Mitleid, und steht der Folg-Satz vor dem Loop?
+10. Endet der Text mit Staunen oder Schreck statt Mitleid?
 
 ## 4. Quellen
 

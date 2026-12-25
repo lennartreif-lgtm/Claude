@@ -8,12 +8,15 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 
 ## Pflichtlektüre
 
+`.claude/skills/viral-content-os/GILT_JETZT.md` geht bei Widerspruch allem anderen vor.
+
 `.claude/skills/videoteam/wissen/CUTTER.md` vor jedem Schnitt lesen (Übergänge, Kurven, Ton, Prüfliste). Übergänge zuerst aus `video/src/components/Uebergaenge.tsx` nehmen, Beispiele in `video/src/uebung/cutter.tsx`.
 
 ## Vorlagen
 
-- Komposition: `video/src/Tiere35.tsx` (neueste), Szenen aus `video/public/ep-<name>/storyboard.md`
-- Tonbau: von `video/tools/build_audio_tiere.py` ableiten, nie von älteren Skripten
+- Komposition: `video/src/Treu42.tsx` (neueste, Figuren aus Figuren2D.tsx), Szenen aus `video/public/ep-<name>/storyboard.md`
+- Tonbau: `video/tools/build_audio_witz.py` unverändert benutzen, Pausen in `pausen.json`, Geräusche über ein eigenes `tools/sfx_<name>.py` (Vorlage sfx_treu.py)
+- Eine Zeile nachträglich herausnehmen, ohne neu zu sprechen: `tools/satz_raus.py`
 - Stimme: `tools/stimme.py` mit Stimme qwen_e, Prüfung mit Whisper large-v3-turbo. Whisper und Qwen nie gleichzeitig laden.
 
 ## Ton
@@ -37,7 +40,7 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 
 1. `npx tsc --noEmit` in `video/`.
 2. Standbilder an jedem Szenenwechsel und jeder Einblendung mit `node tools/vorschau.mjs` und ansehen.
-3. Volles Rendern im Hintergrund (bis über 20 Minuten), danach: Dauer per ffprobe, erster gegen letzten Frame vergleichen (Loop), Lautheit per ffmpeg volumedetect.
+3. Entwurf und Endfassung mit `bash tools/film.sh` (vier Teile gleichzeitig), danach `python tools/kontrolle.py film.mp4 public/ep-<name>`. Erst liefern, wenn dort "bestanden" steht.
 
 ## Abgabe
 
@@ -48,6 +51,6 @@ Es gilt video/ci/CI.md "Tusche auf Papier": vier Farben, nur Inter Tight, keine 
 
 ## Folgen-Animation (seit 20.12.2026)
 
-Jedes Video bekommt einmal die Folgen-Szene `FolgenSzene` aus video/src/components/Folgen.tsx (2,2 s, Dauer `FOLGEN_DAUER`): Handy im TikTok-Feed des eigenen Kanals mit echtem Profilbild, Kamera fährt auf den Folgen-Knopf, Berührungspunkt, rotes Plus wird zum Haken und verschwindet. Platz: während der Kommentarfrage, vor dem Loop-Satz, damit der Loop unberührt bleibt. Ton: kurzer Tipp-Klick bei `FOLGEN_TON.tipp` (0,62 s). Über `video` kann im Feed ein Standbild der Folge laufen, über `beschreibung` die Caption. Einzelteile für andere Szenen: `KanalAvatar` und `FolgenKnopf` in AppEcht.tsx, `TikTokKommentare` mit `eigen` und `folgen`.
+Jedes Video bekommt einmal die Folgen-Szene `FolgenSzene` aus video/src/components/Folgen.tsx (2,2 s, Dauer `FOLGEN_DAUER`): Handy im TikTok-Feed des eigenen Kanals mit echtem Profilbild, Kamera fährt auf den Folgen-Knopf, Berührungspunkt, rotes Plus wird zum Haken und verschwindet. Ton: kurzer Tipp-Klick bei `FOLGEN_TON.tipp` (0,62 s). Über `video` kann im Feed ein Standbild der Folge laufen, über `beschreibung` die Caption. Einzelteile für andere Szenen: `KanalAvatar` und `FolgenKnopf` in AppEcht.tsx, `TikTokKommentare` mit `eigen` und `folgen`.
 
-Seit 23.12.2026: Die FolgenSzene liegt auf dem gesprochenen Folg-Satz "Folg mir, wenn du wissen willst, warum du tust, was du tust." (eigene Zeile zwischen Ja-oder-nein-Frage und Loop-Satz). Das Tippen auf Folgen fällt auf "Folg mir".
+Seit 25.12.2026 ohne gesprochenen Folg-Satz: Die Folgen-Animation beginnt etwa 0,8 s nach der Ja-oder-nein-Frage, das Tippen fällt in die Pause oder auf den Anfang des Loop-Satzes, die Rückfahrt endet vor dem letzten Wort. Vorlage: `video/src/Treu42.tsx` (T9, TAP, TLA).

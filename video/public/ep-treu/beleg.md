@@ -16,4 +16,6 @@ Song in TikTok: SYNTHTOPIA, leise unter Stimme und Geräuschen. Geräusche: echt
 
 Bau: Komposition Treu42, Cover CoverTreu, Party und Handy in src/components/PartyWelt.tsx. Geräusche mit tools/sfx_treu.py aus timeline.json, dann tools/build_audio_witz.py. Die Zeitkonstanten stehen in beiden Dateien.
 
+Fassung B (25.12.2026): ohne gesprochenen Folg-Satz, 33,8 s, out/treu42_b.mp4. Das ist Test 1 in video/auswertung/TESTS.md. Die Stimme ist dieselbe Aufnahme, die Zeile wurde mit tools/satz_raus.py herausgenommen.
+
 Posten: am besten am 27.12.2026, das Datum steht im Video auf dem Handy.

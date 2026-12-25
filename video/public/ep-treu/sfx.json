@@ -590,7 +590,7 @@
    "ziel": -16,
    "probe": "266191",
    "start": 0.2,
-   "dur": 4.533,
+   "dur": 4.467,
    "bett": true,
    "breit": true,
    "auf": 0.5,
@@ -623,7 +623,7 @@
    "weg": 0.08
   },
   {
-   "t": 31.4,
+   "t": 31.333,
    "was": "Bild wird Video im Handy",
    "ziel": -16,
    "probe": "402238",
@@ -632,21 +632,7 @@
    "weg": 0.4
   },
   {
-   "t": 32.0,
-   "was": "Partygemurmel",
-   "ziel": -20,
-   "probe": "266192",
-   "start": 4.0,
-   "dur": 3.133,
-   "bett": true,
-   "breit": true,
-   "auf": 0.5,
-   "weg": 0.3,
-   "duck": 6,
-   "lp": 2200
-  },
-  {
-   "t": 32.033,
+   "t": 31.933,
    "was": "Tippen auf Folgen",
    "ziel": -9,
    "treffer": 3.12,
@@ -656,14 +642,28 @@
    "hp": 200
   },
   {
-   "t": 32.083,
+   "t": 31.933,
+   "was": "Partygemurmel",
+   "ziel": -20,
+   "probe": "266192",
+   "start": 4.0,
+   "dur": 1.033,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.3,
+   "duck": 6,
+   "lp": 2200
+  },
+  {
+   "t": 31.983,
    "was": "gefolgt",
    "ziel": -17,
    "synth": "pling",
    "raum": 0.2
   },
   {
-   "t": 34.733,
+   "t": 32.567,
    "was": "Video wird Bild",
    "ziel": -16,
    "probe": "402238",
@@ -672,12 +672,12 @@
    "weg": 0.4
   },
   {
-   "t": 34.833,
+   "t": 32.667,
    "was": "Partygemurmel",
    "ziel": -15,
    "probe": "266191",
    "start": 10.2,
-   "dur": 1.865,
+   "dur": 1.279,
    "bett": true,
    "breit": true,
    "auf": 0.4,
@@ -685,7 +685,7 @@
    "duck": 6
   },
   {
-   "t": 35.709,
+   "t": 33.1,
    "was": "Blase springt auf",
    "ziel": -15,
    "synth": "plopp"

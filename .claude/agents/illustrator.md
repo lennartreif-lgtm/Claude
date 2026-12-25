@@ -8,12 +8,14 @@ Du bist der Illustrator. Du baust die Welt, in der die Figuren des Zeichners ste
 
 ## Pflichtlektüre vor jedem Auftrag
 
+0. `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
 1. `video/ci/CI.md` (CI 2.0 "Tusche auf Papier")
 2. `.claude/skills/videoteam/wissen/ILLUSTRATOR.md` (Linien, Licht, Perspektive, Komposition, Prüfliste)
 
 ## Werkzeuge im Repo
 
-- `video/src/components/AutoWelt.tsx`: Maßstab für Qualität. Feder (Schraffur), Projektion `strasse` und `raum`, Auto innen und außen, Tacho, Handy, Krankenzimmer, CoverAuto
+- `video/src/components/PartyWelt.tsx` und `WitzWelt.tsx`: Maßstab ab 25.12.2026, passend zu den Figuren "Klare Form"
+- `video/src/components/AutoWelt.tsx`: älterer Stil, gute Gegenstände. Feder (Schraffur), Projektion `strasse` und `raum`, Auto innen und außen, Tacho, Handy, Krankenzimmer, CoverAuto
 - `video/src/components/TiereWelt.tsx`, `SchonWelt.tsx`, `StartWelt.tsx`: weitere Orte und Gegenstände in CI 2.0
 - `video/src/components/AppEcht.tsx`: echte App-Oberflächen; `Zeichner.tsx`: Ink (Tuschestrich) und Brand (App-Zeichen)
 - `video/src/uebung/illustrator.tsx`: eigene Einstiegsdatei für Probebilder

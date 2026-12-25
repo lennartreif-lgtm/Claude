@@ -1,23 +1,27 @@
 ---
 name: videoteam
-description: Ablauf, mit dem die Hauptsitzung ein Kurzvideo für "Halt deine Fresse. Psychologie" mit dem eigenen Team (autor, denker, planer, zeichner, illustrator, cutter, regisseur in .claude/agents) auf Profiniveau baut. Nutzen, wenn ein neues Video oder eine Überarbeitung ansteht.
+description: Ablauf, mit dem die Hauptsitzung ein Kurzvideo für "Halt deine Fresse. Psychologie" mit dem eigenen Team (analyst, autor, denker, planer, zeichner, illustrator, cutter, regisseur in .claude/agents) auf Profiniveau baut. Nutzen, wenn ein neues Video oder eine Überarbeitung ansteht.
 ---
 
 # Videoteam
 
 Die Hauptsitzung ist der Produzent. Sie ruft die Rollen als Hilfsagenten auf, gibt ihnen genaue Pfade und übernimmt nur ihre Ergebnisse. Hilfsagenten können keine weiteren Agenten starten, darum läuft jede Übergabe über die Hauptsitzung.
 
+Zuerst `.claude/skills/viral-content-os/GILT_JETZT.md` lesen, es geht allem anderen vor.
+
 ## Ablauf
 
+0. analyst: Zahlen des letzten Videos eintragen, laufenden Test bewerten, eine Empfehlung an den autor.
 1. autor: sucht das Thema selbst aus und schreibt den Sprechtext als schlüssige Geschichte (seit 23.12.2026 immer der erste Schritt, wenn der Nutzer einen neuen Text will).
-1b. denker: prüft jede Studie, jedes Zitat und jede Zahl an der Quelle und meldet Fehler an den autor zurück. Er schreibt den Text nicht um.
-2. regisseur, Abnahme 1. Bei NACHARBEIT zurück an den autor.
+1b. denker: liefert Zahlen aus Deutschland und prüft jede Studie, jedes Zitat und jede Zahl an der Quelle und meldet Fehler an den autor zurück. Er schreibt den Text nicht um.
+2. `tools/textpruefung.py`, dann regisseur, Abnahme 1 (nur Wirkung). Bei NACHARBEIT zurück an den autor. Vorher wird nichts gezeichnet, gesprochen oder geplant.
 3. Nutzer bekommt im Chat nur den Sprechtext und gibt ihn frei. Das Paket kommt nach Notion (Videopakete).
 4. planer: `video/public/ep-<name>/storyboard.md`. regisseur, Abnahme 2.
 5. illustrator liefert zuerst das Stilblatt nach video/ci/CI.md (CI 2.0), regisseur gibt es frei. Dann parallel: Stimme erzeugen (lange Rechenzeit, im Hintergrund), zeichner und illustrator bauen, was das Storyboard unter "Neu zu bauen" verlangt.
 6. cutter: Tonspur, Komposition, Standbilder.
 7. regisseur, Abnahme 3 an Standbildern. Höchstens zwei Runden Nacharbeit.
-8. cutter rendert voll. regisseur prüft die mp4. Dann an den Nutzer schicken, Notion auf "Fertig", committen und pushen.
+8. cutter rendert voll (`tools/film.sh`) und lässt `tools/kontrolle.py` laufen. regisseur prüft die mp4 und schätzt den Abschluss. Dann an den Nutzer schicken, Notion auf "Fertig", committen und pushen.
+9. 24 h nach dem Posten: Der Nutzer schickt einen Screenshot der Übersicht und einen der Bindungskurve, weiter mit Schritt 0.
 
 ## Sparsam bleiben
 

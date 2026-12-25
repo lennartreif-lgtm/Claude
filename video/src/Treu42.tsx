@@ -41,8 +41,9 @@ const GREIF = fr(E.z5 - 0.42), UM = fr(E.drehst5 - 0.02), UM_E = UM + 0.52, LOS 
 const SPOT = LINSE_E, HELL = fr(E.und8 - 0.12), KRONE = fr(E.fuehlt8 - 0.1), AUSREDE = fr(E.ist8 - 0.1), DOCH = auf(E.doch9), ZUM_H2 = fr(DOCH + 0.16), OBEN2 = fr(E.du9 + 0.1), OBEN2_A = OBEN2 - 11 / FPS;
 const AUFD = fr(E.hast9 + 0.06), AUFD_E = AUFD + 0.62, REIN = fr(E.den9 - 0.02), REIN_E = REIN + 22 / FPS, LICHTAUS = fr(E.z10 - 0.52);
 const AUGE = fr(E.z10 - 0.34), AUGE_E = AUGE + 13 / FPS, JA = auf(E.ja10), NEIN = auf(E.nein10), KREIS = fr(E.nein10 + 0.36), KREIS_D = 0.26;
-const T9 = fr(E.z11 - 0.28), FEED_E = T9 + 15 / FPS, TAP = fr(E.mir11 + 0.04), WENDE = fr(E.warum11), RUECK_E = WENDE + 26 / FPS;
-const TLA = fr(E.z12 - 0.02), TLE = TLA + 15 / FPS, MAL = E.mal12;
+// Fassung B (25.12.2026): ohne gesprochenen Folg-Satz. Das Handy mit dem Folgen-Knopf läuft in der Pause nach der Frage und unter dem Loop-Satz.
+const T9 = fr(E.nein10 + 0.84), FEED_E = T9 + 15 / FPS, TAP = fr(E.z11 - 0.04);
+const TLA = fr(E.das11 + 0.02), TLE = TLA + 16 / FPS, WENDE = TLA - 2 / FPS, RUECK_E = TLE, MAL = Math.max(E.mal11, TLE);
 const BLUR: [number, number][] = [[WEIT + 0.1, WEIT + 0.45], [ZUR_KUGEL + 0.12, ZUR_KUGEL + 0.45], [RUNTER + 0.12, RUNTER + 0.5], [ZU_DIR + 0.12, ZU_DIR + 0.45], [OBEN_A + 0.1, OBEN - 0.03], [OBEN + 0.03, OBEN + 0.2], [LINSE + 0.12, LINSE_E - 0.04], [ZUM_H2, OBEN2 - 0.03], [OBEN2 + 0.03, OBEN2 + 0.18], [REIN + 0.2, REIN_E - 0.18], [AUGE, AUGE_E - 0.05], [T9 + 0.05, FEED_E - 0.08], [TLA + 0.08, TLE - 0.08]];
 
 const Svg: React.FC<{children?: React.ReactNode; clip?: string; o?: number}> = ({children, clip, o}) => (
@@ -60,7 +61,7 @@ type KamKey = {t: number; k: Kam; d: number; e?: (u: number) => number};
 const kamBei = (ks: KamKey[], t: number): Kam => ks.reduce((k, q, i) => (i === 0 ? q.k : t <= q.t ? k : kamMix(k, q.k, seg(t, q.t, q.t + q.d, q.e ?? weich))), ks[0].k);
 
 // =====================================================================================================
-// PARTY (Zeile 0 bis 4, 6 bis 8, 10, Video im Handy, 12)
+// PARTY (Zeile 0 bis 4, 6 bis 8, 10, Video im Handy, 11)
 // =====================================================================================================
 const DU = {x: 420, s: 1.1, tisch: 372}, SIE = {x: 884, s: 1.06, tisch: 372};
 const auge = (q: {x: number; s: number; tisch: number}): Pt => [q.x, TH - q.tisch * q.s];
@@ -74,7 +75,7 @@ const KAMS: KamKey[] = [{t: -99, k: K_HOOK, d: 0}, {t: WEIT, k: K_WEIT, d: 0.66}
 // Zoom hält den Zielpunkt im Bild: Bildort und Größe laufen getrennt
 const zuPunkt = (p: Pt, von: Kam, ziel: Pt, z: number, u: number): Kam => umPunkt(p, mixP(insBild(von, p), ziel, cl(u * 1.25)), mixZ(von.z, z, u));
 // ---------- Rollen: wer tut wann was (Zeit t der Handlung, nach T9 läuft sie negativ auf den Loop zu) ----------
-const M12 = (n: string) => E[n] - LT;
+const Z = (x: number) => x - LT;
 const mundW = (t: number) => (mund(t - 0.066) + mund(t - 0.033) + mund(t) + mund(t + 0.033) + mund(t + 0.066)) / 5;
 const redet = (t: number, a: number, e: number) => mundW(t) * seg(t, a - 0.05, a + 0.1, lin) * (1 - seg(t, e, e + 0.15, lin));
 const plaudert = (t: number, a: number, e: number, k: number) => 0.55 * Math.max(0, Math.sin(t * 8.5 + k) + 0.35 * Math.sin(t * 13 + k)) * seg(t, a, a + 0.15, lin) * (1 - seg(t, e, e + 0.15, lin));
@@ -82,19 +83,19 @@ const wiege = (t: number) => 46 * Math.sin((t - NEIN - 0.3) * 4.6) * seg(t, NEIN
 // Regel: je Person eine große Geste zugleich, Weg 0,7 bis 1,1 s.
 const BECHER_AN = WEIT + 0.52, BECHER_WEG = OBEN + 0.4; // die Hand ist dann hinter der Tresenkante oder nicht im Bild
 const DU_R: Rolle = {k: 3,
-  r: [{t: -99, a: 'hoch', dx: 16, dy: 34}, {t: M12('z11') - 0.24, a: 'ruhe', d: 1.1}, {t: M12('warum11') - 0.5, a: 'kopf', d: 1}, {t: M12('was11') - 0.35, a: 'schulterz', d: 0.9}, {t: M12('z12') - 0.3, a: 'ruhe', d: 0.9}, {t: M12('naechste12') - 0.55, a: 'finger', d: 0.9}, {t: -0.98, a: 'herz', d: 0.94},
+  r: [{t: -99, a: 'hoch', dx: 16, dy: 34}, {t: Z(T9) + 0.04, a: 'ruhe', d: 1.1}, {t: -0.98, a: 'herz', d: 0.94},
     {t: WEIT - 0.3, a: 'ruhe', d: 1}, {t: REDEN + 0.1, a: 'offen', d: 0.95}, {t: E.zwei3 + 0.1, a: 'ruhe', d: 0.95}, {t: SCHLUCK - 0.14, a: 'mund', d: 0.7}, {t: SUMM, a: 'ruhe', d: 0.95}, {t: OBEN + 0.4, a: 'ruhe'}, {t: E.warum6 - 0.1, a: 'schulterz', dx: -30, d: 0.85}, {t: E.das6 + 0.4, a: 'ruhe', d: 0.95}, {t: KRONE - 0.05, a: 'herz', d: 0.95}, {t: HELL + 0.1, a: 'ruhe', d: 1}, {t: AUSREDE - 0.25, a: 'schulterz', dx: -44, d: 0.95},
     {t: AUGE - 0.6, a: 'herz', d: 0.4}, {t: E.faengt10 - 0.35, a: 'offen', d: 0.95}, {t: NEIN - 0.42, a: 'hoch', dx: 16, dy: 34, d: 0.7}],
-  l: [{t: -99, a: 'hoch', dx: -31, dy: 34}, {t: M12('z11') - 0.2, a: 'quer', d: 1.05, bogen: 0.42}, {t: M12('wenn11') + 0.3, a: 'ruhe', d: 1}, {t: M12('was11') - 0.35, a: 'schulterz', d: 0.9}, {t: M12('z12') - 0.3, a: 'ruhe', d: 0.9}, {t: E.ich0 + 0.1, a: 'abwehr', d: 0.85}, {t: WEIT - 0.4, a: 'ruhe', d: 0.9},
+  l: [{t: -99, a: 'hoch', dx: -31, dy: 34}, {t: Z(T9) + 0.04, a: 'quer', d: 0.95, bogen: 0.42}, {t: Z(TLA) + 0.02, a: 'ruhe', d: 0.95}, {t: E.ich0 + 0.1, a: 'abwehr', d: 0.85}, {t: WEIT - 0.4, a: 'ruhe', d: 0.9},
     {t: WEIT + 0.55, a: 'prost', dx: 26, dy: -50, d: 0.95}, {t: E.keiner1 + 0.05, a: 'glas', d: 1}, {t: RUNTER, a: 'prost', d: 1}, {t: REDEN, a: 'glas', d: 1}, {t: E.redet3 + 0.35, a: 'prost', d: 1}, {t: ZU_DIR, a: 'ruhe', dy: 60, d: 0.9}, {t: E.warum6 - 0.1, a: 'schulterz', dx: -30, d: 0.85}, {t: E.das6 + 0.4, a: 'ruhe', d: 0.95},
     {t: AUGE - 0.6, a: 'ruhe', d: 0.4}, {t: JA - 0.46, a: 'hoch', dx: -31, dy: 34, d: 0.72}],
-  x: [[-99, 0], [M12('folg11') + 0.1, 0.7], [M12('wenn11') + 0.1, 0], [M12('warum11') - 0.3, -0.45], [M12('was11') - 0.2, 0], [M12('das12') - 0.1, -0.3], [-0.8, 0, 0.75], [E.ich0 + 0.1, -0.5, 0.6], [E.nie0 - 0.05, 0.5, 0.6], [E.fremdgehen0 + 0.15, 0, 0.6], [WEIT + 0.35, -0.75, 0.8], [E.dich1 - 0.1, 0.75, 0.9], [E.will1 + 0.1, 0.1, 0.7], [RUNTER + 0.1, 0.8, 0.9], [ZU_DIR + 0.1, 0.35], [SCHLUCK - 0.05, -0.55, 0.55], [SUMM + 0.05, 0.55, 0.7], [OBEN + 0.4, 0, 0.01], [E.tust6, 0.2], [E.weil7 + 0.1, -0.7, 0.9], [E.noch7, 0.7, 1], [KRONE - 0.1, 0, 0.8], [HELL + 0.05, 0.75, 0.8], [AUSREDE, 0.1, 0.7], [DOCH - 0.02, 0.5, 0.3], [AUGE - 0.6, 0, 0.3], [E.fremdgehen10 - 0.1, 0.35], [E.da10, 0], [JA - 0.3, -0.7, 0.6], [NEIN - 0.25, 0.7, 0.7], [KREIS + 0.02, 0, 0.32]],
-  y: [[-99, 0], [M12('warum11') - 0.4, -0.5], [M12('was11') - 0.2, 0], [0.14, -1.1, 0.34], [MIT + 0.02, 0, 0.6], [WEIT + 0.4, -0.25], [E.will1, 0.35, 0.8], [RUNTER, 0], [SCHLUCK, 0.4, 0.5], [SUMM + 0.05, 0.95, 0.6], [OBEN + 0.4, 0.2, 0.01], [E.tust6, -0.1], [E.weil7 + 0.1, -0.5, 0.9], [KRONE, -0.35, 0.8], [HELL + 0.1, 0], [AUSREDE, -0.4, 0.7], [DOCH - 0.02, 0.9, 0.35], [AUGE - 0.6, 0, 0.3], [E.fremdgehen10 - 0.1, -0.4], [E.da10, 0], [JA - 0.3, -0.5, 0.6], [KREIS + 0.02, 0, 0.32]],
-  roll: [[-99, 0], [M12('folg11'), 4], [M12('wenn11') + 0.1, -4], [M12('was11') - 0.2, 5], [M12('z12'), 0], [M12('naechste12'), -4], [-0.9, 0, 0.85], [E.ich0 + 0.1, -4], [E.fremdgehen0, 3], [WEIT + 0.3, -4, 1], [E.dich1 - 0.1, 4, 1], [E.will1 + 0.1, 7, 1], [RUNTER, 2], [ZU_IHR + 0.2, 6, 1], [REDEN + 0.1, -3, 1], [E.zwei3 + 0.2, 5, 1], [ZU_DIR + 0.2, 0], [SCHLUCK, -6, 0.6], [SUMM, 3], [OBEN + 0.4, 0, 0.01], [E.warum6 + 0.05, 6], [E.weil7, -4, 1], [E.noch7, 4, 1], [KRONE, 0], [HELL + 0.1, 5, 1], [AUSREDE, -4], [AUGE - 0.6, 0, 0.3], [E.faengt10, -5], [E.da10 - 0.1, 3], [JA - 0.4, -5, 0.7], [NEIN - 0.4, 5, 0.8], [KREIS + 0.02, 0, 0.32]],
-  biegen: [[-99, 0], [M12('folg11') - 0.1, 2], [M12('wenn11') + 0.2, -1.5, 1.1], [M12('z12') - 0.1, 0], [M12('naechste12') - 0.3, 1.5], [-0.95, 0, 0.9], [E.ich0 + 0.1, -2], [E.fremdgehen0 - 0.1, 1.5], [WEIT + 0.2, -2.4, 1.1], [E.dich1 - 0.2, 2.2, 1.1], [RUNTER, 1], [REDEN + 0.1, 3, 1.1], [E.stunden3, 1, 1.1], [SCHLUCK - 0.05, -2, 0.7], [SUMM, 1.6], [OBEN + 0.4, 0, 0.01], [E.weil7, -2, 1.1], [E.noch7, 2, 1.1], [KRONE, 0], [HELL + 0.1, 2.4, 1.1], [AUGE - 0.6, 0, 0.3], [JA - 0.4, -2, 0.7], [NEIN - 0.4, 2, 0.8], [KREIS + 0.02, 0, 0.32]],
-  duck: [[-99, 0], [0.3, 30, 0.3], [MIT, 0, 0.7], [E.will1 - 0.05, 34, 1], [RUNTER, 0, 0.9], [SCHLUCK - 0.05, 22, 0.6], [SUMM, 0, 0.8], [KRONE, -26, 1.1], [HELL + 0.2, 0, 1], [DOCH - 0.02, 36, 0.35], [AUGE - 0.6, 0, 0.3]], heb: [[-99, 0], [M12('was11') - 0.3, 0.9], [M12('z12') - 0.1, 0], [0.3, 0.6, 0.3], [MIT, 0], [SCHLUCK, 0.8, 0.5], [SUMM, 0], [E.warum6 + 0.02, 1], [E.das6 + 0.35, 0], [AUSREDE - 0.1, 0.8], [DOCH + 0.3, 0]],
+  x: [[-99, 0], [Z(T9) + 0.3, 0.7], [Z(TLA) - 0.1, 0, 0.75], [E.ich0 + 0.1, -0.5, 0.6], [E.nie0 - 0.05, 0.5, 0.6], [E.fremdgehen0 + 0.15, 0, 0.6], [WEIT + 0.35, -0.75, 0.8], [E.dich1 - 0.1, 0.75, 0.9], [E.will1 + 0.1, 0.1, 0.7], [RUNTER + 0.1, 0.8, 0.9], [ZU_DIR + 0.1, 0.35], [SCHLUCK - 0.05, -0.55, 0.55], [SUMM + 0.05, 0.55, 0.7], [OBEN + 0.4, 0, 0.01], [E.tust6, 0.2], [E.weil7 + 0.1, -0.7, 0.9], [E.noch7, 0.7, 1], [KRONE - 0.1, 0, 0.8], [HELL + 0.05, 0.75, 0.8], [AUSREDE, 0.1, 0.7], [DOCH - 0.02, 0.5, 0.3], [AUGE - 0.6, 0, 0.3], [E.fremdgehen10 - 0.1, 0.35], [E.da10, 0], [JA - 0.3, -0.7, 0.6], [NEIN - 0.25, 0.7, 0.7], [KREIS + 0.02, 0, 0.32]],
+  y: [[-99, 0], [0.14, -1.1, 0.34], [MIT + 0.02, 0, 0.6], [WEIT + 0.4, -0.25], [E.will1, 0.35, 0.8], [RUNTER, 0], [SCHLUCK, 0.4, 0.5], [SUMM + 0.05, 0.95, 0.6], [OBEN + 0.4, 0.2, 0.01], [E.tust6, -0.1], [E.weil7 + 0.1, -0.5, 0.9], [KRONE, -0.35, 0.8], [HELL + 0.1, 0], [AUSREDE, -0.4, 0.7], [DOCH - 0.02, 0.9, 0.35], [AUGE - 0.6, 0, 0.3], [E.fremdgehen10 - 0.1, -0.4], [E.da10, 0], [JA - 0.3, -0.5, 0.6], [KREIS + 0.02, 0, 0.32]],
+  roll: [[-99, 0], [Z(T9) + 0.2, 4], [Z(TLA) - 0.05, 0, 0.9], [E.ich0 + 0.1, -4], [E.fremdgehen0, 3], [WEIT + 0.3, -4, 1], [E.dich1 - 0.1, 4, 1], [E.will1 + 0.1, 7, 1], [RUNTER, 2], [ZU_IHR + 0.2, 6, 1], [REDEN + 0.1, -3, 1], [E.zwei3 + 0.2, 5, 1], [ZU_DIR + 0.2, 0], [SCHLUCK, -6, 0.6], [SUMM, 3], [OBEN + 0.4, 0, 0.01], [E.warum6 + 0.05, 6], [E.weil7, -4, 1], [E.noch7, 4, 1], [KRONE, 0], [HELL + 0.1, 5, 1], [AUSREDE, -4], [AUGE - 0.6, 0, 0.3], [E.faengt10, -5], [E.da10 - 0.1, 3], [JA - 0.4, -5, 0.7], [NEIN - 0.4, 5, 0.8], [KREIS + 0.02, 0, 0.32]],
+  biegen: [[-99, 0], [Z(T9) + 0.1, 2], [Z(TLA) - 0.1, 0, 1], [E.ich0 + 0.1, -2], [E.fremdgehen0 - 0.1, 1.5], [WEIT + 0.2, -2.4, 1.1], [E.dich1 - 0.2, 2.2, 1.1], [RUNTER, 1], [REDEN + 0.1, 3, 1.1], [E.stunden3, 1, 1.1], [SCHLUCK - 0.05, -2, 0.7], [SUMM, 1.6], [OBEN + 0.4, 0, 0.01], [E.weil7, -2, 1.1], [E.noch7, 2, 1.1], [KRONE, 0], [HELL + 0.1, 2.4, 1.1], [AUGE - 0.6, 0, 0.3], [JA - 0.4, -2, 0.7], [NEIN - 0.4, 2, 0.8], [KREIS + 0.02, 0, 0.32]],
+  duck: [[-99, 0], [0.3, 30, 0.3], [MIT, 0, 0.7], [E.will1 - 0.05, 34, 1], [RUNTER, 0, 0.9], [SCHLUCK - 0.05, 22, 0.6], [SUMM, 0, 0.8], [KRONE, -26, 1.1], [HELL + 0.2, 0, 1], [DOCH - 0.02, 36, 0.35], [AUGE - 0.6, 0, 0.3]], heb: [[-99, 0], [0.3, 0.6, 0.3], [MIT, 0], [SCHLUCK, 0.8, 0.5], [SUMM, 0], [E.warum6 + 0.02, 1], [E.das6 + 0.35, 0], [AUSREDE - 0.1, 0.8], [DOCH + 0.3, 0]],
   lach: [[-99, 0], [E.redet3 + 0.3, 0.8], [ZU_DIR, 0]],
-  miene: [[-99, 'stolz'], [M12('folg11') - 0.1, 'froh'], [M12('warum11') - 0.4, 'denkt'], [M12('was11') - 0.2, 'weich'], [M12('z12') - 0.1, 'ernst'], [-0.9, 'stolz', 0.7], [0.14, 'ertappt', 0.26], [MIT + 0.02, 'genervt', 0.35], [E.ich0 - 0.02, 'stolz', 0.4], [WEIT + 0.4, 'froh', 0.7], [E.keiner1 + 0.05, 'sorge', 0.6], [RUNTER, 'ertappt', 0.4], [ZU_IHR + 0.1, 'froh', 0.6], [REDEN + 0.2, 'lacht', 0.5], [ZU_DIR + 0.1, 'froh', 0.4], [SCHLUCK - 0.08, 'ertappt', 0.35], [SUMM + 0.5, 'sorge', 0.5], [OBEN + 0.4, 'ernst', 0.01], [E.weil7, 'denkt', 0.6], [E.noch7 + 0.1, 'froh', 0.6], [KRONE, 'stolz', 0.6], [HELL + 0.2, 'grinst', 0.6], [AUSREDE - 0.05, 'weich', 0.5], [DOCH - 0.02, 'ertappt', 0.22], [AUGE - 0.6, 'ruhig', 0.3], [E.faengt10, 'sorge', 0.5], [JA - 0.3, 'denkt', 0.4], [KREIS - 0.05, 'stolz', 0.38]], blink: [E.fremdgehen0 + 0.4, E.will1 + 0.2, E.das6 + 0.25, E.faengt10 - 0.1]};
+  miene: [[-99, 'stolz'], [Z(T9) + 0.1, 'froh'], [Z(TLA), 'stolz', 0.7], [0.14, 'ertappt', 0.26], [MIT + 0.02, 'genervt', 0.35], [E.ich0 - 0.02, 'stolz', 0.4], [WEIT + 0.4, 'froh', 0.7], [E.keiner1 + 0.05, 'sorge', 0.6], [RUNTER, 'ertappt', 0.4], [ZU_IHR + 0.1, 'froh', 0.6], [REDEN + 0.2, 'lacht', 0.5], [ZU_DIR + 0.1, 'froh', 0.4], [SCHLUCK - 0.08, 'ertappt', 0.35], [SUMM + 0.5, 'sorge', 0.5], [OBEN + 0.4, 'ernst', 0.01], [E.weil7, 'denkt', 0.6], [E.noch7 + 0.1, 'froh', 0.6], [KRONE, 'stolz', 0.6], [HELL + 0.2, 'grinst', 0.6], [AUSREDE - 0.05, 'weich', 0.5], [DOCH - 0.02, 'ertappt', 0.22], [AUGE - 0.6, 'ruhig', 0.3], [E.faengt10, 'sorge', 0.5], [JA - 0.3, 'denkt', 0.4], [KREIS - 0.05, 'stolz', 0.38]], blink: [E.fremdgehen0 + 0.4, E.will1 + 0.2, E.das6 + 0.25, E.faengt10 - 0.1]};
 const SIE_R: Rolle = {k: 5,
   l: [{t: -99, a: 'glas'}, {t: RUNTER + 0.3, a: 'prost', d: 1}, {t: REDEN, a: 'glas', d: 1}, {t: E.stunden3 + 0.1, a: 'prost', d: 1}, {t: SUMM - 0.3, a: 'glas', d: 1}],
   r: [{t: -99, a: 'ruhe'}, {t: ZU_IHR + 0.05, a: 'haare', d: 1}, {t: REDEN + 0.25, a: 'ruhe', d: 1}, {t: E.redet3 + 0.05, a: 'mund', d: 0.95}, {t: E.stunden3 + 0.4, a: 'offen', d: 1}, {t: SUMM, a: 'ruhe', d: 1}, {t: HELL + 0.05, a: 'offen', d: 1}],
@@ -114,7 +115,7 @@ const Fans: React.FC<{t: number}> = ({t}) => { const z = 1 - seg(t, HELL - 0.16,
 const PartySz: React.FC<{t: number; k?: Kam}> = ({t: tt, k: kx}) => {
   const t = tt >= T9 ? tt - LT : tt, w = tt >= AUGE ? tt - LT : tt, k = kx ?? zoomUm(kamBei(KAMS, t), [500, 800], schlag(t, FRESSE, 0.03) * schlag(t, DOCH, 0.05));
   const dunkel = t > OBEN ? 1 - seg(t, HELL, HELL + 0.3, io) : 0, imSaal = t > ZUR_KUGEL + 0.4 && t < AUGE;
-  const pend = 5 * Math.sin((t - SPOT) * 1.7 + 0.6), mD = Math.max(redet(tt, E.ich0, E.fremdgehen0 + 0.62), redet(tt, E.ehrlich10, E.nein10 + 0.5), redet(tt, E.folg11, LT - 0.3), plaudert(t, E.zwei3, ZU_DIR, 1), redet(t, SATZ - 0.2, E.bist3 + 0.2));
+  const pend = 5 * Math.sin((t - SPOT) * 1.7 + 0.6), mD = Math.max(redet(tt, E.ich0, E.fremdgehen0 + 0.62), redet(tt, E.ehrlich10, E.nein10 + 0.5), redet(tt, E.und11, LT - 0.3), plaudert(t, E.zwei3, ZU_DIR, 1), redet(t, SATZ - 0.2, E.bist3 + 0.2));
   const du0 = spiel(DU_R, t, w, {mund: mD, fest: festBei(tt)}), si = spiel(SIE_R, t, w, {mund: Math.max(plaudert(t, REDEN + 0.1, E.zwei3, 0), plaudert(t, E.stunden3 + 0.2, SUMM - 0.4, 2), plaudert(t, HELL + 0.1, AUSREDE + 1, 3))}), wg = tt < T9 ? wiege(tt) / 1.92 : 0;
   const du: Haltung = wg ? {...du0, l: {...du0.l, h: [du0.l.h[0], du0.l.h[1] + wg]}, r: {...du0.r, h: [du0.r.h[0], du0.r.h[1] - wg]}} : du0;
   const komm = seg(t, RUNTER - 0.35, RUNTER + 0.75, aus), sieX = mix(1500, SIE.x, komm), uhr = 22 + 2 * (t > STUNDEN && t < AUGE ? seg(t, STUNDEN, STUNDEN_E, sanft) : 0);
@@ -163,7 +164,7 @@ const SC = POV_LINKS.screen, HS = 1.34, HANDY: Pt = [540, 900];
 const SO: Pt = [HANDY[0] - (SC.w * HS) / 2, HANDY[1] - (SC.h * HS) / 2];
 const KPT = SC.w / 390, H_PT = SC.h / KPT;
 const KN_BILD: Pt = [SO[0] + 358 * KPT * HS, SO[1] + (H_PT - 330 + 22) * KPT * HS];
-const K_KNOPF: Kam = umPunkt(KN_BILD, [690, 900], 1.36), K_VOLL: Kam = umPunkt(HANDY, [540, 960], 1084 / (SC.w * HS));
+const K_KNOPF: Kam = umPunkt(KN_BILD, [748, 900], 1.36), K_VOLL: Kam = umPunkt(HANDY, [540, 960], 1084 / (SC.w * HS));
 const sVoll = 1080 / SC.w, sDeckt = SC.h / 1920;
 const p9 = (t: number) => Math.min(seg(t, T9, FEED_E, weich), 1 - seg(t, TLA, TLE, weich));
 const Video: React.FC<{t: number; bw: number; bh: number}> = ({t, bw, bh}) => { const s = mix(1 / sVoll, sDeckt, p9(t)) * (bw / SC.w); return <div style={{position: 'relative', width: bw, height: bh, overflow: 'hidden', background: K}}>
@@ -171,7 +172,7 @@ const Video: React.FC<{t: number; bw: number; bh: number}> = ({t, bw, bh}) => { 
 const Decke: React.FC<{t: number}> = ({t}) => <AbsoluteFill style={{background: '#DCD3C3'}}><Svg>{Array.from({length: 7}, (_, i) => <path key={i} d={`M ${-40 + i * 200} -40 C ${-70 + i * 200 + 16 * Math.sin(t + i)} 600 ${10 + i * 200} 1200 ${-40 + i * 200} 1980`} fill="none" stroke="#CDC2AF" strokeWidth={i % 2 ? 24 : 7} />)}{Array.from({length: 24}, (_, i) => <path key={i} transform={`translate(${60 + (i % 4) * 320 + (Math.floor(i / 4) % 2) * 160} ${120 + Math.floor(i / 4) * 330}) rotate(${n2(6 * Math.sin(t * 0.9 + i))}) scale(1.9)`} d="M 0 -20 L 5 -6 L 20 -6 L 8 3 L 13 18 L 0 9 L -13 18 L -8 3 L -20 -6 L -5 -6 Z" fill={P} />)}</Svg></AbsoluteFill>;
 const Ende: React.FC<{t: number}> = ({t}) => {
   if (t >= TLE) return <PartySz t={t} />;
-  const u = p9(t), n = seg(t, FEED_E - 0.1, TAP - 0.02, io) * (1 - seg(t, WENDE, RUECK_E, sanft)), k = zoomUm(kamMix(kamMix(K_VOLL, RUHE, u), K_KNOPF, n), [690, 900], mix(1, 1.02, n * seg(t, TAP, WENDE, lin)));
+  const u = p9(t), n = seg(t, FEED_E - 0.1, TAP - 0.02, io) * (1 - seg(t, WENDE, RUECK_E, sanft)), k = zoomUm(kamMix(kamMix(K_VOLL, RUHE, u), K_KNOPF, n), [748, 900], mix(1, 1.02, n * seg(t, TAP, WENDE, lin)));
   const dt = t - TAP, punkt = dt > -0.08 && dt < 0.4 ? {r: 30 + 22 * seg(dt, 0, 0.4, io), o: 0.38 * (dt < 0 ? (dt + 0.08) / 0.08 : 1 - seg(dt, 0.05, 0.4, io))} : null;
   const ui = t < TLA ? 1 - seg(t, T9 + 0.12, FEED_E - 0.04, io) : seg(t, TLA, TLA + 0.2, io), neig = (2.2 * Math.sin(Math.PI * seg(t, WENDE, TLA, sanft)) + 0.5 * Math.sin(t * 1.8) * n + 5 * Math.sin(Math.PI * seg(t, T9, FEED_E + 0.1))) * Math.min(1, u * 3), griff = Math.min(seg(t, T9 + 0.16, FEED_E + 0.02, aus), 1 - seg(t, TLA + 0.02, TLA + 0.3, ein));
   return <AbsoluteFill><Decke t={t} /><Kamera k={k}><div style={{position: 'absolute', inset: 0, transformOrigin: '540px 900px', transform: `rotate(${n2(neig)}deg)`}}>
@@ -284,8 +285,8 @@ const umbruch2 = (ws: Wd[], max: number): (Wd | null)[] => {
 };
 const saetze = (ws: Wd[]): Wd[][] => ws.reduce<Wd[][]>((a, w, i) => { if (imBildwort(w)) { a.push([]); return a; } if (i && /[.:?]$/.test(ws[i - 1].text)) a.push([]); a[a.length - 1].push(w); return a; }, [[]]).filter((q) => q.length > 0);
 const LINES = [...new Set(WORDS.map((w) => w.line))];
-const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => chunk(q, li === 11 ? 16 : 38)).map((ws) => ({li, ws}))));
-const BIS: Record<number, number> = {4: OBEN - 0.06, 12: LT - 0.25, 10: E.ja10 - 0.05, 5: LINSE + 0.1};
+const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => chunk(q, 38)).map((ws) => ({li, ws}))));
+const BIS: Record<number, number> = {4: OBEN - 0.06, 11: LT - 0.25, 10: E.ja10 - 0.05, 5: LINSE + 0.1};
 const PLAK = new Set(LINES), DUNKEL_Z = new Set<number>();
 const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ab = (c: (typeof CHUNKS)[number]) => c.ws[0].start - 0.08;
@@ -294,7 +295,7 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const c = CHUNKS[idx], next = CHUNKS[idx + 1], weiter = next && next.li === c.li && next.ws[0].start - c.ws[c.ws.length - 1].end < 0.5;
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
-  const plakette = PLAK.has(c.li), [lx, lw] = c.li === 11 ? [100, 540] : c.li === 12 ? [165, 690] : [100, 780], top = 1250;
+  const plakette = PLAK.has(c.li), [lx, lw] = c.li === 11 ? [mix(90, 210, seg(t, TLA, TLE, weich)), 600] : [100, 780], top = 1250;
   const zl = umbruch2(c.ws, lw - 48), zeilen = zl.reduce<Wd[][]>((a, w) => { if (w) a[a.length - 1].push(w); else a.push([]); return a; }, [[]]), breit = Math.min(lw, Math.ceil(Math.max(...zeilen.map((q) => textBreite(q.map((w) => w.text).join(' '), 56, 600))) + 92));
   const folge = idx > 0 && CHUNKS[idx - 1].li === c.li, o = plakette && folge ? (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1)) : plakette ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   const rein = plakette && !folge ? seg(t, ab(c), ab(c) + 0.1, aus) : 1, [an, noch] = DUNKEL_Z.has(c.li) ? [P, '#8E877C'] : [K, G];
