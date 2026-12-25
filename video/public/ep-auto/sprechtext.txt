@@ -1,0 +1,13 @@
+[provokation] Halt deine Fresse mit „Ich bin ein guter Autofahrer.“
+[ertappt] Sagst du und tippst bei Tempo hundert eine Nachricht.
+Den Trödler vor dir hupst du an.
+[fakt] Forscher fragen fünfzig Unfallfahrer aus dem Krankenhaus: Wie gut fährst du?
+[staunen] Selbst die halten sich eher für Profis.
+[ertappt] Schaut der andere aufs Handy, ist er ein Idiot. Schaust du, war es wichtig.
+[frage] Warum tust du das?
+[fakt] Weil die Wahrheit Angst macht: Ein Blick, und jemand stirbt.
+Mit der Angst steigst du nicht ein.
+[ertappt] Also nennt dein Kopf Glück einfach Können.
+[frage] Ehrlich: Hast du am Steuer schon aufs Handy geschaut? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:

@@ -1,0 +1,327 @@
+{
+ "hinweis": "Geräuschliste Paket 34 (Cutter, 21.12.2026), gelesen von tools/build_audio_start.py. t in Sekunden (Bildereignis auf den Frame), synth = Funktion im Skript, args = ihre Parameter, gain linear vor dem Summenfaktor 0,36. Nie zwei gleichzeitig, im roten Bild nichts. Der Geräuschbus wird unter 150 Hz beschnitten (SYNTHTOPIA liegt in TikTok darunter).",
+ "stille": [
+  29.98,
+  32.06
+ ],
+ "sfx": [
+  {
+   "t": 0.473,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.28,
+   "was": "Rotstift unter FRESSE (Schlag 1)"
+  },
+  {
+   "t": 1.42,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.45,
+    "hi": 3200
+   },
+   "gain": 0.17,
+   "was": "Luftzug, Kamera taucht ins Video"
+  },
+  {
+   "t": 3.833,
+   "synth": "tone",
+   "args": {
+    "f": 2900,
+    "dur": 0.11,
+    "decay": 6
+   },
+   "gain": 0.13,
+   "was": "Kassen-Piep"
+  },
+  {
+   "t": 5.2,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.32,
+    "hi": 3600
+   },
+   "gain": 0.19,
+   "was": "Reißschwenk zum Typen"
+  },
+  {
+   "t": 7.1,
+   "synth": "klick",
+   "gain": 0.2,
+   "was": "Turnschuhe landen"
+  },
+  {
+   "t": 7.3,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.38,
+    "hi": 2600
+   },
+   "gain": 0.12,
+   "was": "Mappe fliegt"
+  },
+  {
+   "t": 8.6,
+   "synth": "papier",
+   "args": {
+    "n": 2
+   },
+   "gain": 0.22,
+   "was": "Umschlag schabt über den Boden"
+  },
+  {
+   "t": 9.1,
+   "synth": "knack",
+   "gain": 0.2,
+   "was": "Leiter hebt sich, Holz knarzt"
+  },
+  {
+   "t": 9.52,
+   "synth": "knack",
+   "gain": 0.22,
+   "was": "zweiter Umschlag, Holz knarzt"
+  },
+  {
+   "t": 10.4,
+   "synth": "pick",
+   "gain": 0.3,
+   "was": "Holz-Klack, alle drei greifen"
+  },
+  {
+   "t": 10.9,
+   "synth": "pick",
+   "gain": 0.3,
+   "was": "Holz-Klack, zweite Sprosse"
+  },
+  {
+   "t": 11.517,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.32
+   },
+   "gain": 0.26,
+   "was": "Rotstift unter den Umschlägen"
+  },
+  {
+   "t": 12.64,
+   "synth": "ticks",
+   "args": {
+    "n": 6,
+    "dt": 0.06,
+    "f": 2400
+   },
+   "gain": 0.14,
+   "was": "hundert Kinder ploppen ein"
+  },
+  {
+   "t": 14.95,
+   "synth": "ticks",
+   "args": {
+    "n": 4,
+    "dt": 0.07,
+    "f": 2600
+   },
+   "gain": 0.2,
+   "was": "Zählwerk 79 rollt"
+  },
+  {
+   "t": 15.367,
+   "synth": "klick",
+   "gain": 0.36,
+   "was": "Zählwerk rastet bei 79"
+  },
+  {
+   "t": 18.55,
+   "synth": "ticks",
+   "args": {
+    "n": 4,
+    "dt": 0.07,
+    "f": 2600
+   },
+   "gain": 0.2,
+   "was": "Zählwerk 27 rollt"
+  },
+  {
+   "t": 18.933,
+   "synth": "klick",
+   "gain": 0.36,
+   "was": "Zählwerk rastet bei 27"
+  },
+  {
+   "t": 19.03,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.26,
+   "was": "Rotstift schraffiert die Lücke"
+  },
+  {
+   "t": 19.45,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.4,
+    "hi": 3000
+   },
+   "gain": 0.15,
+   "was": "Zoom in den Punkt"
+  },
+  {
+   "t": 20.25,
+   "synth": "pick",
+   "gain": 0.22,
+   "was": "Leiterstoß 1"
+  },
+  {
+   "t": 21.117,
+   "synth": "pick",
+   "gain": 0.22,
+   "was": "Leiterstoß 2"
+  },
+  {
+   "t": 21.983,
+   "synth": "pick",
+   "gain": 0.22,
+   "was": "Leiterstoß 3"
+  },
+  {
+   "t": 22.85,
+   "synth": "pick",
+   "gain": 0.22,
+   "was": "Leiterstoß 4"
+  },
+  {
+   "t": 23.717,
+   "synth": "pick",
+   "gain": 0.22,
+   "was": "Leiterstoß 5"
+  },
+  {
+   "t": 24.583,
+   "synth": "pick",
+   "gain": 0.22,
+   "was": "Leiterstoß 6"
+  },
+  {
+   "t": 26.55,
+   "synth": "papier",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.2,
+   "was": "Ururururenkelin kommt oben an"
+  },
+  {
+   "t": 33.284,
+   "synth": "klick",
+   "gain": 0.26,
+   "was": "Tipp auf Folgen (FOLGEN_TON.tipp)"
+  },
+  {
+   "t": 34.87,
+   "synth": "wisch",
+   "gain": 0.2,
+   "was": "Kommentarfenster fährt hoch"
+  },
+  {
+   "t": 35.42,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.26,
+   "was": "Rotkreis um das Eingabefeld"
+  },
+  {
+   "t": 35.79,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.24,
+   "was": "Daumen tippt ins Feld"
+  },
+  {
+   "t": 36.27,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 1"
+  },
+  {
+   "t": 36.508,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 2"
+  },
+  {
+   "t": 36.746,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 3"
+  },
+  {
+   "t": 36.984,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 4"
+  },
+  {
+   "t": 37.222,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 5"
+  },
+  {
+   "t": 37.46,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 6"
+  },
+  {
+   "t": 37.699,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 7"
+  },
+  {
+   "t": 37.937,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 8"
+  }
+ ]
+}

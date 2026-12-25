@@ -1,0 +1,570 @@
+{
+ "hinweis": "Geräuschliste Paket 39 (24.12.2026), gelesen von tools/build_audio_spass.py. t in Sekunden, gain linear vor dem Summenfaktor 0,36, ziel = Pegel zur Stimme in dB. stille: nach dem letzten Treffer bis Ehrlich liegt nur die Stimme.",
+ "stille": [
+  28.42,
+  29.0
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "synth": "klatscher",
+   "args": {
+    "var": 0
+   },
+   "gain": 0.5917,
+   "was": "Faust auf den Tisch (Frame 0)",
+   "ziel": -10
+  },
+  {
+   "t": 0.367,
+   "synth": "plakette",
+   "args": {},
+   "gain": 0.8652,
+   "was": "Schlag FRESSE",
+   "ziel": -8
+  },
+  {
+   "t": 0.62,
+   "synth": "kante",
+   "args": {
+    "dur": 0.2
+   },
+   "gain": 0.4979,
+   "was": "Rotstift unter FRESSE",
+   "ziel": -17
+  },
+  {
+   "t": 2.1,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.5335,
+   "was": "Handy dreht sich zu uns",
+   "ziel": -15
+  },
+  {
+   "t": 2.62,
+   "synth": "schleif",
+   "args": {
+    "dur": 0.7
+   },
+   "gain": 0.3484,
+   "was": "Schnittlinie läuft um den Kopf",
+   "ziel": -18
+  },
+  {
+   "t": 3.433,
+   "synth": "abziehen",
+   "args": {
+    "dur": 0.26
+   },
+   "gain": 0.585,
+   "was": "Sticker löst sich",
+   "ziel": -12
+  },
+  {
+   "t": 4.28,
+   "synth": "klatscher",
+   "args": {
+    "var": 1
+   },
+   "gain": 1.1019,
+   "was": "Sticker landet im Chat",
+   "ziel": -10
+  },
+  {
+   "t": 4.533,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.2865,
+   "was": "Chat Mia lacht",
+   "ziel": -13
+  },
+  {
+   "t": 4.833,
+   "synth": "klatscher",
+   "args": {
+    "var": 1
+   },
+   "gain": 0.391,
+   "was": "Chat Clown",
+   "ziel": -13
+  },
+  {
+   "t": 5.067,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.2865,
+   "was": "Chat Can schreibt",
+   "ziel": -13
+  },
+  {
+   "t": 5.267,
+   "synth": "klatscher",
+   "args": {
+    "var": 3
+   },
+   "gain": 0.7114,
+   "was": "Chat Esel",
+   "ziel": -13
+  },
+  {
+   "t": 5.467,
+   "synth": "klatscher",
+   "args": {
+    "var": 4
+   },
+   "gain": 0.391,
+   "was": "Chat X-Augen",
+   "ziel": -13
+  },
+  {
+   "t": 5.633,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.2865,
+   "was": "Chat Mia schreibt",
+   "ziel": -13
+  },
+  {
+   "t": 5.8,
+   "synth": "klatscher",
+   "args": {
+    "var": 6
+   },
+   "gain": 0.5651,
+   "was": "Chat Teufel",
+   "ziel": -13
+  },
+  {
+   "t": 5.967,
+   "synth": "klatscher",
+   "args": {
+    "var": 7
+   },
+   "gain": 0.6055,
+   "was": "Chat Clown nochmal",
+   "ziel": -13
+  },
+  {
+   "t": 6.133,
+   "synth": "klatscher",
+   "args": {
+    "var": 8
+   },
+   "gain": 0.8553,
+   "was": "Chat HEUL DOCH",
+   "ziel": -13
+  },
+  {
+   "t": 6.7,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.3215,
+   "was": "Ben lacht mit",
+   "ziel": -12
+  },
+  {
+   "t": 7.28,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.5397,
+   "was": "zurück an den Tisch",
+   "ziel": -15
+  },
+  {
+   "t": 10.767,
+   "synth": "klatscher",
+   "args": {
+    "var": 0
+   },
+   "gain": 0.5522,
+   "was": "Roulette 1",
+   "ziel": -14.0
+  },
+  {
+   "t": 10.967,
+   "synth": "klatscher",
+   "args": {
+    "var": 1
+   },
+   "gain": 0.5986,
+   "was": "Roulette 2",
+   "ziel": -13.6
+  },
+  {
+   "t": 11.2,
+   "synth": "klatscher",
+   "args": {
+    "var": 2
+   },
+   "gain": 0.6196,
+   "was": "Roulette 3",
+   "ziel": -13.2
+  },
+  {
+   "t": 11.4,
+   "synth": "klatscher",
+   "args": {
+    "var": 3
+   },
+   "gain": 0.6951,
+   "was": "Roulette 4",
+   "ziel": -12.8
+  },
+  {
+   "t": 11.633,
+   "synth": "klatscher",
+   "args": {
+    "var": 4
+   },
+   "gain": 0.2524,
+   "was": "Roulette 5",
+   "ziel": -12.4
+  },
+  {
+   "t": 11.833,
+   "synth": "klatscher",
+   "args": {
+    "var": -2
+   },
+   "gain": 1.0767,
+   "was": "bleibt bei ihm",
+   "ziel": -8
+  },
+  {
+   "t": 13.62,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.5459,
+   "was": "dein Sticker kommt",
+   "ziel": -14
+  },
+  {
+   "t": 14.3,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.7623,
+   "was": "du schiebst ihn weg",
+   "ziel": -13
+  },
+  {
+   "t": 15.233,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1611,
+   "was": "HA 1",
+   "ziel": -18
+  },
+  {
+   "t": 15.433,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1611,
+   "was": "HA 2",
+   "ziel": -18
+  },
+  {
+   "t": 15.667,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1611,
+   "was": "HA 3",
+   "ziel": -18
+  },
+  {
+   "t": 15.833,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1611,
+   "was": "HA 4",
+   "ziel": -18
+  },
+  {
+   "t": 16.0,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1611,
+   "was": "HA 5",
+   "ziel": -18
+  },
+  {
+   "t": 16.167,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.0314,
+   "was": "HA 6",
+   "ziel": -18
+  },
+  {
+   "t": 16.567,
+   "synth": "plakette",
+   "args": {},
+   "gain": 0.6414,
+   "was": "FEIGE",
+   "ziel": -10
+  },
+  {
+   "t": 16.86,
+   "synth": "kante",
+   "args": {
+    "dur": 0.2
+   },
+   "gain": 0.4387,
+   "was": "Rotstift unter FEIGE",
+   "ziel": -18
+  },
+  {
+   "t": 18.574,
+   "synth": "vibrieren",
+   "args": {},
+   "gain": 0.3252,
+   "was": "Handy vibriert 1",
+   "ziel": -11
+  },
+  {
+   "t": 19.294,
+   "synth": "vibrieren",
+   "args": {},
+   "gain": 0.3252,
+   "was": "Handy vibriert 2",
+   "ziel": -11
+  },
+  {
+   "t": 19.744,
+   "synth": "vibrieren",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.2768,
+   "was": "Handy vibriert 3",
+   "ziel": -11
+  },
+  {
+   "t": 20.12,
+   "synth": "klatscher",
+   "args": {
+    "var": 2
+   },
+   "gain": 0.9165,
+   "was": "sein Gesicht groß",
+   "ziel": -10
+  },
+  {
+   "t": 20.92,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.3691,
+   "was": "ins Zimmer",
+   "ziel": -18
+  },
+  {
+   "t": 22.0,
+   "synth": "senden",
+   "args": {},
+   "gain": 0.4047,
+   "was": "Lachsmiley geht raus",
+   "ziel": -13
+  },
+  {
+   "t": 22.3,
+   "synth": "klatscher",
+   "args": {
+    "var": 3
+   },
+   "gain": 0.6055,
+   "was": "Smiley sitzt auf dem Gesicht",
+   "ziel": -13
+  },
+  {
+   "t": 23.5,
+   "synth": "kloss",
+   "args": {},
+   "gain": 0.4001,
+   "was": "Smiley schlägt unten auf",
+   "ziel": -14
+  },
+  {
+   "t": 24.333,
+   "synth": "klatscher",
+   "args": {
+    "var": 0
+   },
+   "gain": 0.8456,
+   "was": "HEUL DOCH kommt zurück",
+   "ziel": -11
+  },
+  {
+   "t": 24.55,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.2276,
+   "was": "Can schreibt",
+   "ziel": -15
+  },
+  {
+   "t": 24.76,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1538,
+   "was": "Du schreibst",
+   "ziel": -15
+  },
+  {
+   "t": 24.933,
+   "synth": "klatscher",
+   "args": {
+    "var": 2
+   },
+   "gain": 0.6563,
+   "was": "X-Augen kommt",
+   "ziel": -13
+  },
+  {
+   "t": 25.22,
+   "synth": "backspace",
+   "args": {
+    "n": 9,
+    "dt": 0.075
+   },
+   "gain": 1.1146,
+   "was": "er löscht alles",
+   "ziel": -17
+  },
+  {
+   "t": 27.567,
+   "synth": "klatscher",
+   "args": {
+    "var": 0
+   },
+   "gain": 1.0283,
+   "was": "Treffer 1",
+   "ziel": -11
+  },
+  {
+   "t": 27.827,
+   "synth": "klatscher",
+   "args": {
+    "var": 1
+   },
+   "gain": 0.7033,
+   "was": "Treffer 2",
+   "ziel": -11
+  },
+  {
+   "t": 28.052,
+   "synth": "klatscher",
+   "args": {
+    "var": 2
+   },
+   "gain": 0.8956,
+   "was": "Treffer 3",
+   "ziel": -10
+  },
+  {
+   "t": 28.232,
+   "synth": "klatscher",
+   "args": {
+    "var": 3
+   },
+   "gain": 0.8752,
+   "was": "Treffer 4",
+   "ziel": -11
+  },
+  {
+   "t": 29.03,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.5397,
+   "was": "sein Sticker groß",
+   "ziel": -15
+  },
+  {
+   "t": 31.2,
+   "synth": "klatscher",
+   "args": {
+    "var": -2
+   },
+   "gain": 1.521,
+   "was": "dein Gesicht",
+   "ziel": -7
+  },
+  {
+   "t": 31.672,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.2553,
+   "was": "Clownsnase auf dir",
+   "ziel": -14
+  },
+  {
+   "t": 33.067,
+   "synth": "kante",
+   "args": {
+    "dur": 0.28
+   },
+   "gain": 0.5335,
+   "was": "Rotkreis um JA NEIN",
+   "ziel": -16
+  },
+  {
+   "t": 34.24,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.32
+   },
+   "gain": 0.47,
+   "was": "Bild wird Video",
+   "ziel": -16
+  },
+  {
+   "t": 34.867,
+   "synth": "klick",
+   "args": {},
+   "gain": 0.5213,
+   "was": "Tippen auf Folgen",
+   "ziel": -12
+  },
+  {
+   "t": 35.92,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.1808,
+   "was": "Häkchen",
+   "ziel": -17
+  },
+  {
+   "t": 37.78,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.32
+   },
+   "gain": 0.4646,
+   "was": "ins Handy",
+   "ziel": -16
+  },
+  {
+   "t": 38.58,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.1747,
+   "was": "Sticker fliegt weg",
+   "ziel": -15
+  },
+  {
+   "t": 38.85,
+   "synth": "plopp",
+   "args": {},
+   "gain": 0.2865,
+   "was": "Blase springt auf",
+   "ziel": -13
+  }
+ ]
+}

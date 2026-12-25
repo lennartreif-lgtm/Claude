@@ -1,0 +1,31 @@
+{
+  "hinweis": "Geräuschliste Paket 33 (Cutter, 19.12.2026), gelesen von tools/build_audio_schon.py. t in Sekunden (Bildereignis auf den Frame), synth = Funktion im Skript, args = ihre Parameter, gain linear vor dem Summenfaktor 0,36. Nie zwei gleichzeitig, in 'stille' nichts. Der Geräuschbus wird unter 150 Hz beschnitten (SYNTHTOPIA liegt in TikTok darunter).",
+  "stille": [26.222, 29.132],
+  "sfx": [
+    {"t": 0.38, "synth": "scratch", "args": {"dur": 0.3}, "gain": 0.3, "was": "Rotstift unter FRESSE (Schlag 1)"},
+    {"t": 1.46, "synth": "whoosh", "args": {"dur": 0.5, "hi": 3200}, "gain": 0.18, "was": "Luftzug, Kamera taucht in die Blase"},
+    {"t": 2.9, "synth": "klick", "gain": 0.2, "was": "Löffel am Topf"},
+    {"t": 4.7, "synth": "klick", "gain": 0.26, "was": "Tasse"},
+    {"t": 5.02, "synth": "whoosh", "args": {"dur": 0.3, "hi": 3600}, "gain": 0.2, "was": "Reißschwenk ins Büro"},
+    {"t": 5.65, "synth": "knack", "gain": 0.2, "was": "Bürostuhl knarzt"},
+    {"t": 6.98, "synth": "whoosh", "args": {"dur": 0.15, "hi": 3000}, "gain": 0.14, "was": "Kippfahrt auf den Tisch"},
+    {"t": 7.824, "synth": "scratch", "args": {"dur": 0.4}, "gain": 0.28, "was": "Rotstift schraffiert die Lücke"},
+    {"t": 8.7, "synth": "tipp", "args": {"n": 6, "dt": 0.09}, "gain": 0.25, "was": "Tippen"},
+    {"t": 10.172, "synth": "plopp", "gain": 0.3, "was": "Antwort springt auf"},
+    {"t": 11.57, "synth": "whoosh", "args": {"dur": 0.32, "hi": 2600}, "gain": 0.18, "was": "Blase fährt zur Bühne"},
+    {"t": 12.212, "synth": "knack", "gain": 0.24, "was": "Holz knarzt, Portal zieht sich zusammen"},
+    {"t": 13.0, "synth": "whoosh", "args": {"dur": 0.3, "hi": 2200}, "gain": 0.16, "was": "Vorhang"},
+    {"t": 13.392, "synth": "klick", "gain": 0.35, "was": "Klopfer-Schlag"},
+    {"t": 15.772, "synth": "stempel", "gain": 0.4, "was": "Stempel 2000 (Schlag)"},
+    {"t": 18.132, "synth": "scratch", "args": {"dur": 0.45}, "gain": 0.28, "was": "Rotstift unter gewaltfreie Erziehung"},
+    {"t": 19.7, "synth": "papier", "args": {"n": 3}, "gain": 0.28, "was": "Seite blättert"},
+    {"t": 20.96, "synth": "ticks", "args": {"n": 3, "dt": 0.07, "f": 2600}, "gain": 0.22, "was": "Zählwerk rollt"},
+    {"t": 21.312, "synth": "klick", "gain": 0.38, "was": "Zählwerk rastet ein (Schlag 2)"},
+    {"t": 22.872, "synth": "scratch", "args": {"dur": 0.4}, "gain": 0.28, "was": "Rotstift unter 1997"},
+    {"t": 23.9, "synth": "papier", "args": {"n": 1}, "gain": 0.18, "was": "Blase senkt sich, Papier tippt an"},
+    {"t": 29.62, "synth": "wisch", "gain": 0.2, "was": "Kommentarfenster fährt hoch"},
+    {"t": 31.906, "synth": "scratch", "args": {"dur": 0.5}, "gain": 0.28, "was": "Rotkreis um das Eingabefeld"},
+    {"t": 33.3, "synth": "wisch", "gain": 0.2, "was": "Daumen wischt, App-Wechsel"},
+    {"t": 35.1, "synth": "plopp", "gain": 0.3, "was": "Mamas Antwort springt auf (Loop)"}
+  ]
+}

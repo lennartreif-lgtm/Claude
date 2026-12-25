@@ -1,0 +1,5 @@
+Quelle: https://github.com/charlie947/motion-graphics-skills
+Pfad: skills/animated-chart
+Commit: 229022ebca76972e119e36ada23a1648d51665ab
+Lizenz: MIT (LICENSE daneben)
+Uebernommen: 2026-12-13 nach skill-inspector APPROVE (Score 0/100 LOW)

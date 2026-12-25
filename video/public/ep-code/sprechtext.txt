@@ -1,0 +1,13 @@
+[provokation] Halt deine Fresse mit „Ich vertraue dir.“
+[ertappt] Du kennst den Code und wartest, bis die Dusche läuft.
+Dann liest du jeden Chat. Sogar den mit Mama.
+Du findest nichts. Also suchst du weiter.
+[frage] Warum tust du das?
+[staunen] Weil dich eine Frage auffrisst: Bin ich genug?
+Die stellst du aber keinem. Du stellst sie dem Handy.
+Und egal, was da steht: Beruhigt bist du nur bis morgen.
+[ertappt] Die Dusche geht aus. Du legst es zurück, genau so, wie es lag.
+[provokation] Jetzt hat wirklich einer von euch ein Geheimnis. Du.
+[frage] Ehrlich: Würdest du dein Handy jetzt entsperrt rübergeben? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:

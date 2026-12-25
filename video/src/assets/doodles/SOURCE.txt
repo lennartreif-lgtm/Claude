@@ -1,0 +1,5 @@
+Quelle: https://github.com/oreo-design/doodle-icons
+Commit: b92a9e6
+Lizenz: MIT (LICENSE in diesem Ordner)
+Uebernommen: 14.12.2026, nur die statischen Pfade aus icons/, in doodles.ts umgewandelt
+Auch eingebaut (npm, feste Version): roughjs 4.6.6 (MIT, rough-stuff/rough), @remotion/motion-blur, @remotion/light-leaks, @remotion/layout-utils 4.0.544

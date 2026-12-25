@@ -1,0 +1,854 @@
+{
+ "duration": 38.884,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.44,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.44,
+   "end": 0.82,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.82,
+   "end": 1.0,
+   "line": 0
+  },
+  {
+   "text": "„ich",
+   "start": 1.029,
+   "end": 1.249,
+   "line": 0
+  },
+  {
+   "text": "brauch",
+   "start": 1.249,
+   "end": 1.529,
+   "line": 0
+  },
+  {
+   "text": "niemanden“.",
+   "start": 1.529,
+   "end": 2.109,
+   "line": 0
+  },
+  {
+   "text": "Du",
+   "start": 2.309,
+   "end": 2.484,
+   "line": 1
+  },
+  {
+   "text": "bist",
+   "start": 2.484,
+   "end": 2.684,
+   "line": 1
+  },
+  {
+   "text": "einsam",
+   "start": 2.684,
+   "end": 3.204,
+   "line": 1
+  },
+  {
+   "text": "und",
+   "start": 3.204,
+   "end": 3.404,
+   "line": 1
+  },
+  {
+   "text": "nennst",
+   "start": 3.404,
+   "end": 3.724,
+   "line": 1
+  },
+  {
+   "text": "es",
+   "start": 3.724,
+   "end": 3.844,
+   "line": 1
+  },
+  {
+   "text": "Freiheit.",
+   "start": 3.844,
+   "end": 4.164,
+   "line": 1
+  },
+  {
+   "text": "Warum?",
+   "start": 4.504,
+   "end": 4.824,
+   "line": 2
+  },
+  {
+   "text": "Kommt",
+   "start": 5.084,
+   "end": 5.404,
+   "line": 2
+  },
+  {
+   "text": "am",
+   "start": 5.404,
+   "end": 5.504,
+   "line": 2
+  },
+  {
+   "text": "Ende.",
+   "start": 5.504,
+   "end": 5.744,
+   "line": 2
+  },
+  {
+   "text": "Dreihundert",
+   "start": 5.944,
+   "end": 6.388,
+   "line": 3
+  },
+  {
+   "text": "Kontakte",
+   "start": 6.388,
+   "end": 6.968,
+   "line": 3
+  },
+  {
+   "text": "im",
+   "start": 6.968,
+   "end": 7.108,
+   "line": 3
+  },
+  {
+   "text": "Handy.",
+   "start": 7.108,
+   "end": 7.368,
+   "line": 3
+  },
+  {
+   "text": "Um",
+   "start": 7.608,
+   "end": 7.853,
+   "line": 4
+  },
+  {
+   "text": "drei",
+   "start": 7.853,
+   "end": 8.073,
+   "line": 4
+  },
+  {
+   "text": "Uhr",
+   "start": 8.073,
+   "end": 8.273,
+   "line": 4
+  },
+  {
+   "text": "nachts",
+   "start": 8.273,
+   "end": 8.533,
+   "line": 4
+  },
+  {
+   "text": "rufst",
+   "start": 8.533,
+   "end": 8.833,
+   "line": 4
+  },
+  {
+   "text": "du",
+   "start": 8.833,
+   "end": 8.913,
+   "line": 4
+  },
+  {
+   "text": "keinen",
+   "start": 8.913,
+   "end": 9.153,
+   "line": 4
+  },
+  {
+   "text": "davon",
+   "start": 9.153,
+   "end": 9.433,
+   "line": 4
+  },
+  {
+   "text": "an.",
+   "start": 9.433,
+   "end": 9.713,
+   "line": 4
+  },
+  {
+   "text": "Zum",
+   "start": 10.053,
+   "end": 10.213,
+   "line": 5
+  },
+  {
+   "text": "Geburtstag",
+   "start": 10.213,
+   "end": 10.833,
+   "line": 5
+  },
+  {
+   "text": "schreibt",
+   "start": 10.833,
+   "end": 11.113,
+   "line": 5
+  },
+  {
+   "text": "dir",
+   "start": 11.113,
+   "end": 11.273,
+   "line": 5
+  },
+  {
+   "text": "nur",
+   "start": 11.273,
+   "end": 11.473,
+   "line": 5
+  },
+  {
+   "text": "die",
+   "start": 11.473,
+   "end": 11.633,
+   "line": 5
+  },
+  {
+   "text": "Krankenkasse.",
+   "start": 11.633,
+   "end": 12.253,
+   "line": 5
+  },
+  {
+   "text": "Mit",
+   "start": 12.593,
+   "end": 12.733,
+   "line": 6
+  },
+  {
+   "text": "vierzig:",
+   "start": 12.733,
+   "end": 13.073,
+   "line": 6
+  },
+  {
+   "text": "Haus,",
+   "start": 13.333,
+   "end": 13.693,
+   "line": 6
+  },
+  {
+   "text": "Kind,",
+   "start": 13.777,
+   "end": 14.077,
+   "line": 6
+  },
+  {
+   "text": "Kollegen.",
+   "start": 14.204,
+   "end": 14.604,
+   "line": 6
+  },
+  {
+   "text": "Und",
+   "start": 14.944,
+   "end": 15.181,
+   "line": 7
+  },
+  {
+   "text": "keiner",
+   "start": 15.181,
+   "end": 15.461,
+   "line": 7
+  },
+  {
+   "text": "weiß,",
+   "start": 15.461,
+   "end": 15.741,
+   "line": 7
+  },
+  {
+   "text": "wie",
+   "start": 15.841,
+   "end": 15.901,
+   "line": 7
+  },
+  {
+   "text": "es",
+   "start": 15.901,
+   "end": 16.001,
+   "line": 7
+  },
+  {
+   "text": "dir",
+   "start": 16.001,
+   "end": 16.101,
+   "line": 7
+  },
+  {
+   "text": "wirklich",
+   "start": 16.101,
+   "end": 16.401,
+   "line": 7
+  },
+  {
+   "text": "geht.",
+   "start": 16.401,
+   "end": 16.641,
+   "line": 7
+  },
+  {
+   "text": "„Ich",
+   "start": 16.841,
+   "end": 17.075,
+   "line": 8
+  },
+  {
+   "text": "bin",
+   "start": 17.075,
+   "end": 17.215,
+   "line": 8
+  },
+  {
+   "text": "halt",
+   "start": 17.215,
+   "end": 17.435,
+   "line": 8
+  },
+  {
+   "text": "introvertiert.“",
+   "start": 17.435,
+   "end": 18.095,
+   "line": 8
+  },
+  {
+   "text": "Nein.",
+   "start": 18.435,
+   "end": 18.755,
+   "line": 9
+  },
+  {
+   "text": "Du",
+   "start": 19.015,
+   "end": 19.175,
+   "line": 9
+  },
+  {
+   "text": "bist",
+   "start": 19.175,
+   "end": 19.355,
+   "line": 9
+  },
+  {
+   "text": "feige.",
+   "start": 19.355,
+   "end": 19.715,
+   "line": 9
+  },
+  {
+   "text": "Hundertachtundvierzig",
+   "start": 20.07,
+   "end": 20.638,
+   "line": 10
+  },
+  {
+   "text": "Studien:",
+   "start": 21.135,
+   "end": 21.455,
+   "line": 10
+  },
+  {
+   "text": "Wer",
+   "start": 21.695,
+   "end": 21.995,
+   "line": 11
+  },
+  {
+   "text": "gut",
+   "start": 21.995,
+   "end": 22.275,
+   "line": 11
+  },
+  {
+   "text": "eingebunden",
+   "start": 22.275,
+   "end": 22.815,
+   "line": 11
+  },
+  {
+   "text": "ist,",
+   "start": 22.815,
+   "end": 23.075,
+   "line": 11
+  },
+  {
+   "text": "hat",
+   "start": 23.315,
+   "end": 23.435,
+   "line": 11
+  },
+  {
+   "text": "eine",
+   "start": 23.435,
+   "end": 23.635,
+   "line": 11
+  },
+  {
+   "text": "um",
+   "start": 23.635,
+   "end": 23.795,
+   "line": 11
+  },
+  {
+   "text": "fünfzig",
+   "start": 23.795,
+   "end": 24.215,
+   "line": 11
+  },
+  {
+   "text": "Prozent",
+   "start": 24.28,
+   "end": 24.384,
+   "line": 11
+  },
+  {
+   "text": "höhere",
+   "start": 24.475,
+   "end": 24.935,
+   "line": 11
+  },
+  {
+   "text": "Überlebenschance.",
+   "start": 24.935,
+   "end": 25.695,
+   "line": 11
+  },
+  {
+   "text": "So",
+   "start": 26.045,
+   "end": 26.415,
+   "line": 12
+  },
+  {
+   "text": "stark",
+   "start": 26.415,
+   "end": 26.775,
+   "line": 12
+  },
+  {
+   "text": "wie",
+   "start": 26.775,
+   "end": 26.915,
+   "line": 12
+  },
+  {
+   "text": "mit",
+   "start": 26.915,
+   "end": 27.055,
+   "line": 12
+  },
+  {
+   "text": "dem",
+   "start": 27.055,
+   "end": 27.195,
+   "line": 12
+  },
+  {
+   "text": "Rauchen",
+   "start": 27.195,
+   "end": 27.495,
+   "line": 12
+  },
+  {
+   "text": "aufhören.",
+   "start": 27.495,
+   "end": 27.935,
+   "line": 12
+  },
+  {
+   "text": "Und",
+   "start": 28.275,
+   "end": 28.515,
+   "line": 13
+  },
+  {
+   "text": "jetzt",
+   "start": 28.515,
+   "end": 28.815,
+   "line": 13
+  },
+  {
+   "text": "das",
+   "start": 28.815,
+   "end": 29.175,
+   "line": 13
+  },
+  {
+   "text": "Warum.",
+   "start": 29.175,
+   "end": 29.515,
+   "line": 13
+  },
+  {
+   "text": "Einsamkeit",
+   "start": 30.045,
+   "end": 30.525,
+   "line": 14
+  },
+  {
+   "text": "macht",
+   "start": 30.525,
+   "end": 30.725,
+   "line": 14
+  },
+  {
+   "text": "misstrauisch.",
+   "start": 30.725,
+   "end": 31.305,
+   "line": 14
+  },
+  {
+   "text": "Dein",
+   "start": 31.525,
+   "end": 31.825,
+   "line": 15
+  },
+  {
+   "text": "Kopf",
+   "start": 31.825,
+   "end": 32.065,
+   "line": 15
+  },
+  {
+   "text": "erwartet",
+   "start": 32.065,
+   "end": 32.545,
+   "line": 15
+  },
+  {
+   "text": "Ablehnung,",
+   "start": 32.545,
+   "end": 33.045,
+   "line": 15
+  },
+  {
+   "text": "also",
+   "start": 33.285,
+   "end": 33.465,
+   "line": 15
+  },
+  {
+   "text": "meldest",
+   "start": 33.465,
+   "end": 33.845,
+   "line": 15
+  },
+  {
+   "text": "du",
+   "start": 33.845,
+   "end": 33.965,
+   "line": 15
+  },
+  {
+   "text": "dich",
+   "start": 33.965,
+   "end": 34.105,
+   "line": 15
+  },
+  {
+   "text": "gar",
+   "start": 34.105,
+   "end": 34.305,
+   "line": 15
+  },
+  {
+   "text": "nicht",
+   "start": 34.305,
+   "end": 34.465,
+   "line": 15
+  },
+  {
+   "text": "erst.",
+   "start": 34.465,
+   "end": 34.765,
+   "line": 15
+  },
+  {
+   "text": "Wie",
+   "start": 35.105,
+   "end": 35.325,
+   "line": 16
+  },
+  {
+   "text": "viele",
+   "start": 35.325,
+   "end": 35.545,
+   "line": 16
+  },
+  {
+   "text": "Leute",
+   "start": 35.545,
+   "end": 35.825,
+   "line": 16
+  },
+  {
+   "text": "kannst",
+   "start": 35.825,
+   "end": 36.045,
+   "line": 16
+  },
+  {
+   "text": "du",
+   "start": 36.045,
+   "end": 36.185,
+   "line": 16
+  },
+  {
+   "text": "nachts",
+   "start": 36.185,
+   "end": 36.385,
+   "line": 16
+  },
+  {
+   "text": "um",
+   "start": 36.385,
+   "end": 36.525,
+   "line": 16
+  },
+  {
+   "text": "drei",
+   "start": 36.525,
+   "end": 36.685,
+   "line": 16
+  },
+  {
+   "text": "anrufen?",
+   "start": 36.685,
+   "end": 37.185,
+   "line": 16
+  },
+  {
+   "text": "Und",
+   "start": 37.425,
+   "end": 37.662,
+   "line": 17
+  },
+  {
+   "text": "wenn",
+   "start": 37.662,
+   "end": 37.802,
+   "line": 17
+  },
+  {
+   "text": "es",
+   "start": 37.802,
+   "end": 37.942,
+   "line": 17
+  },
+  {
+   "text": "null",
+   "start": 37.942,
+   "end": 38.102,
+   "line": 17
+  },
+  {
+   "text": "sind:",
+   "start": 38.102,
+   "end": 38.382,
+   "line": 17
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „ich brauch niemanden“.",
+   "start": 0.0,
+   "end": 2.109
+  },
+  {
+   "art": "provokation",
+   "text": "Du bist einsam und nennst es Freiheit.",
+   "start": 2.309,
+   "end": 4.164
+  },
+  {
+   "art": "frage",
+   "text": "Warum? Kommt am Ende.",
+   "start": 4.504,
+   "end": 5.744
+  },
+  {
+   "art": "spott",
+   "text": "Dreihundert Kontakte im Handy.",
+   "start": 5.944,
+   "end": 7.368
+  },
+  {
+   "art": "spott",
+   "text": "Um drei Uhr nachts rufst du keinen davon an.",
+   "start": 7.608,
+   "end": 9.713
+  },
+  {
+   "art": "spott",
+   "text": "Zum Geburtstag schreibt dir nur die Krankenkasse.",
+   "start": 10.053,
+   "end": 12.253
+  },
+  {
+   "art": "ertappt",
+   "text": "Mit vierzig: Haus, Kind, Kollegen.",
+   "start": 12.593,
+   "end": 14.604
+  },
+  {
+   "art": "ertappt",
+   "text": "Und keiner weiß, wie es dir wirklich geht.",
+   "start": 14.944,
+   "end": 16.641
+  },
+  {
+   "art": "spott",
+   "text": "„Ich bin halt introvertiert.“",
+   "start": 16.841,
+   "end": 18.095
+  },
+  {
+   "art": "provokation",
+   "text": "Nein. Du bist feige.",
+   "start": 18.435,
+   "end": 19.715
+  },
+  {
+   "art": "fakt",
+   "text": "Hundertachtundvierzig Studien:",
+   "start": 20.07,
+   "end": 21.455
+  },
+  {
+   "art": "fakt",
+   "text": "Wer gut eingebunden ist, hat eine um fünfzig Prozent höhere Überlebenschance.",
+   "start": 21.695,
+   "end": 25.695
+  },
+  {
+   "art": "staunen",
+   "text": "So stark wie mit dem Rauchen aufhören.",
+   "start": 26.045,
+   "end": 27.935
+  },
+  {
+   "art": "provokation",
+   "text": "Und jetzt das Warum.",
+   "start": 28.275,
+   "end": 29.515
+  },
+  {
+   "art": "provokation",
+   "text": "Einsamkeit macht misstrauisch.",
+   "start": 30.045,
+   "end": 31.305
+  },
+  {
+   "art": "provokation",
+   "text": "Dein Kopf erwartet Ablehnung, also meldest du dich gar nicht erst.",
+   "start": 31.525,
+   "end": 34.765
+  },
+  {
+   "art": "frage",
+   "text": "Wie viele Leute kannst du nachts um drei anrufen?",
+   "start": 35.105,
+   "end": 37.185
+  },
+  {
+   "art": "provokation",
+   "text": "Und wenn es null sind:",
+   "start": 37.425,
+   "end": 38.382
+  }
+ ],
+ "ev": {
+  "fresse": 0.44,
+  "ich0": 1.029,
+  "niemanden": 1.529,
+  "einsam": 2.684,
+  "nennst": 3.404,
+  "freiheit": 3.844,
+  "warum": 4.504,
+  "ende": 5.504,
+  "dreihundert": 5.944,
+  "kontakte": 6.388,
+  "handy": 7.108,
+  "drei4": 7.853,
+  "nachts": 8.273,
+  "keinen": 8.913,
+  "davon": 9.153,
+  "geburtstag": 10.213,
+  "nur5": 11.273,
+  "krankenkasse": 11.633,
+  "vierzig": 12.733,
+  "haus": 13.333,
+  "kind": 13.777,
+  "kollegen": 14.204,
+  "keiner7": 15.181,
+  "wirklich": 16.101,
+  "geht": 16.401,
+  "introvertiert": 17.435,
+  "nein": 18.435,
+  "feige": 19.355,
+  "hundert": 20.07,
+  "studien": 21.135,
+  "eingebunden": 22.275,
+  "fuenfzig": 23.795,
+  "prozent": 24.28,
+  "ueberleben": 24.935,
+  "stark": 26.415,
+  "rauchen": 27.195,
+  "aufhoeren": 27.495,
+  "warum13": 29.175,
+  "einsamkeit": 30.045,
+  "misstrauisch": 30.725,
+  "kopf": 31.825,
+  "ablehnung": 32.545,
+  "meldest": 33.465,
+  "gar": 34.105,
+  "erst": 34.465,
+  "viele": 35.325,
+  "leute": 35.545,
+  "nachts16": 36.185,
+  "drei16": 36.525,
+  "anrufen": 36.685,
+  "null": 37.942,
+  "end": 38.884,
+  "z0": 0.0,
+  "z1": 2.309,
+  "z2": 4.504,
+  "z3": 5.944,
+  "z4": 7.608,
+  "z5": 10.053,
+  "z6": 12.593,
+  "z7": 14.944,
+  "z8": 16.841,
+  "z9": 18.435,
+  "z10": 20.07,
+  "z11": 21.695,
+  "z12": 26.045,
+  "z13": 28.275,
+  "z14": 30.045,
+  "z15": 31.525,
+  "z16": 35.105,
+  "z17": 37.425
+ }
+}

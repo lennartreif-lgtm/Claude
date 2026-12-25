@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Ich mach hier alles allein.“
+[ertappt] Sagst du und klapperst laut mit den Tellern.
+Soll ruhig jeder hören.
+[fakt] Forscher fragen Ehepaare einzeln: Wie viel machst du daheim?
+[staunen] Zusammengezählt haben beide mehr getan, als zu tun war.
+[ertappt] Deine sauberen Teller zählst du. Vom anderen siehst du nur die dreckigen.
+[frage] Warum tust du das?
+[fakt] Weil du dich unsichtbar fühlst.
+Keiner sagt Danke. Also macht dein Kopf daraus: Keiner hilft.
+Dabei wartet der andere genauso auf ein Danke.
+[ertappt] Dein Klappern sagt: Hilf mir. Gemeint ist: Sieh mich.
+[frage] Ehrlich: Hast du schon extra laut geklappert? Ja oder nein.
+Folg mir, wenn du wissen willst, warum du tust, was du tust.
+[provokation] Und bevor du das nächste Mal sagst:

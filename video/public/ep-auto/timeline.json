@@ -1,0 +1,849 @@
+{
+ "duration": 36.921,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.42,
+   "end": 0.84,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.84,
+   "end": 1.04,
+   "line": 0
+  },
+  {
+   "text": "„Ich",
+   "start": 0.95,
+   "end": 1.29,
+   "line": 0
+  },
+  {
+   "text": "bin",
+   "start": 1.29,
+   "end": 1.47,
+   "line": 0
+  },
+  {
+   "text": "ein",
+   "start": 1.47,
+   "end": 1.67,
+   "line": 0
+  },
+  {
+   "text": "guter",
+   "start": 1.67,
+   "end": 2.03,
+   "line": 0
+  },
+  {
+   "text": "Autofahrer.“",
+   "start": 2.03,
+   "end": 2.67,
+   "line": 0
+  },
+  {
+   "text": "Sagst",
+   "start": 3.01,
+   "end": 3.49,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 3.49,
+   "end": 3.57,
+   "line": 1
+  },
+  {
+   "text": "und",
+   "start": 3.57,
+   "end": 3.71,
+   "line": 1
+  },
+  {
+   "text": "tippst",
+   "start": 3.71,
+   "end": 3.97,
+   "line": 1
+  },
+  {
+   "text": "bei",
+   "start": 3.97,
+   "end": 4.13,
+   "line": 1
+  },
+  {
+   "text": "Tempo",
+   "start": 4.13,
+   "end": 4.45,
+   "line": 1
+  },
+  {
+   "text": "hundert",
+   "start": 4.505,
+   "end": 4.593,
+   "line": 1
+  },
+  {
+   "text": "eine",
+   "start": 4.67,
+   "end": 4.89,
+   "line": 1
+  },
+  {
+   "text": "Nachricht.",
+   "start": 4.89,
+   "end": 5.33,
+   "line": 1
+  },
+  {
+   "text": "Den",
+   "start": 5.694,
+   "end": 5.817,
+   "line": 2
+  },
+  {
+   "text": "Trödler",
+   "start": 5.817,
+   "end": 6.137,
+   "line": 2
+  },
+  {
+   "text": "vor",
+   "start": 6.137,
+   "end": 6.297,
+   "line": 2
+  },
+  {
+   "text": "dir",
+   "start": 6.297,
+   "end": 6.417,
+   "line": 2
+  },
+  {
+   "text": "hupst",
+   "start": 6.417,
+   "end": 6.637,
+   "line": 2
+  },
+  {
+   "text": "du",
+   "start": 6.637,
+   "end": 6.737,
+   "line": 2
+  },
+  {
+   "text": "an.",
+   "start": 6.737,
+   "end": 6.937,
+   "line": 2
+  },
+  {
+   "text": "Forscher",
+   "start": 7.49,
+   "end": 7.77,
+   "line": 3
+  },
+  {
+   "text": "fragen",
+   "start": 7.77,
+   "end": 8.03,
+   "line": 3
+  },
+  {
+   "text": "fünfzig",
+   "start": 8.03,
+   "end": 8.43,
+   "line": 3
+  },
+  {
+   "text": "Unfallfahrer",
+   "start": 8.43,
+   "end": 9.07,
+   "line": 3
+  },
+  {
+   "text": "aus",
+   "start": 9.07,
+   "end": 9.23,
+   "line": 3
+  },
+  {
+   "text": "dem",
+   "start": 9.23,
+   "end": 9.35,
+   "line": 3
+  },
+  {
+   "text": "Krankenhaus:",
+   "start": 9.35,
+   "end": 9.87,
+   "line": 3
+  },
+  {
+   "text": "Wie",
+   "start": 10.03,
+   "end": 10.31,
+   "line": 3
+  },
+  {
+   "text": "gut",
+   "start": 10.31,
+   "end": 10.55,
+   "line": 3
+  },
+  {
+   "text": "fährst",
+   "start": 10.55,
+   "end": 10.85,
+   "line": 3
+  },
+  {
+   "text": "du?",
+   "start": 10.85,
+   "end": 10.97,
+   "line": 3
+  },
+  {
+   "text": "Selbst",
+   "start": 11.31,
+   "end": 11.689,
+   "line": 4
+  },
+  {
+   "text": "die",
+   "start": 11.689,
+   "end": 11.889,
+   "line": 4
+  },
+  {
+   "text": "halten",
+   "start": 11.889,
+   "end": 12.149,
+   "line": 4
+  },
+  {
+   "text": "sich",
+   "start": 12.149,
+   "end": 12.349,
+   "line": 4
+  },
+  {
+   "text": "eher",
+   "start": 12.349,
+   "end": 12.549,
+   "line": 4
+  },
+  {
+   "text": "für",
+   "start": 12.549,
+   "end": 12.709,
+   "line": 4
+  },
+  {
+   "text": "Profis.",
+   "start": 12.709,
+   "end": 13.149,
+   "line": 4
+  },
+  {
+   "text": "Schaut",
+   "start": 13.489,
+   "end": 13.827,
+   "line": 5
+  },
+  {
+   "text": "der",
+   "start": 13.827,
+   "end": 13.947,
+   "line": 5
+  },
+  {
+   "text": "andere",
+   "start": 13.947,
+   "end": 14.187,
+   "line": 5
+  },
+  {
+   "text": "aufs",
+   "start": 14.187,
+   "end": 14.407,
+   "line": 5
+  },
+  {
+   "text": "Handy,",
+   "start": 14.407,
+   "end": 14.627,
+   "line": 5
+  },
+  {
+   "text": "ist",
+   "start": 14.727,
+   "end": 14.827,
+   "line": 5
+  },
+  {
+   "text": "er",
+   "start": 14.827,
+   "end": 14.947,
+   "line": 5
+  },
+  {
+   "text": "ein",
+   "start": 14.947,
+   "end": 15.107,
+   "line": 5
+  },
+  {
+   "text": "Idiot.",
+   "start": 15.107,
+   "end": 15.467,
+   "line": 5
+  },
+  {
+   "text": "Schaust",
+   "start": 15.727,
+   "end": 16.107,
+   "line": 5
+  },
+  {
+   "text": "du,",
+   "start": 16.107,
+   "end": 16.267,
+   "line": 5
+  },
+  {
+   "text": "war",
+   "start": 16.367,
+   "end": 16.527,
+   "line": 5
+  },
+  {
+   "text": "es",
+   "start": 16.527,
+   "end": 16.647,
+   "line": 5
+  },
+  {
+   "text": "wichtig.",
+   "start": 16.647,
+   "end": 16.927,
+   "line": 5
+  },
+  {
+   "text": "Warum",
+   "start": 17.527,
+   "end": 17.827,
+   "line": 6
+  },
+  {
+   "text": "tust",
+   "start": 17.827,
+   "end": 18.087,
+   "line": 6
+  },
+  {
+   "text": "du",
+   "start": 18.087,
+   "end": 18.207,
+   "line": 6
+  },
+  {
+   "text": "das?",
+   "start": 18.207,
+   "end": 18.467,
+   "line": 6
+  },
+  {
+   "text": "Weil",
+   "start": 18.967,
+   "end": 19.187,
+   "line": 7
+  },
+  {
+   "text": "die",
+   "start": 19.187,
+   "end": 19.307,
+   "line": 7
+  },
+  {
+   "text": "Wahrheit",
+   "start": 19.307,
+   "end": 19.667,
+   "line": 7
+  },
+  {
+   "text": "Angst",
+   "start": 19.667,
+   "end": 19.907,
+   "line": 7
+  },
+  {
+   "text": "macht:",
+   "start": 19.907,
+   "end": 20.207,
+   "line": 7
+  },
+  {
+   "text": "Ein",
+   "start": 20.447,
+   "end": 20.647,
+   "line": 7
+  },
+  {
+   "text": "Blick,",
+   "start": 20.647,
+   "end": 20.927,
+   "line": 7
+  },
+  {
+   "text": "und",
+   "start": 20.927,
+   "end": 21.13,
+   "line": 7
+  },
+  {
+   "text": "jemand",
+   "start": 21.13,
+   "end": 21.41,
+   "line": 7
+  },
+  {
+   "text": "stirbt.",
+   "start": 21.41,
+   "end": 21.83,
+   "line": 7
+  },
+  {
+   "text": "Mit",
+   "start": 22.64,
+   "end": 23.0,
+   "line": 8
+  },
+  {
+   "text": "der",
+   "start": 23.0,
+   "end": 23.14,
+   "line": 8
+  },
+  {
+   "text": "Angst",
+   "start": 23.14,
+   "end": 23.42,
+   "line": 8
+  },
+  {
+   "text": "steigst",
+   "start": 23.42,
+   "end": 23.868,
+   "line": 8
+  },
+  {
+   "text": "du",
+   "start": 23.868,
+   "end": 23.948,
+   "line": 8
+  },
+  {
+   "text": "nicht",
+   "start": 23.948,
+   "end": 24.088,
+   "line": 8
+  },
+  {
+   "text": "ein.",
+   "start": 24.088,
+   "end": 24.308,
+   "line": 8
+  },
+  {
+   "text": "Also",
+   "start": 24.771,
+   "end": 24.991,
+   "line": 9
+  },
+  {
+   "text": "nennt",
+   "start": 24.991,
+   "end": 25.231,
+   "line": 9
+  },
+  {
+   "text": "dein",
+   "start": 25.231,
+   "end": 25.351,
+   "line": 9
+  },
+  {
+   "text": "Kopf",
+   "start": 25.434,
+   "end": 25.568,
+   "line": 9
+  },
+  {
+   "text": "Glück",
+   "start": 25.601,
+   "end": 25.734,
+   "line": 9
+  },
+  {
+   "text": "einfach",
+   "start": 25.851,
+   "end": 26.251,
+   "line": 9
+  },
+  {
+   "text": "Können.",
+   "start": 26.251,
+   "end": 26.531,
+   "line": 9
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 27.381,
+   "end": 27.801,
+   "line": 10
+  },
+  {
+   "text": "Hast",
+   "start": 28.021,
+   "end": 28.301,
+   "line": 10
+  },
+  {
+   "text": "du",
+   "start": 28.301,
+   "end": 28.421,
+   "line": 10
+  },
+  {
+   "text": "am",
+   "start": 28.421,
+   "end": 28.561,
+   "line": 10
+  },
+  {
+   "text": "Steuer",
+   "start": 28.561,
+   "end": 28.841,
+   "line": 10
+  },
+  {
+   "text": "schon",
+   "start": 28.841,
+   "end": 29.081,
+   "line": 10
+  },
+  {
+   "text": "aufs",
+   "start": 29.081,
+   "end": 29.341,
+   "line": 10
+  },
+  {
+   "text": "Handy",
+   "start": 29.341,
+   "end": 29.581,
+   "line": 10
+  },
+  {
+   "text": "geschaut?",
+   "start": 29.581,
+   "end": 30.001,
+   "line": 10
+  },
+  {
+   "text": "Ja",
+   "start": 30.001,
+   "end": 30.33,
+   "line": 10
+  },
+  {
+   "text": "oder",
+   "start": 30.33,
+   "end": 30.63,
+   "line": 10
+  },
+  {
+   "text": "nein.",
+   "start": 30.63,
+   "end": 30.91,
+   "line": 10
+  },
+  {
+   "text": "Folg",
+   "start": 31.707,
+   "end": 32.035,
+   "line": 11
+  },
+  {
+   "text": "mir,",
+   "start": 32.035,
+   "end": 32.195,
+   "line": 11
+  },
+  {
+   "text": "wenn",
+   "start": 32.275,
+   "end": 32.355,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 32.355,
+   "end": 32.455,
+   "line": 11
+  },
+  {
+   "text": "wissen",
+   "start": 32.455,
+   "end": 32.715,
+   "line": 11
+  },
+  {
+   "text": "willst,",
+   "start": 32.715,
+   "end": 33.035,
+   "line": 11
+  },
+  {
+   "text": "warum",
+   "start": 33.202,
+   "end": 33.342,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 33.342,
+   "end": 33.522,
+   "line": 11
+  },
+  {
+   "text": "tust,",
+   "start": 33.522,
+   "end": 33.902,
+   "line": 11
+  },
+  {
+   "text": "was",
+   "start": 33.97,
+   "end": 34.21,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 34.21,
+   "end": 34.35,
+   "line": 11
+  },
+  {
+   "text": "tust.",
+   "start": 34.35,
+   "end": 34.65,
+   "line": 11
+  },
+  {
+   "text": "Und",
+   "start": 34.85,
+   "end": 35.108,
+   "line": 12
+  },
+  {
+   "text": "bevor",
+   "start": 35.108,
+   "end": 35.368,
+   "line": 12
+  },
+  {
+   "text": "du",
+   "start": 35.368,
+   "end": 35.508,
+   "line": 12
+  },
+  {
+   "text": "das",
+   "start": 35.508,
+   "end": 35.708,
+   "line": 12
+  },
+  {
+   "text": "nächste",
+   "start": 35.708,
+   "end": 35.908,
+   "line": 12
+  },
+  {
+   "text": "Mal",
+   "start": 35.908,
+   "end": 36.128,
+   "line": 12
+  },
+  {
+   "text": "sagst:",
+   "start": 36.128,
+   "end": 36.528,
+   "line": 12
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Ich bin ein guter Autofahrer.“",
+   "start": 0.0,
+   "end": 2.67
+  },
+  {
+   "art": "ertappt",
+   "text": "Sagst du und tippst bei Tempo hundert eine Nachricht.",
+   "start": 3.01,
+   "end": 5.33
+  },
+  {
+   "art": "fakt",
+   "text": "Den Trödler vor dir hupst du an.",
+   "start": 5.694,
+   "end": 6.937
+  },
+  {
+   "art": "fakt",
+   "text": "Forscher fragen fünfzig Unfallfahrer aus dem Krankenhaus: Wie gut fährst du?",
+   "start": 7.49,
+   "end": 10.97
+  },
+  {
+   "art": "staunen",
+   "text": "Selbst die halten sich eher für Profis.",
+   "start": 11.31,
+   "end": 13.149
+  },
+  {
+   "art": "ertappt",
+   "text": "Schaut der andere aufs Handy, ist er ein Idiot. Schaust du, war es wichtig.",
+   "start": 13.489,
+   "end": 16.927
+  },
+  {
+   "art": "frage",
+   "text": "Warum tust du das?",
+   "start": 17.527,
+   "end": 18.467
+  },
+  {
+   "art": "fakt",
+   "text": "Weil die Wahrheit Angst macht: Ein Blick, und jemand stirbt.",
+   "start": 18.967,
+   "end": 21.83
+  },
+  {
+   "art": "fakt",
+   "text": "Mit der Angst steigst du nicht ein.",
+   "start": 22.64,
+   "end": 24.308
+  },
+  {
+   "art": "ertappt",
+   "text": "Also nennt dein Kopf Glück einfach Können.",
+   "start": 24.771,
+   "end": 26.531
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Hast du am Steuer schon aufs Handy geschaut? Ja oder nein.",
+   "start": 27.381,
+   "end": 30.91
+  },
+  {
+   "art": "fakt",
+   "text": "Folg mir, wenn du wissen willst, warum du tust, was du tust.",
+   "start": 31.707,
+   "end": 34.65
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 34.85,
+   "end": 36.528
+  }
+ ],
+ "ev": {
+  "end": 36.921,
+  "fresse0": 0.42,
+  "ich0": 0.95,
+  "guter0": 1.67,
+  "autofahrer0": 2.03,
+  "sagst1": 3.01,
+  "tippst1": 3.71,
+  "hundert1": 4.505,
+  "nachricht1": 4.89,
+  "den2": 5.694,
+  "troedler2": 5.817,
+  "hupst2": 6.417,
+  "forscher3": 7.49,
+  "fuenfzig3": 8.03,
+  "unfallfahrer3": 8.43,
+  "krankenhaus3": 9.35,
+  "wie3": 10.03,
+  "selbst4": 11.31,
+  "eher4": 12.349,
+  "profis4": 12.709,
+  "schaut5": 13.489,
+  "andere5": 13.947,
+  "idiot5": 15.107,
+  "schaust5": 15.727,
+  "wichtig5": 16.647,
+  "warum6": 17.527,
+  "weil7": 18.967,
+  "angst7": 19.667,
+  "ein7": 20.447,
+  "blick7": 20.647,
+  "jemand7": 21.13,
+  "stirbt7": 21.41,
+  "mit8": 22.64,
+  "angst8": 23.14,
+  "steigst8": 23.42,
+  "nicht8": 23.948,
+  "ein8": 24.088,
+  "also9": 24.771,
+  "glueck9": 25.601,
+  "einfach9": 25.851,
+  "koennen9": 26.251,
+  "ehrlich10": 27.381,
+  "steuer10": 28.561,
+  "handy10": 29.341,
+  "ja10": 30.001,
+  "nein10": 30.63,
+  "folg11": 31.707,
+  "warum11": 33.202,
+  "was11": 33.97,
+  "und12": 34.85,
+  "bevor12": 35.108,
+  "sagst12": 36.128,
+  "z0": 0.0,
+  "z1": 3.01,
+  "z2": 5.694,
+  "z3": 7.49,
+  "z4": 11.31,
+  "z5": 13.489,
+  "z6": 17.527,
+  "z7": 18.967,
+  "z8": 22.64,
+  "z9": 24.771,
+  "z10": 27.381,
+  "z11": 31.707,
+  "z12": 34.85
+ }
+}

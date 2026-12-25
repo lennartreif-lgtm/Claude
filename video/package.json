@@ -1,0 +1,39 @@
+{
+  "name": "gzd-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/cli": "4.0.544",
+    "@remotion/fonts": "^4.0.544",
+    "@remotion/layout-utils": "4.0.544",
+    "@remotion/light-leaks": "4.0.544",
+    "@remotion/lottie": "4.0.544",
+    "@remotion/media-utils": "4.0.544",
+    "@remotion/motion-blur": "4.0.544",
+    "@remotion/noise": "4.0.544",
+    "@remotion/paths": "4.0.544",
+    "@remotion/shapes": "4.0.544",
+    "@remotion/three": "4.0.544",
+    "@remotion/transitions": "4.0.544",
+    "flubber": "0.4.2",
+    "lottie-web": "5.13.0",
+    "perfect-freehand": "1.2.3",
+    "postprocessing": "6.39.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.544",
+    "roughjs": "4.6.6",
+    "simple-icons": "16.41.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/three": "0.187.0",
+    "typescript": "5.8.3"
+  }
+}

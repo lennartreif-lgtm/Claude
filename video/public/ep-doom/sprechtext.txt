@@ -1,0 +1,44 @@
+[provokation] Halt deine Fresse.
+[provokation] Du nennst es Entspannung.
+[provokation] Dabei macht dein Handy dich einsam.
+
+[frage] Warum du trotzdem nicht aufhören kannst? Sag ich dir am Ende.
+[frage] Es hat mit Tauben zu tun.
+
+[ertappt] Du wolltest lernen. Drei Stunden später schaust du Videos über Produktivität.
+[ertappt] Feierabend. Du liegst auf dem Sofa und schaust fremden Leuten beim Leben zu.
+[ertappt] Dein Kind erzählt dir was. Du sagst: Ja, gleich. Und wischst weiter.
+[ertappt] Ein Uhr nachts. Die Augen brennen. Noch ein Video.
+
+[fakt] USA, zweitausendachtzehn. || U S A, zweitausendachtzehn.
+[fakt] Forscher bezahlen Menschen dafür, Facebook vier Wochen lang abzuschalten.
+
+[frage] Rate mal, wie viel freie Zeit sie plötzlich hatten.
+
+[staunen] Eine Stunde. Jeden Tag.
+
+[fakt] Sie waren mehr offline. Mehr mit Freunden und Familie.
+[fakt] Und sie fühlten sich besser.
+
+[fakt] In einer anderen Studie reichten schon dreißig Minuten am Tag.
+[fakt] Nach drei Wochen waren die Leute weniger einsam und weniger niedergeschlagen.
+
+[provokation] Und jetzt das Warum.
+
+[fakt] Der Forscher Skinner ließ Tauben auf eine Taste picken. Dafür gab es Futter.
+[fakt] Am hartnäckigsten pickten sie, wenn das Futter unberechenbar kam.
+[fakt] Mal beim dritten Picken. Mal beim zwanzigsten.
+[provokation] Dein Feed ist dieselbe Taste. Das nächste Video könnte das gute sein.
+[provokation] Du bist die Taube.
+
+[provokation] Du schaust dir das Leben der anderen an, statt dein eigenes zu leben.
+
+[provokation] Folg mir, wenn du dein Leben zurückwillst.
+
+[frage] Und jetzt schau auf deine Bildschirmzeit.
+[frage] Wie viele Stunden sind es heute? Schreib die Zahl in die Kommentare.
+
+[provokation] Und wenn es mehr als drei sind:
+[provokation] Halt deine Fresse.
+[provokation] Du nennst es Entspannung.
+[provokation] Dabei macht dein Handy dich einsam.

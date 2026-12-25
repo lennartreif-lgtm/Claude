@@ -1,0 +1,264 @@
+{
+ "hinweis": "Geräuschliste Paket 35 (Cutter, 22.12.2026), gelesen von tools/build_audio_tiere.py. t in Sekunden (Bildereignis auf den Frame), synth = Funktion im Skript, args = ihre Parameter, gain linear vor dem Summenfaktor 0,36. Nie zwei gleichzeitig, im roten Bild nichts. Der Geräuschbus wird unter 150 Hz beschnitten (SYNTHTOPIA liegt in TikTok darunter).",
+ "stille": [
+  27.6,
+  29.0
+ ],
+ "sfx": [
+  {
+   "t": 0.433,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.3
+   },
+   "gain": 0.28,
+   "was": "Rotstift unter FRESSE (Schlag 1)"
+  },
+  {
+   "t": 1.233,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.42,
+    "hi": 3200
+   },
+   "gain": 0.15,
+   "was": "Luftzug, Kamera zieht aus der Ich-Sicht"
+  },
+  {
+   "t": 3.077,
+   "synth": "tone",
+   "args": {
+    "f": 3700,
+    "dur": 0.14,
+    "decay": 26
+   },
+   "gain": 0.08,
+   "was": "Schild klimpert, Bello hebt den Kopf"
+  },
+  {
+   "t": 4.26,
+   "synth": "knack",
+   "args": {},
+   "gain": 0.2,
+   "was": "Biss in die Bratwurst"
+  },
+  {
+   "t": 5.353,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.36,
+    "hi": 2600
+   },
+   "gain": 0.1,
+   "was": "Wurst steigt auf und wird Schwein"
+  },
+  {
+   "t": 7.31,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.5
+   },
+   "gain": 0.13,
+   "was": "Bleistift zieht die Metzgerlinien"
+  },
+  {
+   "t": 8.75,
+   "synth": "papier",
+   "args": {
+    "n": 1
+   },
+   "gain": 0.18,
+   "was": "beide zucken"
+  },
+  {
+   "t": 10.033,
+   "synth": "tone",
+   "args": {
+    "f": 1250,
+    "dur": 0.3,
+    "decay": 13
+   },
+   "gain": 0.12,
+   "was": "Glocke landet"
+  },
+  {
+   "t": 12.417,
+   "synth": "tone",
+   "args": {
+    "f": 1700,
+    "dur": 0.16,
+    "decay": 22
+   },
+   "gain": 0.08,
+   "was": "Glocke klonkt kurz auf"
+  },
+  {
+   "t": 12.9,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.4,
+    "hi": 3000
+   },
+   "gain": 0.11,
+   "was": "Blatt kommt auf die Kamera zu"
+  },
+  {
+   "t": 14.78,
+   "synth": "pick",
+   "args": {},
+   "gain": 0.14,
+   "was": "Bleistift tippt aufs Blatt"
+  },
+  {
+   "t": 17.41,
+   "synth": "ticks",
+   "args": {
+    "n": 5,
+    "dt": 0.06,
+    "f": 2200
+   },
+   "gain": 0.13,
+   "was": "Regler rutscht"
+  },
+  {
+   "t": 17.75,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.24,
+   "was": "Rotstift schraffiert die Lücke"
+  },
+  {
+   "t": 18.983,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.36,
+    "hi": 2400
+   },
+   "gain": 0.09,
+   "was": "Kuh gleitet in den Kopf"
+  },
+  {
+   "t": 19.73,
+   "synth": "papier",
+   "args": {
+    "n": 3
+   },
+   "gain": 0.15,
+   "was": "Radierer"
+  },
+  {
+   "t": 21.602,
+   "synth": "knack",
+   "args": {},
+   "gain": 0.18,
+   "was": "Biss"
+  },
+  {
+   "t": 22.5,
+   "synth": "ticks",
+   "args": {
+    "n": 14,
+    "dt": 0.11,
+    "f": 3000
+   },
+   "gain": 0.06,
+   "was": "Piktogramme rieseln"
+  },
+  {
+   "t": 26.97,
+   "synth": "ticks",
+   "args": {
+    "n": 7,
+    "dt": 0.07,
+    "f": 2400
+   },
+   "gain": 0.15,
+   "was": "Zählwerk rattert"
+  },
+  {
+   "t": 29.793,
+   "synth": "tone",
+   "args": {
+    "f": 3700,
+    "dur": 0.14,
+    "decay": 26
+   },
+   "gain": 0.08,
+   "was": "Schild klimpert"
+  },
+  {
+   "t": 31.597,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.32
+   },
+   "gain": 0.26,
+   "was": "Rotkreis um das leere Schild"
+  },
+  {
+   "t": 33.22,
+   "synth": "klick",
+   "args": {},
+   "gain": 0.26,
+   "was": "Tipp auf Folgen (FOLGEN_TON.tipp)"
+  },
+  {
+   "t": 34.95,
+   "synth": "wisch",
+   "args": {},
+   "gain": 0.2,
+   "was": "Kommentarfenster fährt hoch"
+  },
+  {
+   "t": 35.383,
+   "synth": "scratch",
+   "args": {
+    "dur": 0.34
+   },
+   "gain": 0.26,
+   "was": "Rotkreis um das Eingabefeld"
+  },
+  {
+   "t": 36.6,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.24,
+   "was": "Daumen tippt ins Feld"
+  },
+  {
+   "t": 37.28,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 1"
+  },
+  {
+   "t": 37.88,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 2"
+  },
+  {
+   "t": 38.48,
+   "synth": "tipp",
+   "args": {
+    "n": 1,
+    "dt": 0.1
+   },
+   "gain": 0.22,
+   "was": "Vorschlag 3"
+  }
+ ]
+}

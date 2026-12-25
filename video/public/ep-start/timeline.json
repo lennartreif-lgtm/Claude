@@ -1,0 +1,776 @@
+{
+ "duration": 38.088,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.44,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.44,
+   "end": 0.84,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.84,
+   "end": 1.0,
+   "line": 0
+  },
+  {
+   "text": "„Jeder",
+   "start": 1.14,
+   "end": 1.486,
+   "line": 0
+  },
+  {
+   "text": "kann",
+   "start": 1.486,
+   "end": 1.686,
+   "line": 0
+  },
+  {
+   "text": "es",
+   "start": 1.686,
+   "end": 1.846,
+   "line": 0
+  },
+  {
+   "text": "schaffen,",
+   "start": 1.846,
+   "end": 2.126,
+   "line": 0
+  },
+  {
+   "text": "wenn",
+   "start": 2.206,
+   "end": 2.306,
+   "line": 0
+  },
+  {
+   "text": "er",
+   "start": 2.306,
+   "end": 2.406,
+   "line": 0
+  },
+  {
+   "text": "nur",
+   "start": 2.406,
+   "end": 2.546,
+   "line": 0
+  },
+  {
+   "text": "will.“",
+   "start": 2.546,
+   "end": 2.766,
+   "line": 0
+  },
+  {
+   "text": "Sagst",
+   "start": 3.106,
+   "end": 3.506,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 3.506,
+   "end": 3.586,
+   "line": 1
+  },
+  {
+   "text": "über",
+   "start": 3.586,
+   "end": 3.746,
+   "line": 1
+  },
+  {
+   "text": "die",
+   "start": 3.746,
+   "end": 3.846,
+   "line": 1
+  },
+  {
+   "text": "Kassiererin",
+   "start": 3.846,
+   "end": 4.406,
+   "line": 1
+  },
+  {
+   "text": "mit",
+   "start": 4.406,
+   "end": 4.566,
+   "line": 1
+  },
+  {
+   "text": "zwei",
+   "start": 4.566,
+   "end": 4.746,
+   "line": 1
+  },
+  {
+   "text": "Jobs.",
+   "start": 4.746,
+   "end": 5.026,
+   "line": 1
+  },
+  {
+   "text": "Sagst",
+   "start": 5.366,
+   "end": 5.776,
+   "line": 2
+  },
+  {
+   "text": "du",
+   "start": 5.776,
+   "end": 5.856,
+   "line": 2
+  },
+  {
+   "text": "über",
+   "start": 5.856,
+   "end": 5.996,
+   "line": 2
+  },
+  {
+   "text": "den",
+   "start": 5.996,
+   "end": 6.116,
+   "line": 2
+  },
+  {
+   "text": "Typen",
+   "start": 6.116,
+   "end": 6.436,
+   "line": 2
+  },
+  {
+   "text": "ohne",
+   "start": 6.436,
+   "end": 6.676,
+   "line": 2
+  },
+  {
+   "text": "Ausbildungsplatz.",
+   "start": 6.676,
+   "end": 7.476,
+   "line": 2
+  },
+  {
+   "text": "Und",
+   "start": 7.716,
+   "end": 8.006,
+   "line": 3
+  },
+  {
+   "text": "deine",
+   "start": 8.006,
+   "end": 8.206,
+   "line": 3
+  },
+  {
+   "text": "Eltern",
+   "start": 8.206,
+   "end": 8.566,
+   "line": 3
+  },
+  {
+   "text": "haben",
+   "start": 8.566,
+   "end": 8.806,
+   "line": 3
+  },
+  {
+   "text": "dir",
+   "start": 8.806,
+   "end": 8.926,
+   "line": 3
+  },
+  {
+   "text": "die",
+   "start": 8.926,
+   "end": 9.046,
+   "line": 3
+  },
+  {
+   "text": "Kaution",
+   "start": 9.046,
+   "end": 9.386,
+   "line": 3
+  },
+  {
+   "text": "bezahlt.",
+   "start": 9.386,
+   "end": 9.806,
+   "line": 3
+  },
+  {
+   "text": "Gleicher",
+   "start": 10.126,
+   "end": 10.606,
+   "line": 4
+  },
+  {
+   "text": "Wille.",
+   "start": 10.606,
+   "end": 10.886,
+   "line": 4
+  },
+  {
+   "text": "Anderer",
+   "start": 11.146,
+   "end": 11.486,
+   "line": 4
+  },
+  {
+   "text": "Startplatz.",
+   "start": 11.486,
+   "end": 12.026,
+   "line": 4
+  },
+  {
+   "text": "Von",
+   "start": 12.366,
+   "end": 12.566,
+   "line": 5
+  },
+  {
+   "text": "hundert",
+   "start": 12.646,
+   "end": 12.774,
+   "line": 5
+  },
+  {
+   "text": "Kindern",
+   "start": 12.886,
+   "end": 13.186,
+   "line": 5
+  },
+  {
+   "text": "aus",
+   "start": 13.186,
+   "end": 13.426,
+   "line": 5
+  },
+  {
+   "text": "Akademikerfamilien",
+   "start": 13.426,
+   "end": 14.406,
+   "line": 5
+  },
+  {
+   "text": "studieren",
+   "start": 14.406,
+   "end": 14.866,
+   "line": 5
+  },
+  {
+   "text": "neunundsiebzig.",
+   "start": 14.866,
+   "end": 15.526,
+   "line": 5
+  },
+  {
+   "text": "Von",
+   "start": 15.916,
+   "end": 16.255,
+   "line": 6
+  },
+  {
+   "text": "hundert",
+   "start": 16.335,
+   "end": 16.463,
+   "line": 6
+  },
+  {
+   "text": "Kindern,",
+   "start": 16.575,
+   "end": 16.915,
+   "line": 6
+  },
+  {
+   "text": "deren",
+   "start": 17.075,
+   "end": 17.315,
+   "line": 6
+  },
+  {
+   "text": "Eltern",
+   "start": 17.315,
+   "end": 17.675,
+   "line": 6
+  },
+  {
+   "text": "nicht",
+   "start": 17.675,
+   "end": 17.895,
+   "line": 6
+  },
+  {
+   "text": "studiert",
+   "start": 17.895,
+   "end": 18.255,
+   "line": 6
+  },
+  {
+   "text": "haben,",
+   "start": 18.255,
+   "end": 18.495,
+   "line": 6
+  },
+  {
+   "text": "siebenundzwanzig.",
+   "start": 18.603,
+   "end": 19.083,
+   "line": 6
+  },
+  {
+   "text": "Laut",
+   "start": 19.423,
+   "end": 19.723,
+   "line": 7
+  },
+  {
+   "text": "OECD",
+   "start": 19.723,
+   "end": 20.243,
+   "line": 7
+  },
+  {
+   "text": "braucht",
+   "start": 20.243,
+   "end": 20.583,
+   "line": 7
+  },
+  {
+   "text": "eine",
+   "start": 20.583,
+   "end": 20.783,
+   "line": 7
+  },
+  {
+   "text": "arme",
+   "start": 20.783,
+   "end": 21.023,
+   "line": 7
+  },
+  {
+   "text": "Familie",
+   "start": 21.023,
+   "end": 21.423,
+   "line": 7
+  },
+  {
+   "text": "in",
+   "start": 21.423,
+   "end": 21.563,
+   "line": 7
+  },
+  {
+   "text": "Deutschland",
+   "start": 21.563,
+   "end": 21.963,
+   "line": 7
+  },
+  {
+   "text": "sechs",
+   "start": 21.963,
+   "end": 22.483,
+   "line": 7
+  },
+  {
+   "text": "Generationen",
+   "start": 22.483,
+   "end": 23.243,
+   "line": 7
+  },
+  {
+   "text": "bis",
+   "start": 23.243,
+   "end": 23.423,
+   "line": 7
+  },
+  {
+   "text": "zum",
+   "start": 23.423,
+   "end": 23.623,
+   "line": 7
+  },
+  {
+   "text": "Durchschnittseinkommen.",
+   "start": 23.623,
+   "end": 24.503,
+   "line": 7
+  },
+  {
+   "text": "Erst",
+   "start": 25.103,
+   "end": 25.343,
+   "line": 8
+  },
+  {
+   "text": "die",
+   "start": 25.343,
+   "end": 25.503,
+   "line": 8
+  },
+  {
+   "text": "Ururururenkelin",
+   "start": 25.808,
+   "end": 26.296,
+   "line": 8
+  },
+  {
+   "text": "der",
+   "start": 26.723,
+   "end": 26.883,
+   "line": 8
+  },
+  {
+   "text": "Kassiererin",
+   "start": 26.883,
+   "end": 27.423,
+   "line": 8
+  },
+  {
+   "text": "wäre",
+   "start": 27.423,
+   "end": 27.603,
+   "line": 8
+  },
+  {
+   "text": "beim",
+   "start": 27.603,
+   "end": 27.803,
+   "line": 8
+  },
+  {
+   "text": "Durchschnitt.",
+   "start": 27.803,
+   "end": 28.183,
+   "line": 8
+  },
+  {
+   "text": "„Wenn",
+   "start": 28.828,
+   "end": 28.935,
+   "line": 9
+  },
+  {
+   "text": "er",
+   "start": 28.935,
+   "end": 29.055,
+   "line": 9
+  },
+  {
+   "text": "nur",
+   "start": 29.055,
+   "end": 29.175,
+   "line": 9
+  },
+  {
+   "text": "will“",
+   "start": 29.175,
+   "end": 29.375,
+   "line": 9
+  },
+  {
+   "text": "heißt",
+   "start": 29.455,
+   "end": 29.615,
+   "line": 9
+  },
+  {
+   "text": "nur:",
+   "start": 29.615,
+   "end": 29.855,
+   "line": 9
+  },
+  {
+   "text": "Du",
+   "start": 30.035,
+   "end": 30.184,
+   "line": 9
+  },
+  {
+   "text": "hast",
+   "start": 30.184,
+   "end": 30.384,
+   "line": 9
+  },
+  {
+   "text": "vergessen,",
+   "start": 30.384,
+   "end": 30.764,
+   "line": 9
+  },
+  {
+   "text": "wer",
+   "start": 30.884,
+   "end": 30.984,
+   "line": 9
+  },
+  {
+   "text": "dir",
+   "start": 30.984,
+   "end": 31.124,
+   "line": 9
+  },
+  {
+   "text": "die",
+   "start": 31.124,
+   "end": 31.244,
+   "line": 9
+  },
+  {
+   "text": "Leiter",
+   "start": 31.244,
+   "end": 31.504,
+   "line": 9
+  },
+  {
+   "text": "gehalten",
+   "start": 31.504,
+   "end": 31.824,
+   "line": 9
+  },
+  {
+   "text": "hat.",
+   "start": 31.824,
+   "end": 32.064,
+   "line": 9
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 32.664,
+   "end": 33.044,
+   "line": 10
+  },
+  {
+   "text": "Hat",
+   "start": 33.264,
+   "end": 33.464,
+   "line": 10
+  },
+  {
+   "text": "dir",
+   "start": 33.464,
+   "end": 33.564,
+   "line": 10
+  },
+  {
+   "text": "jemand",
+   "start": 33.564,
+   "end": 33.824,
+   "line": 10
+  },
+  {
+   "text": "den",
+   "start": 33.824,
+   "end": 33.984,
+   "line": 10
+  },
+  {
+   "text": "Start",
+   "start": 33.984,
+   "end": 34.184,
+   "line": 10
+  },
+  {
+   "text": "bezahlt?",
+   "start": 34.184,
+   "end": 34.624,
+   "line": 10
+  },
+  {
+   "text": "Ja",
+   "start": 34.804,
+   "end": 35.124,
+   "line": 10
+  },
+  {
+   "text": "oder",
+   "start": 35.124,
+   "end": 35.408,
+   "line": 10
+  },
+  {
+   "text": "nein.",
+   "start": 35.408,
+   "end": 35.668,
+   "line": 10
+  },
+  {
+   "text": "Und",
+   "start": 36.008,
+   "end": 36.26,
+   "line": 11
+  },
+  {
+   "text": "bevor",
+   "start": 36.26,
+   "end": 36.54,
+   "line": 11
+  },
+  {
+   "text": "du",
+   "start": 36.54,
+   "end": 36.68,
+   "line": 11
+  },
+  {
+   "text": "das",
+   "start": 36.68,
+   "end": 36.86,
+   "line": 11
+  },
+  {
+   "text": "nächste",
+   "start": 36.86,
+   "end": 37.1,
+   "line": 11
+  },
+  {
+   "text": "Mal",
+   "start": 37.1,
+   "end": 37.3,
+   "line": 11
+  },
+  {
+   "text": "sagst:",
+   "start": 37.3,
+   "end": 37.68,
+   "line": 11
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Jeder kann es schaffen, wenn er nur will.“",
+   "start": 0.0,
+   "end": 2.766
+  },
+  {
+   "art": "ertappt",
+   "text": "Sagst du über die Kassiererin mit zwei Jobs.",
+   "start": 3.106,
+   "end": 5.026
+  },
+  {
+   "art": "fakt",
+   "text": "Sagst du über den Typen ohne Ausbildungsplatz.",
+   "start": 5.366,
+   "end": 7.476
+  },
+  {
+   "art": "fakt",
+   "text": "Und deine Eltern haben dir die Kaution bezahlt.",
+   "start": 7.716,
+   "end": 9.806
+  },
+  {
+   "art": "spott",
+   "text": "Gleicher Wille. Anderer Startplatz.",
+   "start": 10.126,
+   "end": 12.026
+  },
+  {
+   "art": "fakt",
+   "text": "Von hundert Kindern aus Akademikerfamilien studieren neunundsiebzig.",
+   "start": 12.366,
+   "end": 15.526
+  },
+  {
+   "art": "fakt",
+   "text": "Von hundert Kindern, deren Eltern nicht studiert haben, siebenundzwanzig.",
+   "start": 15.916,
+   "end": 19.083
+  },
+  {
+   "art": "fakt",
+   "text": "Laut OECD braucht eine arme Familie in Deutschland sechs Generationen bis zum Durchschnittseinkommen.",
+   "start": 19.423,
+   "end": 24.503
+  },
+  {
+   "art": "staunen",
+   "text": "Erst die Ururururenkelin der Kassiererin wäre beim Durchschnitt.",
+   "start": 25.103,
+   "end": 28.183
+  },
+  {
+   "art": "ertappt",
+   "text": "„Wenn er nur will“ heißt nur: Du hast vergessen, wer dir die Leiter gehalten hat.",
+   "start": 28.828,
+   "end": 32.064
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Hat dir jemand den Start bezahlt? Ja oder nein.",
+   "start": 32.664,
+   "end": 35.668
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 36.008,
+   "end": 37.68
+  }
+ ],
+ "ev": {
+  "end": 38.088,
+  "fresse0": 0.44,
+  "schaffen0": 1.846,
+  "will0": 2.546,
+  "kassiererin1": 3.846,
+  "jobs1": 4.746,
+  "typen2": 6.116,
+  "ausbildung2": 6.676,
+  "eltern3": 8.206,
+  "kaution3": 9.046,
+  "gleicher4": 10.126,
+  "wille4": 10.606,
+  "anderer4": 11.146,
+  "startplatz4": 11.486,
+  "akademiker5": 13.426,
+  "neunundsiebzig5": 14.866,
+  "eltern6": 17.315,
+  "siebenundzwanzig6": 18.603,
+  "sechs7": 21.963,
+  "generationen7": 22.483,
+  "durchschnitt7": 23.623,
+  "ururur8": 25.808,
+  "kassiererin8": 26.883,
+  "durchschnitt8": 27.803,
+  "vergessen9": 30.384,
+  "leiter9": 31.244,
+  "gehalten9": 31.504,
+  "ehrlich10": 32.664,
+  "start10": 33.984,
+  "bezahlt10": 34.184,
+  "ja10": 34.804,
+  "nein10": 35.408,
+  "bevor11": 36.26,
+  "sagst11": 37.3,
+  "z0": 0.0,
+  "z1": 3.106,
+  "z2": 5.366,
+  "z3": 7.716,
+  "z4": 10.126,
+  "z5": 12.366,
+  "z6": 15.916,
+  "z7": 19.423,
+  "z8": 25.103,
+  "z9": 28.828,
+  "z10": 32.664,
+  "z11": 36.008
+ }
+}

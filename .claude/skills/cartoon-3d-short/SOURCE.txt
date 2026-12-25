@@ -1,0 +1,6 @@
+Quelle: https://github.com/mromidev/claude-animated-shorts
+Commit: e3b817b6afc6cd413466d43f11ba31209e034bbf
+Lizenz: MIT (LICENSE daneben)
+Uebernommen: 2026-12-13 nach skill-inspector CAUTION (Score 96 nur wegen nicht voll geparster grosser .ts-Dateien), mit Zustimmung des Nutzers vom 2026-12-13.
+Nicht uebernommen: references/frames und references/sheets (Einzelbilder fremder Shorts, laut Repo nur zum Stilstudium). Bei Bedarf nur ins Scratchpad laden, nie ins oeffentliche Repo.
+Hinweise: Der Look-Abgleich in SKILL.md startet viele Agenten auf dem groessten Modell; nur auf ausdruecklichen Wunsch nutzen. Unsere Regeln (gezeichnet, eigene Stimme, Dreamers als Musik in TikTok) gehen vor.
