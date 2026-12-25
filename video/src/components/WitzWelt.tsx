@@ -61,7 +61,6 @@ export const Tafel: React.FC<{t: number}> = ({t}) => <g>
 </g>;
 export const Essen: React.FC<{t: number}> = ({t}) => <g>
   <Ding n="braten" x={-250} y={1196} s={0.86} /><Kerze x={196} y={1130} t={t} s={0.95} /><Ding n="rotkohl" x={672} y={1204} s={0.8} /><Ding n="kloesse" x={1240} y={1212} s={0.82} /><Kerze x={1428} y={1118} t={t} s={0.95} /><Ding n="glas" x={760} y={1150} s={0.72} /><Ding n="glas" x={20} y={1160} s={0.72} /><Ding n="sosse" x={1700} y={1200} /><Ding n="zweig" x={1000} y={1232} s={0.8} /><Ding n="zweig" x={-20} y={1236} s={0.8} sx={-1} />
-  {[[-280, 1118], [-215, 1112], [650, 1126], [696, 1130], [1222, 1122], [1264, 1126]].map(([x, y], i) => dampf(x, y, t, i, 64, G))}
 </g>;
 
 // ---------- Schnee, Sekunden ----------
@@ -128,7 +127,7 @@ export const Kopfkino: React.FC<{t: number; p: number; auto?: AutoLage; flucht?:
 
 // kleine Fassung über deinem Kopf: Auto, Fliehende, Knall. Ursprung Mitte, etwa 560 x 330
 export const KinoMini: React.FC<{t: number; p: number}> = ({t, p}) => { const q = (a: number, b: number) => cl((p - a) / (b - a)); return <g>
-  <Stift d="M -330 96 C -392 30 -350 -60 -270 -66 C -258 -160 -120 -196 -50 -142 C 20 -206 180 -190 206 -104 C 300 -110 372 -30 326 52 C 340 130 230 176 150 146 C 80 196 -70 196 -130 146 C -210 184 -320 160 -330 96 Z" p={q(0, 0.45)} w={13} t={t} /><Stift d="M -36 214 a 20 16 0 1 0 1 0 M -10 262 a 11 9 0 1 0 1 0" p={q(0.2, 0.5)} w={10} t={t} k={2} />
+  <Stift d="M -330 96 C -392 30 -350 -60 -270 -66 C -258 -160 -120 -196 -50 -142 C 20 -206 180 -190 206 -104 C 300 -110 372 -30 326 52 C 340 130 230 176 150 146 C 80 196 -70 196 -130 146 C -210 184 -320 160 -330 96 Z" p={q(0, 0.45)} w={13} t={t} /><Stift d="M -40 196 a 15 11 0 1 0 1 0 M -18 228 a 8 6 0 1 0 1 0" p={q(0.2, 0.5)} w={10} t={t} k={2} />
   <g transform={`translate(${n2(-130 + 8 * Math.sin(t * 9))} 112) scale(.62)`}><Stift d={GEIST} p={q(0.3, 0.75)} w={17} t={t} k={3} /></g>
   {[[70, 1], [160, 1.9]].map(([x, a], i) => <g key={i} transform={`translate(${n2(x + 7 * Math.sin(t * 7 + i))} 112) scale(.62)`}><Stift d={renn(t * 9 + i)} p={q(0.45 + i * 0.1, 0.8 + i * 0.1)} w={17} t={t} k={i + 5} /></g>)}<Stift d="M 252 -52 C 250 -10 250 20 250 48 M 250 88 v 4" p={q(0.75, 1)} w={24} t={t} k={9} /></g>; };
 // ---------- Auto von vorn, innen (Schlitz) sitzt der Fahrer ----------
@@ -171,7 +170,7 @@ export const Karte: React.FC<{art: number; t: number; x: number; y: number; s: n
     {art === 3 && <g><g fill="#6B6156" stroke={K} strokeWidth={5}>{[[90, 0.9], [215, 1.12], [340, 0.94]].map(([q, z], i) => <path key={i} transform={`translate(${q} 228) scale(${z})`} d="M -70 0 C -70 -56 -46 -70 -18 -76 C -34 -96 -34 -136 0 -138 C 34 -136 34 -96 18 -76 C 46 -70 70 -56 70 0 Z" />)}</g><path d="M 178 116 H 252 V 134 H 178 Z" fill={P} stroke={K} strokeWidth={4} /></g>}
     {art === 4 && <g><path d="M 0 130 H 430 V 228 H 0 Z" fill="#6B6156" /><path d={`M -40 150 L 470 60 V 98 L -40 188 Z`} fill={P} stroke={K} strokeWidth={5} /><T x={215} y={136} g={34} ls={3}><tspan rotate={0}>POLIZEI</tspan></T><path d="M 120 228 C 120 150 160 146 170 140 C 150 110 170 84 196 86 C 222 88 236 116 216 142 C 236 150 268 156 268 228 Z" fill={K} /></g>}
     <rect y={0} width={150} height={44} fill={K} /><T x={75} y={31} g={25} c={P} ls={1}>{['EIL', 'LIVE', 'EIL', 'NEU', 'LIVE'][art]}</T>
-  </g><T x={24} y={270} g={32} anker="start" ls={-1}>{['Auto rast in Menge', 'Markt abgesperrt', 'Stadt trauert', 'Wer ist der Täter?', 'Was wir wissen'][art]}</T><T x={24} y={306} g={23} w={500} c={G} anker="start" ls={0}>{['vor 1 Min.', 'vor 4 Min.', 'vor 2 Std.', 'vor 8 Min.', 'vor 12 Min.'][art]}</T>
+  </g><T x={24} y={270} g={32} anker="start" ls={-1}>{['Auto rast in Menge', 'Markt abgesperrt', 'Stadt trauert', 'Wer ist der Täter?', 'Was wir wissen'][art]}</T><T x={24} y={306} g={23} w={500} c={G} anker="start" ls={0}>{['vor 3 Std.', 'vor 2 Std.', 'vor 5 Min.', 'vor 20 Min.', 'vor 1 Std.'][art]}</T>
 </g>;
 
 // ---------- Mandelstand, Blick aus der Bude ----------
@@ -197,6 +196,9 @@ export const StandVorn: React.FC<{t: number}> = ({t}) => <g stroke={K} strokeLin
   <path d="M -200 -300 H 1280 V 170 H -200 Z" fill="#7A7266" strokeWidth={7} />{Array.from({length: 11}, (_, i) => <path key={i} d={`M ${-60 + i * 112} 60 h 112 v 130 q -56 74 -112 0 Z`} fill={i % 2 ? P : '#A79F92'} strokeWidth={6} />)}
   <Kette x0={-60} x1={1140} y={236} h={46} n={13} t={t} c={K} />
   <path d={`M -200 ${THEKE} H 1280 V ${THEKE + 90} H -200 Z`} fill="#B9AF9E" strokeWidth={7} /><path d={`M -200 ${THEKE + 90} H 1280 V 2400 H -200 Z`} fill="#8E8475" strokeWidth={7} />{Array.from({length: 9}, (_, i) => <path key={i} d={`M ${-40 + i * 150} ${THEKE + 94} V 2400`} strokeWidth={4} />)}
+  {/* Lebkuchenherzen und Lichter an der Front, alles schwingt */}
+  <Kette x0={-40} x1={540} y={THEKE + 318} h={52} n={8} t={t} c={K} k={2} /><Kette x0={540} x1={1120} y={THEKE + 318} h={52} n={8} t={t} c={K} k={4} />
+  {([[150, 372, 1.0, 'FROHES', 'FEST'], [540, 336, 1.28, 'FÜR', 'DICH'], [920, 372, 1.0, 'SCHATZ', '']] as [number, number, number, string, string][]).map(([x, y, s, a, b], i) => <g key={'h' + i} transform={`translate(${x} ${THEKE + y}) rotate(${n2(5 * Math.sin(t * 2.1 + i * 1.4))}) scale(${s})`}><path d="M -40 58 L 0 0 L 40 58" fill="none" strokeWidth={5} /><path d="M 0 232 C -132 138 -122 44 -58 44 C -24 44 -6 64 0 86 C 6 64 24 44 58 44 C 122 44 132 138 0 232 Z" fill="#6B6156" strokeWidth={7} /><path d="M 0 208 C -108 130 -102 62 -56 62 C -26 62 -8 84 0 108 C 8 84 26 62 56 62 C 102 62 108 130 0 208 Z" fill="none" stroke={P} strokeWidth={6} strokeDasharray="1 13" strokeLinecap="round" /><T x={0} y={b ? 144 : 150} g={b ? 28 : 30} c={P}>{a}</T>{b && <T x={0} y={173} g={27} c={P}>{b}</T>}</g>)}
   {/* Kupferkessel mit Mandeln */}
   <g transform={`translate(214 ${THEKE + 46})`}><path d="M -150 -96 C -146 -10 -90 14 0 14 C 90 14 146 -10 150 -96 Z" fill="#6B6156" strokeWidth={7} /><ellipse cy={-96} rx={152} ry={38} fill={DUNKEL} strokeWidth={7} />{Array.from({length: 22}, (_, i) => { const a = i * 2.39, r = 0.2 + 0.72 * ((i * 0.618) % 1), h = 5 * Math.abs(Math.sin(t * 5 + i)); return <ellipse key={i} cx={n2(130 * r * Math.cos(a))} cy={n2(-96 + 26 * r * Math.sin(a) - h)} rx={15} ry={10} transform={`rotate(${i * 40 % 50 - 25} ${n2(130 * r * Math.cos(a))} -96)`} fill={i % 2 ? '#A79F92' : '#CFC6B5'} strokeWidth={3} />; })}
     <g stroke="none">{[-70, 0, 70].map((q, i) => dampf(q, -130, t, i, 190))}</g></g>

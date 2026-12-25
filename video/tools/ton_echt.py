@@ -114,13 +114,13 @@ def mischen(voice, liste, synths, out, ordner):
     for _ in range(12):  # Lautheit und Spitze wechselseitig nachstellen
         fertig = Pedalboard([Limiter(schwelle, 60)])(aus.astype(np.float32), SR)
         laut, spitze = messen(fertig.T.reshape(-1))
-        if abs(laut + 14) < 0.06 and spitze <= -1:
+        if abs(laut + 14) < 0.06 and spitze <= -1.5:
             break
-        if spitze > -1:
-            schwelle -= spitze + 1.1
+        if spitze > -1.5:
+            schwelle -= spitze + 1.6
         aus = aus * 10 ** ((-14 - laut) / 20)
-    if spitze > -1:
-        fertig *= 10 ** ((-1 - spitze) / 20)
+    if spitze > -1.5:
+        fertig *= 10 ** ((-1.5 - spitze) / 20)
     print("Lautheit, True Peak:", *messen(fertig.T.reshape(-1)))
     z = fertig.T.reshape(-1).astype(np.float32).tobytes()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le", f"{out}/mix.wav"], input=z, check=True)

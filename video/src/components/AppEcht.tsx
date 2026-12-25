@@ -566,7 +566,7 @@ export const TikTokKommentare: React.FC<{
             {eigen ? <KanalAvatar cx={0} cy={0} r={21} /> : <Avatar art="ich" cx={0} cy={0} r={21} />}
             {eigen ? <FolgenKnopf cx={0} cy={22} t={folgen} /> : <><circle cx={0} cy={22} r={9} fill="#FE2C55" />{Ico.plus(0, 22, '#FFFFFF')}</>}
             {[['herz', '12,4K', 68], ['blase', '2.318', 126], ['merken', '1.902', 184], ['teilen', '856', 242]].map(([art, z, dy]) => (
-              <g key={art as string} transform={`translate(0 ${dy})`}>
+              <g key={art as string} transform={`translate(0 ${eigen ? 62 + (Number(dy) - 68) * 0.86 : dy})`}>
                 {art === 'herz' && <path d="M 0 11 C -18 0 -17 -13 -8.5 -13.6 C -4.3 -14 -1.4 -11.6 0 -8.8 C 1.4 -11.6 4.3 -14 8.5 -13.6 C 17 -13 18 0 0 11 Z" fill="#FFFFFF" />}
                 {art === 'blase' && <path d="M 0 -13 C 10 -13 16 -7 16 0 C 16 7 10 13 0 13 C -3 13 -6 12.4 -8.2 11.3 L -14 13 L -12 7.6 C -14.6 5.4 -16 2.8 -16 0 C -16 -7 -10 -13 0 -13 Z" fill="#FFFFFF" />}
                 {art === 'merken' && <path d="M -10 -14 L 10 -14 L 10 14 L 0 6 L -10 14 Z" fill="#FFFFFF" strokeLinejoin="round" />}

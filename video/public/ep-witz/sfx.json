@@ -605,6 +605,16 @@
    "weg": 0.3
   },
   {
+   "t": 30.577,
+   "was": "Stift malt das Bild im Kopf",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 5,
+   "dur": 0.84,
+   "hp": 300,
+   "weg": 0.08
+  },
+  {
    "t": 32.0,
    "was": "JA",
    "ziel": -16,
