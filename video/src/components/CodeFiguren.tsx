@@ -1,14 +1,14 @@
-// Figuren für Paket 40 "Ich vertraue dir.": die zweite Person (Schatz, bewusst ohne erkennbares Geschlecht) und der Finger hinter dem Glas
+// Figuren für Paket 40 "Ich vertraue dir.": er (Du, roter Hoodie), sie (Schatz, lange dunkle Haare, schmale Schultern) und der Finger hinter dem Glas
 import React from 'react';
 import {noise2D} from '@remotion/noise';
 import {PAP, TU, GR, P, add, mix, smooth, RAD, K, Z, Teil, bild, FG, Zuege, Ohr, Schaedel, Hand3, UnterArm, Feder, feder, mischPose, HAND_POSEN, hexMix, ROT} from './Realfiguren';
 import type {Pt, V, Blickwinkel, Miene} from './Realfiguren';
 import {DuTisch, FamHaar, KIND} from './FamilieFiguren';
 import type {DuTischProps, KopfDuProps} from './FamilieFiguren';
-import {Muetze} from './SpassFiguren';
 
-const k0 = KIND(0.42); // jung: runder, kleine Nase, etwa 19
-const GESICHT = (v: V): V => { const [x, y, z] = k0(v); return [x * (1 - 0.03 * smooth((y - 50) / 45)), y > 0 ? y * 0.98 : y, z]; };
+const k0 = KIND(0.34); // jung: runder, kleine Nase, etwa 19
+const kF = KIND(0.46); // sie: weicher, schmaler zum Kinn
+const GESICHT = (v: V): V => { const [x, y, z] = kF(v); return [x * (1 - 0.1 * smooth((y - 44) / 50)), y > 0 ? y * 0.97 : y, z]; };
 // Handtuch als Turban: Wulst um die Stirn, Tuch nach oben gedreht, Ende hängt zur Seite
 const FROTTEE = hexMix(GR, PAP, 0.62);
 const Turban: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, schwung, k}) => {
@@ -36,28 +36,52 @@ const DuNeuKopf: React.FC<KopfDuProps> = ({g: g0, dreh, nick, blick, blink = 0, 
   return <g>
     {sn > -0.3 && <Ohr s={-1} w={w} k={k + 'o1'} />}{sn < 0.3 && <Ohr s={1} w={w} k={k + 'o2'} />}
     <Schaedel F={FG} w={w} jung glatt={0.86} k={k + 'sch'} off={9} />
-    <Zuege w={w} g={g} blickG={[blick[0] * 45 - w.dreh, blick[1] * 30 - w.nick]} blink={blink} sprich={sprich} jung glatt={0.8} gross={1.34} brauen={0.95} detail={detail} wimper={0.25} lippe={0.8} k={k + 'z'} />
+    <Zuege w={w} g={g} blickG={[blick[0] * 45 - w.dreh, blick[1] * 30 - w.nick]} blink={blink} sprich={sprich} jung glatt={0.8} gross={1.22} brauen={1.35} detail={detail} wimper={0} lippe={0.2} k={k + 'z'} />
     <FamHaar w={w} schwung={schwung} alter={0.8} farbe={GR} k={k + 'h'} />
     {sn > 0.06 && <Ohr s={-1} w={w} k={k + 'o1'} />}{sn < -0.06 && <Ohr s={1} w={w} k={k + 'o2'} />}
   </g>;
 };
 export const Du: React.FC<DuTischProps> = (p) => <DuTisch alter={0.42} hoodie {...p} farbe={ROT} Kopf={DuNeuKopf} k={p.k ?? 'du'} />;
-// Strähnen, die unter Mütze oder Handtuch hervorfallen
-const Fransen: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, schwung, k}) => { const b = (x: number, y: number, z: number) => bild([x, y, z], w), F = '#3B352E'; return <g>{([[-58, -52, 62, -50, -14, 72], [-40, -58, 78, -24, -20, 88], [-18, -60, 88, 6, -26, 92], [58, -52, 62, 62, -8, 60], [38, -58, 80, 44, -24, 80]] as const).map(([x, y, z, x2, y2, z2], i) => { const a = b(x, y, z), e = add(b(x2, y2, z2), [schwung * 6, 0]), br = 13; return <g key={i}><Teil d={`M ${P(add(a, [-br, -4]))} Q ${P(add(mixPt(a, e, 0.5), [-br * 0.9 - 4, 2]))} ${P(e)} Q ${P(add(mixPt(a, e, 0.5), [br * 0.9, -2]))} ${P(add(a, [br, -4]))} Z`} c={F} lw={3} off={4} /></g>; })}</g>; };
+// Lange, offene Haare: Mittelscheitel, zwei Bahnen fallen vor den Schultern bis auf die Brust. nass = zwei dünne Strähnen unter dem Handtuch
+const HAARF = '#40382F';
+const LangHaar: React.FC<{w: Blickwinkel; schwung: number; nass?: boolean; seite: 1 | -1; k: string}> = ({w, schwung, nass, seite, k}) => {
+  const nk = bild([0, 0, -14], w), fall = (q: Pt): Pt => { const u = Math.max(0, q[1]) / 300; return [q[0] + schwung * 26 * u + 5 * u * Math.sin(schwung * 3 + q[1] / 60), q[1]]; };
+  const bahn = (s: 1 | -1) => {
+    const inn: Pt[] = nass ? [bild([70 * s, -40, 52], w), bild([80 * s, 6, 44], w), fall([nk[0] + 82 * s, 64]), fall([nk[0] + 74 * s, 118]), fall([nk[0] + 80 * s, 172])]
+      : [bild([5, -97, 80], w), bild([34 * s, -84, 80], w), bild([64 * s, -46, 62], w), bild([80 * s, 6, 44], w), fall([nk[0] + 86 * s, 62]), fall([nk[0] + 78 * s, 124]), fall([nk[0] + 66 * s, 196]), fall([nk[0] + 78 * s, 262])];
+    if (s > 0 && !nass) { inn[5] = fall([nk[0] + 92, 124]); inn[6] = fall([nk[0] + 104, 170]); inn[7] = fall([nk[0] + 112, 200]); } // diese Seite fällt hinter die Schulter
+    const au: Pt[] = nass ? [bild([92 * s, -40, 10], w), fall([nk[0] + 100 * s, 10]), fall([nk[0] + 108 * s, 74]), fall([nk[0] + 104 * s, 130]), fall([nk[0] + 88 * s, 186])]
+      : [[nk[0] + 4, -150], [nk[0] + 48 * s, -148], [nk[0] + 92 * s, -112], [nk[0] + 111 * s, -52], fall([nk[0] + 113 * s, 20]), ...(s > 0 ? [fall([nk[0] + 120, 100]), fall([nk[0] + 128, 160]), fall([nk[0] + 124, 206])] : [fall([nk[0] - 114, 100]), fall([nk[0] - 128, 180]), fall([nk[0] - 124, 252]), fall([nk[0] - 98, 312])])];
+    // nie schmaler als 14, sonst reißt die Bahn auf der fernen Seite ab
+    const I = inn.map((q, i): Pt => { const o = au[Math.min(au.length - 1, i)]; return i < (nass ? 0 : 2) ? q : s > 0 ? [Math.min(q[0], o[0] - 14), q[1]] : [Math.max(q[0], o[0] + 14), q[1]]; });
+    const an = (l: Pt[], v: number): Pt => { const x = v * (l.length - 1), i = Math.min(l.length - 2, Math.floor(x)); return mixPt(l[i], l[i + 1], x - i); };
+    const str = (nass ? [0.4, 0.7] : [0.14, 0.3, 0.46, 0.62, 0.8]).map((v, j) => K(Array.from({length: 11}, (_, i) => { const q = 0.04 + ((i + (j % 2)) / 11) * (0.94 - 0.1 * (j % 3)); return mixPt(an(I, q), an(au, q), v + 0.05 * noise2D('lh', j + s * 3, i * 0.4)); }))).join(' ');
+    return <g key={s}><Teil d={`${K(I)} L ${K([...au].reverse()).slice(2)} Z`} c={HAARF} lw={5} off={9} /><Z d={str} w={2.6} a={0.35} e={0.08} m={0.35} c={hexMix(HAARF, PAP, 0.42)} k={k + 'ls' + s} /></g>;
+  };
+  return bahn(seite);
+};
 const mixPt = (a: Pt, b: Pt, t: number): Pt => [mix(a[0], b[0], t), mix(a[1], b[1], t)];
+const SCHMAL = 0.84; // schmalere Schultern: der Körper wird gestaucht, der Kopf gleicht es aus
 const kopf = (tuch: boolean): React.FC<KopfDuProps> => ({g: g0, dreh, nick, blick, blink = 0, sprich = 0, schwung = 0, detail = 0, k}) => {
-  const g = jungM(g0), w: Blickwinkel = {dreh: dreh + g.dreh, nick: nick + g.nick, ver: GESICHT}, sn = Math.sin(w.dreh * RAD);
-  return <g>
-    {sn > -0.3 && <Ohr s={-1} w={w} k={k + 'o1'} />}{sn < 0.3 && <Ohr s={1} w={w} k={k + 'o2'} />}
-    <Schaedel F={FG} w={w} jung glatt={0.86} k={k + 'sch'} off={9} />
-    <Zuege w={w} g={g} blickG={[blick[0] * 45 - w.dreh, blick[1] * 30 - w.nick]} blink={blink} sprich={sprich} jung glatt={0.8} gross={1.36} brauen={0.8} detail={detail} wimper={0.4} lippe={0.85} k={k + 'z'} />
-    <Fransen w={w} schwung={schwung} k={k + 'fr'} />
-    {tuch ? <Turban w={w} schwung={schwung} k={k + 'h'} /> : <Muetze w={w} schwung={schwung} k={k + 'h'} />}
+  const g = jungM(g0), w: Blickwinkel = {dreh: dreh + g.dreh, nick: nick + g.nick, ver: GESICHT};
+  return <g transform={`scale(${(1 / SCHMAL).toFixed(4)} 1)`}>
+    <Schaedel F={FG} w={w} jung glatt={1} k={k + 'sch'} off={9} />
+    <Zuege w={w} g={g} blickG={[blick[0] * 45 - w.dreh, blick[1] * 30 - w.nick]} blink={blink} sprich={sprich} jung glatt={0.9} gross={1.44} brauen={0.6} detail={detail} wimper={1.25} lippe={1.9} k={k + 'z'} />
+    <LangHaar w={w} schwung={schwung} nass={tuch} seite={1} k={k + 'l'} />
+    {tuch && <Turban w={w} schwung={schwung} k={k + 'h'} />}
   </g>;
 };
-const KOPF_TUCH = kopf(true), KOPF_MUETZE = kopf(false);
-export const SCHATZ_FARBE = '#5A544B';
-export const Schatz: React.FC<DuTischProps & {tuch?: boolean}> = ({tuch, ...p}) => <DuTisch alter={0.42} hoodie {...p} farbe={SCHATZ_FARBE} Kopf={tuch ? KOPF_TUCH : KOPF_MUETZE} k={p.k ?? 'sz'} />;
+const straehne = (tuch: boolean): React.FC<KopfDuProps> => ({g: g0, dreh, nick, schwung = 0, k}) => { const g = jungM(g0); return <g transform={`scale(${(1 / SCHMAL).toFixed(4)} 1)`}><LangHaar w={{dreh: dreh + g.dreh, nick: nick + g.nick, ver: GESICHT}} schwung={schwung} nass={tuch} seite={-1} k={k + 'm'} /></g>; };
+const VORN_TUCH = straehne(true), VORN_OFFEN = straehne(false);
+const KOPF_TUCH = kopf(true), KOPF_OFFEN = kopf(false);
+export const SCHATZ_FARBE = '#B5AB9B';
+export const Schatz: React.FC<DuTischProps & {tuch?: boolean}> = ({tuch, ...p}) => <g transform={`translate(${p.x ?? 0} 0) scale(${SCHMAL} 1) translate(${-(p.x ?? 0)} 0)`}><DuTisch alter={0.42} hoodie {...p} farbe={SCHATZ_FARBE} Kopf={tuch ? KOPF_TUCH : KOPF_OFFEN} Davor={tuch ? VORN_TUCH : VORN_OFFEN} k={p.k ?? 'sz'} /></g>;
+
+// Hintergrundbild auf ihrem Handy: ihr beide, Wange an Wange. Feld b x h, Ursprung links oben
+export const PaarBild: React.FC<{b: number; h: number; f: number; k: string}> = ({b, h, f, k}) => { const id = 'pb' + k, s = b / 640; return <g>
+  <clipPath id={id}><rect width={b} height={h} /></clipPath><g clipPath={`url(#${id})`}><rect width={b} height={h} fill="#CFC6B5" /><circle cx={b * 0.78} cy={h * 0.3} r={b * 0.3} fill="#E2D9C8" />
+    <Schatz x={b * 0.7} y={h * 1.02} s={s * 1.16} tisch={480} f={f + 9} ausdruck="laechelt" haltung="ruht" dreh={-16} neigung={-7} blick={[0, 0]} blink={0} k={k + 'p2'} />
+    <Du x={b * 0.3} y={h * 1.02} s={s * 1.16} tisch={500} f={f} ausdruck="laechelt" haltung="ruht" dreh={12} neigung={6} blick={[0, 0]} blink={0} k={k + 'p1'} /></g></g>; };
 
 // Finger tippt von außen auf das Glas, wir sehen die Innenseite. (x, y) = Kuppe, druck 0..1, s = Pixel je mm
 export const GlasFinger: React.FC<{x: number; y: number; druck?: number; s?: number; f?: number; farbe?: string; k?: string}> = ({x, y, druck = 0, s = 4.7, farbe = ROT, k = 'gf'}) => {

@@ -15,10 +15,10 @@ const WAND = '#DCD3C3', WAND2 = '#D2C8B6', HOLZ = '#C6BBA8', DUNKEL = '#4A453E';
 export const TUER = {x: 736, y: 348, b: 270, h: 760};
 const STRAHL = Array.from({length: 26}, (_, i) => ({x: 10 + ((i * 53) % 178), v: 620 + ((i * 97) % 380), l: 40 + ((i * 31) % 70), ph: (i * 0.383) % 1}));
 const DAMPF = Array.from({length: 15}, (_, i) => ({ph: (i * 0.271) % 1, x: ((i * 71) % 230) - 10, r: 26 + ((i * 17) % 30), oben: i % 3 !== 0}));
-export const Badtuer: React.FC<{t: number; d: number; spalt?: number}> = ({t, d, spalt = 0}) => { const {x, y, b, h} = TUER, sx = 36, sy = 42, sb = b - 72, sh = 430; return <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
+export const Badtuer: React.FC<{t: number; d: number; spalt?: number; innen?: React.ReactNode}> = ({t, d, spalt = 0, innen}) => { const {x, y, b, h} = TUER, sx = 36, sy = 42, sb = b - 72, sh = 430; return <g transform={`translate(${x} ${y})`} strokeLinejoin="round">
   <path d={`M -26 ${h} V -26 H ${b + 26} V ${h}`} fill={P} stroke={K} strokeWidth={5} />
-  <g>{d > 0 && <rect x={-4} y={-4} width={b + 8} height={h + 4} fill="#FFFDF6" opacity={cl(d)} />}</g>
-  <g transform={`translate(0 0) scale(${n2(1 - 0.3 * spalt)} 1)`}>
+  <g>{d > 0 && <rect x={-4} y={-4} width={b + 8} height={h + 4} fill="#FFFDF6" opacity={cl(d)} />}{spalt > 1 && <><rect width={b} height={h + 8} fill="#A79F92" /><path d={`M 0 90 H ${b} M 0 180 H ${b} M 0 270 H ${b} M 0 360 H ${b} M 0 450 H ${b} M 90 0 V ${h} M 180 0 V ${h}`} stroke="#C6BBA8" strokeWidth={4} /></>}{innen}</g>
+  <g transform={`translate(0 0) scale(${n2(1 - 0.3 * Math.min(1, spalt) - 0.62 * Math.max(0, spalt - 1))} 1)`}>
     <rect width={b} height={h + 8} fill={HOLZ} stroke={K} strokeWidth={5} />
     <clipPath id="scheibe"><rect x={sx} y={sy} width={sb} height={sh} rx={8} /></clipPath>
     <rect x={sx} y={sy} width={sb} height={sh} rx={8} fill={hexMix('#6B6359', '#FFFBEF', cl(d))} />
@@ -37,11 +37,11 @@ export const Badtuer: React.FC<{t: number; d: number; spalt?: number}> = ({t, d,
 const FOTOS: [number, number, number, number][] = [[-34, 372, -7, 0], [66, 352, 4, 1], [172, 386, -3, 2], [10, 520, 5, 3], [124, 536, -6, 4]];
 const Foto: React.FC<{x: number; y: number; r: number; i: number; t: number}> = ({x, y, r, i, t}) => <g transform={`translate(${x} ${y}) rotate(${n2(r + 1.2 * Math.sin(t * 1.4 + i * 2))} 44 0)`} stroke={K} strokeLinejoin="round">
   <rect width={92} height={112} fill={P} strokeWidth={3.4} /><rect x={8} y={8} width={76} height={74} fill={['#B9AF9E', '#CFC6B5', '#A79F92', '#C6BBA8', '#B9AF9E'][i]} strokeWidth={2} />
-  <g strokeWidth={2.4}><path d={`M ${20 - i} 82 C ${20 - i} 60 ${48 - i} 60 ${48 - i} 82 Z`} fill={R} /><circle cx={34 - i} cy={48} r={12} fill={P} /><path d={`M ${46 + i} 82 C ${46 + i} 58 ${74 + i} 58 ${74 + i} 82 Z`} fill={DUNKEL} /><circle cx={60 + i} cy={45} r={12} fill={P} /><path d={`M ${29 - i} 50 q 5 5 10 0 M ${55 + i} 47 q 5 5 10 0`} fill="none" /></g>
+  <g strokeWidth={2.4}><path d={`M ${20 - i} 82 C ${20 - i} 60 ${48 - i} 60 ${48 - i} 82 Z`} fill={R} /><circle cx={34 - i} cy={48} r={12} fill={P} /><path d={`M ${46 + i} 82 C ${46 + i} 58 ${74 + i} 58 ${74 + i} 82 Z`} fill={DUNKEL} /><path d={`M ${46 + i} 74 C ${40 + i} 28 ${80 + i} 28 ${74 + i} 74 Z`} fill="#40382F" /><circle cx={60 + i} cy={46} r={10.5} fill={P} /><path d={`M ${29 - i} 50 q 5 5 10 0 M ${55 + i} 47 q 5 5 10 0`} fill="none" /></g>
   <path d="M 36 -8 h 20 v 16 h -20 Z" fill={G} strokeWidth={2} opacity={0.85} />
 </g>;
 const LICHTER = Array.from({length: 17}, (_, i) => { const u = i / 16; return [-150 + u * 850, 262 + 66 * Math.abs(Math.sin(u * Math.PI * 2.5))] as [number, number]; });
-export const Kammer: React.FC<{t: number; d: number; tag?: number; spalt?: number; fenster?: boolean}> = ({t, d, tag = 0, spalt = 0, fenster}) => {
+export const Kammer: React.FC<{t: number; d: number; tag?: number; spalt?: number; fenster?: boolean; innen?: React.ReactNode}> = ({t, d, tag = 0, spalt = 0, fenster, innen}) => {
   const q = ((tag % 1) + 1) % 1, hell = Math.max(0, Math.sin(Math.PI * q)), a = Math.PI * (1.12 - 1.24 * q * 1.0), sonne: [number, number] = [120 + 130 * Math.cos(a), 330 - 190 * Math.sin(a)];
   return <g>
     <rect x={-1300} y={-1000} width={3700} height={3200} fill={WAND} />
@@ -55,7 +55,7 @@ export const Kammer: React.FC<{t: number; d: number; tag?: number; spalt?: numbe
       : FOTOS.map(([x, y, r, i]) => <Foto key={i} x={x} y={y} r={r} i={i} t={t} />)}
     <path d={LICHTER.map(([x, y], i) => `${i ? 'L' : 'M'} ${n2(x)} ${n2(y)}`).join(' ')} fill="none" stroke={K} strokeWidth={3} />
     {LICHTER.map(([x, y], i) => <g key={i}><circle cx={x} cy={y + 14} r={24} fill="#FFFDF6" opacity={n2(0.35 + 0.35 * Math.sin(t * 2.6 + i * 1.9))} /><path d={`M ${n2(x - 7)} ${n2(y + 4)} h 14 l 3 14 c -2 12 -18 12 -20 0 Z`} fill="#FFFDF6" stroke={K} strokeWidth={2.6} /></g>)}
-    <Badtuer t={t} d={d} spalt={spalt} />
+    <Badtuer t={t} d={d} spalt={spalt} innen={innen} />
   </g>;
 };
 // Bett: Kopfteil hinter den Figuren, Decke davor (Oberkante y = 1040)

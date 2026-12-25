@@ -52,6 +52,16 @@
    "ziel": -11
   },
   {
+   "t": 1.52,
+   "synth": "holz",
+   "args": {
+    "f0": 130,
+    "dumpf": 0.7
+   },
+   "was": "Badtür fällt zu",
+   "ziel": -13
+  },
+  {
    "t": 4.367,
    "synth": "schalter",
    "args": {},

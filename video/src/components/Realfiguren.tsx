@@ -194,7 +194,7 @@ const lichtSchraff = (F: Form, w: Blickwinkel, linie: (i: number) => (t: number)
   return d;
 };
 
-export type AusdruckReal = 'selbstsicher' | 'ertappt' | 'zoegernd' | 'nachdenklich' | 'neutral' | 'freundlich' | 'laechelt' | 'genervt' | 'schmollt' | 'ruhig' | 'weich' | 'warm' | 'getroffen' | 'abschied' | 'lacht' | 'gequaelt' | 'leer' | 'feige' | 'schnappschuss';
+export type AusdruckReal = 'selbstsicher' | 'ertappt' | 'zoegernd' | 'nachdenklich' | 'neutral' | 'freundlich' | 'laechelt' | 'genervt' | 'schmollt' | 'ruhig' | 'weich' | 'warm' | 'getroffen' | 'abschied' | 'lacht' | 'gequaelt' | 'leer' | 'feige' | 'schnappschuss' | 'frech';
 type Miene = {zahn?: number; bi: number; bm: number; ba: number; lid: number; unter: number; mn: number; mf: number; press: number; spitz: number; auf: number; wange: number; zorn: number; stirn: number; nick: number; dreh: number; roll: number; schulter: number; einseit: number};
 // bi, bm, ba Braue innen, Mitte, außen (minus = höher) · lid Öffnung oben · unter Unterlid hoch · mn, mf Mundwinkel nah, fern (minus = höher)
 // press Lippen schmal · spitz Mund schmaler · auf Kiefer · einseit hebt nur die nahe Braue · nick, dreh, roll Kopf in Grad · schulter hochgezogen
@@ -216,6 +216,8 @@ const MIENE: Record<AusdruckReal, Miene> = {
   lacht: {bi: -3, bm: -8, ba: -3, lid: 0.6, unter: 0.95, mn: -13, mf: -13, press: 0, spitz: -0.62, auf: 1.75, wange: 1.15, zorn: 0, stirn: 0, nick: -7, dreh: 0, roll: 3, schulter: 0.4, einseit: 0, zahn: 1},
   gequaelt: {bi: -11, bm: -2, ba: 4, lid: 0.95, unter: 0.25, mn: -8, mf: -7, press: 0, spitz: -0.42, auf: 0.42, wange: 0.45, zorn: 0, stirn: 0.45, nick: 2, dreh: 0, roll: 0, schulter: 0.75, einseit: 0, zahn: 1.5},
   schnappschuss: {bi: -13, bm: -15, ba: -7, lid: 0.42, unter: 0.35, mn: 7, mf: -5, press: 0, spitz: -0.05, auf: 1.25, wange: 0.5, zorn: 0, stirn: 0.8, nick: -5, dreh: 0, roll: 7, schulter: 0.6, einseit: 0, zahn: 1},
+  // Paket 40: freches Grinsen, ein Mundwinkel hoch, Lider halb zu
+  frech: {bi: -3, bm: -6, ba: -2, lid: 0.86, unter: 0.4, mn: -5, mf: -11, press: 0, spitz: -0.2, auf: 0.1, wange: 0.35, zorn: 0, stirn: 0, nick: 5, dreh: -3, roll: -5, schulter: 0.2, einseit: 0.8},
   leer: {bi: -7, bm: 1, ba: 4, lid: 0.66, unter: 0.1, mn: 3.5, mf: 3.5, press: 0.2, spitz: 0.1, auf: 0, wange: 0, zorn: 0, stirn: 0.15, nick: 6, dreh: 0, roll: -2, schulter: -0.1, einseit: 0},
   feige: {bi: -13, bm: -10, ba: -2, lid: 1.5, unter: -0.1, mn: -5, mf: 3, press: 0, spitz: -0.15, auf: 0.55, wange: 0.2, zorn: 0, stirn: 1, nick: 3, dreh: 0, roll: -3, schulter: 1, einseit: 0, zahn: 1},
   abschied: {bi: -9, bm: -3, ba: 4, lid: 0.84, unter: 0.6, mn: -6, mf: -6, press: 0.2, spitz: -0.18, auf: 0, wange: 0.6, zorn: 0, stirn: 0.25, nick: 3, dreh: 0, roll: 5, schulter: 0, einseit: 0},
