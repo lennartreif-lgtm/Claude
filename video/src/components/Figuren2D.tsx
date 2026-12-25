@@ -27,7 +27,8 @@ export const POSE = {
   mund: {h: [62, -262], w: 232, hand: 'locker', e: [172, -84]}, kopf: {h: [172, -392], w: 189, hand: 'zeig'}, finger: {h: [196, -214], w: -86, hand: 'zeig'}, quer: {h: [-66, -146], w: 207, hand: 'zeig', e: [66, -22]}, winkt: {h: [196, -236], w: -84, hand: 'offen'},
   hoch: {h: [150, -506], w: -90, hand: 'offen'}, schild: {h: [150, -318], w: -98, hand: 'offen'}, haare: {h: [112, -452], w: 208, hand: 'locker'},
   glas: {h: [92, -46], w: 220, hand: 'griff'}, prost: {h: [160, -112], w: 242, hand: 'griff'}, gabel: {h: [96, -64], w: 205, hand: 'griff'}, isst: {h: [74, -208], w: 226, hand: 'griff', e: [182, -70]}, tisch: {h: [176, -18], w: 185, hand: 'locker'}, ausholen: {h: [190, -168], w: 215, hand: 'locker'},
-  gitter: {h: [74, -196], w: 180, hand: 'griff'}, tuete: {h: [104, -92], w: 196, hand: 'griff'}, greift: {h: [-34, -150], w: 176, hand: 'locker'}, wirft: {h: [206, -262], w: -78, hand: 'offen'}, vorn: {h: [30, -84], w: 190, hand: 'locker'}} as const satisfies Record<string, {h: readonly [number, number]; w: number; hand: HandArt; e?: readonly [number, number]}>;
+  gitter: {h: [74, -196], w: 180, hand: 'griff'}, tuete: {h: [104, -92], w: 196, hand: 'griff'}, greift: {h: [-34, -150], w: 176, hand: 'locker'}, wirft: {h: [206, -262], w: -78, hand: 'offen'}, vorn: {h: [30, -84], w: 190, hand: 'locker'},
+  krug: {h: [334, -150], w: 186, hand: 'griff'}, krugHoch: {h: [322, -262], w: 190, hand: 'griff'}, krugRaus: {h: [178, -238], w: -8, hand: 'griff', e: [214, -84]}, trinkt: {h: [166, -232], w: 184, hand: 'griff', e: [262, -92]}, klebt: {h: [300, -128], w: -6, hand: 'offen'}, wasser: {h: [158, -150], w: 236, hand: 'griff'}} as const satisfies Record<string, {h: readonly [number, number]; w: number; hand: HandArt; e?: readonly [number, number]}>;
 export type PoseName = keyof typeof POSE;
 export type ArmKey = {t: number; a: PoseName; dx?: number; dy?: number; dw?: number; d?: number; bogen?: number; weg?: (u: number) => number};
 export type ArmLage = ArmPose & {alt: HandArt; u: number; e?: Pt; ew?: number}; // e: Ellbogen von Hand gesetzt, ew: wie stark er gilt
@@ -57,6 +58,7 @@ export const spiel = (o: Rolle, t: number, w: number, {mund = 0, fest = 0}: {mun
 type Typ = {sb: number; hb?: number; bb?: number; ab?: number; o?: number; u?: number; hals?: number; ky?: number; kb?: number; farbe: string; bund: string; kragen: 'kapuze' | 'rolli' | 'rund' | 'hemd'; kopf?: 'oval' | 'breit' | 'schmal'; haar?: 'seite' | 'lang' | 'bob' | 'tolle' | 'glatt' | 'locken' | 'kranz' | 'kurz'; haarC?: string; braueC?: string; braueW?: number; bart?: 'schnurr' | 'voll' | 'spitz' | 'stoppel'; bartC?: string; brille?: boolean; wimpern?: boolean; hut?: 'weihnacht' | 'koch' | 'helm' | 'beanie'; knolle?: boolean; extra?: 'perlen' | 'ohrringe' | 'schal' | 'stetho' | 'rucksack' | 'weste' | 'knoepfe'};
 export const TYPEN = {
   du: {sb: 118, farbe: ROT, bund: '#A92C24', kragen: 'kapuze', haar: 'seite'},
+  duGrau: {sb: 118, farbe: '#A79F92', bund: '#8E877C', kragen: 'kapuze', haar: 'seite'},
   onkel: {sb: 158, hb: 52, bb: 214, ab: 96, o: 196, u: 178, hals: 42, ky: -378, kb: 1.12, farbe: '#6E675C', bund: '#5A5348', kragen: 'rolli', kopf: 'breit', hut: 'weihnacht', bart: 'schnurr', bartC: '#CFC7B8', braueC: '#5A5348', braueW: 13, knolle: true},
   cousine: {sb: 104, bb: 122, ab: 74, hals: 25, farbe: '#CFC6B5', bund: '#B3A894', kragen: 'kapuze', kopf: 'schmal', haar: 'lang', haarC: '#4A433A', wimpern: true},
   tante: {sb: 118, bb: 150, ab: 82, hals: 27, ky: -364, farbe: '#A79F92', bund: '#8E877C', kragen: 'rund', kopf: 'schmal', haar: 'bob', haarC: '#CFC7B8', braueC: '#8E877C', brille: true, wimpern: true, extra: 'perlen'},
@@ -137,8 +139,9 @@ const Kopf: React.FC<{wer: Wer; q: Haltung; teil: 'hinten' | 'vorn'}> = ({wer, q
   </g>; };
 
 // ---------- Figur ----------
-export type FigurProps = {wer: Wer; x: number; y: number; s?: number; q: Haltung; halt?: {l?: React.ReactNode; r?: React.ReactNode}; zwischen?: React.ReactNode; offen?: boolean}; // offen: unten nicht an der Tischkante abschneiden
-export const Figur: React.FC<FigurProps> = ({wer, x, y, s = 1, q, halt, zwischen, offen}) => {
+export type FigurProps = {wer: Wer; x: number; y: number; s?: number; q: Haltung; halt?: {l?: React.ReactNode; r?: React.ReactNode}; zwischen?: React.ReactNode; offen?: boolean; lippe?: React.ReactNode}; // lippe: liegt auf der Oberlippe und dreht sich mit dem Kopf (Bierschaum)
+// // offen: unten nicht an der Tischkante abschneiden
+export const Figur: React.FC<FigurProps> = ({wer, x, y, s = 1, q, halt, zwischen, offen, lippe}) => {
   const {B, W, Y, hp, kw} = lage(wer, q), T = B as ReturnType<typeof bau>, id = 'f' + React.useId().replace(/[^a-zA-Z0-9]/g, ''), hebe = (v: number) => -q.heb * 26 * c01(-v / 170), pt = (a: number, b: number): Pt => W([a, Y(b) + hebe(b)]), r = T.ab / 2, sl = pt(-T.sb, T.sy), sr = pt(T.sb, T.sy), ob = T.sy - r, col = T.farbe;
   const rumpf = `M ${P(pt(-T.hb, ob - 24))} C ${P(pt(-T.hb - 24, ob - 6))} ${P(pt(-T.sb - r * 0.7, ob - 4))} ${P(pt(-T.sb - r, T.sy + 6))} C ${P(pt(-T.sb - r - 4, T.sy + 60))} ${P(pt(-T.bb, -80))} ${-T.bb} 60 L ${T.bb} 60 C ${P(pt(T.bb, -80))} ${P(pt(T.sb + r + 4, T.sy + 60))} ${P(pt(T.sb + r, T.sy + 6))} C ${P(pt(T.sb + r * 0.7, ob - 4))} ${P(pt(T.hb + 24, ob - 6))} ${P(pt(T.hb, ob - 24))} Z`;
   const halsU = pt(0, ob + (T.kragen === 'kapuze' ? 6 : -12)), halsO: Pt = [hp[0] - Math.sin(kw * RAD) * 60, hp[1] + 60], kapuze = T.kragen === 'kapuze', kopfT = `translate(${P(hp)}) rotate(${n1(kw)}) scale(${T.kb})`;
@@ -167,7 +170,7 @@ export const Figur: React.FC<FigurProps> = ({wer, x, y, s = 1, q, halt, zwischen
       {T.extra === 'perlen' && Array.from({length: 11}, (_, i) => { const u = -1 + i / 5, p = R(u * 58, ob - 2 + 46 * (1 - u * u)); return <circle key={i} cx={n1(p[0])} cy={n1(p[1])} r={8.5} fill={HELLW} stroke={TU} strokeWidth={4} />; })}
       {T.extra === 'stetho' && <><Strich w={9} d={`M ${P(R(-46, ob - 14))} C ${P(R(-60, ob + 60))} ${P(R(-20, ob + 78))} ${P(R(0, ob + 96))} C ${P(R(20, ob + 78))} ${P(R(60, ob + 60))} ${P(R(46, ob - 14))} M ${P(R(0, ob + 96))} V ${n1(R(0, ob + 130)[1])}`} /><circle cx={n1(R(0, ob + 140)[0])} cy={n1(R(0, ob + 140)[1])} r={15} fill={GR} stroke={TU} strokeWidth={5} /></>}
       {T.extra === 'schal' && <><Form c="#CFC6B5" d={`M ${P(R(20, ob + 10))} L ${P(R(66, ob + 6))} L ${P([R(74, ob + 150)[0] + kap, R(0, ob + 150)[1]])} L ${P([R(26, ob + 156)[0] + kap, R(0, ob + 156)[1]])} Z`} /><Strich w={5} d={`M ${P([R(27, ob + 122)[0] + kap * 0.7, R(0, ob + 122)[1]])} L ${P([R(71, ob + 117)[0] + kap * 0.7, R(0, ob + 117)[1]])} M ${P([R(26, ob + 104)[0] + kap * 0.6, R(0, ob + 104)[1]])} L ${P([R(70, ob + 99)[0] + kap * 0.6, R(0, ob + 99)[1]])}`} /><Form c="#CFC6B5" d={`M ${P(R(-72, ob - 42))} C ${P(R(-40, ob - 16))} ${P(R(40, ob - 16))} ${P(R(72, ob - 42))} C ${P(R(92, ob - 28))} ${P(R(90, ob + 2))} ${P(R(70, ob + 14))} C ${P(R(30, ob + 34))} ${P(R(-30, ob + 34))} ${P(R(-70, ob + 14))} C ${P(R(-90, ob + 2))} ${P(R(-92, ob - 28))} ${P(R(-72, ob - 42))} Z`} /></>}
-      <g transform={kopfT}><Kopf wer={wer} q={q} teil="vorn" /></g>
+      <g transform={kopfT}><Kopf wer={wer} q={q} teil="vorn" />{lippe && <g transform={`translate(${n1(q.x * 28.5)} ${n1(q.y * 14 + 38)})`}>{lippe}</g>}</g>
     </g>
     {zwischen}{al.vorn}{ar.vorn}
   </g>;

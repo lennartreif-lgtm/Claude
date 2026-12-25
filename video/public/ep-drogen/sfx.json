@@ -1,0 +1,534 @@
+{
+ "echt": true,
+ "sfx": [
+  {
+   "t": 0,
+   "was": "Partygemurmel",
+   "ziel": -14,
+   "probe": "266191",
+   "start": 0.5,
+   "dur": 8.2,
+   "bett": true,
+   "breit": true,
+   "auf": 0.03,
+   "weg": 0.12,
+   "duck": 6
+  },
+  {
+   "t": 0.36,
+   "was": "Schild fällt",
+   "ziel": -7,
+   "synth": "plakette",
+   "raum": 0.12
+  },
+  {
+   "t": 0.48,
+   "was": "Bier schwappt über",
+   "ziel": -15,
+   "synth": "tropfen",
+   "args": {
+    "f0": 620
+   },
+   "pan": 0.2
+  },
+  {
+   "t": 0.84,
+   "was": "Schild fliegt weg",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 1.45,
+   "was": "Rakete draußen, dumpf durchs Fenster",
+   "ziel": -20,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 62
+   },
+   "lp": 700,
+   "pan": 0.3,
+   "raum": 0.5
+  },
+  {
+   "t": 2.5,
+   "was": "Zahl auf dem Krug",
+   "ziel": -13,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.0,
+   "pan": -0.4,
+   "raum": 0.15
+  },
+  {
+   "t": 3.033,
+   "was": "Zahl auf dem Krug",
+   "ziel": -13,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 1.0,
+   "pan": -0.2,
+   "raum": 0.15
+  },
+  {
+   "t": 3.3,
+   "was": "Zahl auf dem Krug",
+   "ziel": -9,
+   "probe": "272022",
+   "start": 0.17,
+   "dur": 0.3,
+   "treffer": 0.19,
+   "tempo": 0.86,
+   "pan": 0.2,
+   "raum": 0.15
+  },
+  {
+   "t": 4.483,
+   "was": "Kamera zu euch beiden",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    0.3,
+    -0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 5.833,
+   "was": "Aufkleber drauf",
+   "ziel": -7,
+   "synth": "klatscher",
+   "pan": -0.35,
+   "raum": 0.1
+  },
+  {
+   "t": 6.433,
+   "was": "Rakete draußen, dumpf durchs Fenster",
+   "ziel": -21,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 62
+   },
+   "lp": 700,
+   "pan": -0.3,
+   "raum": 0.5
+  },
+  {
+   "t": 6.967,
+   "was": "Aufkleber drauf",
+   "ziel": -7,
+   "synth": "klatscher",
+   "pan": 0.1,
+   "raum": 0.1
+  },
+  {
+   "t": 7.317,
+   "was": "Rakete draußen, dumpf durchs Fenster",
+   "ziel": -21,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 62
+   },
+   "lp": 700,
+   "pan": 0.2,
+   "raum": 0.5
+  },
+  {
+   "t": 7.95,
+   "was": "Eintauchen",
+   "ziel": -9,
+   "synth": "gurr",
+   "args": {
+    "dur": 0.6
+   },
+   "lp": 1400
+  },
+  {
+   "t": 8.1,
+   "was": "Partygemurmel",
+   "ziel": -20,
+   "probe": "266191",
+   "start": 4.0,
+   "dur": 4.567,
+   "bett": true,
+   "breit": true,
+   "auf": 0.3,
+   "weg": 0.2,
+   "duck": 6,
+   "lp": 380
+  },
+  {
+   "t": 8.887,
+   "was": "120 gehen aus",
+   "ziel": -17,
+   "synth": "ticks",
+   "args": {
+    "n": 24,
+    "dt": 0.0754,
+    "f": 900
+   },
+   "lp": 2200
+  },
+  {
+   "t": 10.052,
+   "was": "Die Zahl schlägt an",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.9,
+    "f0": 48
+   }
+  },
+  {
+   "t": 11.167,
+   "was": "Jeden Tag: alles wieder voll",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 44
+   }
+  },
+  {
+   "t": 12.033,
+   "was": "Auftauchen",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.2
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 12.333,
+   "was": "Partygemurmel",
+   "ziel": -12,
+   "probe": "266191",
+   "start": 8.0,
+   "dur": 2.217,
+   "bett": true,
+   "breit": true,
+   "auf": 0.25,
+   "weg": 0.08,
+   "duck": 6
+  },
+  {
+   "t": 12.7,
+   "was": "Anstoßen",
+   "ziel": -7,
+   "treffer": 0.14,
+   "probe": "404477",
+   "dur": 0.6,
+   "pan": 0.2,
+   "raum": 0.3
+  },
+  {
+   "t": 13.0,
+   "was": "jemand lacht",
+   "ziel": -17,
+   "probe": "433921",
+   "start": 0.3,
+   "dur": 0.95,
+   "pan": 0.5,
+   "raum": 0.3,
+   "auf": 0.05,
+   "weg": 0.2
+  },
+  {
+   "t": 13.15,
+   "was": "Rakete draußen, dumpf durchs Fenster",
+   "ziel": -18,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 62
+   },
+   "lp": 700,
+   "pan": 0.3,
+   "raum": 0.5
+  },
+  {
+   "t": 14.4,
+   "was": "Sog ins Glas",
+   "ziel": -11,
+   "probe": "208824",
+   "start": 1.4,
+   "dur": 0.6,
+   "auf": 0.15,
+   "weg": 0.05,
+   "raum": 0.3
+  },
+  {
+   "t": 14.767,
+   "was": "Partygemurmel",
+   "ziel": -27,
+   "probe": "266192",
+   "start": 1.0,
+   "dur": 1.966,
+   "bett": true,
+   "breit": true,
+   "auf": 0.4,
+   "weg": 0.3,
+   "duck": 6,
+   "lp": 260
+  },
+  {
+   "t": 16.533,
+   "was": "Kamera zieht raus",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 16.633,
+   "was": "Partygemurmel",
+   "ziel": -16,
+   "probe": "266191",
+   "start": 3.0,
+   "dur": 1.064,
+   "bett": true,
+   "breit": true,
+   "auf": 0.2,
+   "weg": 0.9,
+   "duck": 6
+  },
+  {
+   "t": 16.867,
+   "was": "Rotstift",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 1.8,
+   "dur": 0.6,
+   "hp": 300,
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "weg": 0.06
+  },
+  {
+   "t": 17.22,
+   "was": "Glas Wasser",
+   "ziel": -15,
+   "synth": "glas",
+   "raum": 0.2,
+   "pan": 0.2
+  },
+  {
+   "t": 17.417,
+   "was": "Schild LANGWEILIG?",
+   "ziel": -11,
+   "synth": "klatscher",
+   "raum": 0.1
+  },
+  {
+   "t": 18.217,
+   "was": "Krug schiebt sich davor",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0.6,
+    -0.1
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 19.244,
+   "was": "Rotstift",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 5.0,
+   "dur": 0.4,
+   "hp": 300,
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "weg": 0.06
+  },
+  {
+   "t": 19.514,
+   "was": "Rotstift",
+   "ziel": -14,
+   "probe": "387927",
+   "start": 2.6,
+   "dur": 0.3,
+   "hp": 300,
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "weg": 0.06
+  },
+  {
+   "t": 19.867,
+   "was": "Etikett FEIERN drauf",
+   "ziel": -7,
+   "synth": "klatscher",
+   "raum": 0.12
+  },
+  {
+   "t": 20.3,
+   "was": "Aufkleber wird abgezogen",
+   "ziel": -8,
+   "synth": "abziehen",
+   "args": {
+    "dur": 0.667
+   },
+   "raum": 0.1
+  },
+  {
+   "t": 20.967,
+   "was": "DROGE",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.9,
+    "f0": 46
+   }
+  },
+  {
+   "t": 21.667,
+   "was": "zurück in die Hand",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    -0.2,
+    0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 21.767,
+   "was": "Partygemurmel",
+   "ziel": -16,
+   "probe": "266191",
+   "start": 6.0,
+   "dur": 4.833,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.5,
+   "duck": 6
+  },
+  {
+   "t": 23.192,
+   "was": "Rakete draußen, dumpf durchs Fenster",
+   "ziel": -20,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 62
+   },
+   "lp": 700,
+   "pan": 0.4,
+   "raum": 0.5
+  },
+  {
+   "t": 24.567,
+   "was": "JA",
+   "ziel": -16,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 25.167,
+   "was": "NEIN",
+   "ziel": -16,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 25.5,
+   "was": "Stift kreist beides ein",
+   "ziel": -11,
+   "probe": "46629",
+   "start": 0.1,
+   "dur": 0.5,
+   "pan": [
+    -0.5,
+    0.5
+   ],
+   "weg": 0.08
+  },
+  {
+   "t": 26,
+   "was": "Bild wird Video im Handy",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 26.333,
+   "was": "Tippen auf Folgen",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200
+  },
+  {
+   "t": 26.383,
+   "was": "gefolgt",
+   "ziel": -17,
+   "synth": "pling",
+   "raum": 0.2
+  },
+  {
+   "t": 26.5,
+   "was": "Partygemurmel",
+   "ziel": -14,
+   "probe": "266191",
+   "start": 10.2,
+   "dur": 1.817,
+   "bett": true,
+   "breit": true,
+   "auf": 0.5,
+   "weg": 0.03,
+   "duck": 6
+  },
+  {
+   "t": 26.533,
+   "was": "Schluck",
+   "ziel": -13,
+   "synth": "gurr",
+   "args": {
+    "dur": 0.4
+   }
+  },
+  {
+   "t": 26.933,
+   "was": "Video wird Bild",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.1,
+   "dur": 0.7,
+   "weg": 0.4
+  },
+  {
+   "t": 27.467,
+   "was": "Blase springt auf",
+   "ziel": -14,
+   "synth": "plopp"
+  }
+ ]
+}

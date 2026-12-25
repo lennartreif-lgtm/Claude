@@ -1,0 +1,645 @@
+{
+ "duration": 28.317,
+ "platzhalter": false,
+ "words": [
+  {
+   "text": "Halt",
+   "start": 0.0,
+   "end": 0.24,
+   "line": 0
+  },
+  {
+   "text": "deine",
+   "start": 0.24,
+   "end": 0.42,
+   "line": 0
+  },
+  {
+   "text": "Fresse",
+   "start": 0.42,
+   "end": 0.84,
+   "line": 0
+  },
+  {
+   "text": "mit",
+   "start": 0.84,
+   "end": 1.04,
+   "line": 0
+  },
+  {
+   "text": "„Ich",
+   "start": 1.046,
+   "end": 1.286,
+   "line": 0
+  },
+  {
+   "text": "nehm",
+   "start": 1.286,
+   "end": 1.466,
+   "line": 0
+  },
+  {
+   "text": "keine",
+   "start": 1.466,
+   "end": 1.806,
+   "line": 0
+  },
+  {
+   "text": "Drogen.“",
+   "start": 1.806,
+   "end": 2.166,
+   "line": 0
+  },
+  {
+   "text": "Sagst",
+   "start": 2.506,
+   "end": 2.98,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 2.98,
+   "end": 3.04,
+   "line": 1
+  },
+  {
+   "text": "mit",
+   "start": 3.04,
+   "end": 3.16,
+   "line": 1
+  },
+  {
+   "text": "dem",
+   "start": 3.16,
+   "end": 3.3,
+   "line": 1
+  },
+  {
+   "text": "dritten",
+   "start": 3.3,
+   "end": 3.58,
+   "line": 1
+  },
+  {
+   "text": "Bier",
+   "start": 3.58,
+   "end": 3.82,
+   "line": 1
+  },
+  {
+   "text": "in",
+   "start": 3.82,
+   "end": 3.96,
+   "line": 1
+  },
+  {
+   "text": "der",
+   "start": 3.96,
+   "end": 4.06,
+   "line": 1
+  },
+  {
+   "text": "Hand.",
+   "start": 4.06,
+   "end": 4.28,
+   "line": 1
+  },
+  {
+   "text": "Den",
+   "start": 4.777,
+   "end": 5.077,
+   "line": 2
+  },
+  {
+   "text": "Kiffer",
+   "start": 5.077,
+   "end": 5.357,
+   "line": 2
+  },
+  {
+   "text": "nennst",
+   "start": 5.357,
+   "end": 5.657,
+   "line": 2
+  },
+  {
+   "text": "du",
+   "start": 5.657,
+   "end": 5.777,
+   "line": 2
+  },
+  {
+   "text": "süchtig.",
+   "start": 5.777,
+   "end": 6.237,
+   "line": 2
+  },
+  {
+   "text": "Dich",
+   "start": 6.397,
+   "end": 6.537,
+   "line": 2
+  },
+  {
+   "text": "nennst",
+   "start": 6.537,
+   "end": 6.837,
+   "line": 2
+  },
+  {
+   "text": "du",
+   "start": 6.837,
+   "end": 6.917,
+   "line": 2
+  },
+  {
+   "text": "gesellig.",
+   "start": 6.917,
+   "end": 7.377,
+   "line": 2
+  },
+  {
+   "text": "Alkohol",
+   "start": 8.4,
+   "end": 8.837,
+   "line": 3
+  },
+  {
+   "text": "tötet",
+   "start": 8.837,
+   "end": 9.237,
+   "line": 3
+  },
+  {
+   "text": "in",
+   "start": 9.237,
+   "end": 9.337,
+   "line": 3
+  },
+  {
+   "text": "Deutschland",
+   "start": 9.337,
+   "end": 9.677,
+   "line": 3
+  },
+  {
+   "text": "rund",
+   "start": 9.677,
+   "end": 9.937,
+   "line": 3
+  },
+  {
+   "text": "hundertzwanzig",
+   "start": 10.052,
+   "end": 10.236,
+   "line": 3
+  },
+  {
+   "text": "Menschen.",
+   "start": 10.397,
+   "end": 10.977,
+   "line": 3
+  },
+  {
+   "text": "Jeden",
+   "start": 11.197,
+   "end": 11.517,
+   "line": 3
+  },
+  {
+   "text": "Tag.",
+   "start": 11.517,
+   "end": 11.797,
+   "line": 3
+  },
+  {
+   "text": "Und",
+   "start": 12.362,
+   "end": 12.475,
+   "line": 4
+  },
+  {
+   "text": "du",
+   "start": 12.475,
+   "end": 12.596,
+   "line": 4
+  },
+  {
+   "text": "trinkst",
+   "start": 12.596,
+   "end": 12.895,
+   "line": 4
+  },
+  {
+   "text": "auf",
+   "start": 12.895,
+   "end": 13.016,
+   "line": 4
+  },
+  {
+   "text": "ein",
+   "start": 13.016,
+   "end": 13.135,
+   "line": 4
+  },
+  {
+   "text": "gesundes",
+   "start": 13.135,
+   "end": 13.616,
+   "line": 4
+  },
+  {
+   "text": "neues",
+   "start": 13.616,
+   "end": 13.795,
+   "line": 4
+  },
+  {
+   "text": "Jahr.",
+   "start": 13.795,
+   "end": 14.076,
+   "line": 4
+  },
+  {
+   "text": "Warum",
+   "start": 14.749,
+   "end": 15.049,
+   "line": 5
+  },
+  {
+   "text": "tust",
+   "start": 15.049,
+   "end": 15.349,
+   "line": 5
+  },
+  {
+   "text": "du",
+   "start": 15.349,
+   "end": 15.449,
+   "line": 5
+  },
+  {
+   "text": "das?",
+   "start": 15.449,
+   "end": 15.629,
+   "line": 5
+  },
+  {
+   "text": "Weil",
+   "start": 16.12,
+   "end": 16.247,
+   "line": 6
+  },
+  {
+   "text": "du",
+   "start": 16.247,
+   "end": 16.367,
+   "line": 6
+  },
+  {
+   "text": "Angst",
+   "start": 16.367,
+   "end": 16.607,
+   "line": 6
+  },
+  {
+   "text": "hast,",
+   "start": 16.607,
+   "end": 16.807,
+   "line": 6
+  },
+  {
+   "text": "dass",
+   "start": 16.907,
+   "end": 16.987,
+   "line": 6
+  },
+  {
+   "text": "du",
+   "start": 16.987,
+   "end": 17.107,
+   "line": 6
+  },
+  {
+   "text": "nüchtern",
+   "start": 17.107,
+   "end": 17.447,
+   "line": 6
+  },
+  {
+   "text": "langweilig",
+   "start": 17.447,
+   "end": 17.907,
+   "line": 6
+  },
+  {
+   "text": "bist.",
+   "start": 17.907,
+   "end": 18.127,
+   "line": 6
+  },
+  {
+   "text": "Deshalb",
+   "start": 18.623,
+   "end": 18.994,
+   "line": 7
+  },
+  {
+   "text": "nennt",
+   "start": 18.994,
+   "end": 19.294,
+   "line": 7
+  },
+  {
+   "text": "dein",
+   "start": 19.294,
+   "end": 19.434,
+   "line": 7
+  },
+  {
+   "text": "Kopf",
+   "start": 19.434,
+   "end": 19.714,
+   "line": 7
+  },
+  {
+   "text": "es",
+   "start": 19.714,
+   "end": 19.874,
+   "line": 7
+  },
+  {
+   "text": "Feiern.",
+   "start": 19.874,
+   "end": 20.214,
+   "line": 7
+  },
+  {
+   "text": "Und",
+   "start": 20.374,
+   "end": 20.794,
+   "line": 7
+  },
+  {
+   "text": "nicht",
+   "start": 20.794,
+   "end": 20.994,
+   "line": 7
+  },
+  {
+   "text": "Droge.",
+   "start": 20.994,
+   "end": 21.354,
+   "line": 7
+  },
+  {
+   "text": "Ehrlich:",
+   "start": 22.158,
+   "end": 22.472,
+   "line": 8
+  },
+  {
+   "text": "Schaffst",
+   "start": 22.672,
+   "end": 23.112,
+   "line": 8
+  },
+  {
+   "text": "du",
+   "start": 23.112,
+   "end": 23.192,
+   "line": 8
+  },
+  {
+   "text": "Silvester",
+   "start": 23.192,
+   "end": 23.652,
+   "line": 8
+  },
+  {
+   "text": "ohne",
+   "start": 23.652,
+   "end": 23.892,
+   "line": 8
+  },
+  {
+   "text": "Alkohol?",
+   "start": 23.892,
+   "end": 24.432,
+   "line": 8
+  },
+  {
+   "text": "Ja",
+   "start": 24.592,
+   "end": 24.872,
+   "line": 8
+  },
+  {
+   "text": "oder",
+   "start": 24.872,
+   "end": 25.175,
+   "line": 8
+  },
+  {
+   "text": "nein.",
+   "start": 25.175,
+   "end": 25.415,
+   "line": 8
+  },
+  {
+   "text": "Und",
+   "start": 26.361,
+   "end": 26.492,
+   "line": 9
+  },
+  {
+   "text": "bevor",
+   "start": 26.492,
+   "end": 26.772,
+   "line": 9
+  },
+  {
+   "text": "du",
+   "start": 26.772,
+   "end": 26.912,
+   "line": 9
+  },
+  {
+   "text": "das",
+   "start": 26.912,
+   "end": 27.092,
+   "line": 9
+  },
+  {
+   "text": "nächste",
+   "start": 27.092,
+   "end": 27.312,
+   "line": 9
+  },
+  {
+   "text": "Mal",
+   "start": 27.312,
+   "end": 27.532,
+   "line": 9
+  },
+  {
+   "text": "sagst:",
+   "start": 27.532,
+   "end": 27.812,
+   "line": 9
+  }
+ ],
+ "segs": [
+  {
+   "art": "provokation",
+   "text": "Halt deine Fresse mit „Ich nehm keine Drogen.“",
+   "start": 0.0,
+   "end": 2.166
+  },
+  {
+   "art": "ertappt",
+   "text": "Sagst du mit dem dritten Bier in der Hand.",
+   "start": 2.506,
+   "end": 4.28
+  },
+  {
+   "art": "fakt",
+   "text": "Den Kiffer nennst du süchtig. Dich nennst du gesellig.",
+   "start": 4.777,
+   "end": 7.377
+  },
+  {
+   "art": "fakt",
+   "text": "Alkohol tötet in Deutschland rund hundertzwanzig Menschen. Jeden Tag.",
+   "start": 8.4,
+   "end": 11.797
+  },
+  {
+   "art": "ertappt",
+   "text": "Und du trinkst auf ein gesundes neues Jahr.",
+   "start": 12.362,
+   "end": 14.076
+  },
+  {
+   "art": "frage",
+   "text": "Warum tust du das?",
+   "start": 14.749,
+   "end": 15.629
+  },
+  {
+   "art": "staunen",
+   "text": "Weil du Angst hast, dass du nüchtern langweilig bist.",
+   "start": 16.12,
+   "end": 18.127
+  },
+  {
+   "art": "provokation",
+   "text": "Deshalb nennt dein Kopf es Feiern. Und nicht Droge.",
+   "start": 18.623,
+   "end": 21.354
+  },
+  {
+   "art": "frage",
+   "text": "Ehrlich: Schaffst du Silvester ohne Alkohol? Ja oder nein.",
+   "start": 22.158,
+   "end": 25.415
+  },
+  {
+   "art": "provokation",
+   "text": "Und bevor du das nächste Mal sagst:",
+   "start": 26.361,
+   "end": 27.812
+  }
+ ],
+ "ev": {
+  "end": 28.317,
+  "halt0": 0.0,
+  "deine0": 0.24,
+  "fresse0": 0.42,
+  "mit0": 0.84,
+  "ich0": 1.046,
+  "nehm0": 1.286,
+  "keine0": 1.466,
+  "drogen0": 1.806,
+  "sagst1": 2.506,
+  "du1": 2.98,
+  "mit1": 3.04,
+  "dem1": 3.16,
+  "dritten1": 3.3,
+  "bier1": 3.58,
+  "in1": 3.82,
+  "der1": 3.96,
+  "hand1": 4.06,
+  "den2": 4.777,
+  "kiffer2": 5.077,
+  "nennst2": 5.357,
+  "du2": 5.657,
+  "suechtig2": 5.777,
+  "dich2": 6.397,
+  "gesellig2": 6.917,
+  "alkohol3": 8.4,
+  "toetet3": 8.837,
+  "in3": 9.237,
+  "deutschland3": 9.337,
+  "rund3": 9.677,
+  "hundertzwanzig3": 10.052,
+  "menschen3": 10.397,
+  "jeden3": 11.197,
+  "tag3": 11.517,
+  "und4": 12.362,
+  "du4": 12.475,
+  "trinkst4": 12.596,
+  "auf4": 12.895,
+  "ein4": 13.016,
+  "gesundes4": 13.135,
+  "neues4": 13.616,
+  "jahr4": 13.795,
+  "warum5": 14.749,
+  "tust5": 15.049,
+  "du5": 15.349,
+  "das5": 15.449,
+  "weil6": 16.12,
+  "du6": 16.247,
+  "angst6": 16.367,
+  "hast6": 16.607,
+  "dass6": 16.907,
+  "nuechtern6": 17.107,
+  "langweilig6": 17.447,
+  "bist6": 17.907,
+  "deshalb7": 18.623,
+  "nennt7": 18.994,
+  "dein7": 19.294,
+  "kopf7": 19.434,
+  "es7": 19.714,
+  "feiern7": 19.874,
+  "und7": 20.374,
+  "nicht7": 20.794,
+  "droge7": 20.994,
+  "ehrlich8": 22.158,
+  "schaffst8": 22.672,
+  "du8": 23.112,
+  "silvester8": 23.192,
+  "ohne8": 23.652,
+  "alkohol8": 23.892,
+  "ja8": 24.592,
+  "oder8": 24.872,
+  "nein8": 25.175,
+  "und9": 26.361,
+  "bevor9": 26.492,
+  "du9": 26.772,
+  "das9": 26.912,
+  "naechste9": 27.092,
+  "mal9": 27.312,
+  "sagst9": 27.532,
+  "z0": 0.0,
+  "z1": 2.506,
+  "z2": 4.777,
+  "z3": 8.4,
+  "z4": 12.362,
+  "z5": 14.749,
+  "z6": 16.12,
+  "z7": 18.623,
+  "z8": 22.158,
+  "z9": 26.361
+ }
+}
