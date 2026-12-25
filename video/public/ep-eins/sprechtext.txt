@@ -1,0 +1,11 @@
+[provokation] Halt deine Fresse mit „Die Eins hab ich mir verdient.“
+[ertappt] Deinen Aufsatz hat die KI geschrieben.
+Deine Mama liest ihn und sagt: „Ich bin stolz auf dich.“
+[ertappt] Du sagst: „Danke. Saß ich ewig dran.“
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, dass sie sonst nicht stolz auf dich ist.
+Dein Kopf sagt: KI nutzen doch alle.
+[provokation] Dann sag es ihr doch.
+[ertappt] Sie ist stolz auf die KI. Und du hast Danke gesagt.
+[frage] Ehrlich: Ist so eine Eins Betrug? Ja oder nein.
+[provokation] Und bevor du das nächste Mal sagst:

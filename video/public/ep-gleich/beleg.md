@@ -1,4 +1,4 @@
-# Paket 43: Ich bin für Gleichberechtigung. (Psycho-Falle #16, Entwurf 25.12.2026, Freigabe offen)
+# Paket 43: Ich bin für Gleichberechtigung. (Psycho-Falle #16, Entwurf 25.12.2026, vom Nutzer abgelehnt: "macht wenig Sinn")
 
 Test 2: 20 bis 30 s.
 

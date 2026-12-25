@@ -5,6 +5,12 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
 ## Text
 
 - Einstieg: `Halt deine Fresse mit „<Satz, auf den der Zuschauer stolz ist>.“` Zu jedem Text schreibt der autor fünf verschiedene zweite Sätze samt erstem Bild und begründet die Wahl in einer Zeile. Der zweite Satz trifft sofort, ohne Anlauf.
+- Sinnprobe (Nutzer, 25.12.2026, zu "Ich bin für Gleichberechtigung": "Der Text mach wenig Sinn"). Alle fünf Fragen mit Ja, sonst neu schreiben:
+  1. Tut "du" in der Szene selbst etwas, das man filmen könnte? "Er" und "sie" allein reichen nicht.
+  2. Eine Szene, ein Ort, ein Moment. Kein Sprung zu einem zweiten Beispiel oder "Jahre später".
+  3. Zeigt "das" in "Warum tust du das?" auf genau diese eine Handlung?
+  4. Beantwortet die Erklärung genau diese Frage, so dass man sie einem Freund in einem Satz nacherzählen kann?
+  5. Fragt die Schlussfrage nach derselben Handlung, und widerspricht die Handlung dem Satz aus Zeile 1?
 - Zwei Lager: Vor dem Schreiben zwei mögliche Kommentare notieren, von jeder Seite einen, höchstens sechs Wörter, mit "ich" oder "mich". Stimmen fast alle dem Satz und der Schlussfrage gleich zu, ist das Thema zu schwach (Nutzer zu "Ich bin gegen Kinderarbeit": "Ist nicht angreifbar genug").
 - Möglichst eine harte, prüfbare Zahl aus Deutschland. Der denker sucht sie, der autor baut sie als Bild ein. Findet sich keine saubere Zahl, bleibt sie weg.
 - Länge: 30 bis 36 s. Nur das Testvideo aus TESTS.md hat 20 bis 30 s, also 60 bis 85 Wörter (die Stimme spricht 3 Wörter je Sekunde, Pausen eingerechnet).
