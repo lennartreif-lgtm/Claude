@@ -15,7 +15,7 @@ const JUGEND = 0.3; // Anteil Kindergesicht: runder, kleinere Nase
 const LOCKE = '#3B352E', DUNKEL = '#4A453E', HELL = '#D9D2C4';
 const k0 = KIND(JUGEND);
 // Eigene Gesichter: Er schmaler, Can breiter, Mia zierlicher
-const FORM: Record<string, (v: V) => V> = {
+export const FORM: Record<string, (v: V) => V> = {
   du: k0,
   er: (v) => { const [x, y, z] = k0(v); return [x * (1 - 0.04 * smooth((y - 40) / 40)), y * (y > 0 ? 1.03 : 1), z + 4 * c01((z - 92) / 14)]; },
   can: (v) => { const [x, y, z] = k0(v); return [x * (1 + 0.06 * smooth((y - 30) / 40)), y, z]; },
@@ -54,7 +54,7 @@ const Locken: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, schw
 
 // ---------- Mütze: Umschlag als Ring um den Kopf, darüber die Kuppe ----------
 const MUETZE = hexMix(GR, PAP, 0.25);
-const Muetze: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, k}) => {
+export const Muetze: React.FC<{w: Blickwinkel; schwung: number; k: string}> = ({w, k}) => {
   const ring = (y0: number, r: number, von = -100, bis = 100, n = 17): Pt[] => Array.from({length: n}, (_, i) => { const a = (mix(von, bis, i / (n - 1)) - w.dreh) * RAD; return bild([88 * r * Math.sin(a), y0 + 13 * (1 - Math.cos(a)), -10 + 106 * r * Math.cos(a)], {...w, ver: undefined}); });
   const u = ring(-46, 1), o = ring(-92, 1.02), l = o[0], r = o[o.length - 1], oben = bild([-6, -172, -34], w);
   const dom = kuppel([l[0] + 3, l[1] + 4], [r[0] - 3, r[1] + 4], oben, 0.86);

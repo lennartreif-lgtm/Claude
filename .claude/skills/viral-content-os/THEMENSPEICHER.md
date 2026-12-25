@@ -13,7 +13,7 @@ So ist es gemeint:
 1. „Selber schuld.“ (Nr. 1) Jeder hat es schon gesagt, das Motiv ist dieselbe Angst wie im Auto-Text, und niemand fühlt sich als Lager angegriffen.
 2. ~~„Ich mach hier alles allein.“~~ benutzt in Paket 37 (Nr. 16) Jedes Paar und jede WG streitet darüber, und man schickt es genau einer Person.
 3. „Ich urteile nicht nach dem Äußeren.“ (Nr. 2) Alle halten sich für fair, und die Studie widerlegt es in einer Zehntelsekunde.
-4. „Ich vertraue dir.“ (Nr. 21) Das Handy des Partners liegt auf jedem Nachttisch, und beide Antworten auf die Frage lösen Gespräche aus.
+4. „Ich vertraue dir.“ (Nr. 21) Das Handy des Partners liegt auf jedem Nachttisch, und beide Antworten auf die Frage lösen Gespräche aus. Benutzt in Paket 40 (25.12.2026).
 5. „Ich habe nichts zu verbergen.“ (Nr. 24) Die Pizza-Studie ist als Szene sofort verständlich und endet mit einem Verrat an Freunden.
 6. „Früher waren die Menschen besser.“ (Nr. 3) Jung und Alt streiten, aber beide bekommen dieselbe Erklärung über ihr Gedächtnis.
 7. „KI erkenne ich sofort.“ (Nr. 26) Aktuell, und wer am sichersten war, lag am häufigsten daneben.
@@ -140,7 +140,7 @@ So ist es gemeint:
 - Studie: Menschen schreiben jemandem einen Dankesbrief und schätzen, wie er ankommt. Sie erwarten Peinlichkeit. Die Empfänger sind viel überraschter und glücklicher als gedacht. Kumar und Epley 2018, Psychological Science, doi 10.1177/0956797618772506.
 - Frage: Ehrlich: Hast du es ihr dieses Jahr gesagt? Ja oder nein.
 - Hinweis: Nicht auf Trauer enden, sondern auf Staunen. Abstand zum Video über die Eltern.
-### 21. „Ich vertraue dir.“ | Reibung hoch
+### 21. „Ich vertraue dir.“ | Reibung hoch | benutzt in Paket 40
 - Szene: Nachts, sein Handy leuchtet auf dem Nachttisch. Du schaust nur kurz, wie spät es ist.
 - Warum: Du suchst keinen Beweis, dass er lügt. Du suchst einen, dass du sicher bist. Den gibt es in keinem Handy, also suchst du weiter.
 - Studie: Umfrage statt Experiment: Rund jeder Dritte in einer Beziehung hat schon heimlich ins Handy des Partners geschaut, und sieben von zehn finden genau das nicht in Ordnung. Pew Research Center 2020, USA, 4.860 Befragte. YouGov kommt in den USA nur auf 19 Prozent. Deutsche Zahl fehlt, prüfen.
@@ -203,7 +203,7 @@ So ist es gemeint:
 
 ## Themen, die man meidet
 
-- **Schon benutzt oder geplant:** Mobbing im Gruppenchat, "War doch nur Spaß" (Paket 39), Tiere essen, Chancen und Leiter, "Das war schon immer so", Lügen, Wegschauen, Neid, Doomscrolling, Einsamkeit, Kinder und Social Media, Konformität, Optimismus, Autofahren, Lästern (Paket 22), Stille und Stromschlag (Paket 19), Zeit für die Eltern, Auslandsjahr, Körpergröße. In Notion als Idee: Hochstapler, Aufschieben, Bereuen, Freunde, Gewöhnung an Gehalt.
+- **Schon benutzt oder geplant:** Mobbing im Gruppenchat, "War doch nur Spaß" (Paket 39), "Ich vertraue dir" (Paket 40), Tiere essen, Chancen und Leiter, "Das war schon immer so", Lügen, Wegschauen, Neid, Doomscrolling, Einsamkeit, Kinder und Social Media, Konformität, Optimismus, Autofahren, Lästern (Paket 22), Stille und Stromschlag (Paket 19), Zeit für die Eltern, Auslandsjahr, Körpergröße. In Notion als Idee: Hochstapler, Aufschieben, Bereuen, Freunde, Gewöhnung an Gehalt.
 - **Vom Nutzer abgelehnt:** Dating-Fotos und Entscheidungsblindheit, Diamantring, Spenden, Monopoly und Erbe, Milgram mit dem Knopf, Planungsfehlschluss, Ende-der-Geschichte-Illusion.
 - **Lagerthemen** (Parteien, Migration, Gendern, Impfen, Religion, Mann gegen Frau): Sie werden vor allem in der eigenen Blase geteilt, und ein Lager wird zum Feind.
 - **Schwache Gruppen als Pointe** (Armut, Krankheit, Behinderung, Gewicht): Das verletzt, ohne dass der Zuschauer etwas über sich lernt.

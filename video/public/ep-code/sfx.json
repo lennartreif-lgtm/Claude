@@ -1,0 +1,463 @@
+{
+ "hinweis": "Geräuschliste Paket 40 (25.12.2026), gelesen von tools/build_audio_code.py. t in Sekunden, ziel = Pegel zur Stimme in dB, bett = leiser Grund.",
+ "sfx": [
+  {
+   "t": 0,
+   "synth": "glas",
+   "args": {},
+   "was": "Finger auf dem Glas (Frame 0)",
+   "ziel": -13
+  },
+  {
+   "t": 0.433,
+   "synth": "plakette",
+   "args": {},
+   "was": "Schlag FRESSE",
+   "ziel": -8
+  },
+  {
+   "t": 0.693,
+   "synth": "kante",
+   "args": {
+    "dur": 0.2
+   },
+   "was": "Rotstift unter FRESSE",
+   "ziel": -17
+  },
+  {
+   "t": 1.133,
+   "synth": "glas",
+   "args": {
+    "f": 1400
+   },
+   "was": "Ziffer 1",
+   "ziel": -11
+  },
+  {
+   "t": 1.433,
+   "synth": "glas",
+   "args": {
+    "f": 1575
+   },
+   "was": "Ziffer 2",
+   "ziel": -11
+  },
+  {
+   "t": 1.833,
+   "synth": "glas",
+   "args": {
+    "f": 1765
+   },
+   "was": "Ziffer 3",
+   "ziel": -11
+  },
+  {
+   "t": 4.367,
+   "synth": "schalter",
+   "args": {},
+   "was": "Licht im Bad an",
+   "ziel": -14
+  },
+  {
+   "t": 4.467,
+   "synth": "dusche",
+   "args": {
+    "dur": 5.2,
+    "auf": 0.35,
+    "weg": 1.0
+   },
+   "was": "Dusche läuft",
+   "ziel": -19,
+   "bett": true
+  },
+  {
+   "t": 4.933,
+   "synth": "schloss",
+   "args": {},
+   "was": "letzte Ziffer, entsperrt",
+   "ziel": -9
+  },
+  {
+   "t": 5.337,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.3
+   },
+   "was": "Handy dreht sich",
+   "ziel": -15
+  },
+  {
+   "t": 5.77,
+   "synth": "wisch",
+   "args": {},
+   "was": "Liste scrollt",
+   "ziel": -15
+  },
+  {
+   "t": 6.12,
+   "synth": "wisch",
+   "args": {},
+   "was": "Liste scrollt weiter",
+   "ziel": -16
+  },
+  {
+   "t": 7.167,
+   "synth": "glas",
+   "args": {
+    "f": 1250
+   },
+   "was": "Tipp auf Mama",
+   "ziel": -13
+  },
+  {
+   "t": 7.43,
+   "synth": "plopp",
+   "args": {},
+   "was": "Nachricht Mama",
+   "ziel": -12
+  },
+  {
+   "t": 8.567,
+   "synth": "tipp",
+   "args": {
+    "n": 2,
+    "dt": 0.08
+   },
+   "was": "tippt ex",
+   "ziel": -15
+  },
+  {
+   "t": 8.867,
+   "synth": "holz",
+   "args": {
+    "f0": 260,
+    "dumpf": 0.4
+   },
+   "was": "Keine Ergebnisse",
+   "ziel": -12
+  },
+  {
+   "t": 9.453,
+   "synth": "holz",
+   "args": {
+    "f0": 280,
+    "dumpf": 0.3
+   },
+   "was": "Keine Ergebnisse 2",
+   "ziel": -13.0
+  },
+  {
+   "t": 9.708,
+   "synth": "holz",
+   "args": {
+    "f0": 310,
+    "dumpf": 0.3
+   },
+   "was": "Keine Ergebnisse 3",
+   "ziel": -12.3
+  },
+  {
+   "t": 9.963,
+   "synth": "holz",
+   "args": {
+    "f0": 340,
+    "dumpf": 0.3
+   },
+   "was": "Keine Ergebnisse 4",
+   "ziel": -11.6
+  },
+  {
+   "t": 10.218,
+   "synth": "holz",
+   "args": {
+    "f0": 370,
+    "dumpf": 0.3
+   },
+   "was": "Keine Ergebnisse 5",
+   "ziel": -10.9
+  },
+  {
+   "t": 10.6,
+   "synth": "klick",
+   "args": {},
+   "was": "Display aus",
+   "ziel": -10
+  },
+  {
+   "t": 13.213,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.3
+   },
+   "was": "Kiefer kommt",
+   "ziel": -16
+  },
+  {
+   "t": 13.533,
+   "synth": "biss",
+   "args": {},
+   "was": "Kiefer schnappt zu",
+   "ziel": -6
+  },
+  {
+   "t": 13.9,
+   "synth": "stempel",
+   "args": {},
+   "was": "BIN ICH",
+   "ziel": -12
+  },
+  {
+   "t": 14.233,
+   "synth": "stempel",
+   "args": {},
+   "was": "GENUG",
+   "ziel": -10
+  },
+  {
+   "t": 15.713,
+   "synth": "tropfen",
+   "args": {
+    "f0": 420
+   },
+   "was": "Frage verschluckt",
+   "ziel": -13
+  },
+  {
+   "t": 16.15,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.32
+   },
+   "was": "Fahrt ins Handy",
+   "ziel": -15
+  },
+  {
+   "t": 16.467,
+   "synth": "tipp",
+   "args": {
+    "n": 5,
+    "dt": 0.075
+   },
+   "was": "tippt die Frage",
+   "ziel": -15
+  },
+  {
+   "t": 17.2,
+   "synth": "holz",
+   "args": {
+    "f0": 220,
+    "dumpf": 0.5
+   },
+   "was": "Keine Ergebnisse auf die Frage",
+   "ziel": -9
+  },
+  {
+   "t": 18.551,
+   "synth": "uhr",
+   "args": {
+    "n": 13,
+    "dt": 0.09
+   },
+   "was": "Tage laufen durch",
+   "ziel": -19
+  },
+  {
+   "t": 19.933,
+   "synth": "schalter",
+   "args": {},
+   "was": "Licht im Bad wieder an",
+   "ziel": -15
+  },
+  {
+   "t": 20.013,
+   "synth": "dusche",
+   "args": {
+    "dur": 1.4133333333333336,
+    "auf": 0.2,
+    "weg": 0.05
+   },
+   "was": "Dusche läuft wieder",
+   "ziel": -19,
+   "bett": true
+  },
+  {
+   "t": 21.367,
+   "synth": "klick",
+   "args": {},
+   "was": "Wasser aus",
+   "ziel": -9
+  },
+  {
+   "t": 21.567,
+   "synth": "tropfen",
+   "args": {},
+   "was": "Tropfen",
+   "ziel": -14
+  },
+  {
+   "t": 21.82,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.24
+   },
+   "was": "Reißschwenk",
+   "ziel": -14
+  },
+  {
+   "t": 22.7,
+   "synth": "holz",
+   "args": {
+    "f0": 240,
+    "dumpf": 0.6
+   },
+   "was": "Handy auf Holz",
+   "ziel": -12
+  },
+  {
+   "t": 23.044,
+   "synth": "schleif",
+   "args": {
+    "dur": 0.25
+   },
+   "was": "rückt zurecht",
+   "ziel": -17
+  },
+  {
+   "t": 23.344,
+   "synth": "schleif",
+   "args": {
+    "dur": 0.2
+   },
+   "was": "rückt nochmal",
+   "ziel": -17
+  },
+  {
+   "t": 24.033,
+   "synth": "klick",
+   "args": {},
+   "was": "sitzt genau",
+   "ziel": -10
+  },
+  {
+   "t": 24.62,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.22
+   },
+   "was": "Schwenk zurück",
+   "ziel": -15
+  },
+  {
+   "t": 27.033,
+   "synth": "stempel",
+   "args": {},
+   "was": "DU",
+   "ziel": -7
+  },
+  {
+   "t": 27.213,
+   "synth": "kante",
+   "args": {
+    "dur": 0.3
+   },
+   "was": "roter Kreis um dich",
+   "ziel": -15
+  },
+  {
+   "t": 28.25,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.36
+   },
+   "was": "Handy kommt nach vorn",
+   "ziel": -15
+  },
+  {
+   "t": 30.167,
+   "synth": "klick",
+   "args": {},
+   "was": "entsperrt",
+   "ziel": -11
+  },
+  {
+   "t": 30.267,
+   "synth": "plopp",
+   "args": {},
+   "was": "Mitteilung 1 offen",
+   "ziel": -13
+  },
+  {
+   "t": 30.507,
+   "synth": "plopp",
+   "args": {},
+   "was": "Mitteilung 2 offen",
+   "ziel": -13
+  },
+  {
+   "t": 30.649,
+   "synth": "vibrieren",
+   "args": {
+    "dur": 0.2
+   },
+   "was": "Mitteilung 3 offen",
+   "ziel": -15
+  },
+  {
+   "t": 31.033,
+   "synth": "klatscher",
+   "args": {
+    "var": 0
+   },
+   "was": "JA",
+   "ziel": -11
+  },
+  {
+   "t": 31.633,
+   "synth": "klatscher",
+   "args": {
+    "var": 1
+   },
+   "was": "NEIN",
+   "ziel": -11
+  },
+  {
+   "t": 32.067,
+   "synth": "kante",
+   "args": {
+    "dur": 0.28
+   },
+   "was": "roter Kreis",
+   "ziel": -14
+  },
+  {
+   "t": 32.933,
+   "synth": "wisch",
+   "args": {},
+   "was": "Feed wischt",
+   "ziel": -14
+  },
+  {
+   "t": 33.5,
+   "synth": "herzton",
+   "args": {},
+   "was": "Folgen getippt",
+   "ziel": -11
+  },
+  {
+   "t": 36.15,
+   "synth": "whoosh",
+   "args": {
+    "dur": 0.38
+   },
+   "was": "Video wächst",
+   "ziel": -16
+  },
+  {
+   "t": 37.102,
+   "synth": "plopp",
+   "args": {},
+   "was": "Blase springt auf",
+   "ziel": -11
+  }
+ ]
+}

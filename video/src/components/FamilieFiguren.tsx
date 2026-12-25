@@ -23,7 +23,7 @@
 // =====================================================================================================
 import React from 'react';
 import {noise2D} from '@remotion/noise';
-import {PAP, TU, GR, ROT, n1, P, add, sub, mul, nrm, perp, len, c01, mix, mixP, smooth, RAD, atem, blinzeln, K, Z, Fl, Teil, schraff, feder, Feder, bild, lin3, FG, MIENE, mischM, Zuege, Ohr, Schaedel, mischPose, HAND_POSEN, Hand3, my, ArmReal, ARM_W, BundReal, Hals, ArmSchatten, schulterPunkte, Rumpf, KragenVorn, Ausschnitt, MASS, Licht, Lasur, Wasch, hexMix} from './Realfiguren';
+import {PAP, TU, GR, ROT, n1, P, add, sub, mul, nrm, perp, len, c01, mix, mixP, smooth, RAD, atem, blinzeln, K, Z, Fl, Teil, schraff, feder, Feder, bild, lin3, FG, MIENE, mischM, Zuege, Ohr, Schaedel, mischPose, HAND_POSEN, Hand3, my, ArmReal, ARM_W, BundReal, Hals, ArmSchatten, schulterPunkte, Rumpf, KragenVorn, Ausschnitt, MASS, Licht, Lasur, Wasch, hexMix, BAND, bogen, ringBild} from './Realfiguren';
 import {HemdKragen, UnterArm, RueckenReal} from './Realfiguren';
 import type {Pt, V, Blickwinkel, Miene, Form, AusdruckReal, LichtWert, HandPose} from './Realfiguren';
 
@@ -207,7 +207,7 @@ const mischZ = (a: ArmZiel, b: ArmZiel, t: number): ArmZiel => ({e: mixP(a.e, b.
 const KRALLE: HandPose = {finger: [[14, 30, 12], [12, 32, 14], [14, 32, 14], [18, 30, 12]], spreiz: [4, 1, -2, -6], daumen: [[44, 60, -26], [40, 86, -36], [34, 104, -46]]};
 export type DuTischProps = LichtProps & {
   x?: number; y?: number; s?: number; f?: number; alter?: number; weite?: number; tisch?: number; ausdruck?: AusdruckReal; nach?: AusdruckReal; uebergang?: number; haltung?: TischHaltung; haltungNach?: TischHaltung; haltungT?: number;
-  blick?: Pt; dreh?: number; nick?: number; gesenkt?: number; rollen?: number; rollSeite?: 1 | -1; blink?: number; sprich?: number; neigung?: number; detail?: number; handy?: boolean; wipp?: [Pt, Pt]; nurKopf?: boolean; farbe?: string; Kopf?: React.FC<KopfDuProps>; zwischen?: React.ReactNode; k?: string}; // zwischen: liegt zwischen Körper und Händen (Lenkrad), Koordinaten der Figur, Ursprung = Tischkante
+  blick?: Pt; dreh?: number; nick?: number; gesenkt?: number; rollen?: number; rollSeite?: 1 | -1; blink?: number; sprich?: number; neigung?: number; detail?: number; handy?: boolean; wipp?: [Pt, Pt]; nurKopf?: boolean; hoodie?: boolean; farbe?: string; Kopf?: React.FC<KopfDuProps>; zwischen?: React.ReactNode; k?: string}; // zwischen: liegt zwischen Körper und Händen (Lenkrad), Koordinaten der Figur, Ursprung = Tischkante
 // Wäsche auf dem Pullover: Schattenseite, Mulde unter dem Kragen, Falten unter der Brust
 const RumpfWasch: React.FC<{L: ReturnType<typeof schulterPunkte>; R: ReturnType<typeof schulterPunkte>; tief: number; k: string}> = ({L, R, tief}) => {
   const l = React.useContext(Licht); if (!l) return null; const re = l.von[0] <= 0, S = re ? R : L, o = re ? 1 : -1, X = (d: number, y: number): Pt => [S.achsel[0] - o * d, y];
@@ -226,7 +226,7 @@ const tischAbstand = (z: number, tisch?: number) => tisch ?? mix(478, 385, z); /
 export const handyLage = ({x = 0, y = 0, s = 1, alter = 0.42}: {x?: number; y?: number; s?: number; alter?: number}): Pt => { const z = smooth(alter); return [x + (196 * mix(1, 0.62, z) - 24) * s, y + (10 * mix(1, 0.74, z) - 128) * s]; };
 /** Augenmitte im Bild, passend zu denselben Props. Damit legt der cutter Kopf auf Kopf und Bild auf Bild */
 export const duAugen = ({x = 0, y = 0, s = 1, alter = 0, tisch}: Pick<DuTischProps, 'x' | 'y' | 's' | 'alter' | 'tisch'>): Pt => [x, y - tischAbstand(smooth(alter), tisch) * s];
-export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alter = 0, weite, tisch, ausdruck = 'neutral', nach, uebergang = 0, haltung = 'schluessel', haltungNach, haltungT = 0, blick = [0, 0], dreh = 15, nick = 0, gesenkt = 0, rollen = 0, rollSeite = -1, blink, sprich = 0, neigung = 0, detail = 0, handy, wipp, farbe = ROT, Kopf = FamKopfDu, nurKopf, zwischen, k = 'dt', ...licht}) => {
+export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alter = 0, weite, tisch, ausdruck = 'neutral', nach, uebergang = 0, haltung = 'schluessel', haltungNach, haltungT = 0, blick = [0, 0], dreh = 15, nick = 0, gesenkt = 0, rollen = 0, rollSeite = -1, blink, sprich = 0, neigung = 0, detail = 0, handy, wipp, farbe = ROT, Kopf = FamKopfDu, nurKopf, hoodie, zwischen, k = 'dt', ...licht}) => {
   const z = smooth(alter), sk = smooth(gesenkt), g1 = nach ? mischM(MIENE[ausdruck], MIENE[nach], smooth(uebergang)) : MIENE[ausdruck], g0 = {...g1, lid: g1.lid * (1 - 0.72 * sk)}, rollt = rollen > 0 && rollen < 1, r = augenrollen(rollen, rollSeite);
   const at = atem(f, 4.1), spaet = atem(f - 8, 4.1); // Kopf und Haar folgen dem Atem verspätet
   const bx = mix(1, 0.62, z), by = mix(1, 0.74, z), we = weite ?? 1 - z, ex = c01((we - (1 - z)) * 1.0), px = mix(bx, 0.88, ex), py = mix(by, 1, ex * 0.9); // p = Pullover, b = Körper darin
@@ -257,10 +257,12 @@ export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alt
     {!nurKopf && <g transform={body}>
       <clipPath id={id + 't'}><path d={`M -900 -400 H 900 V ${n1(yT + 3)} H -900 Z`} /></clipPath>
       <g clipPath={`url(#${id}t)`}><g transform={`rotate(${lehn.toFixed(2)} 0 ${n1(yT)})`}>
+        {hoodie && <HaubeHinten w={wB} L={L0} R={R0} fill={farbe} k={k + 'hh'} />}
         <Rumpf w={wB} hoch={0} schulter={[sL, sR]} fill={farbe} art="pullover" tief={tief} k={k + 'r'}><RumpfWasch L={L0} R={R0} tief={yT} k={k} />{!klam && <ArmSchatten s={L0.gelenk} e={qL.e} h={qL.h} k={k + 'as1'} />}</Rumpf>
         <clipPath id={id}><path d={Ausschnitt(wB, false)} /></clipPath>
         <g clipPath={`url(#${id})`}><g transform={hSk}><Hals w={hw} kinn={[kinn[0] / hl, kinn[1]]} hemd={false} k={k + 'ha'} /></g></g>
         <KragenVorn w={wB} fill={farbe} k={k + 'kv'} />
+        {hoodie && <HaubeVorn w={wB} L={L0} R={R0} fill={farbe} schwung={at} k={k + 'hv'} />}
         {klam && ([[-1, L0], [1, R0]] as const).map(([sd, S]) => <g key={sd}><ArmReal s={S.gelenk} e={[sd * 262, S.gelenk[1] + 270]} h={[sd * 200, S.gelenk[1] + 420]} fill={farbe} brust={S.brustP} achsel={S.achsel} linie={[S.trapez, S.acro]} k={k + 'kl' + sd} /></g>)}
       </g></g>
     </g>}
@@ -271,6 +273,19 @@ export const DuTisch: React.FC<DuTischProps> = ({x = 0, y = 0, s = 1, f = 0, alt
     {/* zehn Finger von hinten über der Tischkante */}
     {!nurKopf && jetzt === 'klammert' && [-1, 1].map((sd) => <g key={sd} transform={`translate(${sd * mix(200, 158, z)} ${n1(HY + K0 - 46 + (sd > 0 ? -2 : 1))}) rotate(${sd * -7}) scale(${r3(1.06 * mix(1, 0.86, z))})`}><g><g transform={`translate(${sd * 3} 40)`}><Teil d="M -46 16 C -48 -6 -34 -18 -8 -22 C 20 -24 42 -14 45 10 L 44 30 L -45 30 Z" lw={4.4} off={5} fein /></g><Hand3 pose={KRALLE} v={[sd * -0.05, 0.42, 0.9]} n={[0, -0.9, 0.42]} links={sd > 0} armLang={10} k={k + 'kr' + sd} ebene="nurfinger" /></g></g>)}
   </Feder.Provider></g></Licht.Provider>;
+};
+// Kapuze liegt im Nacken (Paket 40): hinten die Mulde, vorn zwei Stoffbahnen, die sich unter dem Hals treffen, dazu die Kordel
+type Schu = ReturnType<typeof schulterPunkte>;
+const HaubeHinten: React.FC<{w: Blickwinkel; L: Schu; R: Schu; fill: string; k: string}> = ({w, L, R, fill, k}) => { const m = bild([0, 0, -30], w)[0], l = add(L.trapez, [8, 10]), r = add(R.trapez, [-8, 10]); return <g>
+  <Teil d={K([l, add(l, [-10, -34]), add(l, [16, -72]), [m - 52, l[1] - 98], [m + 52, r[1] - 98], add(r, [-16, -72]), add(r, [10, -34]), r, [m, r[1] + 40]], true)} c={fill} lw={5.4} off={9} />
+  <Z d={`${K([add(l, [18, -22]), add(l, [36, -58]), [m - 40, l[1] - 80], [m + 40, r[1] - 80], add(r, [-36, -58]), add(r, [-18, -22])])}`} w={2.6} a={0.3} e={0.3} k={k} /></g>; };
+const HaubeVorn: React.FC<{w: Blickwinkel; L: Schu; R: Schu; fill: string; schwung: number; k: string}> = ({w, L, R, fill, schwung, k}) => {
+  const b = bogen(ringBild(BAND, w)).vorn, n = b.length - 1, u = (q: number) => b[Math.round(q * n)], mi = u(0.5), sp: Pt = [mi[0], mi[1] + 50];
+  const bahn = (s: 1 | -1) => { const t = add(s < 0 ? L.trapez : R.trapez, [s * 6, 4]), q = (v: number) => u(s < 0 ? v : 1 - v); return {d: K([add(q(0), [s * 4, -26]), add(q(0.06), [s * 2, 4]), add(q(0.24), [0, 0]), add(q(0.4), [0, 4]), add(sp, [s * -5, -16]), add(sp, [s * -2, 10]), add(mixP(q(0.3), sp, 0.45), [s * 38, 26]), add(q(0.12), [s * 44, 26]), add(t, [s * 6, 2]), add(t, [s * -4, -30])], true),
+    f: `${K([add(q(0.02), [s * 22, -8]), add(q(0.16), [s * 24, 18]), add(mixP(q(0.34), sp, 0.4), [s * 18, 18])])} ${K([add(q(0.05), [s * 40, -2]), add(q(0.14), [s * 34, 18])])}`}; };
+  const l = bahn(-1), r = bahn(1), kd = (s: 1 | -1): Pt[] => { const o = add(sp, [s * 26, -8]); return [o, add(o, [s * 6 + schwung, 34]), add(o, [s * 3 + schwung * 3, 78]), add(o, [s * 7 + schwung * 5, s > 0 ? 128 : 112])]; };
+  return <g><Teil d={r.d} c={fill} lw={5} off={8} /><Teil d={l.d} c={fill} lw={5} off={8} /><Z d={`${l.f} ${r.f}`} w={2.6} a={0.4} e={0.1} m={0.3} k={k} />
+    {([-1, 1] as const).map((s) => { const q = kd(s), e = q[3]; return <g key={s}><circle cx={q[0][0]} cy={q[0][1]} r={6} fill={TU} /><Z d={K(q)} w={9} a={0.9} e={0.9} m={0.1} k={k + 'k' + s} /><Z d={K(q)} w={5} a={0.9} e={0.9} m={0.1} c={PAP} k={k + 'w' + s} /><path d={`M ${e[0] - 4} ${n1(e[1])} h 8 v 16 h -8 Z`} fill={TU} /></g>; })}</g>;
 };
 // Handy von hinten, liegt in der Hand
 const HandyG: React.FC<{h: Pt; v: V}> = ({h, v}) => { const a = (Math.atan2(v[1], v[0]) * 180) / Math.PI + 90; return <g transform={`translate(${P(add(h, mul(nrm([v[0], v[1]]), 118)))}) rotate(${n1(a - 6)})`}><Teil d="M -47 -102 Q -47 -112 -37 -112 H 37 Q 47 -112 47 -102 V 74 Q 47 84 37 84 H -37 Q -47 84 -47 74 Z" c={hexMix(GR, TU, 0.55)} lw={4.6} off={6} /><circle cx={-28} cy={-92} r={8} fill={TU} stroke={PAP} strokeWidth={1.6} /><circle cx={-28} cy={-69} r={8} fill={TU} stroke={PAP} strokeWidth={1.6} /></g>; };
