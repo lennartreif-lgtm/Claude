@@ -49,10 +49,12 @@ import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
 import {Witz41, CoverWitz, WITZ_FRAMES} from './Witz41';
+import {Muster, MUSTER_FRAMES} from './Muster';
 import {W, H, FPS} from './theme';
 
 export const Root: React.FC = () => (
   <>
+      {(['form', 'papier', 'flaeche'] as const).map((stil) => <Composition key={stil} id={'Muster-' + stil} component={Muster} defaultProps={{stil}} durationInFrames={MUSTER_FRAMES} fps={FPS} width={W} height={H} />)}
       <Composition id="Witz41" component={Witz41} durationInFrames={WITZ_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverWitz" component={CoverWitz} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="RateMalHook" component={RateMalHook} durationInFrames={FPS * 8} fps={FPS} width={W} height={H} />
