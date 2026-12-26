@@ -19,6 +19,16 @@ Gewählt vom Nutzer: Nummer 2, 3, 4 und seine eigene Idee Nummer 6. Nummer 1 und
 5. „Frauen müssen zusammenhalten.“ Auf dem Klo „Du siehst so schön aus“, am Tisch „Was hat die denn an?“. „Meine Mädels stehen hinter mir“ gegen „Frauen sind zu Frauen am gemeinsten“.
 6. Frauen auf der Männertoilette, Männer auf der Frauentoilette. „Die Schlange ist halt zu lang“ gegen „Andersrum gäb's Riesenärger“.
 
+### Weitere Doppelmoral-Themen (eigene Ideen, 27.12.2026, Auswahl offen)
+
+Anlass war der Kanal @zukunftgesund (Screenshot des Nutzers). Er ist ohne Anmeldung nicht abrufbar, von dort ist nichts übernommen.
+
+7. „Ein Like bedeutet doch nichts.“ Du likst den Typen mit Sixpack. Er likt ein Bikinifoto, und du schläfst auf dem Sofa. „Ein Like ist nur ein Like“ gegen „Likes sind Mikro-Fremdgehen“.
+8. „Was wir schreiben, bleibt unter uns.“ Sein Chat landet als Screenshot in deiner Mädelsgruppe. Zeigt er deinen seinen Jungs, ist es Vertrauensbruch. „Meine Mädels müssen mir helfen“ gegen „Private Chats sind privat“.
+9. „Gewalt geht gar nicht.“ Du haust ihm vor allen eine runter, alle lachen. Andersrum ruft jeder die Polizei. „Er hat's verdient“ gegen „Schlagen ist Schlagen“. Sensibel, erst den Nutzer fragen.
+10. „Ich will nur einen ehrlichen Mann.“ Er trägt auf jedem Foto eine Cap und hat wenig Haare: Betrug. Dein Filter macht dir eine neue Nase: nur ein Filter. „Filter macht doch jeder“ gegen „Dann beschwer dich nicht über die Cap“.
+11. „Geld ist mir egal.“ Deine zweite Frage beim Date: „Und was machst du beruflich?“ Fragt er dich nach deinem Gehalt, ist er unverschämt. „Ich will nur Sicherheit“ gegen „Dann sag's doch einfach“.
+
 ## Breite Themen, ab 26.12.2026 zuerst nehmen (Zielgruppe: Männer und Frauen, 17 bis 45)
 
 1. „Ich würde nie klauen.“ Zu viel Rückgeld. Entwurf in `video/public/ep-rueckgeld/`. Zurückgestellt am 26.12.2026: Einstecken ist ein Geständnis, das bringt wenig Kommentare. Für #20 stattdessen „Ich bin erwachsen.“ (Lohn da, zu Hause nichts abgeben), `video/public/ep-lohn/`.
