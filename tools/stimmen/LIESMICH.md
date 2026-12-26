@@ -48,6 +48,8 @@ Gemini TTS (Schlüssel vom Nutzer abgelehnt).
 `qwen_frau.wav/.txt`: mit Qwen3-TTS VoiceDesign entworfen (Anfang 20, klar, leicht hauchig, wie eine Sprachnachricht), keine echte Person.
 Einsatz: `--stimme tools/stimmen/qwen_frau`, immer wenn eine Frau zitiert wird. Erzähler bleibt Stimme E.
 
+Neu seit 26.12.2026 (Nutzer: soll "viel humaner" klingen): Zitate entstehen mit `tools/stimme_szene.py` als kleine Alltagsszene am Stück, das Zitat wird herausgeschnitten. Einzelsätze per Klon klingen vorgelesen.
+
 ## Einrichten in einer neuen Cloud-Sitzung
 
     uv venv -p 3.12 qwen

@@ -29,43 +29,43 @@
   {
    "text": "„Auf",
    "start": 1.13,
-   "end": 1.25,
+   "end": 1.37,
    "line": 0
   },
   {
    "text": "die",
-   "start": 1.25,
-   "end": 1.35,
+   "start": 1.37,
+   "end": 1.45,
    "line": 0
   },
   {
    "text": "inneren",
-   "start": 1.35,
-   "end": 1.67,
+   "start": 1.45,
+   "end": 1.75,
    "line": 0
   },
   {
    "text": "Werte",
-   "start": 1.67,
-   "end": 1.93,
+   "start": 1.75,
+   "end": 1.99,
    "line": 0
   },
   {
    "text": "kommt",
-   "start": 1.93,
-   "end": 2.19,
+   "start": 1.99,
+   "end": 2.21,
    "line": 0
   },
   {
    "text": "es",
-   "start": 2.19,
-   "end": 2.35,
+   "start": 2.21,
+   "end": 2.37,
    "line": 0
   },
   {
    "text": "an.“",
-   "start": 2.35,
-   "end": 2.55,
+   "start": 2.37,
+   "end": 2.61,
    "line": 0
   },
   {
@@ -190,26 +190,26 @@
   },
   {
    "text": "„Wie",
-   "start": 9.2,
-   "end": 9.3,
+   "start": 9.138,
+   "end": 9.358,
    "line": 3
   },
   {
    "text": "groß",
-   "start": 9.3,
-   "end": 9.54,
+   "start": 9.358,
+   "end": 9.538,
    "line": 3
   },
   {
    "text": "bist",
-   "start": 9.54,
-   "end": 9.72,
+   "start": 9.538,
+   "end": 9.738,
    "line": 3
   },
   {
    "text": "du?“",
-   "start": 9.72,
-   "end": 9.94,
+   "start": 9.738,
+   "end": 10.038,
    "line": 3
   },
   {
@@ -656,7 +656,7 @@
    "art": "provokation",
    "text": "Halt deine Fresse mit „Auf die inneren Werte kommt es an.“",
    "start": 0.0,
-   "end": 2.55
+   "end": 2.61
   },
   {
    "art": "provokation",
@@ -674,7 +674,7 @@
    "art": "ertappt",
    "text": "Dann fragst du: „Wie groß bist du?“",
    "start": 8.501,
-   "end": 9.94
+   "end": 10.038
   },
   {
    "art": "ertappt",
@@ -744,12 +744,12 @@
   "fresse0": 0.46,
   "mit0": 0.82,
   "auf0": 1.13,
-  "die0": 1.25,
-  "inneren0": 1.35,
-  "werte0": 1.67,
-  "kommt0": 1.93,
-  "es0": 2.19,
-  "an0": 2.35,
+  "die0": 1.37,
+  "inneren0": 1.45,
+  "werte0": 1.75,
+  "kommt0": 1.99,
+  "es0": 2.21,
+  "an0": 2.37,
   "deine1": 3.1,
   "inneren1": 3.5,
   "werte1": 3.86,
@@ -770,9 +770,9 @@
   "dann3": 8.501,
   "fragst3": 8.601,
   "du3": 8.921,
-  "wie3": 9.2,
-  "gross3": 9.3,
-  "bist3": 9.54,
+  "wie3": 9.138,
+  "gross3": 9.358,
+  "bist3": 9.538,
   "eins4": 10.727,
   "vierundsiebzig4": 10.873,
   "du4": 11.632,

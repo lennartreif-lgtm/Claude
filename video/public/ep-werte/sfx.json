@@ -30,7 +30,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.013,
+   "t": 2.08,
    "was": "Schranke rastet tiefer",
    "ziel": -15,
    "synth": "holz",
@@ -145,14 +145,14 @@
    "weg": 0.1
   },
   {
-   "t": 9.14,
+   "t": 9.078,
    "was": "ihre Nachricht",
    "ziel": -16,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 10.04,
+   "t": 10.138,
    "was": "er tippt",
    "ziel": -22,
    "probe": "428634",
@@ -162,7 +162,7 @@
    "pan": 0.3
   },
   {
-   "t": 10.16,
+   "t": 10.258,
    "was": "er tippt",
    "ziel": -22,
    "probe": "428634",
@@ -172,7 +172,7 @@
    "pan": 0.3
   },
   {
-   "t": 10.28,
+   "t": 10.378,
    "was": "er tippt",
    "ziel": -22,
    "probe": "428634",
@@ -182,7 +182,7 @@
    "pan": 0.3
   },
   {
-   "t": 10.4,
+   "t": 10.498,
    "was": "er tippt",
    "ziel": -22,
    "probe": "428634",
