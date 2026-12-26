@@ -10,7 +10,7 @@ So ist es gemeint:
 
 ## Doppelmoral von Frauen, 16 bis 25 (Wunsch des Nutzers, 26.12.2026)
 
-Gewählt vom Nutzer: Nummer 2, 3, 4 und seine eigene Idee Nummer 6. Nummer 1 und 5 sind Reserve. Texte liegen in `video/public/ep-bester`, `ep-meldet`, `ep-rechnung`, `ep-klo` (Freigabe offen) und `ep-gefuehle` (Reserve). Reihenfolge des regisseurs: bester, rechnung, klo, meldet.
+Gewählt vom Nutzer: Nummer 2, 3, 4 und seine eigene Idee Nummer 6. Nummer 1 und 5 sind Reserve. Texte liegen in `video/public/ep-bester`, `ep-meldet`, `ep-rechnung`, `ep-klo` (Freigabe offen) und `ep-gefuehle` (Reserve). `ep-keinenmann` ersetzt `ep-rechnung`. Reihenfolge: meldet, bester, klo, keinenmann.
 
 1. „Männer sollen mehr Gefühle zeigen.“ Er weint vor dir, abends wissen es deine Mädels. „Meine beste Freundin weiß alles“ gegen „Was er mir sagt, geht keinen was an“.
 2. „Das ist nur mein bester Freund.“ Er pennt auf deinem Sofa, aber dein Freund darf keine beste Freundin haben. „Mein bester Freund bleibt“ gegen „Dann darf er das auch“.

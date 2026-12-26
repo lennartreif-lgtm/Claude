@@ -1,4 +1,4 @@
-# „Ich brauch keinen Mann.“ (Text nach Abnahme 1, Freigabe offen, 26.12.2026)
+# „Ich brauch keinen Mann.“ (Text nach Abnahme 1, zurückgestellt, ersetzt durch ep-keinenmann, 26.12.2026)
 
 Lager A: „Er hat gefragt, also zahlt er.“ Lager B: „Ich zahl mein Essen selbst.“
 Offener Einwand: „Frauen verdienen weniger und geben vorm Date mehr aus.“

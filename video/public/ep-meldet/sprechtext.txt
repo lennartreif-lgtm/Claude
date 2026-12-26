@@ -7,8 +7,8 @@
 [provokation] Schreibt er nicht, hat er kein Interesse. Schreibst du nicht, soll er sich bemühen.
 [provokation] Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil du Angst hast, dass er nicht antwortet.
-[ertappt] Und er denkt gerade: „Wenn sie will, meldet sie sich.“
-[provokation] Wer will, meldet sich. Auch du.
+[staunen] Weil du Angst hast, einen Korb zu kriegen. Und das wär dir peinlich.
+[ertappt] Ihm auch.
+[provokation] Wer will, meldet sich. Das gilt für beide.
 [provokation] Folg mir. Morgen bist du wieder dran.
 [provokation] Und bevor du das nächste Mal sagst:

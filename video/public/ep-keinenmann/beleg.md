@@ -1,0 +1,8 @@
+# „Ich brauch keinen Mann.“ (Text nach Abnahme 1, Freigabe offen, 27.12.2026)
+
+Ersetzt ep-rechnung (Nutzer: Männer nur zum Zahlen ist zu klein). Mehrere Situationen sind sein ausdrücklicher Wunsch, die Regel „eine Szene“ gilt hier nicht.
+Lager A: „Meine Küche hab ich allein aufgebaut.“ Lager B: „Stark, bis der Reifen platt ist.“
+Keine Zahl, keine Studie. Das Motiv ist ein eigener Gedanke, nie als Forschung ausgeben.
+Titelbild: DU brauchst keinen Mann. Bis das Auto streikt.
+Bildunterschrift: Auto kaputt, Schrank im Karton. Wen rufst du an?
+Fixierter Kommentar: Was hast du zuletzt ganz allein repariert? Ohne Papa, ohne Freund. Beweis es mir.
