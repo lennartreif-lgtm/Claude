@@ -9,6 +9,7 @@ Ein Test ändert eine Sache. Er gilt als entschieden, wenn die Kurve der Zuschau
 | 3 | #17 Nicht alle Männer. | neuer Schnitt: Wörter groß im Bild statt Untertitelbalken, zwei Schriften, ganze Bilder kippen in Rot und Nacht (Nicht alle Männer., 38 s, zweite Fassung mit ruhigen Figuren und Frauenstimme im Zitat) | Anteil nach 3 s und mittlere Sehdauer gegen #9 bis #16, Shares je 1.000 | veröffentlicht 26.12.2026, 12:19. Nach 1,1 h: 212 Likes, 23 geteilt, 14 gemerkt, 0,8 Kommentare je 1.000, 16,4 s, 13,7 % ganz |
 | 4 | #18 Silvester | "Warum tust du das?" fällt weg, die Erklärung bleibt | Bindung an der Stelle, Kommentare je 1.000 | offen |
 | 4b | #18 Silvester (Fassung 2), ab dann jedes Video | Zuschauerfrage nach 12,5 s statt nach 27 bis 32 s | Kommentare je 1.000, Bindung direkt nach der Frage | offen |
+| 4c | #18 Silvester, ab dann jedes Video | kurzer Folg-Satz ("Folg mir. Morgen bist du wieder dran.", 1,9 s) | Follower je 1.000 gegen #7 (4,3) und #8 (2,8), Verlust an der Stelle gegen #9 (17 auf 10 %) | offen |
 | 5 | #19 | harte deutsche Zahl als Höhepunkt (wie #7 und #8) | geteilt und gemerkt je 1.000 | offen |
 
 Bekannte Störung bei Test 1: #15 hat auch den neuen Figurenstil. Darum zählt der Verlauf innerhalb des Videos, der Vergleich mit #9 bis #11 zählt nicht.
@@ -16,3 +17,5 @@ Bekannte Störung bei Test 1: #15 hat auch den neuen Figurenstil. Darum zählt d
 26.12.2026, #17 nach 1,1 h gegen #8 nach 6 h: Likes je 1.000 doppelt so hoch (212 zu 104), geteilt dreimal so hoch (23 zu 8), Sehdauer und Abschluss gleich, Kommentare fast null (0,8 zu 13). Früher Stand, darum vorläufig. Vermutung: Die Schlussfrage verlangt ein eigenes unangenehmes Erlebnis, eine Ja-oder-nein-Frage ist leichter zu beantworten. #18 Silvester prüft das mit Ja oder Nein.
 
 Zur frühen Frage (Wunsch des Nutzers, 26.12.2026). Dafür: Bei #17 begann die Frage nach 29,3 s, der Schnitt schaute 16,4 s, 13,7 % sahen das Video ganz. Bei #9 waren nach 30 s noch 17 % da. Dagegen: #8 fragte erst nach 32,5 s und bekam 13 bis 14 Kommentare je 1.000. Dort standen die zwei Lager aber schon nach 5 bis 8 s fest ("Den Hund würdest du nie essen. Das Schwein schon."). Die Stelle der Frage erklärt die Kommentare also nicht allein.
+
+Folg-Satz (Nutzer, 26.12.2026): Test 1 (#15 ohne Folg-Satz) und Test 2 (#16 mit 28,1 s) fallen weg, beide Videos haben jetzt den kurzen Folg-Satz und sind 35,8 s und 30,4 s lang. Gemessen wird ab #15 der Follower-Wert je 1.000 Aufrufe.

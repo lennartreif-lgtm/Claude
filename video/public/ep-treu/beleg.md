@@ -19,3 +19,5 @@ Bau: Komposition Treu42, Cover CoverTreu, Party und Handy in src/components/Part
 Fassung B (25.12.2026): ohne gesprochenen Folg-Satz, 33,8 s, out/treu42_b.mp4. Das ist Test 1 in video/auswertung/TESTS.md. Die Stimme ist dieselbe Aufnahme, die Zeile wurde mit tools/satz_raus.py herausgenommen.
 
 Posten: am besten am 27.12.2026, das Datum steht im Video auf dem Handy.
+
+Fassung C (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", out/falle15_ich_wuerde_nie_fremdgehen.mp4, 35,8 s. Diese Fassung posten, A und B sind überholt.

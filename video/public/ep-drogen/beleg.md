@@ -13,3 +13,5 @@ Film video/out/falle16_keine_drogen.mp4 (28,1 s), Cover DU NENNST ES FEIERN., Ko
 Bildunterschrift: Schaffst du Silvester ohne Alkohol? Ja oder nein. #psychologie #silvester #alkohol #haltdeinefresse
 
 Fixierter Kommentar: Was ist schlimmer: jedes Wochenende saufen oder jedes Wochenende kiffen? Harmlos ist beides nicht.
+
+Fassung 2 (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", 30,4 s, gleiche Datei. Die Frage steht noch am Ende, der Text ist älter als die Regel zur frühen Frage.

@@ -454,7 +454,7 @@
    "ziel": -14,
    "probe": "266191",
    "start": 10.2,
-   "dur": 1.817,
+   "dur": 4.077,
    "bett": true,
    "breit": true,
    "auf": 0.5,
@@ -462,7 +462,7 @@
    "duck": 6
   },
   {
-   "t": 26.6,
+   "t": 26.7,
    "was": "Tippen auf Folgen",
    "ziel": -9,
    "treffer": 3.12,
@@ -472,23 +472,23 @@
    "hp": 200
   },
   {
-   "t": 26.65,
+   "t": 26.75,
    "was": "gefolgt",
    "ziel": -17,
    "synth": "pling",
    "raum": 0.2
   },
   {
-   "t": 26.8,
+   "t": 28.303,
    "was": "Schluck",
-   "ziel": -13,
+   "ziel": -15,
    "synth": "gurr",
    "args": {
     "dur": 0.4
    }
   },
   {
-   "t": 26.933,
+   "t": 29.2,
    "was": "Video wird Bild",
    "ziel": -16,
    "probe": "402238",
@@ -497,7 +497,7 @@
    "weg": 0.4
   },
   {
-   "t": 27.467,
+   "t": 29.733,
    "was": "Blase springt auf",
    "ziel": -14,
    "synth": "plopp"

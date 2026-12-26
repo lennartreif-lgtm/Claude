@@ -8,7 +8,7 @@ STUNDEN, ZU_DIR, SATZ, SCHLUCK, SUMM = fr(E["redet3"] - 0.1), fr(E["dass3"] - 0.
 LEUCHT, OBEN, UM, LINSE = auf(E["leuchtet4"]), fr(E["komm4"] - 0.3), fr(E["drehst5"] - 0.02), fr(E["z6"] - 0.62)
 SPOT, HELL, KRONE, AUSREDE, DOCH = LINSE + 0.5, fr(E["und8"] - 0.12), fr(E["fuehlt8"] - 0.1), fr(E["ist8"] - 0.1), auf(E["doch9"])
 OBEN2, AUFD, REIN, LICHTAUS, AUGE = fr(E["du9"] + 0.1), fr(E["hast9"] + 0.06), fr(E["den9"] - 0.02), fr(E["z10"] - 0.52), fr(E["z10"] - 0.34)
-JA, NEIN, T9, TAP, TLA = auf(E["ja10"]), auf(E["nein10"]), fr(E["nein10"] + 0.84), fr(E["z11"] - 0.04), fr(E["das11"] + 0.02)
+JA, NEIN, T9, TAP, TLA = auf(E["ja10"]), auf(E["nein10"]), fr(E["nein10"] + 0.84), fr(E["mir11"] + 0.06), fr(E["das12"] + 0.02)
 ENDE = E["end"]
 L = []
 def g(t, was, ziel, **k): L.append({"t": round(t, 3), "was": was, "ziel": ziel, **k})
@@ -68,6 +68,6 @@ g(TAP + 0.05, "gefolgt", -17, synth="pling", raum=0.2)
 party(T9 + 0.6, TLA + 0.4, -25, 4.0, "266192", lp=2200, auf=0.5)
 g(TLA, "Video wird Bild", -16, probe="402238", start=0.1, dur=0.7, weg=0.4)
 party(TLA + 0.1, ENDE, -20, 10.2, auf=0.4, weg=0.03)
-g(max(E["mal11"], TLA + 16 / 30), "Blase springt auf", -15, synth="plopp")
+g(max(E["mal12"], TLA + 16 / 30), "Blase springt auf", -15, synth="plopp")
 json.dump({"echt": True, "sfx": sorted(L, key=lambda e: e["t"])}, open("public/ep-treu/sfx.json", "w"), ensure_ascii=False, indent=1)
 print(len(L), "Geräusche")

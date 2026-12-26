@@ -7,4 +7,5 @@
 [provokation] Knallt einer im Juli neben einem Hund, nennst du ihn Tierquäler. An Silvester nennst du es Tradition.
 [staunen] Du machst trotzdem mit, weil du Angst hast, was zu verpassen.
 [provokation] Deine Angst gewinnt. Gegen seine.
+[provokation] Folg mir. Morgen bist du wieder dran.
 [provokation] Und bevor du das nächste Mal sagst:

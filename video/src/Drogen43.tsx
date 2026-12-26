@@ -43,8 +43,8 @@ const PROST = fr(E.trinkst4 + 0.12), LOCH = fr(E.z5 - 0.36), LOCH_E = fr(E.z5 + 
 const KOPF = fr(E.hast6 - 0.06), KOPF_E = KOPF + 13 / FPS, WASSER = fr(E.nuechtern6 - 0.02), GRAU = E.langweilig6 - 0.05;
 const WAND = fr(E.z7 - 0.36), WAND_E = WAND + 15 / FPS, FEIERN = auf(E.feiern7), ZIEH = fr(E.und7 - 0.06), DROGE = auf(E.droge7), HER = fr(E.z8 - 0.5), HER_E = HER + 16 / FPS;
 const JA = auf(E.ja8), NEIN = auf(E.nein8), KREIS = fr(E.nein8 + 0.34), KREIS_D = 0.26;
-const T9 = fr(E.nein8 + 0.84), FEED_E = T9 + 15 / FPS, TAP = FEED_E + 3 / FPS;
-const TLA = fr(E.das9 + 0.02), TLE = TLA + 16 / FPS, WENDE = TLA - 2 / FPS, RUECK_E = TLE, MAL = Math.max(E.mal9, TLE);
+const T9 = fr(E.nein8 + 0.84), FEED_E = T9 + 15 / FPS, TAP = fr(E.mir9 + 0.06);
+const TLA = fr(E.das10 + 0.02), TLE = TLA + 16 / FPS, WENDE = TLA - 2 / FPS, RUECK_E = TLE, MAL = Math.max(E.mal10, TLE);
 const BLUR: [number, number][] = [[PAAR + 0.14, PAAR + 0.46], [REIN + 0.1, REIN_E - 0.04], [RAUS + 0.08, RAUS_E - 0.14], [KOPF + 0.06, KOPF_E - 0.06], [WAND + 0.02, WAND_E - 0.06], [HER + 0.08, HER_E - 0.06], [T9 + 0.05, FEED_E - 0.08], [TLA + 0.08, TLE - 0.08]];
 
 const Svg: React.FC<{children?: React.ReactNode; clip?: string; o?: number}> = ({children, clip, o}) => (
@@ -266,7 +266,7 @@ const umbruch2 = (ws: Wd[], max: number): (Wd | null)[] => {
 const saetze = (ws: Wd[]): Wd[][] => ws.reduce<Wd[][]>((a, w, i) => { if (imBildwort(w)) { a.push([]); return a; } if (i && /[.:?]$/.test(ws[i - 1].text)) a.push([]); a[a.length - 1].push(w); return a; }, [[]]).filter((q) => q.length > 0);
 const LINES = [...new Set(WORDS.map((w) => w.line))];
 const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => chunk(q, 38)).map((ws) => ({li, ws}))));
-const BIS: Record<number, number> = {9: LT - 0.25, 8: E.ja8 - 0.05, 3: TAG - 0.02, 4: E.auf4 + 0.2};
+const BIS: Record<number, number> = {10: LT - 0.25, 8: E.ja8 - 0.05, 3: TAG - 0.02, 4: E.auf4 + 0.2};
 const PLAK = new Set(LINES), DUNKEL_Z = new Set<number>();
 const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ab = (c: (typeof CHUNKS)[number]) => c.ws[0].start - 0.08;
@@ -275,7 +275,7 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const c = CHUNKS[idx], next = CHUNKS[idx + 1], weiter = next && next.li === c.li && next.ws[0].start - c.ws[c.ws.length - 1].end < 0.5;
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
-  const plakette = PLAK.has(c.li), [lx, lw] = c.li === 9 ? [mix(90, 210, seg(t, TLA, TLE, weich)), 600] : [100, 780], top = 1250;
+  const plakette = PLAK.has(c.li), [lx, lw] = c.li === 10 ? [mix(90, 210, seg(t, TLA, TLE, weich)), 600] : [100, 780], top = 1250;
   const zl = umbruch2(c.ws, lw - 48), zeilen = zl.reduce<Wd[][]>((a, w) => { if (w) a[a.length - 1].push(w); else a.push([]); return a; }, [[]]), breit = Math.min(lw, Math.ceil(Math.max(...zeilen.map((q) => textBreite(q.map((w) => w.text).join(' '), 56, 600))) + 92));
   const folge = idx > 0 && CHUNKS[idx - 1].li === c.li, o = plakette && folge ? (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1)) : plakette ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   const rein = plakette && !folge ? seg(t, ab(c), ab(c) + 0.1, aus) : 1, [an, noch] = DUNKEL_Z.has(c.li) ? [P, '#8E877C'] : [K, G];

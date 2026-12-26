@@ -21,3 +21,5 @@ Bild: Figur klar erwachsen, Böller steht am Boden, nie in der Hand, kein Anzün
 Ja oder nein? Und schreib dazu, ob du einen Hund hast.
 
 Kein Bezug auf Verletzungen oder Zahlen in den Antworten, solange sie nicht im Original geprüft sind. Keine Tipps zum Umgang mit Feuerwerk.
+
+Fassung 3 (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", 35,3 s.

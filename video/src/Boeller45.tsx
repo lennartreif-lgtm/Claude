@@ -28,8 +28,8 @@ const LT = (BOELLER_FRAMES - 1) / FPS, fr = (s: number) => Math.round(s * FPS) /
 const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), BUM = fr(A(1) - 0.12), NA = fr(A(2) - 0.34), NA_E = NA + 0.46, GLUT = fr(T(2, 7) - 0.05), LACH = T(2, 8);
 const REIN = fr(A(3) - 0.62), REIN_E = REIN + 0.72, WAND = fr(T(3, 7) - 0.12), WAND_E = WAND + 0.7, KAL = fr(A(5) - 0.42), KAL_E = KAL + 0.36, HUNDK = fr(T(5, 8)), HUNDK_E = HUNDK + 0.56, FRAG = T(5, 12);
 const JULI = fr(A(6) - 0.36), JULI_E = JULI + 0.46, KNALL1 = fr(T(6, 1) + 0.1), STEMPEL = auf(T(6, 10)), SILV = auf(T(6, 11) - 0.05), KNALL2 = fr(T(6, 12) + 0.1), TRAD = T(6, 16);
-const NAH = fr(A(7) - 0.3), NAH_E = NAH + 0.7, M1 = T(7, 3) + 0.12, M2 = M1 + 0.55, M3 = T(7, 8) - 0.05, SPALT = fr(A(8) - 0.42), SPALT_E = SPALT + 0.42, GEW = fr(T(8, 2) - 0.2), GEW_E = GEW + 0.42, SEINE = auf(T(8, 3) - 0.06), JA2 = EN(8) + 0.24, NEIN2 = JA2 + 0.3;
-const FRAGE = fr(A(4) - 0.36), FRAGE_E = FRAGE + 0.5, JA = T(4, 6), NEIN = T(4, 8), ENDE = fr(A(9) - 0.4), ENDE_E = ENDE + 0.5, KARTE = T(9, 1), TIPP = T(9, 4) + 0.12, HEIM = LT - 0.64, HEIM_E = LT - 0.22;
+const NAH = fr(A(7) - 0.3), NAH_E = NAH + 0.7, M1 = T(7, 3) + 0.12, M2 = M1 + 0.55, M3 = T(7, 8) - 0.05, SPALT = fr(A(8) - 0.42), SPALT_E = SPALT + 0.42, GEW = fr(T(8, 2) - 0.2), GEW_E = GEW + 0.42, SEINE = auf(T(8, 3) - 0.06), JA2 = EN(8) + 0.12, NEIN2 = JA2 + 0.18;
+const FRAGE = fr(A(4) - 0.36), FRAGE_E = FRAGE + 0.5, JA = T(4, 6), NEIN = T(4, 8), ENDE = fr(A(9) - 0.32), ENDE_E = ENDE + 0.5, KARTE = T(9, 0) - 0.04, TIPP = T(9, 2) - 0.02, KWEG = A(10) + 0.05, HEIM = LT - 0.64, HEIM_E = LT - 0.22;
 const BLUR: [number, number][] = [[REIN + 0.1, REIN_E], [WAND + 0.08, WAND_E - 0.08], [KAL, KAL_E], [JULI + 0.05, JULI_E], [SPALT, SPALT_E], [FRAGE, FRAGE_E], [ENDE, ENDE_E]];
 // Raketen: Zeit ist der Moment, in dem sie aufgehen
 const RN: Rakete[] = [{t: NA + 0.42, x: 210, y: 420, r: 190, c: '#E8A33D'}, {t: NA + 1.15, x: 850, y: 330, r: 220}, {t: GLUT - 0.1, x: 160, y: 700, r: 170}, {t: LACH + 0.1, x: 800, y: 640, r: 200, c: '#E8A33D'}];
@@ -49,7 +49,7 @@ const FREMD: Rolle = {k: 4, miene: [[-9, 'froh'], [KNALL1 + 0.05, 'lacht', 0.25]
 const DU5: Rolle = {k: 4, miene: [[-9, 'froh'], [KNALL2 + 0.05, 'lacht', 0.25], [NAH, 'froh', 0.4], [M1, 'denkt', 0.4], [T(7, 6) - 0.1, 'sorge', 0.4]], y: [[-9, 0], [M1, -0.8, 0.6]]};
 const DU7: Rolle = {k: 5, l: [{t: -9, a: 'herz'}], r: [{t: -9, a: 'ruhe'}], miene: [[-9, 'sorge']], y: [[-9, 0], [GEW, -0.6, 0.6]]};
 const DU8: Rolle = {k: 0, miene: [[-9, 'froh'], [NEIN, 'lacht', 0.3]]};
-const DU9: Rolle = {k: 1, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}, {t: LT - 1.1, a: 'herz', d: 0.95}], miene: [[-9, 'denkt'], [LT - 1.1, 'stolz', 0.6]]};
+const DU9: Rolle = {k: 1, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}, {t: LT - 1.1, a: 'herz', d: 0.95}], miene: [[-9, 'denkt'], [T(9, 5) - 0.1, 'sorge', 0.35], [LT - 1.1, 'stolz', 0.6]]};
 
 // =====================================================================================================
 /** Kante mit Hund und Böller, u: 0 weg, 1 da */
@@ -120,11 +120,13 @@ const FrageSz: React.FC<{t: number}> = ({t}) => { const a = seg(t, FRAGE, FRAGE_
   <Zeile t={t} y={330} gr={112} c={K} bis={b} w={[['EHRLICH:', T(4, 0)]]} /><Zeile t={t} y={440} gr={100} c={K} bis={b} w={[['WÜRDEST', T(4, 1)], ['DU', T(4, 2)], ['DAS', T(4, 3)]]} /><Zeile t={t} y={626} gr={passt('Böllern', 's', 700)} c={R} bis={b} w={[['Böllern', T(4, 4), 's']]} /><Zeile t={t} y={746} gr={passt('VERBIETEN?', 'g', 640)} c={K} bis={b} w={[['VERBIETEN?', T(4, 5)]]} />
   <Um p={[490, 1120]} z={1 + 0.035 * seg(t, FRAGE_E, KAL_E, lin)}><g transform={`translate(${n1(-o)} 0)`}><Feld x={290} c="#DDD5C6" wort="JA" an={JA} t={t}><Hund2D x={0} y={136} s={0.72} t={t} angst={0.6} blick={[0, 0]} /></Feld></g><g transform={`translate(${n1(o)} 0)`}><Feld x={690} c={NACHT} wort="NEIN" an={NEIN} t={t}><g transform="translate(-540 -330) scale(1)"><Himmel t={t} r={[{t: FRAGE_E + 0.1, x: 460, y: 160, r: 110, c: '#E8A33D'}, {t: NEIN, x: 640, y: 130, r: 110}]} /></g><Fig wer="du" o={DU8} t={t} x={16} y={286} s={1.02} /><Boeller x={-130} y={132} s={0.6} t={t} schnur={0.14} schnurC="#CFC6B5" /></Feld></g></Um></Svg>; };
 
-const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.4, h = LT - 0.27, w = t - LT; return <Svg>
-  <Zeile t={t} y={440} gr={118} c={K} bis={b} w={[['UND', T(9, 0)], ['BEVOR', T(9, 1)], ['DU', T(9, 2)]]} /><Zeile t={t} y={560} gr={92} c={K} bis={b} w={[['DAS', T(9, 3)]]} /><Zeile t={t} y={740} gr={passt('nächste Mal', 's', 770)} c={R} bis={b} spalt={0.2} w={[['nächste', T(9, 4), 's'], ['Mal', T(9, 5), 's']]} /><Zeile t={t} y={862} gr={118} c={K} bis={b} w={[['SAGST:', T(9, 6)]]} />
+const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.4, f = T(9, 2) - 0.08, g = A(10) - 0.06, h = LT - 0.27, w = t - LT; return <Svg>
+  <Zeile t={t} y={700} gr={passt('Folg mir.', 's', 770)} c={R} bis={f} w={[['Folg', T(9, 0), 's'], ['mir.', T(9, 1), 's']]} />
+  <Zeile t={t} y={480} gr={passt('MORGEN BIST DU', 'g', 770)} c={K} bis={g} w={[['MORGEN', T(9, 2)], ['BIST', T(9, 3)], ['DU', T(9, 4)]]} /><Zeile t={t} y={720} gr={passt('wieder dran.', 's', 770)} c={R} bis={g} w={[['wieder', T(9, 5), 's'], ['dran.', T(9, 6), 's']]} />
+  <Zeile t={t} y={440} gr={118} c={K} bis={b} w={[['UND', T(10, 0)], ['BEVOR', T(10, 1)], ['DU', T(10, 2)]]} /><Zeile t={t} y={560} gr={92} c={K} bis={b} w={[['DAS', T(10, 3)]]} /><Zeile t={t} y={740} gr={passt('nächste Mal', 's', 770)} c={R} bis={b} spalt={0.2} w={[['nächste', T(10, 4), 's'], ['Mal', T(10, 5), 's']]} /><Zeile t={t} y={862} gr={118} c={K} bis={b} w={[['SAGST:', T(10, 6)]]} />
   <Zeile t={t} y={Y1} gr={ZA} c={K} w={satz1(h, h, h)} /><Zeile t={t} y={Y2} gr={ZB} c={K} w={satz2(h, h)} />
   <g transform={`translate(0 ${n1(1000 * (1 - seg(t, ENDE + 0.05, ENDE_E + 0.05, aus)))})`}><Um p={KOPFH} z={1 + 0.05 * (1 - seg(t, ENDE_E, LT, sanft))}><Fig wer="du" o={DU9} t={t} w={w} x={XH} y={Y} s={S} /></Um></g><Vorn t={t} w={w} u={seg(t, HEIM, HEIM_E, aus)} schnur={1} funke={t > LT - 0.3} angst={0} />
-  <FolgenKarte t={t} an={KARTE} tipp={TIPP} weg={LT - 0.6} /></Svg>; };
+  <FolgenKarte t={t} an={KARTE} tipp={TIPP} weg={KWEG} /></Svg>; };
 
 const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
   if (t < BUM) return <Haken t={t} />;

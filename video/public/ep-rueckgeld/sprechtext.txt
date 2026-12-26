@@ -7,4 +7,5 @@
 [ertappt] Du denkst: „Der Laden verdient genug.“
 [staunen] Das sagst du, damit du dich nicht wie ein Dieb fühlst.
 [provokation] Aber das Geld fehlt heute Abend in ihrer Kasse. Und sie muss es erklären.
+[provokation] Folg mir. Morgen bist du wieder dran.
 [provokation] Und bevor du das nächste Mal sagst:

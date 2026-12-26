@@ -23,7 +23,8 @@ def pruefe(p, kurz):
     if not z[0].startswith("Halt deine Fresse mit „"): F.append("Einstieg fehlt: Halt deine Fresse mit „…“")
     if len(re.findall(r"\w+", z[0])) > 11: F.append(f"Erster Satz zu lang ({len(re.findall(r'[\w]+', z[0]))} Wörter, höchstens 11)")
     if not re.search(DU, z[1], re.I): F.append(f"Zweiter Satz spricht niemanden an: {z[1]}")
-    if re.search(r"folg mir", t, re.I): F.append("Gesprochener Folg-Satz ist gestrichen (25.12.2026)")
+    if not re.search(r"\bfolg mir\b", z[-2], re.I): F.append("Folg-Satz fehlt in der vorletzten Zeile: Folg mir. Morgen bist du wieder dran. (Nutzer, 26.12.2026)")
+    elif w["n"][-2] > 8: F.append(f"Folg-Satz zu lang ({w['n'][-2]} Wörter, höchstens 8)")
     fr = [i for i, q in enumerate(z) if re.search(r"\?.*Ja oder nein\.", q)]
     if not fr: F.append("Ja-oder-nein-Frage fehlt")
     elif sum(w["n"][:fr[0]]) > 40: F.append(f"Zuschauerfrage zu spät: nach {sum(w['n'][:fr[0]])} Wörtern, höchstens 40 (etwa 13 s)")

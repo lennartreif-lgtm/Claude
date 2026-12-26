@@ -41,9 +41,9 @@ const GREIF = fr(E.z5 - 0.42), UM = fr(E.drehst5 - 0.02), UM_E = UM + 0.52, LOS 
 const SPOT = LINSE_E, HELL = fr(E.und8 - 0.12), KRONE = fr(E.fuehlt8 - 0.1), AUSREDE = fr(E.ist8 - 0.1), DOCH = auf(E.doch9), ZUM_H2 = fr(DOCH + 0.16), OBEN2 = fr(E.du9 + 0.1), OBEN2_A = OBEN2 - 11 / FPS;
 const AUFD = fr(E.hast9 + 0.06), AUFD_E = AUFD + 0.62, REIN = fr(E.den9 - 0.02), REIN_E = REIN + 22 / FPS, LICHTAUS = fr(E.z10 - 0.52);
 const AUGE = fr(E.z10 - 0.34), AUGE_E = AUGE + 13 / FPS, JA = auf(E.ja10), NEIN = auf(E.nein10), KREIS = fr(E.nein10 + 0.36), KREIS_D = 0.26;
-// Fassung B (25.12.2026): ohne gesprochenen Folg-Satz. Das Handy mit dem Folgen-Knopf läuft in der Pause nach der Frage und unter dem Loop-Satz.
-const T9 = fr(E.nein10 + 0.84), FEED_E = T9 + 15 / FPS, TAP = fr(E.z11 - 0.04);
-const TLA = fr(E.das11 + 0.02), TLE = TLA + 16 / FPS, WENDE = TLA - 2 / FPS, RUECK_E = TLE, MAL = Math.max(E.mal11, TLE);
+// Fassung B (25.12.2026): ohne den langen Folg-Satz. Fassung C (26.12.2026): kurzer Folg-Satz. Das Handy mit dem Folgen-Knopf läuft in der Pause nach der Frage und unter dem Loop-Satz.
+const T9 = fr(E.nein10 + 0.84), FEED_E = T9 + 15 / FPS, TAP = fr(E.mir11 + 0.06);
+const TLA = fr(E.das12 + 0.02), TLE = TLA + 16 / FPS, WENDE = TLA - 2 / FPS, RUECK_E = TLE, MAL = Math.max(E.mal12, TLE);
 const BLUR: [number, number][] = [[WEIT + 0.1, WEIT + 0.45], [ZUR_KUGEL + 0.12, ZUR_KUGEL + 0.45], [RUNTER + 0.12, RUNTER + 0.5], [ZU_DIR + 0.12, ZU_DIR + 0.45], [OBEN_A + 0.1, OBEN - 0.03], [OBEN + 0.03, OBEN + 0.2], [LINSE + 0.12, LINSE_E - 0.04], [ZUM_H2, OBEN2 - 0.03], [OBEN2 + 0.03, OBEN2 + 0.18], [REIN + 0.2, REIN_E - 0.18], [AUGE, AUGE_E - 0.05], [T9 + 0.05, FEED_E - 0.08], [TLA + 0.08, TLE - 0.08]];
 
 const Svg: React.FC<{children?: React.ReactNode; clip?: string; o?: number}> = ({children, clip, o}) => (
@@ -115,7 +115,7 @@ const Fans: React.FC<{t: number}> = ({t}) => { const z = 1 - seg(t, HELL - 0.16,
 const PartySz: React.FC<{t: number; k?: Kam}> = ({t: tt, k: kx}) => {
   const t = tt >= T9 ? tt - LT : tt, w = tt >= AUGE ? tt - LT : tt, k = kx ?? zoomUm(kamBei(KAMS, t), [500, 800], schlag(t, FRESSE, 0.03) * schlag(t, DOCH, 0.05));
   const dunkel = t > OBEN ? 1 - seg(t, HELL, HELL + 0.3, io) : 0, imSaal = t > ZUR_KUGEL + 0.4 && t < AUGE;
-  const pend = 5 * Math.sin((t - SPOT) * 1.7 + 0.6), mD = Math.max(redet(tt, E.ich0, E.fremdgehen0 + 0.62), redet(tt, E.ehrlich10, E.nein10 + 0.5), redet(tt, E.und11, LT - 0.3), plaudert(t, E.zwei3, ZU_DIR, 1), redet(t, SATZ - 0.2, E.bist3 + 0.2));
+  const pend = 5 * Math.sin((t - SPOT) * 1.7 + 0.6), mD = Math.max(redet(tt, E.ich0, E.fremdgehen0 + 0.62), redet(tt, E.ehrlich10, E.nein10 + 0.5), redet(tt, E.und12, LT - 0.3), plaudert(t, E.zwei3, ZU_DIR, 1), redet(t, SATZ - 0.2, E.bist3 + 0.2));
   const du0 = spiel(DU_R, t, w, {mund: mD, fest: festBei(tt)}), si = spiel(SIE_R, t, w, {mund: Math.max(plaudert(t, REDEN + 0.1, E.zwei3, 0), plaudert(t, E.stunden3 + 0.2, SUMM - 0.4, 2), plaudert(t, HELL + 0.1, AUSREDE + 1, 3))}), wg = tt < T9 ? wiege(tt) / 1.92 : 0;
   const du: Haltung = wg ? {...du0, l: {...du0.l, h: [du0.l.h[0], du0.l.h[1] + wg]}, r: {...du0.r, h: [du0.r.h[0], du0.r.h[1] - wg]}} : du0;
   const komm = seg(t, RUNTER - 0.35, RUNTER + 0.75, aus), sieX = mix(1500, SIE.x, komm), uhr = 22 + 2 * (t > STUNDEN && t < AUGE ? seg(t, STUNDEN, STUNDEN_E, sanft) : 0);
@@ -286,7 +286,7 @@ const umbruch2 = (ws: Wd[], max: number): (Wd | null)[] => {
 const saetze = (ws: Wd[]): Wd[][] => ws.reduce<Wd[][]>((a, w, i) => { if (imBildwort(w)) { a.push([]); return a; } if (i && /[.:?]$/.test(ws[i - 1].text)) a.push([]); a[a.length - 1].push(w); return a; }, [[]]).filter((q) => q.length > 0);
 const LINES = [...new Set(WORDS.map((w) => w.line))];
 const CHUNKS = LINES.flatMap((li) => (NO_CAP.has(li) ? [] : saetze(WORDS.filter((w) => w.line === li)).flatMap((q) => chunk(q, 38)).map((ws) => ({li, ws}))));
-const BIS: Record<number, number> = {4: OBEN - 0.06, 11: LT - 0.25, 10: E.ja10 - 0.05, 5: LINSE + 0.1};
+const BIS: Record<number, number> = {4: OBEN - 0.06, 12: LT - 0.25, 10: E.ja10 - 0.05, 5: LINSE + 0.1};
 const PLAK = new Set(LINES), DUNKEL_Z = new Set<number>();
 const Untertitel: React.FC<{t: number}> = ({t}) => {
   const ab = (c: (typeof CHUNKS)[number]) => c.ws[0].start - 0.08;
@@ -295,7 +295,7 @@ const Untertitel: React.FC<{t: number}> = ({t}) => {
   const c = CHUNKS[idx], next = CHUNKS[idx + 1], weiter = next && next.li === c.li && next.ws[0].start - c.ws[c.ws.length - 1].end < 0.5;
   const ende = Math.min(c.ws[c.ws.length - 1].end + 0.32, BIS[c.li] ?? 99);
   if (!weiter && t > ende) return null;
-  const plakette = PLAK.has(c.li), [lx, lw] = c.li === 11 ? [mix(90, 210, seg(t, TLA, TLE, weich)), 600] : [100, 780], top = 1250;
+  const plakette = PLAK.has(c.li), [lx, lw] = c.li === 12 ? [mix(90, 210, seg(t, TLA, TLE, weich)), 600] : [100, 780], top = 1250;
   const zl = umbruch2(c.ws, lw - 48), zeilen = zl.reduce<Wd[][]>((a, w) => { if (w) a[a.length - 1].push(w); else a.push([]); return a; }, [[]]), breit = Math.min(lw, Math.ceil(Math.max(...zeilen.map((q) => textBreite(q.map((w) => w.text).join(' '), 56, 600))) + 92));
   const folge = idx > 0 && CHUNKS[idx - 1].li === c.li, o = plakette && folge ? (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1)) : plakette ? 1 : cl((t - ab(c)) / 0.1) * (weiter ? 1 : 1 - cl((t - ende + 0.1) / 0.1));
   const rein = plakette && !folge ? seg(t, ab(c), ab(c) + 0.1, aus) : 1, [an, noch] = DUNKEL_Z.has(c.li) ? [P, '#8E877C'] : [K, G];

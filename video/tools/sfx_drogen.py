@@ -52,7 +52,7 @@ g(Z.KREIS, "Stift kreist beides ein", -11, probe="46629", start=0.1, dur=0.5, pa
 g(Z.T9, "Bild wird Video im Handy", -16, probe="402238", start=0.1, dur=0.7, weg=0.4)
 g(Z.TAP, "Tippen auf Folgen", -9, treffer=3.12, probe="428634", start=3.05, dur=0.22, hp=200)
 g(Z.TAP + 0.05, "gefolgt", -17, synth="pling", raum=0.2)
-g(Z.TAP + 0.2, "Schluck", -13, synth="gurr", args={"dur": 0.4})
+g(E["dran9"] + 0.3, "Schluck", -15, synth="gurr", args={"dur": 0.4})
 g(Z.TLA, "Video wird Bild", -16, probe="402238", start=0.1, dur=0.7, weg=0.4)
 party(Z.T9 + 0.5, ENDE, -19, 10.2, auf=0.5, weg=0.03)
 g(Z.MAL, "Blase springt auf", -14, synth="plopp")

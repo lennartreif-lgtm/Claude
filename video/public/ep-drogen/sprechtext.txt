@@ -7,4 +7,5 @@ Den Kiffer nennst du süchtig. Dich nennst du gesellig.
 [staunen] Weil du Angst hast, dass du nüchtern langweilig bist.
 [provokation] Deshalb nennt dein Kopf es Feiern. Und nicht Droge.
 [frage] Ehrlich: Schaffst du Silvester ohne Alkohol? Ja oder nein.
+[provokation] Folg mir. Morgen bist du wieder dran.
 [provokation] Und bevor du das nächste Mal sagst:

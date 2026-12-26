@@ -1,5 +1,5 @@
 {
- "duration": 28.317,
+ "duration": 30.577,
  "platzhalter": false,
  "words": [
   {
@@ -447,46 +447,88 @@
    "line": 8
   },
   {
-   "text": "Und",
-   "start": 26.361,
-   "end": 26.492,
+   "text": "Folg",
+   "start": 26.35,
+   "end": 26.643,
    "line": 9
   },
   {
-   "text": "bevor",
-   "start": 26.492,
-   "end": 26.772,
+   "text": "mir.",
+   "start": 26.643,
+   "end": 26.823,
+   "line": 9
+  },
+  {
+   "text": "Morgen",
+   "start": 27.083,
+   "end": 27.523,
+   "line": 9
+  },
+  {
+   "text": "bist",
+   "start": 27.523,
+   "end": 27.723,
    "line": 9
   },
   {
    "text": "du",
-   "start": 26.772,
-   "end": 26.912,
+   "start": 27.723,
+   "end": 27.823,
    "line": 9
+  },
+  {
+   "text": "wieder",
+   "start": 27.823,
+   "end": 28.003,
+   "line": 9
+  },
+  {
+   "text": "dran.",
+   "start": 28.003,
+   "end": 28.223,
+   "line": 9
+  },
+  {
+   "text": "Und",
+   "start": 28.621,
+   "end": 28.752,
+   "line": 10
+  },
+  {
+   "text": "bevor",
+   "start": 28.752,
+   "end": 29.032,
+   "line": 10
+  },
+  {
+   "text": "du",
+   "start": 29.032,
+   "end": 29.172,
+   "line": 10
   },
   {
    "text": "das",
-   "start": 26.912,
-   "end": 27.092,
-   "line": 9
+   "start": 29.172,
+   "end": 29.352,
+   "line": 10
   },
   {
    "text": "nächste",
-   "start": 27.092,
-   "end": 27.312,
-   "line": 9
+   "start": 29.352,
+   "end": 29.572,
+   "line": 10
   },
   {
    "text": "Mal",
-   "start": 27.312,
-   "end": 27.532,
-   "line": 9
+   "start": 29.572,
+   "end": 29.792,
+   "line": 10
   },
   {
    "text": "sagst:",
-   "start": 27.532,
-   "end": 27.812,
-   "line": 9
+   "start": 29.792,
+   "end": 30.072,
+   "line": 10
   }
  ],
  "segs": [
@@ -546,13 +588,19 @@
   },
   {
    "art": "provokation",
+   "text": "Folg mir. Morgen bist du wieder dran.",
+   "start": 26.35,
+   "end": 28.223
+  },
+  {
+   "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 26.361,
-   "end": 27.812
+   "start": 28.621,
+   "end": 30.072
   }
  ],
  "ev": {
-  "end": 28.317,
+  "end": 30.577,
   "halt0": 0.0,
   "deine0": 0.24,
   "fresse0": 0.42,
@@ -624,13 +672,20 @@
   "ja8": 24.592,
   "oder8": 24.872,
   "nein8": 25.175,
-  "und9": 26.361,
-  "bevor9": 26.492,
-  "du9": 26.772,
-  "das9": 26.912,
-  "naechste9": 27.092,
-  "mal9": 27.312,
-  "sagst9": 27.532,
+  "folg9": 26.35,
+  "mir9": 26.643,
+  "morgen9": 27.083,
+  "bist9": 27.523,
+  "du9": 27.723,
+  "wieder9": 27.823,
+  "dran9": 28.003,
+  "und10": 28.621,
+  "bevor10": 28.752,
+  "du10": 29.032,
+  "das10": 29.172,
+  "naechste10": 29.352,
+  "mal10": 29.572,
+  "sagst10": 29.792,
   "z0": 0.0,
   "z1": 2.506,
   "z2": 4.777,
@@ -640,6 +695,7 @@
   "z6": 16.12,
   "z7": 18.623,
   "z8": 22.158,
-  "z9": 26.361
+  "z9": 26.35,
+  "z10": 28.621
  }
 }
