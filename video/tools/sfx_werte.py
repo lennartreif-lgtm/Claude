@@ -13,7 +13,11 @@ def wusch(t, was, ziel=-15, pan=(-0.4, 0.4)): g(t, was, ziel, probe="389458", pa
 def reiz(t, wort, ziel=-16, pan=0.0): g(t - 0.04, f"Reizwort {wort}", ziel, probe="402238", start=0.12, dur=0.34, weg=0.15, pan=pan, raum=0.12)
 def schranke(t, was, ziel=-6, pan=0.2): g(t - 0.01, was, ziel, synth="holz", args={"f0": 150}, pan=pan, raum=0.15); g(t + 0.17, was + ", federt nach", ziel - 9, synth="holz", args={"f0": 190}, pan=pan, raum=0.15)
 def stange(t, d, was, ziel=-12): g(t, was, ziel, probe="208824", start=1.35, dur=d, auf=0.1, weg=0.05, raum=0.25)
-# Haken
+# Haken: Blitz des Profilfotos, dann Tinder-Karten
+for q, z in ((0.05, -8), (0.12, -11)): g(q, "Auslöser der Kamera", z, probe="428634", start=3.05, dur=0.12, hp=1200, pan=0.2)
+wusch(0.05, "Blitz zischt", -17, (0.2, 0.0))
+for i, q in enumerate(Z.WISCHE): g(q - 0.14, "NOPE", -14 + i % 2, synth="klatscher", pan=0.2); wusch(q + 0.02, "Karte weggewischt", -14, (0.3, -0.8))
+stange(Z.OFFEN, 0.42, "Karte geht auf", -15)
 g(Z.FRESSE - 0.02, "Rot auf Fresse", -7, synth="plakette", raum=0.1); g(Z.FRESSE, "Schlag unter Fresse", -9, synth="boom", args={"dur": 0.7, "f0": 46})
 wusch(Z.MIT - 0.05, "zurück auf Papier", -18)
 for q in (Z.RAST1, Z.RAST2, Z.RAST3): g(q + 0.08, "Schranke rastet tiefer", -15, synth="holz", args={"f0": 210}, pan=0.3)
@@ -21,11 +25,13 @@ schranke(Z.ZU, "Schranke knallt zu"); g(Z.ZU, "Schlag auf eins achtzig", -7, syn
 g(Z.KNICK + 0.1, "Rose knickt", -17, synth="abziehen", args={"dur": 0.18}, pan=0.1)
 # Chat
 stange(Z.CHAT, 0.5, "Schranke teilt das Bild"); g(Z.CHAT_E - 0.08, "Schranke sitzt", -13, synth="holz", args={"f0": 130})
+g(Z.CHAT_E + 0.04, "Match", -14, synth="pling", raum=0.2); g(Z.CHAT_E + 0.14, "Match, zweiter Ton", -13, synth="pling", raum=0.25, pan=0.1)
 g(Z.WITZ, "seine Nachricht", -15, synth="plopp", pan=0.2); g(Z.WITZ + 0.03, "Ton der Nachricht", -20, synth="pling", raum=0.1)
 g(Z.LACH + 0.12, "sie lacht", -17, probe="351170", pan=-0.3, raum=0.15, weg=0.1)
 g(Z.FRAGT, "ihre Nachricht", -16, synth="plopp", pan=-0.2)
 for i in range(4): g(Z.TIPP1 + 0.08 + i * 0.12, "er tippt", -22, probe="428634", start=3.05, dur=0.1, hp=600, pan=0.3)
 g(Z.ZAHL, "1,74", -14, synth="plopp", pan=0.2)
+g(Z.ZAHL + 0.55, "Knopf Match auflösen", -18, synth="plopp", pan=-0.2); g(Z.LOESCH - 0.1, "Match aufgelöst", -8, probe="428634", start=3.05, dur=0.22, hp=200, pan=-0.2)
 wusch(Z.LOESCH, "er wird weggewischt", -9, (0.4, -0.8)); g(Z.LOESCH_E - 0.05, "leer", -13, synth="boom", args={"dur": 0.5, "f0": 50})
 g(Z.FELD, "Felder springen auf", -17, synth="plopp"); g(Z.JA, "JA", -13, synth="plopp", pan=-0.3); g(Z.NEIN, "NEIN", -13, synth="plopp", pan=0.3)
 g(Z.JA2, "JA gedrückt", -10, treffer=3.12, probe="428634", start=3.05, dur=0.22, hp=200, pan=-0.3); wusch(Z.AUF, "er kommt zurück", -15, (-0.5, 0.3))
@@ -48,6 +54,6 @@ wusch(Z.WISCH2, "er wischt", -10, (0.4, -0.8)); g(Z.STEMPEL + 0.08, "Stempel obe
 # Schluss
 stange(Z.ENDE, 0.45, "Schranke wischt hoch", -13)
 g(Z.KARTE, "Karte springt auf", -16, synth="plopp"); g(Z.TIPP, "Tippen auf Folgen", -10, treffer=3.12, probe="428634", start=3.05, dur=0.22, hp=200); g(Z.TIPP + 0.05, "gefolgt", -18, synth="pling", raum=0.15)
-wusch(Z.HEIM, "er kommt mit der Rose zurück", -18, (0.6, 0.2)); g(Z.JA13, "JA noch einmal", -18, synth="plopp"); g(Z.JA13 + 0.17, "NEIN noch einmal", -18, synth="plopp"); g(Z.HEIM_E - 0.1, "steht", -17, synth="holz", args={"f0": 150}, pan=0.3)
+wusch(Z.HEIM, "Tinder-Karte kommt zurück", -18, (0.6, 0.2)); g(Z.JA13, "JA noch einmal", -18, synth="plopp"); g(Z.JA13 + 0.17, "NEIN noch einmal", -18, synth="plopp"); g(Z.HEIM_E - 0.1, "steht", -17, synth="holz", args={"f0": 150}, pan=0.3)
 json.dump({"echt": True, "sfx": sorted(L, key=lambda e: e["t"])}, open("public/ep-werte/sfx.json", "w"), ensure_ascii=False, indent=1)
 print(len(L), "Geräusche")

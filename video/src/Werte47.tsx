@@ -11,7 +11,7 @@ import type {Rolle, Wer} from './components/Figuren2D';
 import {Zeile, passt} from './components/Wortbild';
 import type {Wort} from './components/Wortbild';
 import {Stempel} from './components/BoellerWelt';
-import {Messlatte, Stange, Rose, Blase, Tippt, Ganz, Karte, Handy, Wahl} from './components/WerteWelt';
+import {Messlatte, Stange, Rose, Blase, Tippt, Ganz, Karte, Handy, Wahl, Wischkarte, Blitz, Match, Aufloesen} from './components/WerteWelt';
 import {Weichzug} from './components/Uebergaenge';
 import {Svg, Grund, Um, Fig, FigH, FolgenKarte, Korn, sprecher, n1, weich, lin} from './components/Wortbuehne';
 import type {Wd} from './components/Wortbuehne';
@@ -23,7 +23,8 @@ export const WERTE_FRAMES = Math.round((WORDS[WORDS.length - 1].end + 0.28) * FP
 const LT = (WERTE_FRAMES - 1) / FPS, fr = (s: number) => Math.round(s * FPS) / FPS, auf = (s: number) => Math.floor(s * FPS) / FPS, spricht = sprecher(MUNDWEG as number[]);
 // ---------- Zeitplan ----------
 const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), BLICK = A(1) - 0.1, ZU = fr(T(1, 5)), KNICK = ZU + 0.3;
-const RAST1 = fr(T(0, 8)), RAST2 = fr(A(1) + 0.04), RAST3 = fr(T(1, 2));
+const RAST1 = fr(A(1) - 0.02), RAST2 = fr(T(1, 1)), RAST3 = fr(T(1, 2));
+const WISCHE = [0.1, 0.62, 1.14, 1.64].map((d) => MIT + d), WD = 0.34, OFFEN = fr(A(1) - 0.16), OFFEN_E = OFFEN + 0.44;
 const CHAT = fr(A(2) - 0.36), CHAT_E = CHAT + 0.5, WITZ = T(2, 4) - 0.1, LACH = T(2, 8) - 0.25, FRAGT = T(3, 3) - 0.06, TIPP1 = EN(3) + 0.02, ZAHL = T(4, 0) - 0.05, LOESCH = fr(T(4, 3) + 0.05), LOESCH_E = LOESCH + 0.42;
 const FELD = fr(A(5) - 0.05), JA = T(5, 3), NEIN = T(5, 5), JA2 = T(6, 0), AUF = fr(T(6, 1) - 0.06), AUF_E = AUF + 0.45, WIEGT = T(6, 6) - 0.06;
 const ROTT = auf(A(7) - 0.05), DRUECK = fr(T(7, 1) - 0.1), DRUECK_E = DRUECK + 0.62, BEL = T(7, 4);
@@ -53,21 +54,24 @@ const ER10: Rolle = {k: 6, l: [{t: -9, a: 'gitter', dx: 52, dy: 76}], r: [{t: -9
 const SIE11: Rolle = {k: 3, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'offen', dx: -30}, {t: WISCH1 - 0.1, a: 'greift', dx: -40, d: 0.46}], x: [[-9, 0.2], [WISCH1, -0.4, 0.5], [IHM + 0.1, 0.2, 0.5]], y: [[-9, 0.6], [WISCH1 + 0.4, 0, 0.5], [IHM + 0.1, 0.8, 0.5]], miene: [[-9, 'ernst'], [WISCH1 + 0.1, 'stolz', 0.4], [STEMPEL, 'empoert', 0.25]]};
 const ER11: Rolle = {k: 3, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'offen', dx: -30}, {t: WISCH2 - 0.1, a: 'greift', dx: -40, d: 0.46}], x: [[-9, 0.2], [WISCH2, -0.4, 0.5]], y: [[-9, 0.6], [WISCH2 + 0.3, 0, 0.5]], miene: [[-9, 'ernst'], [WISCH2 + 0.05, 'stolz', 0.3], [STEMPEL + 0.1, 'ertappt', 0.2]]};
 const SIE12: Rolle = {k: 1, r: [{t: -9, a: 'ruhe'}], l: [{t: -9, a: 'ruhe'}, {t: LT - 1.1, a: 'herz', d: 0.95}], miene: [[-9, 'denkt'], [T(12, 5) - 0.1, 'sorge', 0.35], [LT - 1.1, 'weich', 0.6]]};
-const ERLOOP: Rolle = {...ER1, x: [[-9, -0.75]], y: [[-9, -0.35]], duck: [[-9, 0]], miene: [[-9, 'froh']]};
 const ROSE = {l: <Rose />};
 
 // =====================================================================================================
 const RAST: [number, number][] = [[RAST1, 62], [RAST2, 36], [RAST3, 21]], rast = (t: number) => RAST.reduce((v, [a, z]) => mix(v, z, aus(cl((t - a) / 0.14))), 86);
 const winkel = (t: number) => t < ZU - 0.12 ? rast(t) : t < ZU ? 21 * (1 - ein((t - ZU + 0.12) / 0.12)) : 7 * Math.abs(Math.sin((t - ZU) * 17)) * Math.exp(-(t - ZU) * 9);
+const MANN: [string, string, Wer][] = [['Ben, 23', '1,70 m', 'bruder'], ['Paul, 25', '1,72 m', 'kumpel'], ['Tim, 24', '1,76 m', 'gastA'], ['Finn, 26', '1,79 m', 'duGrau']], FOTO: Rolle = {l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, -0.3]], y: [[-9, -0.2]], miene: [[-9, 'froh']]};
+/** Stapel der Tinder-Karten: gezeichnet werden nur die oberste und die darunter */
+const Stapel: React.FC<{t: number; auf?: number; er: React.ReactNode}> = ({t, auf = 0, er}) => { const k = WISCHE.filter((w) => t >= w + WD).length, eins = (i: number) => { const ab = i ? WISCHE[i - 1] + 0.1 : -9; if (i > 3) return <Wischkarte key={i} name="Jonas, 24" cm="1,74 m" auf={auf} glanz={cl((t - ab) / 0.35)}>{er}</Wischkarte>; const [name, cm, wer] = MANN[i]; return <Wischkarte key={i} name={name} cm={cm} weg={ein(cl((t - WISCHE[i]) / WD))} nope={cl((t - WISCHE[i] + 0.17) / 0.14)} glanz={cl((t - ab) / 0.35)}><Fig wer={wer} o={{...FOTO, k: i}} t={1} x={EX} y={EY - 75} s={1.72} /></Wischkarte>; }; return <>{k < 4 && eins(k + 1)}{eins(k)}</>; };
 const Haken: React.FC<{t: number}> = ({t}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, z = 1 + 0.035 * cl(t / A(1)), v = seg(t, BLICK, BLICK + 0.7, weich), b0 = T(1, 3) - 0.08, b1 = CHAT + 0.1, st = t > ZU ? 9 * Math.exp(-(t - ZU) * 9) * Math.sin((t - ZU) * 60) : 0, rk = 0.9 * aus(cl((t - KNICK) / 0.5)), bw = A(1) - 0.06;
   return <Svg><Grund c={rot ? R : P} />
+    <g transform={`translate(${n1(st)} ${n1(st * 0.6)})`}><Um p={[690, 1560]} z={1 + 0.09 * v}>{t < OFFEN_E ? <g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><Stapel t={t} auf={seg(t, OFFEN, OFFEN_E, io)} er={<><Messlatte x={PX} boden={1960} y180={Y180} a={winkel(t)} l={330} /><Er o={ER1} t={t} /></>} /></g> : <Messlatte x={PX} boden={1960} y180={Y180} a={winkel(t)} l={330} stange={t < CHAT} />}
+      <Um p={KOPF} z={z}><g transform={`translate(${n1(-70 * v)} 0)`}><Fig wer="sie" o={HK} t={t} x={X} y={Y} s={S} m={spricht(t, T(0, 4), EN(0))} umriss={rot} /></g></Um>
+      {t >= OFFEN_E && <Er o={ER1} t={t} knick={rk} />}</Um></g>
     {rot ? <><Zeile t={t} y={560} gr={passt('HALT DEINE', 'g', 770)} c={c} w={[['HALT', -9], ['DEINE', -9]]} /><Zeile t={t} y={810} gr={passt('Fresse', 's', 760)} c={c} w={[['Fresse', FRESSE - 0.04, 's']]} /></>
       : t < FRESSE ? <><Zeile t={t} y={332} gr={76} c={c} w={[['HALT', T(0, 0) + 0.05], ['DEINE', T(0, 1)]]} /><Satz t={t} c={c} z={LANG} /></>
       : t < bw ? <><Zeile t={t} y={332} gr={76} c={c} w={[['MIT', T(0, 3)]]} /><Satz t={t} c={c} z={[4, 5, 6, 7, 8, 9, 10].map((i) => T(0, i))} /></>
       : <><Zeile t={t} y={400} gr={passt('DEINE INNEREN', 'g', 776)} c={K} bis={b0} w={[['DEINE', T(1, 0)], ['INNEREN', T(1, 1)]]} /><Zeile t={t} y={660} gr={passt('Werte', 's', 600)} x={400} c={K} bis={b0} w={[['Werte', T(1, 2), 's']]} /><Zeile t={t} y={400} gr={124} c={K} bis={b1} w={[['FANGEN', T(1, 3)], ['BEI', T(1, 4)]]} /><Zeile t={t} y={660} gr={320} x={400} max={600} c={R} bis={b1} w={[['1,80', T(1, 5), 's']]} /><Zeile t={t} y={790} gr={118} x={400} c={K} bis={b1} w={[['AN.', T(1, 7)]]} /></>}
-    <g transform={`translate(${n1(st)} ${n1(st * 0.6)})`}><Um p={[690, 1560]} z={1 + 0.09 * v}><g opacity={rot ? 0 : 1}><Messlatte x={PX} boden={1960} y180={Y180} a={winkel(t)} l={330} stange={t < CHAT} /></g>
-      <Um p={KOPF} z={z}><g transform={`translate(${n1(-70 * v)} 0)`}><Fig wer="sie" o={HK} t={t} x={X} y={Y} s={S} m={spricht(t, T(0, 4), EN(0))} umriss={rot} /></g></Um>
-      <Er o={ER1} t={t} knick={rk} umriss={rot} /></Um></g></Svg>; };
+    <Blitz dt={t - 0.05} x={690} y={1230} /></Svg>; };
 const Er: React.FC<{o: Rolle; t: number; w?: number; knick?: number; umriss?: boolean; dy?: number}> = ({o, t, w = t, knick = 0, umriss, dy = 0}) => <g transform={`translate(0 ${n1(dy)})`} style={umriss ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="match" o={o} t={t} w={w} x={EX} y={EY} s={ES} halt={{l: <Rose knick={knick} />}} /></g>;
 
 // ---------- Chat: oben du, unten er, dazwischen die Schranke ----------
@@ -86,7 +90,7 @@ const ChatSz: React.FC<{t: number}> = ({t}) => { const d = seg(t, DRUECK, DRUECK
     {/* unten: er, dann Leere mit JA und NEIN, dann wieder er */}
     <g transform={`translate(0 ${n1(sy - SEAM)})`}><rect y={SEAM} width={1080} height={900} fill="#CFC6B5" />
       {t >= FELD - 0.02 && t < AUF_E && <><Feld x={285} wort="JA" an={JA} an2={JA2} aus2={NEIN} t={t} pop={FELD} /><Feld x={695} wort="NEIN" an={NEIN} t={t < JA2 ? t : 0} pop={t < JA2 ? FELD + 0.08 : -1} />{t > JA2 - 0.3 && t < AUF && <g transform={`translate(${n1(mix(560, 300, seg(t, JA2 - 0.3, JA2, weich)))} ${n1(mix(1640, 1475, seg(t, JA2 - 0.3, JA2, weich)))})`}><circle r={n1(t > JA2 ? mix(44, 120, aus(cl((t - JA2) / 0.3))) : 44)} fill="none" stroke={R} strokeWidth={9} opacity={n1(t > JA2 ? 1 - cl((t - JA2) / 0.3) : 1)} /><circle r={40} fill={R} opacity={0.85} /></g>}</>}
-      {w < 1 && <g transform={`translate(${n1(-1250 * w)} ${n1(120 * w)}) rotate(${n1(-16 * w)} 540 1900)`}><Unten t={t} o={ER2} hg={SAND}><Blase x={582} y={1470} dt={t < b3 + 0.05 ? t - WITZ : 0} seite="r" zeilen={['Ich koche super.', 'Vor allem', 'Wasser.']} gr={58} /><Tippt x={560} y={1420} t={t} dt={t < ZAHL ? t - TIPP1 : 0} /><Blase x={582} y={1440} dt={t - ZAHL} seite="r" zeilen={['1,74']} gr={150} fett={800} breite={400} /></Unten></g>}
+      {w < 1 && <g transform={`translate(${n1(-1250 * w)} ${n1(120 * w)}) rotate(${n1(-16 * w)} 540 1900)`}><Unten t={t} o={ER2} hg={SAND}><Blase x={582} y={1470} dt={t < b3 + 0.05 ? t - WITZ : 0} seite="r" zeilen={['Ich koche super.', 'Vor allem', 'Wasser.']} gr={58} /><Match x={318} y={1400} dt={t - CHAT_E - 0.02} weg={cl((t - WITZ + 0.16) / 0.12)} /><Aufloesen x={330} y={1610} dt={t - ZAHL - 0.55} tipp={LOESCH - 0.1 - ZAHL - 0.55} /><Tippt x={560} y={1420} t={t} dt={t < ZAHL ? t - TIPP1 : 0} /><Blase x={582} y={1440} dt={t - ZAHL} seite="r" zeilen={['1,74']} gr={150} fett={800} breite={400} /></Unten></g>}
       {a > 0 && <><clipPath id="jaauf"><rect x={n1(mix(100, -10, a))} y={n1(mix(1205, SEAM, a))} width={n1(mix(380, 1100, a))} height={n1(mix(330, 900, a))} rx={n1(56 * (1 - a))} /></clipPath><g clipPath="url(#jaauf)"><Unten t={t} o={ER3} hg={SAND}><Blase x={582} y={1440} dt={t - WIEGT} seite="r" zeilen={['Was', 'wiegst du?']} gr={74} fett={750} /></Unten><rect y={SEAM} width={1080} height={900} fill={K} opacity={n1(1 - cl(a * 2.2))} /></g></>}</g>
     <g transform={`translate(${n1(zi)} 0)`}><clipPath id="obenc"><rect width={1080} height={n1(sy + 4)} /></clipPath><g clipPath="url(#obenc)"><FigH wer="sie" o={SIE2} t={t} x={sx} y={sy + 6} s={ss} m={spricht(t, T(3, 3), EN(3))} halt={{l: <Handy dreh={14} />}} /></g>
       <Blase x={450} y={900} dt={t < b4 ? t - FRAGT : 0} seite="l" zeilen={['Wie groß', 'bist du?']} gr={86} fett={750} /></g>
@@ -126,7 +130,7 @@ const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.42, f = T(1
   <Zeile t={t} y={420} gr={passt('MORGEN BIST DU', 'g', 770)} c={K} bis={g} w={[['MORGEN', T(12, 2)], ['BIST', T(12, 3)], ['DU', T(12, 4)]]} /><Zeile t={t} y={660} gr={passt('wieder dran.', 's', 770)} c={R} bis={g} w={[['wieder', T(12, 5), 's'], ['dran.', T(12, 6), 's']]} />
   <Zeile t={t} y={380} gr={118} c={K} bis={b} w={[['UND', T(13, 0)], ['BEVOR', T(13, 1)], ['DU', T(13, 2)]]} /><Zeile t={t} y={490} gr={92} c={K} bis={b} w={[['DAS', T(13, 3)]]} /><Zeile t={t} y={670} gr={passt('nächste Mal', 's', 770)} c={R} bis={b} spalt={0.2} w={[['nächste', T(13, 4), 's'], ['Mal', T(13, 5), 's']]} /><Zeile t={t} y={800} gr={118} c={K} bis={b} w={[['SAGST:', T(13, 6)]]} />
   <Satz t={t} c={K} z={[h, h, h, h, h, h, h]} />
-  <g transform={`translate(${n1(760 * (1 - u))} 0)`}><Messlatte x={PX} boden={1960} y180={Y180} a={86} l={330} /></g><Um p={KOPF} z={1 + 0.05 * (1 - seg(t, ENDE_E, LT, sanft))}><Fig wer="sie" o={SIE12} t={t} w={w} x={X} y={Y} s={S} /></Um><Er o={ERLOOP} t={t} w={w} dy={1000 * (1 - u)} />
+  <g transform={`translate(${n1(700 * (1 - u))} 0)`}><Stapel t={-1} er={null} /></g><Um p={KOPF} z={1 + 0.05 * (1 - seg(t, ENDE_E, LT, sanft))}><Fig wer="sie" o={SIE12} t={t} w={w} x={X} y={Y} s={S} /></Um>
   <FolgenKarte t={t} an={KARTE} tipp={TIPP} weg={KWEG} y={905} /><Wahl x={720} y={1080} wort="JA" dt={t - A(13) + 0.05} weg={seg(t, HEIM - 0.1, HEIM + 0.2, ein)} /><Wahl x={720} y={1262} wort="NEIN" dt={t - A(13) - 0.12} weg={seg(t, HEIM - 0.06, HEIM + 0.24, ein)} /></Svg>; };
 
 // ---------- Ablauf ----------
@@ -149,7 +153,7 @@ const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
 
 export const Werte47: React.FC = () => { const t = useCurrentFrame() / FPS, blur = BLUR.some(([a, b]) => t >= a && t < b);
   return <AbsoluteFill style={{background: P}}><Edel.Provider value><Weichzug an={blur} n={8}><Welt /></Weichzug></Edel.Provider><Korn /><Audio src={staticFile('ep-werte/mix.wav')} /></AbsoluteFill>; };
-export const WERTE_ZEITEN = {FRESSE, MIT, RAST1, RAST2, RAST3, JA13: A(13), ZU, KNICK, CHAT, CHAT_E, WITZ, LACH, FRAGT, TIPP1, ZAHL, LOESCH, LOESCH_E, FELD, JA, NEIN, JA2, AUF, AUF_E, WIEGT, ROTT, DRUECK, DRUECK_E, BEL, REIHE, REIHE_E, NAH, ZAHL2, WEIT, RAUS, RAUS_E, WARUM, WARUM_E, SCHUH, SCHUH_E, HOCH1, HOCH, FAHRT, FAHRT_E, GES, GES_E, WISCH1, IHM, IHM_E, WISCH2, STEMPEL, ENDE, ENDE_E, KARTE, TIPP, HEIM, HEIM_E, LT};
+export const WERTE_ZEITEN = {WISCHE, OFFEN, OFFEN_E, FRESSE, MIT, RAST1, RAST2, RAST3, JA13: A(13), ZU, KNICK, CHAT, CHAT_E, WITZ, LACH, FRAGT, TIPP1, ZAHL, LOESCH, LOESCH_E, FELD, JA, NEIN, JA2, AUF, AUF_E, WIEGT, ROTT, DRUECK, DRUECK_E, BEL, REIHE, REIHE_E, NAH, ZAHL2, WEIT, RAUS, RAUS_E, WARUM, WARUM_E, SCHUH, SCHUH_E, HOCH1, HOCH, FAHRT, FAHRT_E, GES, GES_E, WISCH1, IHM, IHM_E, WISCH2, STEMPEL, ENDE, ENDE_E, KARTE, TIPP, HEIM, HEIM_E, LT};
 export const CoverWerte: React.FC = () => <Edel.Provider value><AbsoluteFill><Svg><Grund c={P} /><text x={540} y={312} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={36} letterSpacing={10} fill="#8E877C">PSYCHO-FALLE #19</text>
   <Zeile t={9} x={540} y={490} gr={passt('DU LIEBST AB', 'g', 850)} max={850} c={K} w={[['DU', 0, 'g', R], ['LIEBST', 0], ['AB', 0]]} /><Zeile t={9} x={540} y={730} gr={250} max={870} c={K} w={[['eins', 0, 's'], ['achtzig.', 0, 's']]} />
   <Messlatte x={880} boden={1960} y180={920} a={0} l={760} schild={false} oben={70} /><FigH wer="match" o={{l: [{t: -9, a: 'gitter', dx: 52, dy: 56}], r: [{t: -9, a: 'ruhe'}], x: [[-9, 0.1]], y: [[-9, -1]], miene: [[-9, 'sorge']]}} t={1.1} x={545} y={1990} s={1.9} halt={{l: <Rose knick={0.9} />}} /></Svg></AbsoluteFill></Edel.Provider>;

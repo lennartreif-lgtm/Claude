@@ -1,5 +1,5 @@
 {
- "duration": 35.604,
+ "duration": 35.764,
  "platzhalter": false,
  "words": [
   {
@@ -28,626 +28,626 @@
   },
   {
    "text": "„Auf",
-   "start": 1.13,
-   "end": 1.37,
+   "start": 1.128,
+   "end": 1.768,
    "line": 0
   },
   {
    "text": "die",
-   "start": 1.37,
-   "end": 1.45,
+   "start": 1.768,
+   "end": 1.888,
    "line": 0
   },
   {
    "text": "inneren",
-   "start": 1.45,
-   "end": 1.75,
+   "start": 1.888,
+   "end": 2.268,
    "line": 0
   },
   {
    "text": "Werte",
-   "start": 1.75,
-   "end": 1.99,
+   "start": 2.268,
+   "end": 2.508,
    "line": 0
   },
   {
    "text": "kommt",
-   "start": 1.99,
-   "end": 2.21,
+   "start": 2.508,
+   "end": 2.748,
    "line": 0
   },
   {
    "text": "es",
-   "start": 2.21,
-   "end": 2.37,
+   "start": 2.748,
+   "end": 2.907,
    "line": 0
   },
   {
    "text": "an.“",
-   "start": 2.37,
-   "end": 2.61,
+   "start": 2.907,
+   "end": 3.088,
    "line": 0
   },
   {
    "text": "Deine",
-   "start": 3.1,
-   "end": 3.5,
+   "start": 3.26,
+   "end": 3.66,
    "line": 1
   },
   {
    "text": "inneren",
-   "start": 3.5,
-   "end": 3.86,
+   "start": 3.66,
+   "end": 4.02,
    "line": 1
   },
   {
    "text": "Werte",
-   "start": 3.86,
-   "end": 4.14,
+   "start": 4.02,
+   "end": 4.3,
    "line": 1
   },
   {
    "text": "fangen",
-   "start": 4.14,
-   "end": 4.42,
+   "start": 4.3,
+   "end": 4.58,
    "line": 1
   },
   {
    "text": "bei",
-   "start": 4.42,
-   "end": 4.6,
+   "start": 4.58,
+   "end": 4.76,
    "line": 1
   },
   {
    "text": "eins",
-   "start": 4.6,
-   "end": 4.84,
+   "start": 4.76,
+   "end": 5.0,
    "line": 1
   },
   {
    "text": "achtzig",
-   "start": 4.84,
-   "end": 5.16,
+   "start": 5.0,
+   "end": 5.32,
    "line": 1
   },
   {
    "text": "an.",
-   "start": 5.16,
-   "end": 5.42,
+   "start": 5.32,
+   "end": 5.58,
    "line": 1
   },
   {
    "text": "Du",
-   "start": 5.879,
-   "end": 5.964,
+   "start": 6.039,
+   "end": 6.124,
    "line": 2
   },
   {
    "text": "schreibst",
-   "start": 5.964,
-   "end": 6.364,
+   "start": 6.124,
+   "end": 6.524,
    "line": 2
   },
   {
    "text": "mit",
-   "start": 6.364,
-   "end": 6.504,
+   "start": 6.524,
+   "end": 6.664,
    "line": 2
   },
   {
    "text": "einem.",
-   "start": 6.504,
-   "end": 6.784,
+   "start": 6.664,
+   "end": 6.944,
    "line": 2
   },
   {
    "text": "Er",
-   "start": 6.984,
-   "end": 7.158,
+   "start": 7.144,
+   "end": 7.318,
    "line": 2
   },
   {
    "text": "bringt",
-   "start": 7.158,
-   "end": 7.378,
+   "start": 7.318,
+   "end": 7.538,
    "line": 2
   },
   {
    "text": "dich",
-   "start": 7.378,
-   "end": 7.518,
+   "start": 7.538,
+   "end": 7.678,
    "line": 2
   },
   {
    "text": "zum",
-   "start": 7.518,
-   "end": 7.698,
+   "start": 7.678,
+   "end": 7.858,
    "line": 2
   },
   {
    "text": "Lachen.",
-   "start": 7.698,
-   "end": 7.978,
+   "start": 7.858,
+   "end": 8.138,
    "line": 2
   },
   {
    "text": "Dann",
-   "start": 8.501,
-   "end": 8.601,
+   "start": 8.661,
+   "end": 8.761,
    "line": 3
   },
   {
    "text": "fragst",
-   "start": 8.601,
-   "end": 8.921,
+   "start": 8.761,
+   "end": 9.081,
    "line": 3
   },
   {
    "text": "du:",
-   "start": 8.921,
-   "end": 9.061,
+   "start": 9.081,
+   "end": 9.221,
    "line": 3
   },
   {
    "text": "„Wie",
-   "start": 9.138,
-   "end": 9.358,
+   "start": 9.278,
+   "end": 9.838,
    "line": 3
   },
   {
    "text": "groß",
-   "start": 9.358,
-   "end": 9.538,
+   "start": 9.838,
+   "end": 10.078,
    "line": 3
   },
   {
    "text": "bist",
-   "start": 9.538,
-   "end": 9.738,
+   "start": 10.078,
+   "end": 10.258,
    "line": 3
   },
   {
    "text": "du?“",
-   "start": 9.738,
-   "end": 10.038,
+   "start": 10.258,
+   "end": 10.478,
    "line": 3
   },
   {
    "text": "„Eins",
-   "start": 10.727,
-   "end": 10.873,
+   "start": 10.887,
+   "end": 11.033,
    "line": 4
   },
   {
    "text": "vierundsiebzig.“",
-   "start": 10.873,
-   "end": 11.453,
+   "start": 11.033,
+   "end": 11.613,
    "line": 4
   },
   {
    "text": "Du",
-   "start": 11.632,
-   "end": 11.912,
+   "start": 11.792,
+   "end": 12.072,
    "line": 4
   },
   {
    "text": "löschst",
-   "start": 11.982,
-   "end": 12.094,
+   "start": 12.142,
+   "end": 12.254,
    "line": 4
   },
   {
    "text": "ihn.",
-   "start": 12.192,
-   "end": 12.372,
+   "start": 12.352,
+   "end": 12.532,
    "line": 4
   },
   {
    "text": "Ist",
-   "start": 13.024,
-   "end": 13.128,
+   "start": 13.184,
+   "end": 13.288,
    "line": 5
   },
   {
    "text": "das",
-   "start": 13.128,
-   "end": 13.308,
+   "start": 13.288,
+   "end": 13.468,
    "line": 5
   },
   {
    "text": "okay?",
-   "start": 13.308,
-   "end": 13.568,
+   "start": 13.468,
+   "end": 13.728,
    "line": 5
   },
   {
    "text": "Ja",
-   "start": 13.828,
-   "end": 14.148,
+   "start": 13.988,
+   "end": 14.308,
    "line": 5
   },
   {
    "text": "oder",
-   "start": 14.148,
-   "end": 14.428,
+   "start": 14.308,
+   "end": 14.588,
    "line": 5
   },
   {
    "text": "nein.",
-   "start": 14.428,
-   "end": 14.688,
+   "start": 14.588,
+   "end": 14.848,
    "line": 5
   },
   {
    "text": "Ja?",
-   "start": 15.373,
-   "end": 15.52,
+   "start": 15.533,
+   "end": 15.68,
    "line": 6
   },
   {
    "text": "Dann",
-   "start": 15.78,
-   "end": 16.1,
+   "start": 15.94,
+   "end": 16.26,
    "line": 6
   },
   {
    "text": "darf",
-   "start": 16.1,
-   "end": 16.34,
+   "start": 16.26,
+   "end": 16.5,
    "line": 6
   },
   {
    "text": "er",
-   "start": 16.34,
-   "end": 16.42,
+   "start": 16.5,
+   "end": 16.58,
    "line": 6
   },
   {
    "text": "auch",
-   "start": 16.42,
-   "end": 16.54,
+   "start": 16.58,
+   "end": 16.7,
    "line": 6
   },
   {
    "text": "fragen:",
-   "start": 16.54,
-   "end": 16.86,
+   "start": 16.7,
+   "end": 17.02,
    "line": 6
   },
   {
    "text": "„Was",
-   "start": 17.06,
-   "end": 17.38,
+   "start": 17.22,
+   "end": 17.54,
    "line": 6
   },
   {
    "text": "wiegst",
-   "start": 17.38,
-   "end": 17.66,
+   "start": 17.54,
+   "end": 17.82,
    "line": 6
   },
   {
    "text": "du?“",
-   "start": 17.66,
-   "end": 17.8,
+   "start": 17.82,
+   "end": 17.96,
    "line": 6
   },
   {
    "text": "Da",
-   "start": 18.291,
-   "end": 18.37,
+   "start": 18.451,
+   "end": 18.53,
    "line": 7
   },
   {
    "text": "wärst",
-   "start": 18.37,
-   "end": 18.63,
+   "start": 18.53,
+   "end": 18.79,
    "line": 7
   },
   {
    "text": "du",
-   "start": 18.63,
-   "end": 18.71,
+   "start": 18.79,
+   "end": 18.87,
    "line": 7
   },
   {
    "text": "sofort",
-   "start": 18.71,
-   "end": 19.03,
+   "start": 18.87,
+   "end": 19.19,
    "line": 7
   },
   {
    "text": "beleidigt.",
-   "start": 19.03,
-   "end": 19.51,
+   "start": 19.19,
+   "end": 19.67,
    "line": 7
   },
   {
    "text": "Der",
-   "start": 20.128,
-   "end": 20.328,
+   "start": 20.288,
+   "end": 20.488,
    "line": 8
   },
   {
    "text": "Durchschnittsmann",
-   "start": 20.328,
-   "end": 20.928,
+   "start": 20.488,
+   "end": 21.088,
    "line": 8
   },
   {
    "text": "in",
-   "start": 20.928,
-   "end": 21.047,
+   "start": 21.088,
+   "end": 21.207,
    "line": 8
   },
   {
    "text": "Deutschland",
-   "start": 21.047,
-   "end": 21.367,
+   "start": 21.207,
+   "end": 21.527,
    "line": 8
   },
   {
    "text": "ist",
-   "start": 21.367,
-   "end": 21.648,
+   "start": 21.527,
+   "end": 21.808,
    "line": 8
   },
   {
    "text": "eins",
-   "start": 21.648,
-   "end": 21.867,
+   "start": 21.808,
+   "end": 22.027,
    "line": 8
   },
   {
    "text": "neunundsiebzig.",
-   "start": 21.867,
-   "end": 22.367,
+   "start": 22.027,
+   "end": 22.527,
    "line": 8
   },
   {
    "text": "Auch",
-   "start": 22.788,
-   "end": 23.088,
+   "start": 22.948,
+   "end": 23.248,
    "line": 8
   },
   {
    "text": "raus.",
-   "start": 23.088,
-   "end": 23.367,
+   "start": 23.248,
+   "end": 23.527,
    "line": 8
   },
   {
    "text": "Warum",
-   "start": 23.974,
-   "end": 24.195,
+   "start": 24.134,
+   "end": 24.355,
    "line": 9
   },
   {
    "text": "tust",
-   "start": 24.195,
-   "end": 24.435,
+   "start": 24.355,
+   "end": 24.595,
    "line": 9
   },
   {
    "text": "du",
-   "start": 24.435,
-   "end": 24.515,
+   "start": 24.595,
+   "end": 24.675,
    "line": 9
   },
   {
    "text": "das?",
-   "start": 24.515,
-   "end": 24.715,
+   "start": 24.675,
+   "end": 24.875,
    "line": 9
   },
   {
    "text": "Weil",
-   "start": 25.222,
-   "end": 25.35,
+   "start": 25.382,
+   "end": 25.51,
    "line": 10
   },
   {
    "text": "du",
-   "start": 25.35,
-   "end": 25.451,
+   "start": 25.51,
+   "end": 25.611,
    "line": 10
   },
   {
    "text": "Angst",
-   "start": 25.451,
-   "end": 25.71,
+   "start": 25.611,
+   "end": 25.87,
    "line": 10
   },
   {
    "text": "hast,",
-   "start": 25.71,
-   "end": 25.931,
+   "start": 25.87,
+   "end": 26.091,
    "line": 10
   },
   {
    "text": "auf",
-   "start": 26.071,
-   "end": 26.151,
+   "start": 26.231,
+   "end": 26.311,
    "line": 10
   },
   {
    "text": "Absätzen",
-   "start": 26.151,
-   "end": 26.571,
+   "start": 26.311,
+   "end": 26.731,
    "line": 10
   },
   {
    "text": "größer",
-   "start": 26.571,
-   "end": 26.931,
+   "start": 26.731,
+   "end": 27.091,
    "line": 10
   },
   {
    "text": "zu",
-   "start": 26.931,
-   "end": 27.051,
+   "start": 27.091,
+   "end": 27.211,
    "line": 10
   },
   {
    "text": "sein",
-   "start": 27.051,
-   "end": 27.231,
-   "line": 10
-  },
-  {
-   "text": "als",
-   "start": 27.231,
+   "start": 27.211,
    "end": 27.391,
    "line": 10
   },
   {
-   "text": "er.",
+   "text": "als",
    "start": 27.391,
-   "end": 27.591,
+   "end": 27.551,
+   "line": 10
+  },
+  {
+   "text": "er.",
+   "start": 27.551,
+   "end": 27.751,
    "line": 10
   },
   {
    "text": "Bei",
-   "start": 28.182,
-   "end": 28.292,
+   "start": 28.342,
+   "end": 28.452,
    "line": 11
   },
   {
    "text": "dir",
-   "start": 28.292,
-   "end": 28.532,
+   "start": 28.452,
+   "end": 28.692,
    "line": 11
   },
   {
    "text": "heißt",
-   "start": 28.532,
-   "end": 28.772,
-   "line": 11
-  },
-  {
-   "text": "es",
-   "start": 28.772,
+   "start": 28.692,
    "end": 28.932,
    "line": 11
   },
   {
-   "text": "Geschmack.",
+   "text": "es",
    "start": 28.932,
-   "end": 29.352,
+   "end": 29.092,
+   "line": 11
+  },
+  {
+   "text": "Geschmack.",
+   "start": 29.092,
+   "end": 29.512,
    "line": 11
   },
   {
    "text": "Bei",
-   "start": 29.512,
-   "end": 29.792,
+   "start": 29.672,
+   "end": 29.952,
    "line": 11
   },
   {
    "text": "ihm",
-   "start": 29.792,
-   "end": 30.012,
+   "start": 29.952,
+   "end": 30.172,
    "line": 11
   },
   {
    "text": "heißt",
-   "start": 30.012,
-   "end": 30.232,
+   "start": 30.172,
+   "end": 30.392,
    "line": 11
   },
   {
    "text": "es",
-   "start": 30.232,
-   "end": 30.412,
+   "start": 30.392,
+   "end": 30.572,
    "line": 11
   },
   {
    "text": "oberflächlich.",
-   "start": 30.412,
-   "end": 31.092,
+   "start": 30.572,
+   "end": 31.252,
    "line": 11
   },
   {
    "text": "Folg",
-   "start": 31.749,
-   "end": 32.015,
+   "start": 31.909,
+   "end": 32.175,
    "line": 12
   },
   {
    "text": "mir.",
-   "start": 32.015,
-   "end": 32.215,
+   "start": 32.175,
+   "end": 32.375,
    "line": 12
   },
   {
    "text": "Morgen",
-   "start": 32.515,
-   "end": 32.715,
+   "start": 32.675,
+   "end": 32.875,
    "line": 12
   },
   {
    "text": "bist",
-   "start": 32.715,
-   "end": 32.895,
+   "start": 32.875,
+   "end": 33.055,
    "line": 12
   },
   {
    "text": "du",
-   "start": 32.895,
-   "end": 32.995,
+   "start": 33.055,
+   "end": 33.155,
    "line": 12
   },
   {
    "text": "wieder",
-   "start": 32.995,
-   "end": 33.175,
+   "start": 33.155,
+   "end": 33.335,
    "line": 12
   },
   {
    "text": "dran.",
-   "start": 33.175,
-   "end": 33.416,
+   "start": 33.335,
+   "end": 33.576,
    "line": 12
   },
   {
    "text": "Und",
-   "start": 33.856,
-   "end": 33.93,
+   "start": 34.016,
+   "end": 34.09,
    "line": 13
   },
   {
    "text": "bevor",
-   "start": 33.93,
-   "end": 34.15,
+   "start": 34.09,
+   "end": 34.31,
    "line": 13
   },
   {
    "text": "du",
-   "start": 34.15,
-   "end": 34.27,
+   "start": 34.31,
+   "end": 34.43,
    "line": 13
   },
   {
    "text": "das",
-   "start": 34.27,
-   "end": 34.45,
+   "start": 34.43,
+   "end": 34.61,
    "line": 13
   },
   {
    "text": "nächste",
-   "start": 34.45,
-   "end": 34.67,
+   "start": 34.61,
+   "end": 34.83,
    "line": 13
   },
   {
    "text": "Mal",
-   "start": 34.67,
-   "end": 34.85,
+   "start": 34.83,
+   "end": 35.01,
    "line": 13
   },
   {
    "text": "sagst:",
-   "start": 34.85,
-   "end": 35.21,
+   "start": 35.01,
+   "end": 35.37,
    "line": 13
   }
  ],
@@ -656,206 +656,206 @@
    "art": "provokation",
    "text": "Halt deine Fresse mit „Auf die inneren Werte kommt es an.“",
    "start": 0.0,
-   "end": 2.61
+   "end": 3.088
   },
   {
    "art": "provokation",
    "text": "Deine inneren Werte fangen bei eins achtzig an.",
-   "start": 3.1,
-   "end": 5.42
+   "start": 3.26,
+   "end": 5.58
   },
   {
    "art": "ertappt",
    "text": "Du schreibst mit einem. Er bringt dich zum Lachen.",
-   "start": 5.879,
-   "end": 7.978
+   "start": 6.039,
+   "end": 8.138
   },
   {
    "art": "ertappt",
    "text": "Dann fragst du: „Wie groß bist du?“",
-   "start": 8.501,
-   "end": 10.038
+   "start": 8.661,
+   "end": 10.478
   },
   {
    "art": "ertappt",
    "text": "„Eins vierundsiebzig.“ Du löschst ihn.",
-   "start": 10.727,
-   "end": 12.372
+   "start": 10.887,
+   "end": 12.532
   },
   {
    "art": "frage",
    "text": "Ist das okay? Ja oder nein.",
-   "start": 13.024,
-   "end": 14.688
+   "start": 13.184,
+   "end": 14.848
   },
   {
    "art": "provokation",
    "text": "Ja? Dann darf er auch fragen: „Was wiegst du?“",
-   "start": 15.373,
-   "end": 17.8
+   "start": 15.533,
+   "end": 17.96
   },
   {
    "art": "provokation",
    "text": "Da wärst du sofort beleidigt.",
-   "start": 18.291,
-   "end": 19.51
+   "start": 18.451,
+   "end": 19.67
   },
   {
    "art": "fakt",
    "text": "Der Durchschnittsmann in Deutschland ist eins neunundsiebzig. Auch raus.",
-   "start": 20.128,
-   "end": 23.367
+   "start": 20.288,
+   "end": 23.527
   },
   {
    "art": "frage",
    "text": "Warum tust du das?",
-   "start": 23.974,
-   "end": 24.715
+   "start": 24.134,
+   "end": 24.875
   },
   {
    "art": "staunen",
    "text": "Weil du Angst hast, auf Absätzen größer zu sein als er.",
-   "start": 25.222,
-   "end": 27.591
+   "start": 25.382,
+   "end": 27.751
   },
   {
    "art": "provokation",
    "text": "Bei dir heißt es Geschmack. Bei ihm heißt es oberflächlich.",
-   "start": 28.182,
-   "end": 31.092
+   "start": 28.342,
+   "end": 31.252
   },
   {
    "art": "provokation",
    "text": "Folg mir. Morgen bist du wieder dran.",
-   "start": 31.749,
-   "end": 33.416
+   "start": 31.909,
+   "end": 33.576
   },
   {
    "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 33.856,
-   "end": 35.21
+   "start": 34.016,
+   "end": 35.37
   }
  ],
  "ev": {
-  "end": 35.604,
+  "end": 35.764,
   "halt0": 0.0,
   "deine0": 0.24,
   "fresse0": 0.46,
   "mit0": 0.82,
-  "auf0": 1.13,
-  "die0": 1.37,
-  "inneren0": 1.45,
-  "werte0": 1.75,
-  "kommt0": 1.99,
-  "es0": 2.21,
-  "an0": 2.37,
-  "deine1": 3.1,
-  "inneren1": 3.5,
-  "werte1": 3.86,
-  "fangen1": 4.14,
-  "bei1": 4.42,
-  "eins1": 4.6,
-  "achtzig1": 4.84,
-  "an1": 5.16,
-  "du2": 5.879,
-  "schreibst2": 5.964,
-  "mit2": 6.364,
-  "einem2": 6.504,
-  "er2": 6.984,
-  "bringt2": 7.158,
-  "dich2": 7.378,
-  "zum2": 7.518,
-  "lachen2": 7.698,
-  "dann3": 8.501,
-  "fragst3": 8.601,
-  "du3": 8.921,
-  "wie3": 9.138,
-  "gross3": 9.358,
-  "bist3": 9.538,
-  "eins4": 10.727,
-  "vierundsiebzig4": 10.873,
-  "du4": 11.632,
-  "loeschst4": 11.982,
-  "ihn4": 12.192,
-  "ist5": 13.024,
-  "das5": 13.128,
-  "okay5": 13.308,
-  "ja5": 13.828,
-  "oder5": 14.148,
-  "nein5": 14.428,
-  "ja6": 15.373,
-  "dann6": 15.78,
-  "darf6": 16.1,
-  "er6": 16.34,
-  "auch6": 16.42,
-  "fragen6": 16.54,
-  "was6": 17.06,
-  "wiegst6": 17.38,
-  "du6": 17.66,
-  "da7": 18.291,
-  "waerst7": 18.37,
-  "du7": 18.63,
-  "sofort7": 18.71,
-  "beleidigt7": 19.03,
-  "der8": 20.128,
-  "durchschnittsmann8": 20.328,
-  "in8": 20.928,
-  "deutschland8": 21.047,
-  "ist8": 21.367,
-  "eins8": 21.648,
-  "neunundsiebzig8": 21.867,
-  "auch8": 22.788,
-  "raus8": 23.088,
-  "warum9": 23.974,
-  "tust9": 24.195,
-  "du9": 24.435,
-  "das9": 24.515,
-  "weil10": 25.222,
-  "du10": 25.35,
-  "angst10": 25.451,
-  "hast10": 25.71,
-  "auf10": 26.071,
-  "absaetzen10": 26.151,
-  "groesser10": 26.571,
-  "zu10": 26.931,
-  "sein10": 27.051,
-  "als10": 27.231,
-  "er10": 27.391,
-  "bei11": 28.182,
-  "dir11": 28.292,
-  "heisst11": 28.532,
-  "es11": 28.772,
-  "geschmack11": 28.932,
-  "ihm11": 29.792,
-  "oberflaechlich11": 30.412,
-  "folg12": 31.749,
-  "mir12": 32.015,
-  "morgen12": 32.515,
-  "bist12": 32.715,
-  "du12": 32.895,
-  "wieder12": 32.995,
-  "dran12": 33.175,
-  "und13": 33.856,
-  "bevor13": 33.93,
-  "du13": 34.15,
-  "das13": 34.27,
-  "naechste13": 34.45,
-  "mal13": 34.67,
-  "sagst13": 34.85,
+  "auf0": 1.128,
+  "die0": 1.768,
+  "inneren0": 1.888,
+  "werte0": 2.268,
+  "kommt0": 2.508,
+  "es0": 2.748,
+  "an0": 2.907,
+  "deine1": 3.26,
+  "inneren1": 3.66,
+  "werte1": 4.02,
+  "fangen1": 4.3,
+  "bei1": 4.58,
+  "eins1": 4.76,
+  "achtzig1": 5.0,
+  "an1": 5.32,
+  "du2": 6.039,
+  "schreibst2": 6.124,
+  "mit2": 6.524,
+  "einem2": 6.664,
+  "er2": 7.144,
+  "bringt2": 7.318,
+  "dich2": 7.538,
+  "zum2": 7.678,
+  "lachen2": 7.858,
+  "dann3": 8.661,
+  "fragst3": 8.761,
+  "du3": 9.081,
+  "wie3": 9.278,
+  "gross3": 9.838,
+  "bist3": 10.078,
+  "eins4": 10.887,
+  "vierundsiebzig4": 11.033,
+  "du4": 11.792,
+  "loeschst4": 12.142,
+  "ihn4": 12.352,
+  "ist5": 13.184,
+  "das5": 13.288,
+  "okay5": 13.468,
+  "ja5": 13.988,
+  "oder5": 14.308,
+  "nein5": 14.588,
+  "ja6": 15.533,
+  "dann6": 15.94,
+  "darf6": 16.26,
+  "er6": 16.5,
+  "auch6": 16.58,
+  "fragen6": 16.7,
+  "was6": 17.22,
+  "wiegst6": 17.54,
+  "du6": 17.82,
+  "da7": 18.451,
+  "waerst7": 18.53,
+  "du7": 18.79,
+  "sofort7": 18.87,
+  "beleidigt7": 19.19,
+  "der8": 20.288,
+  "durchschnittsmann8": 20.488,
+  "in8": 21.088,
+  "deutschland8": 21.207,
+  "ist8": 21.527,
+  "eins8": 21.808,
+  "neunundsiebzig8": 22.027,
+  "auch8": 22.948,
+  "raus8": 23.248,
+  "warum9": 24.134,
+  "tust9": 24.355,
+  "du9": 24.595,
+  "das9": 24.675,
+  "weil10": 25.382,
+  "du10": 25.51,
+  "angst10": 25.611,
+  "hast10": 25.87,
+  "auf10": 26.231,
+  "absaetzen10": 26.311,
+  "groesser10": 26.731,
+  "zu10": 27.091,
+  "sein10": 27.211,
+  "als10": 27.391,
+  "er10": 27.551,
+  "bei11": 28.342,
+  "dir11": 28.452,
+  "heisst11": 28.692,
+  "es11": 28.932,
+  "geschmack11": 29.092,
+  "ihm11": 29.952,
+  "oberflaechlich11": 30.572,
+  "folg12": 31.909,
+  "mir12": 32.175,
+  "morgen12": 32.675,
+  "bist12": 32.875,
+  "du12": 33.055,
+  "wieder12": 33.155,
+  "dran12": 33.335,
+  "und13": 34.016,
+  "bevor13": 34.09,
+  "du13": 34.31,
+  "das13": 34.43,
+  "naechste13": 34.61,
+  "mal13": 34.83,
+  "sagst13": 35.01,
   "z0": 0.0,
-  "z1": 3.1,
-  "z2": 5.879,
-  "z3": 8.501,
-  "z4": 10.727,
-  "z5": 13.024,
-  "z6": 15.373,
-  "z7": 18.291,
-  "z8": 20.128,
-  "z9": 23.974,
-  "z10": 25.222,
-  "z11": 28.182,
-  "z12": 31.749,
-  "z13": 33.856
+  "z1": 3.26,
+  "z2": 6.039,
+  "z3": 8.661,
+  "z4": 10.887,
+  "z5": 13.184,
+  "z6": 15.533,
+  "z7": 18.451,
+  "z8": 20.288,
+  "z9": 24.134,
+  "z10": 25.382,
+  "z11": 28.342,
+  "z12": 31.909,
+  "z13": 34.016
  }
 }

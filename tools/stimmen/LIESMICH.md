@@ -62,3 +62,5 @@ Qwen auf der CPU mit float32 rechnen: bf16 war hier fünfmal langsamer. Kurze Ab
 als der ganze Text am Stück (etwa 6-fache statt 13-fache Echtzeit).
 `HF_HUB_DISABLE_XET=1` ist nötig, weil der Proxy cas-server.xethub.hf.co sperrt.
 Die alte Chatterbox-Fassung liegt als `tools/stimme_chatterbox.py` daneben.
+
+Neu seit 26.12.2026 (Nutzer: soll "viel geschmeidiger" klingen, "wie von einer wirklichen jüngeren Frau"): Zitate kommen jetzt von edge-tts 7.4.2, Stimme `de-DE-SeraphinaMultilingualNeural`, `--rate=+34% --pitch=+14Hz`, Ersatz `en-US-AvaMultilingualNeural`. Weiter als Szene am Stück sprechen lassen und das Zitat herausschneiden, kein künstlicher Raum. Nur den Zitattext senden: edge-tts spricht einen Microsoft-Dienst ohne offizielle Freigabe an, die Nutzungsrechte für Veröffentlichungen sind nicht geklärt.
