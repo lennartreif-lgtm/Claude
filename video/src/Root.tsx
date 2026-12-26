@@ -38,6 +38,7 @@ import {Teller37, TELLER_FRAMES} from './Teller37';
 import {TestSpass} from './TestSpass';
 import {Code40, CoverCode, CODE_FRAMES} from './Code40';
 import {StoryWeihnacht, STORY_W_FRAMES} from './StoryWeihnacht';
+import {StoryRoulette, ROULETTE_FRAMES} from './StoryRoulette';
 import {Spass39, CoverSpass, SPASS_FRAMES} from './Spass39';
 import {StickerBild, STICKER} from './components/SpassSticker';
 import {Familie38V} from './Familie38V';
@@ -114,6 +115,7 @@ export const Root: React.FC = () => (
     <Composition id="Code40" component={Code40} durationInFrames={CODE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverCode" component={CoverCode} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StoryWeihnacht" component={StoryWeihnacht} durationInFrames={STORY_W_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="StoryRoulette" component={StoryRoulette} durationInFrames={ROULETTE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="StickerBild" component={StickerBild} durationInFrames={Object.keys(STICKER).length} fps={30} width={720} height={720} />
     <Composition id="TestSpass" component={TestSpass} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="Familie38V" component={Familie38V} durationInFrames={FAMILIE_FRAMES} fps={FPS} width={W} height={H} />
