@@ -98,7 +98,7 @@ const ChatSz: React.FC<{t: number}> = ({t}) => { const d = seg(t, DRUECK, DRUECK
 
 // ---------- Der Durchschnittsmann ----------
 const FU = 1620, L180 = 900, PXC = (FU - L180) / 180;
-const ReiheSz: React.FC<{t: number}> = ({t}) => { const r = seg(t, REIHE, REIHE_E, aus), n = seg(t, NAH, NAH_E, weich) * (1 - seg(t, WEIT, WEIT_E, io)), z = mixZ(1, 2.1, n), w = seg(t, RAUS, RAUS_E, ein), b1 = T(8, 4) - 0.1, b2 = WEIT + 0.05, by = Math.max(L180 - H + 2, mix(1960, 0, r)), dx = -1300 * w, dr = -14 * w;
+const ReiheSz: React.FC<{t: number}> = ({t}) => { const r = seg(t, REIHE, REIHE_E, aus), n = seg(t, NAH, NAH_E, weich) * (1 - seg(t, WEIT, WEIT_E, io)), z = mixZ(1, 2.1, n) * (1 + 0.07 * seg(t, NAH, WEIT + 0.1, lin) * (1 - seg(t, WEIT, WEIT_E, io))), w = seg(t, RAUS, RAUS_E, ein), b1 = T(8, 4) - 0.1, b2 = WEIT + 0.05, by = Math.max(L180 - H + 2, mix(1960, 0, r)), dx = -1300 * w, dr = -14 * w;
   return <Svg><Grund c={P} /><rect y={FU} width={1080} height={400} fill="#CFC6B5" /><path d={`M 0 ${FU} H 1080`} stroke={K} strokeWidth={8} />
     <Zeile t={t} y={330} gr={86} c={K} bis={b1} w={[['DER', T(8, 0)]]} /><Zeile t={t} y={480} gr={passt('Durchschnitts-', 's', 776)} c={R} bis={b1} w={[['Durchschnitts-', T(8, 1), 's']]} /><Zeile t={t} y={630} gr={150} c={K} bis={b1} w={[['MANN', T(8, 1) + 0.45]]} /><Zeile t={t} y={740} gr={86} c={K} bis={b1} w={[['IN', T(8, 2)], ['DEUTSCHLAND', T(8, 3)]]} />
     <Zeile t={t} y={600} gr={390} max={720} c={R} bis={b2} w={[['1,79', ZAHL2, 's']]} /><text x={490} y={775} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={34} fill="#6E675C" opacity={seg(t, ZAHL2, ZAHL2 + 0.3, lin) * (1 - seg(t, b2 - 0.1, b2, lin))}>alle Männer ab 18, Destatis 2025</text>
