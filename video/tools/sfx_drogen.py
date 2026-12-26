@@ -2,7 +2,9 @@
 import json
 import subprocess
 import types
-E = json.load(open("public/ep-drogen/timeline.json", encoding="utf-8"))["ev"]
+import re
+ALT = [0, 1, 2, 8, 3, 4, 5, 6, 7, 9, 10]  # neue Zeile -> Nummer, mit der der Film gebaut ist
+E = {re.sub(r"\d+$", lambda m: str(ALT[int(m.group())]), k): v for k, v in json.load(open("public/ep-drogen/timeline.json", encoding="utf-8"))["ev"].items()}
 Z = types.SimpleNamespace(**json.loads(subprocess.run(["node", "tools/zeiten.mjs", "src/Drogen43.tsx", "DROGEN_ZEITEN"], capture_output=True, text=True, check=True).stdout))
 ENDE = E["end"]
 L = []
@@ -47,6 +49,7 @@ g(Z.DROGE, "DROGE", -8, synth="boom", args={"dur": 0.9, "f0": 46})
 wusch(Z.HER, "zurück in die Hand", -16, (-0.2, 0.3))
 party(Z.HER + 0.1, Z.T9 + 0.6, -21, 6.0, auf=0.5, weg=0.5)
 rakete(E["silvester8"], -20, 0.4)
+g(Z.JA_F, "JA früh", -14, synth="plopp", pan=-0.3); g(Z.NEIN_F, "NEIN früh", -14, synth="plopp", pan=0.3); g(E["ehrlich8"] - 0.05, "Schild mit der Frage", -13, synth="plakette", raum=0.15)
 g(Z.JA, "JA", -16, synth="plopp", pan=-0.3); g(Z.NEIN, "NEIN", -16, synth="plopp", pan=0.3)
 g(Z.KREIS, "Stift kreist beides ein", -11, probe="46629", start=0.1, dur=0.5, pan=[-0.5, 0.5], weg=0.08)
 g(Z.T9, "Bild wird Video im Handy", -16, probe="402238", start=0.1, dur=0.7, weg=0.4)

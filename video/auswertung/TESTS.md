@@ -10,6 +10,7 @@ Ein Test ändert eine Sache. Er gilt als entschieden, wenn die Kurve der Zuschau
 | 4 | #18 Silvester | "Warum tust du das?" fällt weg, die Erklärung bleibt | Bindung an der Stelle, Kommentare je 1.000 | offen |
 | 4b | #18 Silvester (Fassung 2), ab dann jedes Video | Zuschauerfrage nach 12,5 s statt nach 27 bis 32 s | Kommentare je 1.000, Bindung direkt nach der Frage | offen |
 | 4c | #18 Silvester, ab dann jedes Video | kurzer Folg-Satz ("Folg mir. Morgen bist du wieder dran.", 1,9 s) | Follower je 1.000 gegen #7 (4,3) und #8 (2,8), Verlust an der Stelle gegen #9 (17 auf 10 %) | offen |
+| 4d | #15, #18, #16, ab dann jedes Video | Kommentarprobe: Frage nach einer Haltung an alle, bester Einwand bleibt offen, kein Beschwichtigen. #15 fragt jetzt nach 11,5 s statt 28, #16 nach 7,8 s statt 22 | Kommentare je 1.000 nach 24 h. Ziel 8, bisher #8 14, #7 3,8, #17 2,1 nach 3,3 h | offen |
 | 5 | #19 | harte deutsche Zahl als Höhepunkt (wie #7 und #8) | geteilt und gemerkt je 1.000 | offen |
 
 Bekannte Störung bei Test 1: #15 hat auch den neuen Figurenstil. Darum zählt der Verlauf innerhalb des Videos, der Vergleich mit #9 bis #11 zählt nicht.

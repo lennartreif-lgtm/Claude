@@ -23,3 +23,5 @@ Ja oder nein? Und schreib dazu, ob du einen Hund hast.
 Kein Bezug auf Verletzungen oder Zahlen in den Antworten, solange sie nicht im Original geprüft sind. Keine Tipps zum Umgang mit Feuerwerk.
 
 Fassung 3 (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", 35,3 s.
+
+Fixierter Kommentar, neu seit 26.12.2026 (ersetzt den alten): Für deine zehn Sekunden Spaß zittert ein Hund die halbe Nacht. Wer böllert trotzdem?

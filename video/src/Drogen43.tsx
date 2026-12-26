@@ -21,9 +21,11 @@ import {Weichzug} from './components/Uebergaenge';
 import {Kam, Pt, RUHE, Kamera, cl, mix, mixP, mixZ, io, ein, aus, sanft, seg, federSchwing, schlag, umPunkt, insBild, zoomUm, drift} from './components/Kamera';
 
 const {papier: P, tusche: K, grau: G, rot: R} = SW;
-const E = tl.ev as Record<string, number>;
+// Fassung vom 26.12.2026: Die Zuschauerfrage steht früh. ALT übersetzt die neue Zeilenfolge in die Nummern, mit denen dieser Film gebaut ist.
+const ALT = [0, 1, 2, 8, 3, 4, 5, 6, 7, 9, 10];
+const E = Object.fromEntries(Object.entries(tl.ev as Record<string, number>).map(([k, v]) => [k.replace(/\d+$/, (n) => String(ALT[+n])), v])) as Record<string, number>;
 type Wd = {text: string; start: number; end: number; line: number};
-const WORDS = tl.words as Wd[];
+const WORDS = (tl.words as Wd[]).map((w) => ({...w, line: ALT[w.line]}));
 const FPS = 30;
 export const DROGEN_FRAMES = Math.round((WORDS[WORDS.length - 1].end + 0.28) * FPS);
 const LOOP = DROGEN_FRAMES - 1; // dieser Frame ist Frame 0
@@ -41,9 +43,9 @@ const PAAR = fr(E.z2 - 0.34), KLEB1 = auf(E.suechtig2 + 0.06), KLEB2 = auf(E.ges
 const REIN = fr(E.z3 - 0.4), REIN_E = REIN + 16 / FPS, TOD = E.toetet3 + 0.05, TOD_E = E.menschen3 + 0.3, TAG = auf(E.jeden3), RAUS = fr(E.z4 - 0.34), RAUS_E = RAUS + 19 / FPS;
 const PROST = fr(E.trinkst4 + 0.12), LOCH = fr(E.z5 - 0.36), LOCH_E = fr(E.z5 + 0.02);
 const KOPF = fr(E.hast6 - 0.06), KOPF_E = KOPF + 13 / FPS, WASSER = fr(E.nuechtern6 - 0.02), GRAU = E.langweilig6 - 0.05;
-const WAND = fr(E.z7 - 0.36), WAND_E = WAND + 15 / FPS, FEIERN = auf(E.feiern7), ZIEH = fr(E.und7 - 0.06), DROGE = auf(E.droge7), HER = fr(E.z8 - 0.5), HER_E = HER + 16 / FPS;
-const JA = auf(E.ja8), NEIN = auf(E.nein8), KREIS = fr(E.nein8 + 0.34), KREIS_D = 0.26;
-const T9 = fr(E.nein8 + 0.84), FEED_E = T9 + 15 / FPS, TAP = fr(E.mir9 + 0.06);
+const WAND = fr(E.z7 - 0.36), WAND_E = WAND + 15 / FPS, FEIERN = auf(E.feiern7), ZIEH = fr(E.und7 - 0.06), DROGE = auf(E.droge7), S_E = WORDS.filter((w) => w.line === 7).slice(-1)[0].end, HER = fr(S_E + 0.24), HER_E = HER + 16 / FPS;
+const JA = fr(S_E + 0.72), NEIN = fr(S_E + 0.86), KREIS = fr(S_E + 0.96), JA_F = auf(E.ja8), NEIN_F = auf(E.nein8), FRAGE_WEG = REIN - 0.14, KREIS_D = 0.26;
+const T9 = fr(S_E + 1.42), FEED_E = T9 + 15 / FPS, TAP = fr(E.mir9 + 0.06);
 const TLA = fr(E.das10 + 0.02), TLE = TLA + 16 / FPS, WENDE = TLA - 2 / FPS, RUECK_E = TLE, MAL = Math.max(E.mal10, TLE);
 const BLUR: [number, number][] = [[PAAR + 0.14, PAAR + 0.46], [REIN + 0.1, REIN_E - 0.04], [RAUS + 0.08, RAUS_E - 0.14], [KOPF + 0.06, KOPF_E - 0.06], [WAND + 0.02, WAND_E - 0.06], [HER + 0.08, HER_E - 0.06], [T9 + 0.05, FEED_E - 0.08], [TLA + 0.08, TLE - 0.08]];
 
@@ -75,14 +77,14 @@ const redet = (t: number, a: number, e: number) => mundW(t) * seg(t, a - 0.05, a
 const wiege = (t: number) => 30 * Math.sin((t - NEIN - 0.26) * 4.6) * seg(t, NEIN + 0.26, NEIN + 0.6, lin) * (1 - seg(t, T9 - 0.34, T9 - 0.04, lin));
 const SCHNITT = WAND_E + 0.12; // der große Krug deckt alles zu, darunter wechselt die Haltung
 const DU_R: Rolle = {k: 3,
-  r: [{t: -99, a: 'krug', dy: -14}, {t: Z(T9) + 0.02, a: 'trinkt', d: 0.72}, {t: Z(TLA) + 0.16, a: 'krug', d: 0.86}, {t: DREI - 0.3, a: 'krug', dy: -58, d: 0.6}, {t: PAAR, a: 'krug', dx: 14, dy: 10, d: 0.9}, {t: RAUS - 0.2, a: 'krugRaus', dx: -34, dy: 60, d: 0.01}, {t: PROST - 0.6, a: 'krugRaus', d: 0.6}, {t: PROST + 0.3, a: 'krugRaus', dx: -14, dy: -26, d: 0.8}, {t: LOCH + 0.18, a: 'ruhe', d: 0.01}, {t: WASSER - 0.42, a: 'wasser', dx: 34, d: 0.62}, {t: SCHNITT, a: 'krug', dy: -14, d: 0.01}, {t: NEIN - 0.4, a: 'krug', dy: -66, d: 0.6}, {t: T9 - 0.52, a: 'krug', dy: -14, d: 0.5}],
-  l: [{t: -99, a: 'ruhe'}, {t: E.ich0 - 0.05, a: 'abwehr', dx: -26, d: 0.8}, {t: EINS - 0.24, a: 'ruhe', d: 0.9}, {t: KLEB1 - 0.62, a: 'klebt', dx: -14, d: 0.62}, {t: KLEB1 + 0.24, a: 'ruhe', d: 0.6}, {t: KLEB2 - 0.5, a: 'herz', dy: 18, dx: 20, d: 0.5}, {t: KLEB2 + 0.24, a: 'ruhe', d: 0.6}, {t: REIN - 0.05, a: 'ruhe', d: 0.9}, {t: E.weil6, a: 'ruhe'}, {t: E.dass6, a: 'schulterz', d: 0.8}, {t: SCHNITT, a: 'ruhe', d: 0.01}, {t: E.ehrlich8 - 0.1, a: 'wasser', dy: -52, dx: 14, d: 0.8}, {t: JA - 0.4, a: 'wasser', dy: -112, dx: 14, d: 0.6}, {t: NEIN - 0.1, a: 'wasser', dy: -66, dx: 14, d: 0.6}, {t: T9 - 0.56, a: 'ruhe', d: 0.54}],
-  x: [[-99, 0], [Z(T9) + 0.1, 0.05], [E.ich0, -0.2, 0.6], [E.drogen0, 0.15, 0.6], [EINS, -0.6, 0.55], [DREI - 0.25, 0.75, 0.5], [PAAR + 0.05, -0.85, 0.7], [KLEB1 + 0.34, -0.1, 0.5], [KLEB2 + 0.2, 0, 0.5], [RAUS - 0.2, 0.5, 0.01], [PROST + 0.35, 0, 0.6], [LOCH + 0.18, 0, 0.01], [KOPF + 0.1, -0.5, 0.6], [WASSER + 0.1, 0.55, 0.6], [GRAU + 0.3, 0, 0.5], [SCHNITT, 0, 0.01], [E.schaffst8, 0.2, 0.6], [JA - 0.3, -0.75, 0.55], [NEIN - 0.3, 0.75, 0.6], [KREIS + 0.02, 0, 0.32]],
-  y: [[-99, 0], [Z(T9) + 0.1, -0.5, 0.6], [Z(TLA) + 0.2, 0, 0.7], [0.14, -1, 0.34], [MIT + 0.02, 0, 0.6], [EINS, 0.75, 0.55], [DREI - 0.2, 0.2, 0.5], [PAAR, 0.1], [KLEB2 - 0.3, 0.6, 0.5], [KLEB2 + 0.2, 0, 0.5], [LOCH + 0.18, 0.35, 0.01], [E.tust5, 0.1, 0.6], [KOPF + 0.1, 0.1], [WASSER, 0.7, 0.45], [GRAU + 0.2, 0.2], [SCHNITT, 0, 0.01], [JA - 0.3, -0.3, 0.6], [KREIS + 0.02, 0, 0.32]],
-  roll: [[-99, 0], [E.ich0, -4], [E.drogen0, 3], [EINS, -5], [DREI - 0.2, 5], [PAAR + 0.1, -5, 1], [KLEB1 + 0.4, 3], [KLEB2 + 0.1, -5], [RAUS - 0.2, 4, 0.01], [PROST, -5, 0.8], [LOCH + 0.18, -3, 0.01], [E.tust5, 5], [KOPF - 0.1, 0, 0.6], [WASSER, 5], [GRAU, -6, 1], [SCHNITT, 0, 0.01], [E.schaffst8, 5], [JA - 0.4, -6, 0.7], [NEIN - 0.4, 6, 0.8], [KREIS + 0.02, 0, 0.32]],
-  biegen: [[-99, 0], [E.ich0, -2], [E.drogen0, 1.5], [EINS, 0], [PAAR + 0.1, -5, 1], [KLEB1 + 0.4, 1.4, 0.9], [RAUS - 0.2, 0, 0.01], [PROST - 0.4, 3, 0.7], [WASSER, -1], [SCHNITT, 0, 0.01], [JA - 0.4, -2.4, 0.7], [NEIN - 0.4, 2.4, 0.8], [KREIS + 0.02, 0, 0.32]],
-  duck: [[-99, 0], [0.3, 26, 0.3], [MIT, 0, 0.7], [GRAU, 30, 1], [SCHNITT, 0, 0.01]], heb: [[-99, 0], [0.3, 0.6, 0.3], [MIT, 0], [KLEB2, 0.5, 0.5], [REIN, 0], [E.dass6, 0.8], [GRAU, 0], [E.schaffst8, 0.6], [T9 - 0.3, 0]],
-  miene: [[-99, 'stolz'], [Z(T9) + 0.1, 'zu', 0.4], [Z(TLA) + 0.3, 'stolz', 0.5], [0.12, 'ertappt', 0.24], [MIT + 0.02, 'genervt', 0.35], [E.ich0 - 0.02, 'stolz', 0.4], [EINS, 'ertappt', 0.4], [DREI - 0.1, 'grinst', 0.4], [PAAR + 0.2, 'ernst', 0.5], [KLEB1 + 0.1, 'stolz', 0.5], [KLEB2 - 0.05, 'grinst', 0.4], [RAUS - 0.2, 'froh', 0.01], [PROST - 0.1, 'lacht', 0.4], [LOCH + 0.18, 'ernst', 0.01], [E.tust5 + 0.1, 'denkt', 0.5], [E.angst6 - 0.1, 'angst', 0.4], [WASSER, 'sorge', 0.4], [GRAU + 0.1, 'traurig', 0.5], [SCHNITT, 'ruhig', 0.01], [E.schaffst8, 'sorge', 0.5], [JA - 0.3, 'denkt', 0.4], [NEIN - 0.2, 'ertappt', 0.4], [KREIS - 0.02, 'stolz', 0.4]], blink: [E.drogen0 + 0.5, KLEB1 + 0.5, E.das5 + 0.3]};
+  r: [{t: -99, a: 'krug', dy: -14}, {t: Z(T9) + 0.02, a: 'trinkt', d: 0.72}, {t: Z(TLA) + 0.16, a: 'krug', d: 0.86}, {t: DREI - 0.3, a: 'krug', dy: -58, d: 0.6}, {t: PAAR, a: 'krug', dx: 14, dy: 10, d: 0.9}, {t: RAUS - 0.2, a: 'krugRaus', dx: -34, dy: 60, d: 0.01}, {t: PROST - 0.6, a: 'krugRaus', d: 0.6}, {t: PROST + 0.3, a: 'krugRaus', dx: -14, dy: -26, d: 0.8}, {t: LOCH + 0.18, a: 'ruhe', d: 0.01}, {t: WASSER - 0.42, a: 'wasser', dx: 34, d: 0.62}, {t: SCHNITT, a: 'krug', dy: -66, d: 0.01}, {t: T9 - 0.3, a: 'krug', dy: -14, d: 0.4}],
+  l: [{t: -99, a: 'ruhe'}, {t: E.ich0 - 0.05, a: 'abwehr', dx: -26, d: 0.8}, {t: EINS - 0.24, a: 'ruhe', d: 0.9}, {t: KLEB1 - 0.62, a: 'klebt', dx: -14, d: 0.62}, {t: KLEB1 + 0.24, a: 'ruhe', d: 0.6}, {t: KLEB2 - 0.5, a: 'herz', dy: 18, dx: 20, d: 0.5}, {t: KLEB2 + 0.24, a: 'ruhe', d: 0.6}, {t: REIN - 0.05, a: 'ruhe', d: 0.9}, {t: E.weil6, a: 'ruhe'}, {t: E.dass6, a: 'schulterz', d: 0.8}, {t: SCHNITT, a: 'wasser', dy: -86, dx: 14, d: 0.01}, {t: T9 - 0.34, a: 'ruhe', d: 0.5}],
+  x: [[-99, 0], [Z(T9) + 0.1, 0.05], [E.ich0, -0.2, 0.6], [E.drogen0, 0.15, 0.6], [EINS, -0.6, 0.55], [DREI - 0.25, 0.75, 0.5], [PAAR + 0.05, -0.85, 0.7], [KLEB1 + 0.34, -0.1, 0.5], [KLEB2 + 0.2, 0, 0.5], [RAUS - 0.2, 0.5, 0.01], [PROST + 0.35, 0, 0.6], [LOCH + 0.18, 0, 0.01], [KOPF + 0.1, -0.5, 0.6], [WASSER + 0.1, 0.55, 0.6], [GRAU + 0.3, 0, 0.5], [SCHNITT, 0, 0.01], [KREIS + 0.02, 0, 0.32]],
+  y: [[-99, 0], [Z(T9) + 0.1, -0.5, 0.6], [Z(TLA) + 0.2, 0, 0.7], [0.14, -1, 0.34], [MIT + 0.02, 0, 0.6], [EINS, 0.75, 0.55], [DREI - 0.2, 0.2, 0.5], [PAAR, 0.1], [KLEB2 - 0.3, 0.6, 0.5], [KLEB2 + 0.2, 0, 0.5], [LOCH + 0.18, 0.35, 0.01], [E.tust5, 0.1, 0.6], [KOPF + 0.1, 0.1], [WASSER, 0.7, 0.45], [GRAU + 0.2, 0.2], [SCHNITT, 0, 0.01], [KREIS + 0.02, 0, 0.32]],
+  roll: [[-99, 0], [E.ich0, -4], [E.drogen0, 3], [EINS, -5], [DREI - 0.2, 5], [PAAR + 0.1, -5, 1], [KLEB1 + 0.4, 3], [KLEB2 + 0.1, -5], [E.schaffst8, 4], [RAUS - 0.2, 4, 0.01], [PROST, -5, 0.8], [LOCH + 0.18, -3, 0.01], [E.tust5, 5], [KOPF - 0.1, 0, 0.6], [WASSER, 5], [GRAU, -6, 1], [SCHNITT, 0, 0.01], [KREIS + 0.02, 0, 0.32]],
+  biegen: [[-99, 0], [E.ich0, -2], [E.drogen0, 1.5], [EINS, 0], [PAAR + 0.1, -5, 1], [KLEB1 + 0.4, 1.4, 0.9], [RAUS - 0.2, 0, 0.01], [PROST - 0.4, 3, 0.7], [WASSER, -1], [SCHNITT, 0, 0.01], [KREIS + 0.02, 0, 0.32]],
+  duck: [[-99, 0], [0.3, 26, 0.3], [MIT, 0, 0.7], [GRAU, 30, 1], [SCHNITT, 0, 0.01]], heb: [[-99, 0], [0.3, 0.6, 0.3], [MIT, 0], [KLEB2, 0.5, 0.5], [REIN, 0], [E.dass6, 0.8], [GRAU, 0]],
+  miene: [[-99, 'stolz'], [Z(T9) + 0.1, 'zu', 0.4], [Z(TLA) + 0.3, 'stolz', 0.5], [0.12, 'ertappt', 0.24], [MIT + 0.02, 'genervt', 0.35], [E.ich0 - 0.02, 'stolz', 0.4], [EINS, 'ertappt', 0.4], [DREI - 0.1, 'grinst', 0.4], [PAAR + 0.2, 'ernst', 0.5], [KLEB1 + 0.1, 'stolz', 0.5], [KLEB2 - 0.05, 'grinst', 0.4], [E.schaffst8 - 0.1, 'ernst', 0.5], [JA_F, 'denkt', 0.4], [RAUS - 0.2, 'froh', 0.01], [PROST - 0.1, 'lacht', 0.4], [LOCH + 0.18, 'ernst', 0.01], [E.tust5 + 0.1, 'denkt', 0.5], [E.angst6 - 0.1, 'angst', 0.4], [WASSER, 'sorge', 0.4], [GRAU + 0.1, 'traurig', 0.5], [SCHNITT, 'ruhig', 0.01], [KREIS - 0.02, 'stolz', 0.4]], blink: [E.drogen0 + 0.5, KLEB1 + 0.5, E.das5 + 0.3]};
 // der Typ neben dir: wach, freundlich, trinkt Wasser
 const TYP_R: Rolle = {k: 7, r: [{t: -99, a: 'ruhe'}, {t: REIN, a: 'ruhe', d: 0.9}], l: [{t: -99, a: 'wasser', dx: 46, dy: 6}, {t: PROST - 0.7, a: 'wasser', dy: -90, d: 0.7}, {t: LOCH + 0.18, a: 'wasser', d: 0.01}],
   x: [[-99, 0.7], [KLEB1 - 0.3, 0.85, 0.5], [KLEB1 + 0.1, 0.2, 0.45], [KLEB2, 0.75, 0.6], [RAUS, 0.7], [E.dass6 - 0.1, -1, 0.7]], y: [[-99, 0], [KLEB1 + 0.1, 0.95, 0.4], [KLEB2, 0, 0.6]], roll: [[-99, 3], [KLEB1 + 0.1, -5, 0.6], [KLEB2, 5, 0.9], [E.dass6, -4]], biegen: [[-99, 0], [KLEB1 - 0.02, -4, 0.35], [KLEB1 + 0.4, 1, 0.9], [E.dass6 - 0.1, -4]], miene: [[-99, 'froh'], [KLEB1, 'ertappt', 0.22], [KLEB2, 'denkt', 0.5], [RAUS, 'froh', 0.1], [PROST, 'lacht', 0.4], [KOPF, 'genervt', 0.3]], blink: [KLEB1 + 0.3]};
@@ -233,8 +235,13 @@ const Spruch: React.FC<{t: number}> = ({t}) => { const a = E.auf4 - 0.12, weg = 
 // Rotstift: nur in deinem Kopf
 const RAHMEN = 'M 96 170 C 330 128 720 138 952 160 C 1004 420 988 1160 966 1512 C 700 1552 300 1546 78 1520 C 44 1180 50 460 96 170 Z';
 const ImKopf: React.FC<{t: number}> = ({t}) => { const o = 1 - seg(t, WAND - 0.12, WAND + 0.02), a = GRAU + 0.03, fs = 760 / textBreite('LANGWEILIG?', 1, 800); return <div style={{position: 'absolute', inset: 0, opacity: o}}><Svg><Stift d={RAHMEN} p={seg(t, KOPF + 0.12, KOPF + 0.75, io)} w={13} t={t} /></Svg>{t >= a && <><Zeile x={60} b={900} y={250}><span style={{display: 'inline-block', fontSize: fs, letterSpacing: -4, color: R, padding: '14px 26px 18px', background: P, borderRadius: 24, transform: `rotate(-2deg) scale(${knall(t, a).toFixed(4)})`}}>LANGWEILIG?</span></Zeile></>}</div>; };
+// Die Zuschauerfrage, früh und groß: Schild mit der Frage, darunter JA und NEIN
+const FrueheFrage: React.FC<{t: number; y: number; ky: number; z: [string, string][][]}> = ({t, y, ky, z}) => { const a = E.ehrlich8 - 0.05, weg = seg(t, FRAGE_WEG, FRAGE_WEG + 0.2, ein); if (t < a || weg >= 1) return null; const fs = Math.min(112, ...z.map((q) => 800 / textBreite(q.map((w) => w[0]).join(' '), 1, 800)));
+  return <><div style={{position: 'absolute', left: 60, top: n2(y - 700 * weg), width: 900, height: n2(2 * fs * 1.1 + 62), background: P, border: `9px solid ${K}`, borderRadius: 40, boxSizing: 'border-box', transform: `scale(${Math.max(0.02, federSchwing(t - a, 9, 14)).toFixed(4)})`}}>{z.map((q, i) => <div key={i} style={{position: 'absolute', left: 0, right: 0, top: n2(20 + i * fs * 1.1), textAlign: 'center', whiteSpace: 'nowrap', fontFamily: F.sans, fontWeight: 800, fontSize: n2(fs), letterSpacing: -3, lineHeight: 1.1, color: K}}>{q.map(([w, k], j) => <span key={k} style={{display: 'inline-block', marginRight: j < q.length - 1 ? fs * 0.24 : 0, opacity: t >= E[k] - 0.03 ? 1 : 0.2, color: w.startsWith('ALKOHOL') && t >= E[k] - 0.03 ? R : K, transform: `scale(${(t >= E[k] - 0.03 ? knall(t, E[k] - 0.03) : 1).toFixed(4)})`}}>{w}</span>)}</div>)}</div>
+    <div style={{position: 'absolute', inset: 0, transform: `translateY(${n2((ky > 500 ? 900 : -760) * weg)}px)`}}><Knopf x={70} b={300} an={JA_F} t={t} dy={ky}>JA</Knopf><Knopf x={530} b={400} an={NEIN_F} t={t} dy={ky}>NEIN</Knopf></div></>; };
 const BildText: React.FC<{t: number}> = ({t}) => {
   if (t < PAAR + 0.08) return <Hook t={t} />;
+  if (t > KLEB2 && t < REIN + 0.1) return <FrueheFrage t={t} y={176} ky={822} z={[[['SCHAFFST', 'schaffst8'], ['DU', 'du8'], ['SILVESTER', 'silvester8']], [['OHNE', 'ohne8'], ['ALKOHOL?', 'alkohol8']]]} />;
   if (t >= E.rund3 - 0.05 && t < RAUS_E) return <Hundert t={t} />;
   if (t >= RAUS_E && t < LOCH) return <Spruch t={t} />;
   if (t >= E.warum5 - 0.05 && t < KOPF + 0.1) { const o = seg(t, E.weil6 - 0.2, E.weil6, ein); return <div style={{position: 'absolute', inset: 0, transform: `translateY(${n2(-700 * o)}px)`}}>{([['WARUM', E.warum5, 262], ['TUST DU DAS?', E.tust5, 386]] as [string, number, number][]).map(([q, a, y]) => t >= a - 0.03 && <Zeile key={q} y={y}><span style={{display: 'inline-block', fontSize: 128, letterSpacing: -5, color: P, transform: `scale(${knall(t, a - 0.03).toFixed(4)})`}}>{q}</span></Zeile>)}</div>; }
@@ -248,7 +255,7 @@ const BildText: React.FC<{t: number}> = ({t}) => {
 // ---------- Untertitel ----------
 const NO_CAP = new Set([0, 5]);
 const norm = (s: string) => s.toLowerCase().replace(/[^a-zäöüß]/g, '');
-const imBildwort = (w: Wd) => (w.line === 8 && w.start > E.ja8 - 0.02) || (w.line === 3 && w.start > E.jeden3 - 0.02) || (w.line === 4 && w.start > E.auf4 - 0.02);
+const imBildwort = (w: Wd) => w.line === 8 || (w.line === 3 && w.start > E.jeden3 - 0.02) || (w.line === 4 && w.start > E.auf4 - 0.02);
 const chunk = (ws: Wd[], max: number): Wd[][] => {
   const len = (a: Wd[]) => a.map((w) => w.text).join(' ').length;
   if (len(ws) <= max || ws.length < 2) return [ws];
@@ -301,7 +308,7 @@ export const Drogen43: React.FC = () => {
     </AbsoluteFill>
   );
 };
-export const DROGEN_ZEITEN = {FRESSE, EINS, ZWEI, DREI, PAAR, KLEB1, KLEB2, REIN, REIN_E, TOD, TOD_E, TAG, RAUS, RAUS_E, PROST, LOCH, LOCH_E, KOPF, KOPF_E, WASSER, GRAU, WAND, WAND_E, FEIERN, ZIEH, DROGE, HER, HER_E, JA, NEIN, KREIS, T9, TAP, WENDE, TLA, TLE, MAL, LT};
+export const DROGEN_ZEITEN = {JA_F, NEIN_F, FRESSE, EINS, ZWEI, DREI, PAAR, KLEB1, KLEB2, REIN, REIN_E, TOD, TOD_E, TAG, RAUS, RAUS_E, PROST, LOCH, LOCH_E, KOPF, KOPF_E, WASSER, GRAU, WAND, WAND_E, FEIERN, ZIEH, DROGE, HER, HER_E, JA, NEIN, KREIS, T9, TAP, WENDE, TLA, TLE, MAL, LT};
 export const CoverDrogen: React.FC = () => { const z = (q: string) => <div style={{color: K}}>{q}</div>; return <AbsoluteFill style={{background: P}}>
   <Svg><g transform="translate(470 1270) rotate(-5) scale(2)"><Krug t={0} voll={0.95} ueber={0.9} /></g></Svg>
   <div style={{position: 'absolute', top: 310, width: 1080, textAlign: 'center', fontFamily: F.sans, fontWeight: 600, fontSize: 36, letterSpacing: 10, color: G}}>PSYCHO-FALLE #16</div>

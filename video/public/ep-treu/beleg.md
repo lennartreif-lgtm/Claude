@@ -21,3 +21,7 @@ Fassung B (25.12.2026): ohne gesprochenen Folg-Satz, 33,8 s, out/treu42_b.mp4. D
 Posten: am besten am 27.12.2026, das Datum steht im Video auf dem Handy.
 
 Fassung C (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", out/falle15_ich_wuerde_nie_fremdgehen.mp4, 35,8 s. Diese Fassung posten, A und B sind überholt.
+
+Fixierter Kommentar, neu seit 26.12.2026 (ersetzt den alten): Zwei Stunden reden ist kein Fremdgehen. Verschweigen, dass du vergeben bist, schon.
+
+Fassung D (26.12.2026): Frage steht nach 11,5 s, direkt nach "Dass du vergeben bist, sagst du nicht." Gleiche Datei, etwa 36,2 s.

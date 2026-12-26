@@ -15,3 +15,7 @@ Bildunterschrift: Schaffst du Silvester ohne Alkohol? Ja oder nein. #psychologie
 Fixierter Kommentar: Was ist schlimmer: jedes Wochenende saufen oder jedes Wochenende kiffen? Harmlos ist beides nicht.
 
 Fassung 2 (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", 30,4 s, gleiche Datei. Die Frage steht noch am Ende, der Text ist älter als die Regel zur frühen Frage.
+
+Fixierter Kommentar, neu seit 26.12.2026 (ersetzt den alten): Für mich ist Bier genauso eine Droge wie ein Joint. Wer sieht das anders?
+
+Fassung 3 (26.12.2026): Frage steht nach 7,8 s, direkt nach "Dich nennst du gesellig." Gleiche Datei, etwa 30,6 s.

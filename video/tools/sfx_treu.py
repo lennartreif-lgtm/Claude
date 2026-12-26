@@ -1,14 +1,18 @@
 """Geräuschliste für Paket 42: Zeiten aus timeline.json, dieselben Formeln wie der Zeitplan in src/Treu42.tsx. python3 tools/sfx_treu.py"""
 import json
 import math
-E = json.load(open("public/ep-treu/timeline.json", encoding="utf-8"))["ev"]
+import re
+ALT = [0, 1, 2, 3, 10, 4, 5, 6, 7, 8, 9, 11, 12]  # neue Zeile -> Nummer, mit der der Film gebaut ist
+TL = json.load(open("public/ep-treu/timeline.json", encoding="utf-8"))
+E = {re.sub(r"\d+$", lambda m: str(ALT[int(m.group())]), k): v for k, v in TL["ev"].items()}
+S_E = [w["end"] for w in TL["words"] if ALT[w["line"]] == 9][-1]
 fr, auf = (lambda s: round(s * 30) / 30), (lambda s: math.floor(s * 30) / 30)
 FRESSE, WEIT, DREH, KUGEL, RUNTER = auf(E["fresse0"]), fr(E["z1"] - 0.3), fr(E["solange1"] - 0.16), fr(E["z2"] - 0.5), fr(E["party2"] - 0.16)
 STUNDEN, ZU_DIR, SATZ, SCHLUCK, SUMM = fr(E["redet3"] - 0.1), fr(E["dass3"] - 0.3), fr(E["vergeben3"] - 0.1), fr(E["sagst3"] - 0.02), fr(E["z4"] - 0.42)
 LEUCHT, OBEN, UM, LINSE = auf(E["leuchtet4"]), fr(E["komm4"] - 0.3), fr(E["drehst5"] - 0.02), fr(E["z6"] - 0.62)
 SPOT, HELL, KRONE, AUSREDE, DOCH = LINSE + 0.5, fr(E["und8"] - 0.12), fr(E["fuehlt8"] - 0.1), fr(E["ist8"] - 0.1), auf(E["doch9"])
-OBEN2, AUFD, REIN, LICHTAUS, AUGE = fr(E["du9"] + 0.1), fr(E["hast9"] + 0.06), fr(E["den9"] - 0.02), fr(E["z10"] - 0.52), fr(E["z10"] - 0.34)
-JA, NEIN, T9, TAP, TLA = auf(E["ja10"]), auf(E["nein10"]), fr(E["nein10"] + 0.84), fr(E["mir11"] + 0.06), fr(E["das12"] + 0.02)
+OBEN2, AUFD, REIN, LICHTAUS, AUGE = fr(E["du9"] + 0.1), fr(E["hast9"] + 0.06), fr(E["den9"] - 0.02), fr(S_E + 0.2), fr(S_E + 0.38)
+JA, NEIN, T9, TAP, TLA = fr(S_E + 0.78), fr(S_E + 0.92), fr(S_E + 1.42), fr(E["mir11"] + 0.06), fr(E["das12"] + 0.02)
 ENDE = E["end"]
 L = []
 def g(t, was, ziel, **k): L.append({"t": round(t, 3), "was": was, "ziel": ziel, **k})
@@ -60,8 +64,9 @@ g(E["dich9"] + 0.1, "Bettdecke", -20, synth="stoff")
 g(LICHTAUS, "sie macht die Lampe aus", -7, treffer=1.0, probe="249931", start=0.94, dur=0.35, raum=0.35, pan=0.35)
 g(AUGE + 0.05, "Auge geht auf", -14, probe="402238", start=0.1, dur=0.8, pan=[-0.3, 0.3], weg=0.4)
 party(AUGE + 0.1, T9 + 1.0, -21, 0.2, auf=0.5, weg=0.6)
+g(auf(E["ja10"]), "JA früh", -14, synth="plopp", pan=-0.3); g(auf(E["nein10"]), "NEIN früh", -14, synth="plopp", pan=0.3); g(E["ehrlich10"] - 0.05, "Schild mit der Frage", -13, synth="plakette", raum=0.15)
 g(JA, "JA", -16, synth="plopp"); g(NEIN, "NEIN", -16, synth="plopp")
-g(NEIN + 0.36, "Stift kreist beides ein", -11, probe="46629", start=0.1, dur=0.5, pan=[-0.5, 0.5], weg=0.08)
+g(S_E + 1.0, "Stift kreist beides ein", -11, probe="46629", start=0.1, dur=0.5, pan=[-0.5, 0.5], weg=0.08)
 g(T9, "Bild wird Video im Handy", -16, probe="402238", start=0.1, dur=0.7, weg=0.4)
 g(TAP, "Tippen auf Folgen", -9, treffer=3.12, probe="428634", start=3.05, dur=0.22, hp=200)
 g(TAP + 0.05, "gefolgt", -17, synth="pling", raum=0.2)

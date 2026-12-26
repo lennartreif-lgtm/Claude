@@ -2,12 +2,12 @@
 [provokation] Treu sein ist leicht, solange dich keiner will.
 [ertappt] Samstag, Party. Jemand lächelt dich an.
 Ihr redet zwei Stunden. Dass du vergeben bist, sagst du nicht.
+[frage] Ehrlich: Fängt Fremdgehen da schon an? Ja oder nein.
 [ertappt] Dein Handy leuchtet auf: „Komm gut heim. Ich lieb dich.“
 Du drehst es um.
 [frage] Warum tust du das?
 [staunen] Weil du wissen willst, ob du noch jemanden kriegen könntest.
 Das fühlt sich gut an. Und dein Kopf sagt: Ist ja nichts passiert.
 [provokation] Doch. Du hast gerade den Menschen versteckt, der dich liebt.
-[frage] Ehrlich: Fängt Fremdgehen da schon an? Ja oder nein.
 [provokation] Folg mir. Morgen bist du wieder dran.
 [provokation] Und bevor du das nächste Mal sagst:
