@@ -1,4 +1,4 @@
-# Ich tu keinem Tier was. (Paket 45, 26.12.2026, Freigabe des Nutzers offen)
+# Ich tu keinem Tier was. (Paket 45, 26.12.2026, zurückgestellt: trifft wieder vor allem Tierfreunde, der Nutzer will eine breitere Zielgruppe)
 
 Auftrag: "ein neuer Text, wo du 2 Lager auf jeden Fall in den Kommentaren hast, wo du sehr stark provozierst ... und eben eine Doppelmoral aufzeigst."
 
