@@ -6,7 +6,7 @@ Ein Test ändert eine Sache. Er gilt als entschieden, wenn die Kurve der Zuschau
 |---|---|---|---|---|
 | 1 | #15 Fremdgehen | kein gesprochener Folg-Satz, 33,8 s statt 36,6 s | Verlust in den letzten 4 s der Bindungskurve. #9 fiel dort von 17 auf etwa 10 % | offen |
 | 2 | #16 | 28,1 s (Ich nehm keine Drogen.) | Abschluss und Sehdauer in Sekunden gegen #9 bis #15 | gebaut, posten am 29.12.2026 |
-| 3 | #17 | neuer Schnitt: Wörter groß im Bild statt Untertitelbalken, zwei Schriften, ganze Bilder kippen in Rot und Nacht (Nicht alle Männer., 35 s) | Anteil nach 3 s und mittlere Sehdauer gegen #9 bis #16, Shares je 1.000 | gebaut, posten Anfang Januar 2027 |
+| 3 | #17 | neuer Schnitt: Wörter groß im Bild statt Untertitelbalken, zwei Schriften, ganze Bilder kippen in Rot und Nacht (Nicht alle Männer., 38 s, zweite Fassung mit ruhigen Figuren und Frauenstimme im Zitat) | Anteil nach 3 s und mittlere Sehdauer gegen #9 bis #16, Shares je 1.000 | gebaut, posten Anfang Januar 2027 |
 | 4 | #18 | "Warum tust du das?" fällt weg, die Erklärung bleibt | Bindung an der Stelle, Kommentare je 1.000 | offen |
 | 5 | #19 | harte deutsche Zahl als Höhepunkt (wie #7 und #8) | geteilt und gemerkt je 1.000 | offen |
 

@@ -918,6 +918,17 @@ if voice is not None:
         leg(y, 0, glas(2100), 0.7); leg(y, 0.07, klick(), 1.0); leg(y, 0.1, tone(1760, 0.16, 26), 0.45)
         return y
 
+    def pfiff():
+        # Hinterherpfeifen: ein Ton steigt, Pause, der zweite steigt und fällt. Reiner Ton mit etwas Atem (Paket 44)
+        def zug_(dur, fs):
+            x = np.arange(int(dur * SR)) / SR
+            f = np.interp(x / dur, np.linspace(0, 1, len(fs)), fs) * (1 + 0.004 * np.sin(2 * pi * 31 * x))
+            ph = 2 * pi * np.cumsum(f) / SR
+            h = np.minimum(1, x / 0.03) * np.minimum(1, (dur - x) / 0.06)
+            r = rng.standard_normal(len(x)) * 0.05
+            return ((np.sin(ph) + 0.07 * np.sin(2 * ph) + r) * h).astype(np.float32)
+        return np.concatenate([zug_(0.27, [1050, 1300, 1950, 2250]), np.zeros(int(0.07 * SR), np.float32), zug_(0.46, [1150, 1750, 1900, 1500, 1050, 850])])
+
     # Unter dem Video liegt SYNTHTOPIA (Nutzer, 18.12.2026): kein Raum, keine Bässe, nur trockene Akzente.
     # Geräuschliste aus sfx.json (Cutter, 19.12.2026): nie zwei gleichzeitig, Stille am Höhepunkt.
     liste = json.load(open(f"{OUT}/sfx.json", encoding="utf-8")) if os.path.exists(f"{OUT}/sfx.json") else {"sfx": []}  # vor dem Cutter: nur Stimme

@@ -2,14 +2,14 @@
  "echt": true,
  "sfx": [
   {
-   "t": 0.313,
+   "t": 0.38,
    "was": "Rot auf Fresse",
    "ziel": -7,
    "synth": "plakette",
    "raum": 0.1
   },
   {
-   "t": 0.333,
+   "t": 0.4,
    "was": "Schlag unter Fresse",
    "ziel": -9,
    "synth": "boom",
@@ -19,7 +19,7 @@
    }
   },
   {
-   "t": 0.65,
+   "t": 0.783,
    "was": "zurück auf Papier",
    "ziel": -17,
    "probe": "389458",
@@ -30,7 +30,7 @@
    "raum": 0.2
   },
   {
-   "t": 1.28,
+   "t": 1.813,
    "was": "Punkt fällt",
    "ziel": -13,
    "synth": "tropfen",
@@ -39,7 +39,7 @@
    }
   },
   {
-   "t": 1.35,
+   "t": 1.883,
    "was": "Punkt wächst zur Nacht",
    "ziel": -12,
    "probe": "208824",
@@ -50,410 +50,9 @@
    "raum": 0.3
   },
   {
-   "t": 1.6,
+   "t": 2.133,
    "was": "Nachtwind",
    "ziel": -22,
-   "synth": "wind",
-   "args": {
-    "dur": 4.03,
-    "weg": 0.25,
-    "auf": 0.2
-   },
-   "lp": 700,
-   "bett": true,
-   "breit": true,
-   "duck": 3
-  },
-  {
-   "t": 2.15,
-   "was": "Schritt auf der Straße",
-   "ziel": -19,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.4,
-   "raum": 0.45
-  },
-  {
-   "t": 2.72,
-   "was": "Schritt auf der Straße",
-   "ziel": -18,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.4,
-   "raum": 0.45
-  },
-  {
-   "t": 3.101,
-   "was": "Reizwort Angst",
-   "ziel": -15,
-   "probe": "402238",
-   "start": 0.12,
-   "dur": 0.34,
-   "weg": 0.15,
-   "pan": 0.0,
-   "raum": 0.12
-  },
-  {
-   "t": 3.3,
-   "was": "Schritt auf der Straße",
-   "ziel": -17,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.4,
-   "raum": 0.45
-  },
-  {
-   "t": 3.967,
-   "was": "Laterne geht an",
-   "ziel": -9,
-   "probe": "249931",
-   "raum": 0.35,
-   "pan": -0.4
-  },
-  {
-   "t": 4.067,
-   "was": "Laterne brummt",
-   "ziel": -23,
-   "synth": "neon",
-   "pan": -0.4
-  },
-  {
-   "t": 4.767,
-   "was": "Nacht wird Türrahmen",
-   "ziel": -14,
-   "probe": "389458",
-   "pan": [
-    0.3,
-    -0.2
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 5.327,
-   "was": "Türklinke",
-   "ziel": -15,
-   "synth": "verriegeln",
-   "raum": 0.3,
-   "pan": 0.4
-  },
-  {
-   "t": 5.427,
-   "was": "Nachtwind",
-   "ziel": -30,
-   "synth": "wind",
-   "args": {
-    "dur": 4.87,
-    "weg": 0.25,
-    "auf": 0.2
-   },
-   "lp": 420,
-   "bett": true,
-   "breit": true,
-   "duck": 3
-  },
-  {
-   "t": 6.054,
-   "was": "Schlüssel klirrt",
-   "ziel": -11,
-   "synth": "schluessel",
-   "args": {
-    "art": "holz"
-   },
-   "raum": 0.15
-  },
-  {
-   "t": 7.017,
-   "was": "Schlüssel klirrt leise",
-   "ziel": -17,
-   "synth": "schluessel",
-   "args": {
-    "art": "holz",
-    "var": 1
-   },
-   "raum": 0.15
-  },
-  {
-   "t": 7.755,
-   "was": "Schritt auf der Straße",
-   "ziel": -14,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": 0.5,
-   "raum": 0.45
-  },
-  {
-   "t": 8.195,
-   "was": "Schritt auf der Straße",
-   "ziel": -14,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": 0.25,
-   "raum": 0.45
-  },
-  {
-   "t": 8.635,
-   "was": "Schritt auf der Straße",
-   "ziel": -14,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": 0.0,
-   "raum": 0.45
-  },
-  {
-   "t": 9.075,
-   "was": "Schritt auf der Straße",
-   "ziel": -14,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.25,
-   "raum": 0.45
-  },
-  {
-   "t": 9.515,
-   "was": "Schritt auf der Straße",
-   "ziel": -14,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.5,
-   "raum": 0.45
-  },
-  {
-   "t": 9.88,
-   "was": "Hand kommt",
-   "ziel": -11,
-   "probe": "389458",
-   "pan": [
-    0.4,
-    0
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 10.28,
-   "was": "Hand deckt zu",
-   "ziel": -8,
-   "synth": "klatscher",
-   "raum": 0.05
-  },
-  {
-   "t": 10.667,
-   "was": "Kamera zurück",
-   "ziel": -15,
-   "probe": "389458",
-   "pan": [
-    0,
-    0.3
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 11.787,
-   "was": "Bildhälfte schiebt sich herein",
-   "ziel": -13,
-   "synth": "wisch",
-   "pan": -0.4
-  },
-  {
-   "t": 12.9,
-   "was": "Rot auf Und",
-   "ziel": -9,
-   "synth": "boom",
-   "args": {
-    "dur": 0.7,
-    "f0": 46
-   }
-  },
-  {
-   "t": 13.104,
-   "was": "sie wird hinausgeschoben",
-   "ziel": -12,
-   "probe": "389458",
-   "pan": [
-    0.2,
-    -0.8
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 14.437,
-   "was": "Herzschlag",
-   "ziel": -17,
-   "synth": "herz",
-   "lp": 220
-  },
-  {
-   "t": 15.637,
-   "was": "Herzschlag",
-   "ziel": -15,
-   "synth": "herz",
-   "lp": 220
-  },
-  {
-   "t": 15.867,
-   "was": "Sog ins Auge",
-   "ziel": -12,
-   "probe": "208824",
-   "start": 1.3,
-   "dur": 0.62,
-   "auf": 0.15,
-   "weg": 0.04,
-   "raum": 0.3
-  },
-  {
-   "t": 16.727,
-   "was": "Pupille setzt sich",
-   "ziel": -13,
-   "synth": "plopp"
-  },
-  {
-   "t": 17.5,
-   "was": "Ruf bläht sich auf",
-   "ziel": -9,
-   "synth": "boom",
-   "args": {
-    "dur": 0.8,
-    "f0": 52
-   }
-  },
-  {
-   "t": 17.51,
-   "was": "Reizwort Ruf",
-   "ziel": -13,
-   "probe": "402238",
-   "start": 0.12,
-   "dur": 0.34,
-   "weg": 0.15,
-   "pan": 0.0,
-   "raum": 0.12
-  },
-  {
-   "t": 18.315,
-   "was": "sie, winzig",
-   "ziel": -17,
-   "synth": "pick",
-   "pan": 0.5
-  },
-  {
-   "t": 18.983,
-   "was": "Kreis löst sich",
-   "ziel": -17,
-   "probe": "389458",
-   "pan": [
-    0,
-    -0.3
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 20.074,
-   "was": "Hand streicht übers Haar",
-   "ziel": -18,
-   "synth": "stoff",
-   "args": {
-    "dur": 0.3
-   },
-   "pan": -0.3
-  },
-  {
-   "t": 20.494,
-   "was": "Hand streicht übers Haar",
-   "ziel": -18,
-   "synth": "stoff",
-   "args": {
-    "dur": 0.3
-   },
-   "pan": -0.3
-  },
-  {
-   "t": 20.804,
-   "was": "Reizwort Schatz",
-   "ziel": -16,
-   "probe": "402238",
-   "start": 0.12,
-   "dur": 0.34,
-   "weg": 0.15,
-   "pan": 0.0,
-   "raum": 0.12
-  },
-  {
-   "t": 20.914,
-   "was": "Hand streicht übers Haar",
-   "ziel": -18,
-   "synth": "stoff",
-   "args": {
-    "dur": 0.3
-   },
-   "pan": -0.3
-  },
-  {
-   "t": 21.334,
-   "was": "Hand streicht übers Haar",
-   "ziel": -18,
-   "synth": "stoff",
-   "args": {
-    "dur": 0.3
-   },
-   "pan": -0.3
-  },
-  {
-   "t": 21.454,
-   "was": "Uhr tickt in die Stille",
-   "ziel": -19,
-   "probe": "418896",
-   "start": 0.0,
-   "dur": 0.75,
-   "raum": 0.2,
-   "weg": 0.1
-  },
-  {
-   "t": 21.754,
-   "was": "Hand streicht übers Haar",
-   "ziel": -18,
-   "synth": "stoff",
-   "args": {
-    "dur": 0.3
-   },
-   "pan": -0.3
-  },
-  {
-   "t": 22.267,
-   "was": "Kamera folgt ihr",
-   "ziel": -14,
-   "probe": "389458",
-   "pan": [
-    -0.4,
-    0.5
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 22.367,
-   "was": "Nachtwind",
-   "ziel": -21,
    "synth": "wind",
    "args": {
     "dur": 3.5,
@@ -466,74 +65,221 @@
    "duck": 3
   },
   {
-   "t": 22.927,
-   "was": "Schritt auf der Straße",
+   "t": 3.787,
+   "was": "Reizwort Angst",
    "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.35,
-   "raum": 0.45
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.34,
+   "weg": 0.15,
+   "pan": 0.0,
+   "raum": 0.12
   },
   {
-   "t": 23.487,
-   "was": "Schritt auf der Straße",
-   "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.35,
-   "raum": 0.45
+   "t": 4.733,
+   "was": "Laterne geht an",
+   "ziel": -9,
+   "probe": "249931",
+   "raum": 0.35,
+   "pan": -0.4
   },
   {
-   "t": 24.047,
-   "was": "Schritt auf der Straße",
-   "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "lp": 900,
-   "pan": -0.35,
-   "raum": 0.45
+   "t": 4.833,
+   "was": "Laterne brummt",
+   "ziel": -23,
+   "synth": "neon",
+   "pan": -0.4
   },
   {
-   "t": 24.618,
-   "was": "er hebt die Hände",
-   "ziel": -19,
+   "t": 5.283,
+   "was": "Häuser sinken, Kugel kommt",
+   "ziel": -15,
+   "probe": "389458",
+   "pan": [
+    -0.2,
+    0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 5.533,
+   "was": "Stimmen im Club",
+   "ziel": -23,
+   "probe": "266191",
+   "start": 1.0,
+   "dur": 2.39,
+   "auf": 0.3,
+   "weg": 0.3,
+   "lp": 1800,
+   "bett": true,
+   "breit": true,
+   "duck": 3
+  },
+  {
+   "t": 6.2,
+   "was": "Hand auf der Schulter",
+   "ziel": -12,
    "synth": "stoff",
    "args": {
-    "dur": 0.4
-   }
+    "dur": 0.22
+   },
+   "pan": -0.3
   },
   {
-   "t": 25.547,
-   "was": "Punkt fällt",
-   "ziel": -12,
-   "synth": "tropfen",
-   "args": {
-    "f0": 420
-   }
+   "t": 7.387,
+   "was": "Kugel geht auf",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    0.4,
+    -0.2
+   ],
+   "raum": 0.2
   },
   {
-   "t": 25.617,
-   "was": "Punkt wächst rot",
+   "t": 7.937,
+   "was": "Pfiff",
    "ziel": -11,
+   "synth": "pfiff",
+   "pan": -0.55,
+   "raum": 0.25
+  },
+  {
+   "t": 9.167,
+   "was": "Kamera fährt zurück",
+   "ziel": -13,
    "probe": "208824",
    "start": 1.35,
    "dur": 0.6,
    "auf": 0.1,
-   "weg": 0.12,
+   "weg": 0.15,
    "raum": 0.3
   },
   {
-   "t": 26.067,
-   "was": "Rot ist voll",
+   "t": 12.423,
+   "was": "98",
+   "ziel": -9,
+   "synth": "stempel"
+  },
+  {
+   "t": 12.523,
+   "was": "Reihen werden rot",
+   "ziel": -17,
+   "synth": "ticks",
+   "args": {
+    "n": 10,
+    "dt": 0.055,
+    "f": 2200
+   }
+  },
+  {
+   "t": 14.113,
+   "was": "Reizwort Männer",
+   "ziel": -15,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.34,
+   "weg": 0.15,
+   "pan": 0.0,
+   "raum": 0.12
+  },
+  {
+   "t": 14.4,
+   "was": "Fahrt ins Rot",
+   "ziel": -12,
+   "probe": "208824",
+   "start": 1.3,
+   "dur": 0.6,
+   "auf": 0.12,
+   "weg": 0.05,
+   "raum": 0.3
+  },
+  {
+   "t": 15.41,
+   "was": "Tür sitzt",
+   "ziel": -14,
+   "synth": "holz",
+   "args": {
+    "f0": 180
+   }
+  },
+  {
+   "t": 15.413,
+   "was": "Türklinke",
+   "ziel": -13,
+   "synth": "verriegeln",
+   "raum": 0.3,
+   "pan": 0.3
+  },
+  {
+   "t": 15.533,
+   "was": "Nachtwind",
+   "ziel": -24,
+   "synth": "wind",
+   "args": {
+    "dur": 3.37,
+    "weg": 0.25,
+    "auf": 0.2
+   },
+   "lp": 600,
+   "bett": true,
+   "breit": true,
+   "duck": 3
+  },
+  {
+   "t": 15.553,
+   "was": "Tür geht auf",
+   "ziel": -21,
+   "synth": "knarren",
+   "args": {
+    "dur": 0.6
+   },
+   "pan": 0.3,
+   "raum": 0.2
+  },
+  {
+   "t": 17.262,
+   "was": "einer",
+   "ziel": -17,
+   "synth": "boom",
+   "args": {
+    "dur": 0.9,
+    "f0": 44
+   }
+  },
+  {
+   "t": 18.48,
+   "was": "Hand kommt",
    "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    0.4,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 18.88,
+   "was": "Hand deckt zu",
+   "ziel": -8,
+   "synth": "klatscher",
+   "raum": 0.05
+  },
+  {
+   "t": 19.233,
+   "was": "Kamera zurück",
+   "ziel": -15,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 20.8,
+   "was": "Rot auf Warum",
+   "ziel": -10,
    "synth": "boom",
    "args": {
     "dur": 0.7,
@@ -541,8 +287,26 @@
    }
   },
   {
-   "t": 27.801,
-   "was": "Reizwort angegriffen",
+   "t": 21.659,
+   "was": "Herzschlag",
+   "ziel": -15,
+   "synth": "herz",
+   "lp": 220
+  },
+  {
+   "t": 21.7,
+   "was": "Sog ins Auge",
+   "ziel": -12,
+   "probe": "208824",
+   "start": 1.3,
+   "dur": 0.56,
+   "auf": 0.15,
+   "weg": 0.04,
+   "raum": 0.3
+  },
+  {
+   "t": 22.51,
+   "was": "Reizwort unsicher",
    "ziel": -14,
    "probe": "402238",
    "start": 0.12,
@@ -552,64 +316,131 @@
    "raum": 0.12
   },
   {
-   "t": 27.941,
+   "t": 22.593,
+   "was": "Pupille setzt sich",
+   "ziel": -13,
+   "synth": "plopp"
+  },
+  {
+   "t": 23.15,
+   "was": "Kamera kommt näher",
+   "ziel": -15,
+   "probe": "389458",
+   "pan": [
+    0,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 23.87,
+   "was": "Reizwort gegrapscht",
+   "ziel": -15,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.34,
+   "weg": 0.15,
+   "pan": -0.2,
+   "raum": 0.12
+  },
+  {
+   "t": 24.47,
+   "was": "Reizwort gepfiffen",
+   "ziel": -15,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.34,
+   "weg": 0.15,
+   "pan": 0.2,
+   "raum": 0.12
+  },
+  {
+   "t": 25.113,
+   "was": "Rot auf fühlt",
+   "ziel": -9,
+   "synth": "plakette",
+   "raum": 0.1
+  },
+  {
+   "t": 25.133,
+   "was": "Schlag unter Rot",
+   "ziel": -11,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 25.85,
    "was": "Dampf aus den Ohren",
    "ziel": -14,
    "probe": "405756",
    "start": 1.9,
-   "dur": 1.5,
+   "dur": 1.18,
    "hp": 1500,
    "auf": 0.08,
-   "weg": 0.5,
+   "weg": 0.3,
    "breit": true
   },
   {
-   "t": 28.533,
-   "was": "Ja",
-   "ziel": -9,
-   "synth": "stempel"
+   "t": 26.383,
+   "was": "Dampf füllt das Bild",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    -0.3,
+    0.3
+   ],
+   "raum": 0.2
   },
   {
-   "t": 29.181,
-   "was": "nein",
-   "ziel": -10,
-   "synth": "stempel",
-   "pan": 0.4
-  },
-  {
-   "t": 29.683,
-   "was": "Fahne geht hoch",
+   "t": 28.267,
+   "was": "Decke legt sich um sie",
    "ziel": -13,
    "synth": "stoff",
    "args": {
-    "dur": 0.6
+    "dur": 0.5
    },
-   "raum": 0.1
+   "pan": 0.2
   },
   {
-   "t": 30.425,
-   "was": "Fahne flattert",
-   "ziel": -20,
-   "synth": "flaps",
+   "t": 28.963,
+   "was": "nicht du",
+   "ziel": -13,
+   "synth": "holz",
    "args": {
-    "n": 9,
-    "dt": 0.09
+    "f0": 150
    },
-   "lp": 1500
+   "pan": -0.3
   },
   {
-   "t": 31.664,
-   "was": "Fahne flattert",
-   "ziel": -21,
-   "synth": "flaps",
-   "args": {
-    "n": 8,
-    "dt": 0.1
-   },
-   "lp": 1500
+   "t": 29.317,
+   "was": "Kamera zu ihr",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    0.3,
+    0
+   ],
+   "raum": 0.2
   },
   {
-   "t": 32.733,
+   "t": 31.289,
+   "was": "Kommentarfeld",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 32.284,
+   "was": "Pfiff von fern",
+   "ziel": -17,
+   "synth": "pfiff",
+   "pan": -0.6,
+   "raum": 0.5
+  },
+  {
+   "t": 32.767,
    "was": "Tuch weht durchs Bild",
    "ziel": -10,
    "synth": "stoff",
@@ -619,7 +450,7 @@
    "raum": 0.1
   },
   {
-   "t": 32.783,
+   "t": 32.817,
    "was": "Tuch zieht vorbei",
    "ziel": -15,
    "probe": "389458",
@@ -630,13 +461,34 @@
    "raum": 0.2
   },
   {
-   "t": 33.403,
+   "t": 34.221,
+   "was": "Fahne flattert",
+   "ziel": -22,
+   "synth": "flaps",
+   "args": {
+    "n": 6,
+    "dt": 0.12
+   },
+   "lp": 1500
+  },
+  {
+   "t": 36.183,
+   "was": "Fahne sinkt",
+   "ziel": -15,
+   "synth": "stoff",
+   "args": {
+    "dur": 0.5
+   },
+   "pan": -0.2
+  },
+  {
+   "t": 36.651,
    "was": "Karte springt auf",
    "ziel": -16,
    "synth": "plopp"
   },
   {
-   "t": 34.043,
+   "t": 37.291,
    "was": "Tippen auf Folgen",
    "ziel": -10,
    "treffer": 3.12,
@@ -646,14 +498,14 @@
    "hp": 200
   },
   {
-   "t": 34.093,
+   "t": 37.341,
    "was": "gefolgt",
    "ziel": -18,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 34.68,
+   "t": 37.847,
    "was": "Satz springt zurück",
    "ziel": -16,
    "probe": "389458",

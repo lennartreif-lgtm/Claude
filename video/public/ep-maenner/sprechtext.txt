@@ -1,13 +1,14 @@
 [provokation] Halt deine Fresse mit „Nicht alle Männer.“
 [provokation] Vor wem hat deine Freundin nachts Angst? Vor Oma?
-[ertappt] Sie kommt heim, den Schlüssel noch in der Faust.
-Sie sagt: „Da lief einer hinter mir.“
+[provokation] Wer grapscht im Club beim Vorbeigehen?
+[provokation] Wer pfeift Frauen hinterher?
+[staunen] Stimmt, nicht alle. Aber werden Frauen belästigt, sind achtundneunzig von hundert Verdächtigen Männer.
+[ertappt] Deine Freundin kommt zitternd heim.
+[ertappt] „Mir ist grad einer nachgelaufen.“
 [ertappt] Du sagst: „Nicht alle Männer.“
-[provokation] Sie hat Angst. Und du verteidigst dich.
 [frage] Warum tust du das?
-[staunen] Weil du mehr Angst um deinen Ruf hast als um sie.
-[ertappt] Du willst hören: „Du doch nicht, Schatz.“
-[provokation] Der Typ hinter ihr hätte auch gesagt: „Nicht alle Männer.“
-[frage] Ehrlich: Fühlst du dich gerade angegriffen? Ja oder nein.
-[ertappt] Ganz ruhig. Wir wollen nur zum Nachdenken anregen.
+[staunen] Weil du unsicher bist. Wer nie gegrapscht oder gepfiffen hat, fühlt sich nicht angegriffen.
+[provokation] Sie hat Angst. Sie braucht Trost, nicht du.
+[frage] Frauen: Wann hat euch zuletzt einer hinterhergepfiffen?
+[ertappt] Ganz ruhig, Junge. Wenn du nicht so bist, meinen wir nicht dich.
 [provokation] Und bevor du das nächste Mal sagst:

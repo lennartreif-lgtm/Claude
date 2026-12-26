@@ -43,6 +43,11 @@ Nicht getestet: KugelAudio (7B, braucht etwa 19 GB Grafikspeicher), Fish/OpenAud
 (kein Deutsch), edge-tts (WebSocket, geht durch den Proxy der Cloud-Sitzung nicht), ElevenLabs und
 Gemini TTS (Schlüssel vom Nutzer abgelehnt).
 
+## Frauenstimme für Zitate (26.12.2026)
+
+`qwen_frau.wav/.txt`: mit Qwen3-TTS VoiceDesign entworfen (Anfang 20, klar, leicht hauchig, wie eine Sprachnachricht), keine echte Person.
+Einsatz: `--stimme tools/stimmen/qwen_frau`, immer wenn eine Frau zitiert wird. Erzähler bleibt Stimme E.
+
 ## Einrichten in einer neuen Cloud-Sitzung
 
     uv venv -p 3.12 qwen
