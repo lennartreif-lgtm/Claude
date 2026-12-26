@@ -29,6 +29,10 @@ Anlass war der Kanal @zukunftgesund (Screenshot des Nutzers). Er ist ohne Anmeld
 10. „Ich will nur einen ehrlichen Mann.“ Er trägt auf jedem Foto eine Cap und hat wenig Haare: Betrug. Dein Filter macht dir eine neue Nase: nur ein Filter. „Filter macht doch jeder“ gegen „Dann beschwer dich nicht über die Cap“.
 11. „Geld ist mir egal.“ Deine zweite Frage beim Date: „Und was machst du beruflich?“ Fragt er dich nach deinem Gehalt, ist er unverschämt. „Ich will nur Sicherheit“ gegen „Dann sag's doch einfach“.
 
+12. „Jede Frau soll leben, wie sie will.“ Deine Freundin ist 21 und will ein Kind statt Karriere. Du: „Du wirfst dein Leben weg.“ „Mit 21 ist das viel zu früh“ gegen „Ihr Leben, ihre Entscheidung“. (Anlass: Podcast-Beschreibung zu @zukunftgesund auf podcast.de, dort die Frage, warum eine junge Frau sich dafür erklären muss.)
+13. „Frauen halten zusammen.“ Eine verteidigt einen Mann, und du nennst sie „Pick me“. „Die will doch nur Männern gefallen“ gegen „Sie hat halt eine andere Meinung“. (Anlass: ihre frühere Bio „Pick me Girl aus Leidenschaft“, laut raptastisch.net vom 18.09.2026.)
+14. „Ich such was Ernstes.“ Dabei schreibst du mit drei anderen. Macht er das, ist er ein Player. „Bis es fest ist, bin ich frei“ gegen „Dann such nichts Ernstes“.
+
 ## Breite Themen, ab 26.12.2026 zuerst nehmen (Zielgruppe: Männer und Frauen, 17 bis 45)
 
 1. „Ich würde nie klauen.“ Zu viel Rückgeld. Entwurf in `video/public/ep-rueckgeld/`. Zurückgestellt am 26.12.2026: Einstecken ist ein Geständnis, das bringt wenig Kommentare. Für #20 stattdessen „Ich bin erwachsen.“ (Lohn da, zu Hause nichts abgeben), `video/public/ep-lohn/`.

@@ -1,10 +1,13 @@
-# Checkliste für jeden Text (27.12.2026, Zustimmung des Nutzers offen)
+# Checkliste für jeden Text (gilt ab 27.12.2026, vom Nutzer ergänzt: "ich erwarte es ab jetzt von dir")
 
 Zusammengezogen aus allen Rückmeldungen des Nutzers. Der autor füllt sie vor der Abgabe aus, der regisseur prüft jeden Punkt einzeln und schreibt die Textzeile dahinter, die ihn erfüllt. Fehlt ein Punkt, sieht der Nutzer den Text nicht.
 
+## Wohin der Kanal will (Nutzer, 27.12.2026)
+Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. Darum zeigen wir zuerst die Doppelmoral von Frauen: Sie fühlen sich gemeint, und Männer kommen dazu. Ziel ist das Gleichgewicht. Danach zeigen wir Doppelmoral überall im Leben. Der analyst prüft nach jedem Video, wer zuschaut und kommentiert. Verschiebt sich das Publikum, verschieben sich Thema und Alter der Lager mit, und diese Seite wird angepasst.
+
 ## Thema
-1. Beide Lager sind 16 bis 25 Jahre alt. Eltern und Chefs zählen nicht.
-2. Doppelmoral aus dem Alltag, gern die von Frauen. Dazwischen Themen für alle, damit keine neue Nische entsteht. Tiere, Ernährung und Männerkritik selten.
+1. Beide Lager kommen aus dem heutigen Publikum, zurzeit 16 bis 25 Jahre. Ändert sich das Publikum, ändert sich dieser Punkt.
+2. Doppelmoral aus dem Leben, die jeder kennt. Zurzeit gern die von Frauen, im Wechsel mit Themen für alle (Freunde, Geld, Handy, Familie, Schule, Arbeit), damit keine neue Nische entsteht. Tiere, Ernährung und Männerkritik selten.
 3. Glaubwürdig: Passiert das genau so? Kennt es fast jeder? Übertreibung fliegt raus (abgelehnt: kuscheln dürfen, aber nicht schreiben).
 4. Groß genug gedacht, typische und starke Beispiele (abgelehnt: Männer zahlen nur die Rechnung, Schrank und Lampe).
 
@@ -13,6 +16,7 @@ Zusammengezogen aus allen Rückmeldungen des Nutzers. Der autor füllt sie vor d
 6. Die Ausrede der Person kommt vor und wird gegen sie gedreht.
 7. Zwei Lager mit wörtlichem Kommentar und der Zeile, die ihn auslöst. Beide können ihn stolz schreiben.
 8. Angesprochen wird "du" mit seinem Handeln, nie eine ganze Gruppe.
+8b. Hart angreifen, einmal kurz relativieren: ein Satz zeigt, dass es dem anderen genauso geht oder für beide gilt ("Ihm auch.", "Die Angst hat er auch.", "Und Männer nicht ohne Frauen."). Der Satz nimmt den Vorwurf nie zurück, und danach kommt noch eine Behauptung, der man widersprechen will.
 9. Auf "Warum tust du das?" folgt ein Gefühl (Angst, Scham, Peinlichkeit), das man beim ersten Hören versteht.
 
 ## Aufbau
