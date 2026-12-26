@@ -15,3 +15,7 @@ Ruhige Figuren, eine Geste je Satz. Der Hund zittert, sonst zappelt nichts. Böl
 | 7 Deine Angst gewinnt. Gegen seine. | Deine rote Hälfte drückt den Hund an den Rand. Auf "seine." fällt das Rot weg: nur der Hund im Dunkeln | hart | Stille, ein Winseln |
 | 8 Verbieten? | Zwei Felder: JA mit Hund, NEIN mit dir und Böller | Felder fahren auseinander | zwei Plopps |
 | 9 Und bevor du | Bild 0 kommt zurück, Folgen-Karte, Schnur brennt an | Loop | Zischen beginnt |
+
+## Fassung 2 (26.12.2026): Frage nach vorn
+
+Nutzer: "dass die zuschaue Frage viel früher kommen muss", danach "Korrekt ab jetzt immer". Reihenfolge jetzt: Haken, Doch, Nacht, Zimmer, Frage mit JA und NEIN (12,2 bis 16,5 s), Kalender, Juli gegen Silvester, Handy, Angst gegen Angst, Schluss. Die Felder schließen sich über dem Zimmer, das Kalenderblatt fällt über die Felder. Nach "Gegen seine." springen JA und NEIN noch einmal klein auf, ohne Sprache. Dann schließt sich das Papier wie eine Tür vor dem Hund. Kein Stern an dieser Stelle, das sah aus, als träfe der Knall ihn.

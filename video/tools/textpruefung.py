@@ -24,7 +24,9 @@ def pruefe(p, kurz):
     if len(re.findall(r"\w+", z[0])) > 11: F.append(f"Erster Satz zu lang ({len(re.findall(r'[\w]+', z[0]))} Wörter, höchstens 11)")
     if not re.search(DU, z[1], re.I): F.append(f"Zweiter Satz spricht niemanden an: {z[1]}")
     if re.search(r"folg mir", t, re.I): F.append("Gesprochener Folg-Satz ist gestrichen (25.12.2026)")
-    if not any(re.search(r"\?.*Ja oder nein\.", q) for q in z[-3:]): F.append("Ja-oder-nein-Frage fehlt vor dem Loop-Satz")
+    fr = [i for i, q in enumerate(z) if re.search(r"\?.*Ja oder nein\.", q)]
+    if not fr: F.append("Ja-oder-nein-Frage fehlt")
+    elif sum(w["n"][:fr[0]]) > 40: F.append(f"Zuschauerfrage zu spät: nach {sum(w['n'][:fr[0]])} Wörtern, höchstens 40 (etwa 13 s)")
     if not z[-1].endswith(":"): F.append("Letzte Zeile muss mit Doppelpunkt in Satz 1 führen")
     if re.search(r"\d", t): F.append("Zahlen ausschreiben: " + ", ".join(re.findall(r"\S*\d\S*", t)))
     if re.search(r"[–—]", t): F.append("Gedankenstrich im Text")

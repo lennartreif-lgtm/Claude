@@ -21,9 +21,10 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
   Stimmen fast alle gleich zu, ist das Thema zu schwach (Nutzer zu "Ich bin gegen Kinderarbeit": "Ist nicht angreifbar genug"). Gespalten wird über eine Haltung, Beleidigungen gegen eine Gruppe bleiben verboten.
 - Möglichst eine harte, prüfbare Zahl aus Deutschland. Der denker sucht sie, der autor baut sie als Bild ein. Findet sich keine saubere Zahl, bleibt sie weg.
 - Länge: 30 bis 36 s. Nur das Testvideo aus TESTS.md hat 20 bis 30 s, also 60 bis 85 Wörter (die Stimme spricht 3 Wörter je Sekunde, Pausen eingerechnet).
-- Kein gesprochener Folg-Satz mehr. Nach der Ja-oder-nein-Frage läuft die Folgen-Animation in der Pause und unter dem Loop-Satz weiter. Vorlage: `video/src/Treu42.tsx`, ab `T9`.
+- Kein gesprochener Folg-Satz mehr. Die Folgen-Animation läuft nach dem letzten Satz in der Pause und unter dem Loop-Satz. Vorlage: `video/src/Treu42.tsx`, ab `T9`.
 - Die Erklärung nennt ein Motiv (Angst, Scham, Selbstschutz). Der Satz "Warum tust du das?" bleibt, bis Test 3 etwas anderes zeigt.
-- Schluss: Ja-oder-nein-Frage über den Zuschauer selbst, danach `Und bevor du das nächste Mal sagst:`. Ausnahme nur für #17, bis Zahlen da sind: Die Schlussfrage geht an das andere Lager, mit einer konkreten Frage nach dem letzten Mal (Nutzer, 26.12.2026: "die eher für Frauen machen. Mit einem einfachen Satz ... wann war das letzte Mal?"). Danach ein ruhiger Satz an das "du".
+- Zuschauerfrage früh, gilt immer (Nutzer, 26.12.2026, nach den Zahlen von #17: "dass die zuschaue Frage viel früher kommen muss", danach "Korrekt ab jetzt immer"): Die Frage an den Zuschauer steht direkt nach der ersten Ertappt-Szene, also etwa nach 8 bis 13 s, spätestens nach 40 Wörtern. Bei #17 kam sie nach 29 s, der Schnitt schaut 16 s. Sie bleibt in einem Wort beantwortbar (`Ja oder nein.`), nach einer Haltung oder Handlung des Zuschauers selbst, nie nach einem unangenehmen Erlebnis. Danach greift der nächste Satz die Antwort an, damit weitergeschaut wird.
+- Schluss: Der härteste Satz, danach `Und bevor du das nächste Mal sagst:`. Die Frage steht am Ende noch einmal als Bild (JA und NEIN), gesprochen wird sie nur einmal.
 - Zielgruppe höchstens 25, auch für Minderjährige passend. Eine Ausrede angreifen, nie eine Gruppe. Keine Parteien, keine Hilfe- oder Krisennummern.
 
 ## Bild

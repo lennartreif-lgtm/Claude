@@ -7,7 +7,7 @@
    "ziel": -19,
    "probe": "45650",
    "start": 1.0,
-   "dur": 2.733,
+   "dur": 2.667,
    "auf": 0.03,
    "weg": 0.03,
    "hp": 700,
@@ -44,7 +44,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.723,
+   "t": 2.657,
    "was": "Böller knallt",
    "ziel": -4,
    "probe": "394174",
@@ -53,7 +53,7 @@
    "weg": 0.4
   },
   {
-   "t": 2.733,
+   "t": 2.667,
    "was": "Druckwelle",
    "ziel": -7,
    "synth": "boom",
@@ -63,7 +63,7 @@
    }
   },
   {
-   "t": 3.86,
+   "t": 3.638,
    "was": "Reizwort böllerst",
    "ziel": -15,
    "probe": "402238",
@@ -74,7 +74,7 @@
    "raum": 0.12
   },
   {
-   "t": 4.587,
+   "t": 4.32,
    "was": "Stern reißt die Nacht auf",
    "ziel": -14,
    "probe": "389458",
@@ -85,12 +85,12 @@
    "raum": 0.2
   },
   {
-   "t": 4.667,
+   "t": 4.4,
    "was": "Feuerwerk über der Stadt",
    "ziel": -17,
    "probe": "394175",
    "start": 0.2,
-   "dur": 3.95,
+   "dur": 3.883,
    "bett": true,
    "breit": true,
    "auf": 0.25,
@@ -98,12 +98,12 @@
    "duck": 4
   },
   {
-   "t": 7.3,
+   "t": 7.033,
    "was": "Zündschnur zischt",
    "ziel": -20,
    "probe": "45650",
    "start": 3.0,
-   "dur": 1.067,
+   "dur": 1.0,
    "auf": 0.03,
    "weg": 0.03,
    "hp": 700,
@@ -112,7 +112,7 @@
    "duck": 2
   },
   {
-   "t": 8.267,
+   "t": 7.933,
    "was": "Flug ins Fenster",
    "ziel": -12,
    "probe": "208824",
@@ -123,12 +123,12 @@
    "raum": 0.3
   },
   {
-   "t": 8.987,
+   "t": 8.653,
    "was": "Feuerwerk über der Stadt",
    "ziel": -26,
    "probe": "394175",
    "start": 3.0,
-   "dur": 3.58,
+   "dur": 3.814,
    "bett": true,
    "breit": true,
    "auf": 0.25,
@@ -137,7 +137,7 @@
    "lp": 420
   },
   {
-   "t": 9.107,
+   "t": 8.773,
    "was": "Knall, dumpf durchs Fenster",
    "ziel": -14,
    "probe": "394174",
@@ -149,7 +149,7 @@
    "pan": -0.3
   },
   {
-   "t": 9.937,
+   "t": 9.603,
    "was": "Knall, dumpf durchs Fenster",
    "ziel": -14,
    "probe": "394174",
@@ -161,7 +161,7 @@
    "pan": 0.3
   },
   {
-   "t": 10.316,
+   "t": 9.968,
    "was": "Hund winselt",
    "ziel": -19,
    "probe": "118969",
@@ -171,7 +171,7 @@
    "weg": 0.15
   },
   {
-   "t": 10.817,
+   "t": 10.483,
    "was": "Knall, dumpf durchs Fenster",
    "ziel": -14,
    "probe": "394174",
@@ -183,7 +183,7 @@
    "pan": 0
   },
   {
-   "t": 11.117,
+   "t": 10.783,
    "was": "durch die Wand zum Nachbarn",
    "ziel": -15,
    "probe": "389458",
@@ -194,7 +194,7 @@
    "raum": 0.2
   },
   {
-   "t": 11.367,
+   "t": 11.033,
    "was": "Wand",
    "ziel": -17,
    "synth": "holz",
@@ -203,7 +203,7 @@
    }
   },
   {
-   "t": 11.867,
+   "t": 11.533,
    "was": "Knall, dumpf durchs Fenster",
    "ziel": -14,
    "probe": "394174",
@@ -215,7 +215,7 @@
    "pan": 0.35
   },
   {
-   "t": 12.017,
+   "t": 11.867,
    "was": "Knall, dumpf durchs Fenster",
    "ziel": -14,
    "probe": "394174",
@@ -227,245 +227,7 @@
    "pan": -0.2
   },
   {
-   "t": 12.367,
-   "was": "Blatt fällt vor das Bild",
-   "ziel": -11,
-   "probe": "344644",
-   "start": 0.3,
-   "dur": 0.4,
-   "weg": 0.1,
-   "breit": true
-  },
-  {
-   "t": 12.697,
-   "was": "Blatt sitzt",
-   "ziel": -13,
-   "synth": "klatscher"
-  },
-  {
-   "t": 14.583,
-   "was": "du gehst, der Hund kommt",
-   "ziel": -17,
-   "probe": "389458",
-   "pan": [
-    -0.2,
-    0.5
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 15.457,
-   "was": "Fragezeichen",
-   "ziel": -15,
-   "synth": "plopp"
-  },
-  {
-   "t": 15.967,
-   "was": "Blatt wird abgerissen",
-   "ziel": -10,
-   "synth": "abziehen",
-   "args": {
-    "dur": 0.4
-   },
-   "raum": 0.1
-  },
-  {
-   "t": 16.117,
-   "was": "Vögel im Juli",
-   "ziel": -24,
-   "probe": "414710",
-   "start": 0.8,
-   "dur": 3.55,
-   "bett": true,
-   "breit": true,
-   "auf": 0.2,
-   "weg": 0.03,
-   "duck": 2
-  },
-  {
-   "t": 16.867,
-   "was": "Knall im Juli",
-   "ziel": -9,
-   "probe": "394174",
-   "start": 0.0,
-   "dur": 0.9,
-   "weg": 0.4,
-   "pan": 0.1
-  },
-  {
-   "t": 17.317,
-   "was": "Hund winselt",
-   "ziel": -21,
-   "probe": "118969",
-   "start": 1.5,
-   "dur": 0.7,
-   "auf": 0.05,
-   "weg": 0.15,
-   "pan": 0.4
-  },
-  {
-   "t": 18.98,
-   "was": "Stempel Tierquäler",
-   "ziel": -8,
-   "synth": "stempel"
-  },
-  {
-   "t": 19.667,
-   "was": "Tag kippt in Nacht",
-   "ziel": -9,
-   "synth": "plakette",
-   "raum": 0.1
-  },
-  {
-   "t": 19.667,
-   "was": "Feuerwerk über der Stadt",
-   "ziel": -19,
-   "probe": "394175",
-   "start": 5.2,
-   "dur": 2.3,
-   "bett": true,
-   "breit": true,
-   "auf": 0.02,
-   "weg": 0.6,
-   "duck": 4
-  },
-  {
-   "t": 20,
-   "was": "derselbe Knall an Silvester",
-   "ziel": -9,
-   "probe": "394174",
-   "start": 0.0,
-   "dur": 0.9,
-   "weg": 0.4,
-   "pan": 0.1
-  },
-  {
-   "t": 20.667,
-   "was": "Reizwort Tradition",
-   "ziel": -15,
-   "probe": "402238",
-   "start": 0.12,
-   "dur": 0.34,
-   "weg": 0.15,
-   "pan": 0.0,
-   "raum": 0.12
-  },
-  {
-   "t": 21.517,
-   "was": "Kamera zu dir",
-   "ziel": -17,
-   "probe": "389458",
-   "pan": [
-    0.3,
-    0
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 21.967,
-   "was": "Feuerwerk über der Stadt",
-   "ziel": -28,
-   "probe": "394175",
-   "start": 8.0,
-   "dur": 2.533,
-   "bett": true,
-   "breit": true,
-   "auf": 0.25,
-   "weg": 0.3,
-   "duck": 4,
-   "lp": 700
-  },
-  {
-   "t": 22.534,
-   "was": "Handy vibriert",
-   "ziel": -17,
-   "probe": "403565",
-   "start": 0.1,
-   "dur": 0.32,
-   "weg": 0.08,
-   "pan": -0.2
-  },
-  {
-   "t": 22.554,
-   "was": "Meldung",
-   "ziel": -18,
-   "synth": "plopp"
-  },
-  {
-   "t": 23.084,
-   "was": "Handy vibriert",
-   "ziel": -17,
-   "probe": "403565",
-   "start": 0.1,
-   "dur": 0.32,
-   "weg": 0.08,
-   "pan": 0.2
-  },
-  {
-   "t": 23.104,
-   "was": "Meldung",
-   "ziel": -18,
-   "synth": "plopp"
-  },
-  {
-   "t": 23.419,
-   "was": "Handy vibriert",
-   "ziel": -17,
-   "probe": "403565",
-   "start": 0.1,
-   "dur": 0.32,
-   "weg": 0.08,
-   "pan": 0
-  },
-  {
-   "t": 23.439,
-   "was": "Meldung",
-   "ziel": -18,
-   "synth": "plopp"
-  },
-  {
-   "t": 24.3,
-   "was": "Rot schiebt sich hoch",
-   "ziel": -11,
-   "probe": "208824",
-   "start": 1.35,
-   "dur": 0.5,
-   "auf": 0.1,
-   "weg": 0.05,
-   "raum": 0.3
-  },
-  {
-   "t": 24.7,
-   "was": "Rot sitzt",
-   "ziel": -11,
-   "synth": "holz",
-   "args": {
-    "f0": 110
-   }
-  },
-  {
-   "t": 25.033,
-   "was": "gewinnt: Hund wird weggedrückt",
-   "ziel": -9,
-   "synth": "boom",
-   "args": {
-    "dur": 0.7,
-    "f0": 44
-   }
-  },
-  {
-   "t": 26.553,
-   "was": "Hund winselt",
-   "ziel": -15,
-   "probe": "118969",
-   "start": 0.3,
-   "dur": 0.95,
-   "auf": 0.05,
-   "weg": 0.15,
-   "raum": 0.3
-  },
-  {
-   "t": 27.42,
+   "t": 12.187,
    "was": "Felder kommen",
    "ziel": -14,
    "probe": "389458",
@@ -476,7 +238,7 @@
    "raum": 0.2
   },
   {
-   "t": 28.973,
+   "t": 13.728,
    "was": "Reizwort Böllern",
    "ziel": -16,
    "probe": "402238",
@@ -487,22 +249,274 @@
    "raum": 0.12
   },
   {
-   "t": 29.993,
+   "t": 14.728,
    "was": "JA",
    "ziel": -13,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 30.71,
+   "t": 15.404,
    "was": "NEIN",
    "ziel": -13,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 31.187,
-   "was": "Felder gehen auf",
+   "t": 16.133,
+   "was": "Blatt fällt vor das Bild",
+   "ziel": -11,
+   "probe": "344644",
+   "start": 0.3,
+   "dur": 0.4,
+   "weg": 0.1,
+   "breit": true
+  },
+  {
+   "t": 16.463,
+   "was": "Blatt sitzt",
+   "ziel": -13,
+   "synth": "klatscher"
+  },
+  {
+   "t": 18.117,
+   "was": "du gehst, der Hund kommt",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    -0.2,
+    0.5
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 19.183,
+   "was": "Fragezeichen",
+   "ziel": -15,
+   "synth": "plopp"
+  },
+  {
+   "t": 19.667,
+   "was": "Blatt wird abgerissen",
+   "ziel": -10,
+   "synth": "abziehen",
+   "args": {
+    "dur": 0.4
+   },
+   "raum": 0.1
+  },
+  {
+   "t": 19.817,
+   "was": "Vögel im Juli",
+   "ziel": -24,
+   "probe": "414710",
+   "start": 0.8,
+   "dur": 3.516,
+   "bett": true,
+   "breit": true,
+   "auf": 0.2,
+   "weg": 0.03,
+   "duck": 2
+  },
+  {
+   "t": 20.5,
+   "was": "Knall im Juli",
+   "ziel": -9,
+   "probe": "394174",
+   "start": 0.0,
+   "dur": 0.9,
+   "weg": 0.4,
+   "pan": 0.1
+  },
+  {
+   "t": 20.95,
+   "was": "Hund winselt",
+   "ziel": -21,
+   "probe": "118969",
+   "start": 1.5,
+   "dur": 0.7,
+   "auf": 0.05,
+   "weg": 0.15,
+   "pan": 0.4
+  },
+  {
+   "t": 22.613,
+   "was": "Stempel Tierquäler",
+   "ziel": -8,
+   "synth": "stempel"
+  },
+  {
+   "t": 23.333,
+   "was": "Tag kippt in Nacht",
+   "ziel": -9,
+   "synth": "plakette",
+   "raum": 0.1
+  },
+  {
+   "t": 23.333,
+   "was": "Feuerwerk über der Stadt",
+   "ziel": -19,
+   "probe": "394175",
+   "start": 5.2,
+   "dur": 2.234,
+   "bett": true,
+   "breit": true,
+   "auf": 0.02,
+   "weg": 0.6,
+   "duck": 4
+  },
+  {
+   "t": 23.667,
+   "was": "derselbe Knall an Silvester",
+   "ziel": -9,
+   "probe": "394174",
+   "start": 0.0,
+   "dur": 0.9,
+   "weg": 0.4,
+   "pan": 0.1
+  },
+  {
+   "t": 24.304,
+   "was": "Reizwort Tradition",
+   "ziel": -15,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.34,
+   "weg": 0.15,
+   "pan": 0.0,
+   "raum": 0.12
+  },
+  {
+   "t": 25.117,
+   "was": "Kamera zu dir",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    0.3,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 25.567,
+   "was": "Feuerwerk über der Stadt",
+   "ziel": -28,
+   "probe": "394175",
+   "start": 8.0,
+   "dur": 2.566,
+   "bett": true,
+   "breit": true,
+   "auf": 0.25,
+   "weg": 0.3,
+   "duck": 4,
+   "lp": 700
+  },
+  {
+   "t": 26.119,
+   "was": "Handy vibriert",
+   "ziel": -17,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.32,
+   "weg": 0.08,
+   "pan": -0.2
+  },
+  {
+   "t": 26.139,
+   "was": "Meldung",
+   "ziel": -18,
+   "synth": "plopp"
+  },
+  {
+   "t": 26.669,
+   "was": "Handy vibriert",
+   "ziel": -17,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.32,
+   "weg": 0.08,
+   "pan": 0.2
+  },
+  {
+   "t": 26.689,
+   "was": "Meldung",
+   "ziel": -18,
+   "synth": "plopp"
+  },
+  {
+   "t": 27.026,
+   "was": "Handy vibriert",
+   "ziel": -17,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.32,
+   "weg": 0.08,
+   "pan": 0
+  },
+  {
+   "t": 27.046,
+   "was": "Meldung",
+   "ziel": -18,
+   "synth": "plopp"
+  },
+  {
+   "t": 27.933,
+   "was": "Rot schiebt sich hoch",
+   "ziel": -11,
+   "probe": "208824",
+   "start": 1.35,
+   "dur": 0.5,
+   "auf": 0.1,
+   "weg": 0.05,
+   "raum": 0.3
+  },
+  {
+   "t": 28.333,
+   "was": "Rot sitzt",
+   "ziel": -11,
+   "synth": "holz",
+   "args": {
+    "f0": 110
+   }
+  },
+  {
+   "t": 28.633,
+   "was": "gewinnt: Hund wird weggedrückt",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 44
+   }
+  },
+  {
+   "t": 30.12,
+   "was": "Hund winselt",
+   "ziel": -15,
+   "probe": "118969",
+   "start": 0.3,
+   "dur": 0.95,
+   "auf": 0.05,
+   "weg": 0.15,
+   "raum": 0.3
+  },
+  {
+   "t": 30.3,
+   "was": "JA noch einmal",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 30.6,
+   "was": "NEIN noch einmal",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 30.953,
+   "was": "Tür schiebt sich vor den Hund",
    "ziel": -15,
    "probe": "389458",
    "pan": [
@@ -512,13 +526,22 @@
    "raum": 0.2
   },
   {
-   "t": 31.678,
+   "t": 31.333,
+   "was": "Tür zu",
+   "ziel": -12,
+   "synth": "holz",
+   "args": {
+    "f0": 105
+   }
+  },
+  {
+   "t": 31.432,
    "was": "Karte springt auf",
    "ziel": -16,
    "synth": "plopp"
   },
   {
-   "t": 32.358,
+   "t": 32.132,
    "was": "Tippen auf Folgen",
    "ziel": -10,
    "treffer": 3.12,
@@ -528,14 +551,14 @@
    "hp": 200
   },
   {
-   "t": 32.408,
+   "t": 32.182,
    "was": "gefolgt",
    "ziel": -18,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 33.013,
+   "t": 32.813,
    "was": "Böller steht wieder da",
    "ziel": -15,
    "synth": "holz",
@@ -545,7 +568,7 @@
    "pan": -0.4
   },
   {
-   "t": 33.033,
+   "t": 32.833,
    "was": "Zündschnur zischt",
    "ziel": -19,
    "probe": "45650",

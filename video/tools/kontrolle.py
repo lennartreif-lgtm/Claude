@@ -23,6 +23,11 @@ print("       Größte Bildwechsel:", ", ".join(f"{k / 30:.2f} s ({d[k]:.0f} %)"
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", film, "-af", "ebur128=peak=true", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
 I, P = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1])
 sag("Lautheit", f"{I} LUFS, Spitze {P} dBTP", abs(I + 14) <= 0.5 and P <= -1)
+import os
+if os.path.exists(f"{ordner}/mund.json"):  # Mund nach der alten Zeilenfolge fiel sonst nicht auf (26.12.2026)
+    mu = json.load(open(f"{ordner}/mund.json")); tl_ = json.load(open(f"{ordner}/timeline.json", encoding="utf-8"))
+    im = [any(w["start"] - 0.05 <= i / 30 <= w["end"] + 0.1 for w in tl_["words"]) for i in range(len(mu))]
+    zu = [v for v, k in zip(mu, im) if not k]; offen = sum(v > 0.15 for v in zu) / max(1, len(zu)); sag("Mund passt zur Stimme", f"in Pausen {offen * 100:.0f} % offen", offen < 0.15)
 if "--ohne-hoeren" not in sys.argv:
     from faster_whisper import WhisperModel
     x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", film, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)

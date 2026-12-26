@@ -27,7 +27,7 @@ schnur(Z.GLUT, Z.REIN + 0.1, -20, 3.0)
 g(Z.REIN, "Flug ins Fenster", -12, probe="208824", start=1.3, dur=0.72, auf=0.12, weg=0.06, raum=0.3)
 # Zimmer: alles dumpf, der Hund
 for i, k in enumerate((Z.KN0, Z.KN1, Z.KN2, Z.KN3, Z.KN4)): knall(k, "Knall, dumpf durchs Fenster", -14, lp=520, raum=0.35, pan=(-0.3, 0.3, 0, 0.35, -0.2)[i])
-feuerwerk(Z.REIN_E, Z.KAL + 0.2, -26, 3.0, lp=420)
+feuerwerk(Z.REIN_E, Z.FRAGE + 0.3, -26, 3.0, lp=420)
 winseln(T(3, 5) + 0.12, -19, 0.3, 0.8)
 wusch(Z.WAND + 0.05, "durch die Wand zum Nachbarn", -15, (0.4, -0.4)); g(Z.WAND + 0.3, "Wand", -17, synth="holz", args={"f0": 120})
 # Kalender
@@ -49,9 +49,10 @@ g(Z.SPALT, "Rot schiebt sich hoch", -11, probe="208824", start=1.35, dur=0.5, au
 g(Z.GEW, "gewinnt: Hund wird weggedrückt", -9, synth="boom", args={"dur": 0.7, "f0": 44})
 winseln(Z.SEINE + 0.72, -15, 0.3, 0.95, raum=0.3)
 # Frage
-wusch(Z.FRAGE + 0.02, "Felder kommen", -14, (-0.5, 0.5)); reiz(T(8, 4), "Böllern", -16)
+wusch(Z.FRAGE + 0.02, "Felder kommen", -14, (-0.5, 0.5)); reiz(T(4, 4), "Böllern", -16)
 g(Z.JA, "JA", -13, synth="plopp", pan=-0.3); g(Z.NEIN, "NEIN", -13, synth="plopp", pan=0.3)
-wusch(Z.ENDE + 0.02, "Felder gehen auf", -15, (0.5, -0.5))
+for t, w, p in ((Z.JA2, "JA", -0.3), (Z.NEIN2, "NEIN", 0.3)): g(t, w + " noch einmal", -15, synth="plopp", pan=p)
+wusch(Z.ENDE + 0.02, "Tür schiebt sich vor den Hund", -15, (0.5, -0.5)); g(Z.ENDE_E - 0.1, "Tür zu", -12, synth="holz", args={"f0": 105})
 g(Z.KARTE, "Karte springt auf", -16, synth="plopp"); g(Z.TIPP, "Tippen auf Folgen", -10, treffer=3.12, probe="428634", start=3.05, dur=0.22, hp=200); g(Z.TIPP + 0.05, "gefolgt", -18, synth="pling", raum=0.15)
 g(Z.HEIM_E - 0.1, "Böller steht wieder da", -15, synth="holz", args={"f0": 170}, pan=-0.4)
 schnur(Z.LT - 0.3, Z.LT + 0.03, -19, 0.6, weg=0.01, auf=0.05)
