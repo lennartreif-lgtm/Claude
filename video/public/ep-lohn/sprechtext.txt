@@ -1,0 +1,13 @@
+[provokation] Halt deine Fresse mit „Ich bin erwachsen.“
+[provokation] Dein Papa zahlt noch dein Klopapier.
+[ertappt] Dein Lohn ist da. Du packst neue Schuhe aus.
+[ertappt] Papa fragt: „Gibst du was zur Miete dazu?“
+[ertappt] Du sagst: „Ich bin doch dein Kind.“
+[frage] Muss man zu Hause was abgeben, wenn man verdient? Ja oder nein.
+[provokation] Nein? Dann sag das mal einem Vermieter.
+[ertappt] Du lässt Papa alles allein zahlen.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, kein Kind mehr zu sein.
+[provokation] Verbietet er dir was, bist du erwachsen. Will er Geld, bist du sein Kind.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:

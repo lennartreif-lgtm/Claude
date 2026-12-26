@@ -10,7 +10,7 @@ So ist es gemeint:
 
 ## Breite Themen, ab 26.12.2026 zuerst nehmen (Zielgruppe: Männer und Frauen, 17 bis 45)
 
-1. „Ich würde nie klauen.“ Zu viel Rückgeld. Entwurf in `video/public/ep-rueckgeld/`.
+1. „Ich würde nie klauen.“ Zu viel Rückgeld. Entwurf in `video/public/ep-rueckgeld/`. Zurückgestellt am 26.12.2026: Einstecken ist ein Geständnis, das bringt wenig Kommentare. Für #20 stattdessen „Ich bin erwachsen.“ (Lohn da, zu Hause nichts abgeben), `video/public/ep-lohn/`.
 2. „Auf mich ist Verlass.“ Montag gesund krankgemeldet, die Kollegin macht die Schicht. „Mein Chef schenkt mir auch nichts“ gegen „Ich mach deine Arbeit mit“.
 3. „Unter Freunden geht's nicht um Geld.“ Abends zwei Euro fürs Eis per App zurückgefordert. „Ich bin doch keine Bank“ gegen „Bei zwei Euro schäm ich mich fremd“.
 4. „Ich behandle jeden mit Respekt.“ Der Paketbote schleppt alles in den fünften Stock, du guckst nicht hoch. „Ich zahl doch für die Lieferung“ gegen „Ich schlepp dein Zeug hoch“.
