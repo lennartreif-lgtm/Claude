@@ -1,7 +1,11 @@
-# Nicht alle Männer. (Entwurf 25.12.2026, Freigabe offen)
+# Nicht alle Männer. (zweite, schärfere Fassung 26.12.2026, Freigabe offen)
 
-Wunsch des Nutzers: "Trigger Männer". Fassung des regisseurs, Wirkung 7,9, geschätzter Abschluss 8 bis 13 %.
+Wunsch des Nutzers: "Trigger Männer", dann "noch provokanter ... fronten und am Ende so ein bisschen relativieren ... Wir wollen spalten". Text vom autor, Endfassung vom regisseur: Einstieg 9, Bindung 8,5, Provokation 9, zwei Lager 9,5, Verständlichkeit 9.
 
-Zahl: 58 % der Frauen und 29 % der Männer meiden nachts bestimmte Plätze und Parks (BKA, SKiD-Befragung, vorgestellt November 2022), gelesen im Suchergebnis zu https://www.tagesspiegel.de/politik/sicherheitsgefuhl-in-deutschland-aus-furcht-meiden-es-viele-frauen-nachts-rauszugehen-8848975.html. Vor der Aufnahme im BKA-Bericht prüfen. Quelle mit beiden Zahlen ins Bild.
+Zahl, nicht gesprochen, nur für Bildunterschrift oder fixierten Kommentar: Nachts fühlen sich in Parks 11,1 % der Frauen und 34,8 % der Männer sicher. BKA, SKiD 2024, Ergebnisbericht, im Original gelesen am 26.12.2026, https://skid.bka.de/assets/files/SKiD2024_Ergebnisbericht.pdf. Fast 60 % der Frauen weichen nachts fremden Personen aus (Männer 25,7 %).
 
-Passt zu #14: Auch hier macht der Kopf aus einem Satz "alle". Fixierter Kommentar: Sie hat nie alle gesagt. Warum fühlst du dich gemeint?
+Überholt: "58 % der Frauen meiden nachts Plätze und Parks" stammt aus der Befragung 2020. 2024 sind es 37,7 %. Der Satz "mehr als jede zweite Frau" aus der ersten Fassung ist damit falsch und darf nicht mehr verwendet werden.
+
+Bild: Der Mann hinter ihr bleibt ein neutraler Umriss ohne Drohgeste. Angegriffen wird das Verteidigen, kein Satz nennt Männer Täter.
+
+Schnitt: Vorbild vom Nutzer am 26.12.2026 (Wörter groß über dem Kopf statt Untertitelbalken, ein Reizwort in zweiter Schrift, leerer Grund, ganzes Bild kippt in die Akzentfarbe, Schnitt auf den Satzteil). In Papier, Tusche und Rot übersetzen, nichts kopieren.

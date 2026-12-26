@@ -1,11 +1,13 @@
 [provokation] Halt deine Fresse mit „Nicht alle Männer.“
-[ertappt] Deine Freundin sagt: „Nachts hab ich Angst auf dem Heimweg.“
+[provokation] Vor wem hat deine Freundin nachts Angst? Vor Oma?
+[ertappt] Sie kommt heim, den Schlüssel noch in der Faust.
+Sie sagt: „Da lief einer hinter mir.“
 [ertappt] Du sagst: „Nicht alle Männer.“
-[provokation] Sie redet von ihrer Angst. Du redest von dir.
+[provokation] Sie hat Angst. Und du verteidigst dich.
 [frage] Warum tust du das?
-[staunen] Weil du Angst hast, dass sie dich mitmeint.
-[ertappt] Sie hat nie „alle“ gesagt. Das warst du.
-[fakt] Sie meidet nachts bestimmte Orte, wie mehr als jede zweite Frau in Deutschland.
-[provokation] Sie hat dich nicht angeklagt. Sie hat dir vertraut.
-[frage] Ehrlich: Hättest du auch so geantwortet? Ja oder nein.
+[staunen] Weil du mehr Angst um deinen Ruf hast als um sie.
+[ertappt] Du willst hören: „Du doch nicht, Schatz.“
+[provokation] Der Typ hinter ihr hätte auch gesagt: „Nicht alle Männer.“
+[frage] Ehrlich: Fühlst du dich gerade angegriffen? Ja oder nein.
+[ertappt] Ganz ruhig. Wir wollen nur zum Nachdenken anregen.
 [provokation] Und bevor du das nächste Mal sagst:
