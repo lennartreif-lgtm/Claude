@@ -27,7 +27,7 @@ wusch(Z.TUER, "Nacht wird Türrahmen", -14, (0.3, -0.2))
 g(Z.TUER_E - 0.1, "Türklinke", -15, synth="verriegeln", raum=0.3, pan=0.4)
 g(T(2, 4) - 0.02, "Schlüssel klirrt", -11, synth="schluessel", args={"art": "holz"}, raum=0.15); g(Z.KOPF - 0.25, "Schlüssel klirrt leise", -17, synth="schluessel", args={"art": "holz", "var": 1}, raum=0.15)
 nacht(Z.TUER_E, Z.HB, -30, 420)
-for i in range(4): schritt(Z.GEHT + 0.12 + i * 0.42, -14 + (1 if i == 2 else 0), 0.5 - i * 0.35)
+for i in range(int((Z.HA - Z.GEHT) / 0.44)): schritt(Z.GEHT + 0.1 + i * 0.44, -14, 0.5 - i * 0.25)
 # Hand deckt zu: alles weg
 wusch(Z.HA + 0.02, "Hand kommt", -11, (0.4, 0)); g(Z.HB - 0.02, "Hand deckt zu", -8, synth="klatscher", raum=0.05)
 wusch(Z.ZURUECK, "Kamera zurück", -15, (0, 0.3))
