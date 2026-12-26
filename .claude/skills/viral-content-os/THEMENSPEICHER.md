@@ -8,13 +8,16 @@ So ist es gemeint:
 - **Studie** ist an der Fundstelle bestätigt (meist an der Zusammenfassung, nicht am Volltext). Was mit "prüfen" markiert ist, muss der denker vor der Aufnahme klären.
 - **Benutzt?** Thema hier streichen (`~~Hook~~ benutzt in Paket X`) und in der Rangliste das nächste nachrücken lassen.
 
-## Doppelmoral von Frauen, 16 bis 25 (Wunsch des Nutzers, 26.12.2026, Auswahl offen)
+## Doppelmoral von Frauen, 16 bis 25 (Wunsch des Nutzers, 26.12.2026)
+
+Gewählt vom Nutzer: Nummer 2, 3, 4 und seine eigene Idee Nummer 6. Nummer 1 und 5 sind Reserve.
 
 1. „Männer sollen mehr Gefühle zeigen.“ Er weint vor dir, abends wissen es deine Mädels. „Meine beste Freundin weiß alles“ gegen „Was er mir sagt, geht keinen was an“.
 2. „Das ist nur mein bester Freund.“ Er pennt auf deinem Sofa, aber dein Freund darf keine beste Freundin haben. „Mein bester Freund bleibt“ gegen „Dann darf er das auch“.
 3. „Wenn er will, meldet er sich.“ Du siehst seine Nachricht und wartest absichtlich drei Stunden. „Wer mich will, schreibt zuerst“ gegen „Ich schreib, wenn ich Lust hab“.
 4. „Ich brauch keinen Mann.“ Die Rechnung kommt, du guckst aufs Handy, bis er zahlt. „Wer einlädt, zahlt“ gegen „Ich zahl mein Essen selbst“.
 5. „Frauen müssen zusammenhalten.“ Auf dem Klo „Du siehst so schön aus“, am Tisch „Was hat die denn an?“. „Meine Mädels stehen hinter mir“ gegen „Frauen sind zu Frauen am gemeinsten“.
+6. Frauen auf der Männertoilette, Männer auf der Frauentoilette. „Die Schlange ist halt zu lang“ gegen „Andersrum gäb's Riesenärger“.
 
 ## Breite Themen, ab 26.12.2026 zuerst nehmen (Zielgruppe: Männer und Frauen, 17 bis 45)
 
