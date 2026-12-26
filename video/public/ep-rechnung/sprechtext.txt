@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Ich brauch keinen Mann.“
+[ertappt] Beim Date kommt die Rechnung. Du musst plötzlich ans Handy.
+[ertappt] Du scrollst, bis er zahlt.
+[ertappt] Dann sagst du: „Oh, das wär doch nicht nötig gewesen.“
+[frage] Muss beim Date der Mann zahlen? Ja oder nein.
+[frage] Wer Ja sagt: Erklär mir mal, warum.
+[provokation] „Wer einlädt, zahlt“, sagst du.
+[provokation] Eingeladen hast du nie. Du scrollst.
+[frage] Warum tust du das?
+[staunen] Weil du wissen willst, ob du es ihm wert bist.
+[ertappt] Also testest du ihn. Und er weiß nichts davon.
+[provokation] Du brauchst keinen Mann. Nur seine Karte.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:

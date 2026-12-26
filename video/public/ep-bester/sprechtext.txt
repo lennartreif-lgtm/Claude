@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Das ist nur mein bester Freund.“
+[ertappt] Er liegt auf deinem Schoß. Dein Freund sitzt daneben.
+[ertappt] Du kraulst deinem besten Freund die Haare.
+[ertappt] Da schreibt Lena deinem Freund: „Danke.“
+[ertappt] Du sofort: „Wer ist Lena?“
+[frage] Darf dein Freund eine beste Freundin haben? Ja oder nein.
+[frage] Wer Nein sagt, erklärt mir jetzt den Unterschied.
+[provokation] „Das ist was ganz anderes“, sagst du.
+[provokation] Stimmt. Lena hat nur Danke geschrieben.
+[frage] Warum tust du das?
+[staunen] Weil du weißt, wie nah sich beste Freunde kommen.
+[provokation] Wenn Lena auf seinem Schoß liegt, machst du Schluss.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:

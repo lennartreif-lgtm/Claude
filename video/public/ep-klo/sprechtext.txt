@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Gleiche Regeln für alle.“
+[provokation] Außer du stehst vorm Frauenklo Schlange.
+[ertappt] Du läufst lachend mit deiner Freundin aufs Männerklo.
+[ertappt] Am Pissoir dreht sich einer erschrocken weg.
+[ertappt] Du rufst: „Keine Sorge, wir gucken nicht!“
+[frage] Dürfen Frauen aufs Männerklo? Ja oder nein.
+[frage] Ja? Dann überzeug mich mal.
+[provokation] „Das stört die doch nicht“, sagst du.
+[provokation] Gefragt hast du keinen.
+[frage] Warum tust du das?
+[staunen] Weil du glaubst, einem Mann ist nichts peinlich.
+[provokation] Kommt ein Mann lachend aufs Frauenklo, kommt die Security.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:

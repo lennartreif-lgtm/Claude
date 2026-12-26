@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Wenn er will, meldet er sich.“
+[provokation] Hat er. Du antwortest seit drei Stunden nicht.
+[ertappt] Gelesen hast du sofort.
+[ertappt] Seine Nachricht: „Samstag Pizza? Ich weiß noch, welche du magst.“
+[frage] Darfst du ihn warten lassen? Ja oder nein.
+[frage] Ja? Dann schreib ihm hier, warum.
+[ertappt] „Ich will nicht zu interessiert wirken.“
+[provokation] Aber er soll schreiben, planen und wissen, was du magst.
+[ertappt] Du guckst nur, ob er online ist.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, ihn mehr zu mögen als er dich.
+[provokation] Lässt er dich drei Stunden warten, blockierst du ihn.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:
