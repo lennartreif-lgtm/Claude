@@ -17,3 +17,13 @@ Sie hat Angst, du verteidigst dich. Fühlst du dich gerade angegriffen? #psychof
 ## Fixierter Kommentar
 
 Nachts im Park fühlt sich nur jede neunte Frau sicher (11,1 %). Bei Männern ist es jeder dritte (34,8 %). BKA-Befragung SKiD 2024. Und jetzt ehrlich: Ja oder nein?
+
+## Fassung 3 (26.12.2026, Freigabe des Nutzers offen): sprechtext_v3.txt
+
+Zahl: 98,4 % der Tatverdächtigen bei sexueller Belästigung sind männlich (13.255 Tatverdächtige, Fälle mit mindestens einem weiblichen Opfer, Deutschland 2025, nur angezeigte Fälle). BKA, Bundeslagebild Geschlechtsspezifisch gegen Frauen gerichtete Straftaten 2025, Seite 25, im Original gelesen am 26.12.2026. Gesprochen immer "Verdächtige", nie "Täter". Im Bild: "sexuelle Belästigung, BKA 2025".
+
+Lager A: "Mein Ex hat genau das gesagt." (ausgelöst durch "Getröstet wirst du."). Lager B: "Ich hab nichts gemacht, lass mich in Ruhe." (ausgelöst durch die Zahl und "Fühlst du dich gerade angegriffen?").
+
+Fixierter Kommentar: 98 von 100 Verdächtigen sind Männer. Das heißt nicht, dass 98 von 100 Männern so sind. Warum fühlst du dich trotzdem gemeint?
+
+Kommentare zur Herkunft nicht beantworten, Wortfilter einschalten.

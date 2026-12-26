@@ -1,0 +1,15 @@
+[provokation] Halt deine Fresse mit „Nicht alle Männer.“
+[provokation] Vor wem hat deine Freundin nachts Angst? Vor Oma?
+[provokation] Wer grapscht im Club beim Vorbeigehen?
+[provokation] Wer pfeift Frauen hinterher?
+[staunen] Stimmt, nicht alle. Aber werden Frauen belästigt, sind achtundneunzig von hundert Verdächtigen Männer.
+[ertappt] Deine Freundin kommt zitternd heim.
+[ertappt] „Mir ist grad einer nachgelaufen.“
+[ertappt] Du sagst: „Nicht alle Männer.“
+[frage] Warum tust du das?
+[staunen] Weil du unsicher bist: Meint die etwa mich?
+[ertappt] „Ich mein doch nicht dich.“
+[provokation] Sie hat Angst. Getröstet wirst du.
+[frage] Ehrlich: Fühlst du dich gerade angegriffen? Ja oder nein.
+[ertappt] Ganz ruhig. Wir meinen doch nicht dich. War nur zum Nachdenken.
+[provokation] Und bevor du das nächste Mal sagst:

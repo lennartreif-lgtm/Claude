@@ -1,4 +1,4 @@
-# Gilt jetzt (Stand 25.12.2026)
+# Gilt jetzt (Stand 26.12.2026)
 
 Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTOR_WISSEN.md, MASTERPROMPT.md, den Wissensdateien oder einer Rollenbeschreibung gilt diese Seite. Die älteren Dateien erklären, wie es dazu kam. Geändert wird hier nur nach einem Wunsch des Nutzers oder nach einem ausgewerteten Test (`video/auswertung/TESTS.md`).
 
@@ -12,7 +12,12 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
   3. Zeigt "das" in "Warum tust du das?" auf genau diese eine Handlung?
   4. Beantwortet die Erklärung genau diese Frage, so dass man sie einem Freund in einem Satz nacherzählen kann?
   5. Fragt die Schlussfrage nach derselben Handlung, und widerspricht die Handlung dem Satz aus Zeile 1?
-- Zwei Lager: Vor dem Schreiben zwei mögliche Kommentare notieren, von jeder Seite einen, höchstens sechs Wörter, mit "ich" oder "mich". Stimmen fast alle dem Satz und der Schlussfrage gleich zu, ist das Thema zu schwach (Nutzer zu "Ich bin gegen Kinderarbeit": "Ist nicht angreifbar genug").
+- Zwei Lager zuerst (Nutzer, 26.12.2026: "du musst von Anfang an klar entscheiden, welche zwei Lager wie kommentieren könnten ... nur so darf ein Text rausgehen, dass ... zwei Kommentare eigentlich sicher sind von zwei Lagern"). Reihenfolge ist Pflicht:
+  1. Vor der ersten Zeile festlegen: Wer ist Lager A, wer Lager B, und welchen Satz schreibt jedes wörtlich darunter (höchstens acht Wörter, mit "ich", "mich", "mein" oder "du"). Beide Lager müssen groß sein und sich gegenseitig antworten wollen.
+  2. Für jedes Lager genau eine Zeile im Text nennen, die diesen Kommentar auslöst. Fehlt die Zeile, wird der Text umgeschrieben.
+  3. Der regisseur schreibt bei Abnahme 1 zehn spontane Kommentare auf, ohne die Vorgabe des autors zu kennen. Aus jedem Lager müssen mindestens drei kommen, und mindestens zwei müssen dem anderen Lager widersprechen. Sonst geht der Text nicht raus.
+  4. Dem Nutzer werden beide Lager mit Kommentar und auslösender Zeile zusammen mit dem Text gezeigt.
+  Stimmen fast alle gleich zu, ist das Thema zu schwach (Nutzer zu "Ich bin gegen Kinderarbeit": "Ist nicht angreifbar genug"). Gespalten wird über eine Haltung, Beleidigungen gegen eine Gruppe bleiben verboten.
 - Möglichst eine harte, prüfbare Zahl aus Deutschland. Der denker sucht sie, der autor baut sie als Bild ein. Findet sich keine saubere Zahl, bleibt sie weg.
 - Länge: 30 bis 36 s. Nur das Testvideo aus TESTS.md hat 20 bis 30 s, also 60 bis 85 Wörter (die Stimme spricht 3 Wörter je Sekunde, Pausen eingerechnet).
 - Kein gesprochener Folg-Satz mehr. Nach der Ja-oder-nein-Frage läuft die Folgen-Animation in der Pause und unter dem Loop-Satz weiter. Vorlage: `video/src/Treu42.tsx`, ab `T9`.
@@ -23,12 +28,13 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
 ## Bild
 
 - Figuren im Stil "Klare Form" (`video/src/components/Figuren2D.tsx`). Alles 2D. Kein Mischen mit 3D, Fotos, KI-Clips oder gemalten Bildern.
-- Ruhige, natürliche Bewegung: eine große Geste je Person zugleich, 0,7 bis 1,1 s je Weg. Kein Standbild, keine Hektik.
+- Ruhige, natürliche Bewegung: eine klare Geste je Satz, 0,7 bis 1,1 s je Weg, danach steht die Pose. Kein Dauer-Schwanken, Kamera und Figur nicht gleichzeitig (Nutzer, 26.12.2026: "die Figuren zappeln noch zu viel"). In der Haltezeit bewegen sich Schrift, Lider oder ein Gegenstand.
 - Übergänge kommen aus der Handlung. Papier, Tusche, Grau, Rot. Rot gehört dem "du" und dem Rotstift (was nur im Kopf passiert).
 - Untertitel y 1250 bis 1420, x 100 bis 880. Cover im Profil sichtbar von y 243 bis 1677, rotes unterstrichenes "DU", Zeichnung nur in Tusche.
 
 ## Ton
 
+- Zitate einer Frau spricht eine Frauenstimme (Nutzer, 26.12.2026).
 - Stimme qwen_e, -14 LUFS, echte CC0-Geräusche aus `video/public/geraeusche/`. Keine Musik, der Nutzer legt in TikTok SYNTHTOPIA darunter.
 
 ## Ablauf und Prüfung
