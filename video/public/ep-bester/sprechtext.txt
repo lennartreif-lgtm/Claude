@@ -1,11 +1,11 @@
 [provokation] Halt deine Fresse mit „Das ist nur mein bester Freund.“
-[ertappt] Er liegt auf deinem Schoß. Dein Freund fragt: „Muss das sein?“
-[ertappt] Du sagst, ihm fehlt Selbstwert.
-[ertappt] Er bleibt ruhig. Dann schreibt ihm irgendeine Lena.
-[ertappt] Du drehst durch: „Wer ist Lena?“
-[frage] Darf dein Freund mit anderen Frauen schreiben? Ja oder nein.
-[frage] Nein? Erklär mir, warum du kuscheln darfst.
-[provokation] Stört es ihn, fehlt ihm Selbstwert. Stört es dich, ist Lena schuld.
+[ertappt] Dem erzählst du alles. Sogar jeden Streit mit deinem Freund.
+[ertappt] Stört ihn das? „Dir fehlt Selbstwert.“
+[ertappt] Dein Freund redet in der Pause mit Lena.
+[ertappt] Du rastest aus: „Wer ist Lena?“
+[frage] Darf dein Freund eine beste Freundin haben? Ja oder nein.
+[frage] Nein? Dann erklär mir, warum du das darfst.
+[provokation] Bei dir heißt es Freundschaft. Bei ihm ist es gefühlt schon Fremdgehen.
 [provokation] Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, nicht gut genug zu sein.

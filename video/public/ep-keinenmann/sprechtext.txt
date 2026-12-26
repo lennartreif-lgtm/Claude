@@ -1,10 +1,10 @@
 [provokation] Halt deine Fresse mit „Ich brauch keinen Mann.“
-[provokation] Bis dein Auto nicht anspringt.
+[provokation] Bis dein Reifen platt ist.
 [ertappt] Dann rufst du Papa an. Oder deinen Ex.
-[ertappt] Den Schrank baut dein Bruder auf. Die Lampe schraubt dein Freund an.
-[frage] Oder kannst du das allein? Ja oder nein.
+[ertappt] Beim Umzug tragen die Jungs die Waschmaschine. Und du die Kissen.
+[frage] Oder schaffst du das ohne Mann? Ja oder nein.
 [frage] Ja? Dann schreib drunter, was du repariert hast.
-[provokation] Andersrum: Sagt ein Mann „Ich brauch keine Frau“, nennst du ihn frauenfeindlich.
+[provokation] Andersrum: Sagt ein Mann „Ich brauch keine Frau“, nennst du ihn verbittert.
 [provokation] Sagst du es über Männer, bist du stark. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, schwach zu wirken.
