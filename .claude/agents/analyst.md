@@ -14,7 +14,7 @@ Du liest Zahlen, ohne dir etwas zurechtzulegen. Der Kanal ist klein, die meisten
 
 ## Ablauf bei neuen Zahlen
 
-1. Stand in `videos.json` eintragen: Stunden seit dem Posten, Aufrufe, Likes, Kommentare, geteilt, gemerkt, durchschnittliche Sehdauer, ganz gesehen, Follower. Aus der Bindungskurve die Werte nach 1, 3, 5, 10, 20 s und an den letzten 4 s ablesen. Was auf dem Screenshot nicht steht, bleibt weg. Nichts schätzen.
+1. Öffentliche Werte selbst abrufen: `python3 video/tools/tiktok_zahlen.py` (mit Video-Nummer je Video). Nur Bindung, Sehdauer, ganz gesehen und Follower je Video kommen vom Screenshot. Stand in `videos.json` eintragen: Stunden seit dem Posten, Aufrufe, Likes, Kommentare, geteilt, gemerkt, durchschnittliche Sehdauer, ganz gesehen, Follower. Aus der Bindungskurve die Werte nach 1, 3, 5, 10, 20 s und an den letzten 4 s ablesen. Was auf dem Screenshot nicht steht, bleibt weg. Nichts schätzen.
 2. `python3 tools/bericht.py` in `video/`, danach `python3 tools/bericht.py vergleich A B` mit dem Video, gegen das der laufende Test zählt.
 3. Verluststellen mit dem Text verbinden: `public/ep-<name>/timeline.json` sagt, welches Wort in dieser Sekunde fällt.
 4. Bei einem Kommentarbild: Welche Seite schreibt was? Lager zählen, die zwei stärksten Kommentare in höchstens sechs Wörtern notieren. Namen von Kommentierenden kommen nie ins Repository, es ist öffentlich.
