@@ -1,0 +1,14 @@
+[provokation] Halt deine Fresse mit „Auf die inneren Werte kommt es an.“
+[provokation] Deine inneren Werte fangen bei eins achtzig an.
+[ertappt] Du schreibst mit einem. Er bringt dich zum Lachen.
+[ertappt] Dann fragst du: „Wie groß bist du?“
+[ertappt] „Eins vierundsiebzig.“ Du löschst ihn.
+[frage] Ist das okay? Ja oder nein.
+[provokation] Ja? Dann darf er auch fragen: „Was wiegst du?“
+[provokation] Da wärst du sofort beleidigt.
+[fakt] Der Durchschnittsmann in Deutschland ist eins neunundsiebzig. Auch raus.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, auf Absätzen größer zu sein als er.
+[provokation] Bei dir heißt es Geschmack. Bei ihm heißt es oberflächlich.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:

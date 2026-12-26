@@ -1,0 +1,15 @@
+# Paket 47: „Auf die inneren Werte kommt es an.“ (Psycho-Falle #19)
+
+Stand 26.12.2026: Text von autor und regisseur, Freigabe des Nutzers offen. Auftrag des Nutzers: "sollte irgendwo die Doppelmoral von Frauen angreifen". Geplant für den 30.12.2026.
+
+Zahl: Durchschnittsmann 1,79 m (alle Männer ab 18, Selbstauskunft, Mikrozensus 2025, Erstergebnisse). Im Original gelesen am 26.12.2026: https://www.destatis.de/DE/Presse/Pressemitteilungen/Zahl-der-Woche/2026/PD26_23_p002.html
+Einschränkung: Männer von 20 bis 25 sind im Schnitt 181,5 cm groß (Tabelle Körpermaße Männer, Destatis, Stand 21.04.2026). Im Bild steht darum klein "alle Männer ab 18, Destatis 2025". Nie behaupten, dass junge Männer im Schnitt unter 1,80 sind.
+Die Angst mit den Absätzen ist ein eigener Gedanke, keine Studie. Keine Prozentzahl nennen, wie viele Frauen nach Größe filtern: dafür fehlt eine geprüfte Quelle.
+
+Lager A: "Mein Geschmack ist meine Sache." (Zeile "Bei dir heißt es Geschmack.") Lager B: "Frag sie mal nach dem Gewicht." (Zeile "Was wiegst du?")
+Offener Einwand, nicht im Text einräumen: "Gewicht kann man ändern, Größe nicht."
+
+Titelbild: DU LIEBST AB EINS ACHTZIG.
+Fixierter Kommentar: Wer nach der Größe fragt, darf beim Gewicht nicht beleidigt sein.
+
+Bild: Das "du" ist hier eine junge Frau. Die Gewichtsfrage nur als Nachricht zeigen, nie einen Körper bewerten.
