@@ -45,6 +45,8 @@ Gemini TTS (Schlüssel vom Nutzer abgelehnt).
 
 ## Frauenstimme für Zitate (26.12.2026)
 
+Gilt: `tools/stimme_frau.py` (Qwen CustomVoice, Stimme Sohee), vom Nutzer aus acht Hörproben gewählt (Nr. 5). Alles Folgende sind ältere, abgelehnte Versuche.
+
 `qwen_frau.wav/.txt`: mit Qwen3-TTS VoiceDesign entworfen (Anfang 20, klar, leicht hauchig, wie eine Sprachnachricht), keine echte Person.
 Einsatz: `--stimme tools/stimmen/qwen_frau`, immer wenn eine Frau zitiert wird. Erzähler bleibt Stimme E.
 

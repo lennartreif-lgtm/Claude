@@ -24,7 +24,7 @@ const LT = (WERTE_FRAMES - 1) / FPS, fr = (s: number) => Math.round(s * FPS) / F
 // ---------- Zeitplan ----------
 const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), BLICK = A(1) - 0.1, ZU = fr(T(1, 5)), KNICK = ZU + 0.3;
 const RAST1 = fr(A(1) - 0.02), RAST2 = fr(T(1, 1)), RAST3 = fr(T(1, 2));
-const WISCHE = [0.1, 0.62, 1.14, 1.64].map((d) => MIT + d), WD = 0.34, OFFEN = fr(A(1) - 0.16), OFFEN_E = OFFEN + 0.44;
+const WISCHE = [0, 1, 2, 3].map((i) => MIT + 0.1 + (i * (A(1) - MIT - 0.92)) / 3), WD = 0.34, OFFEN = fr(A(1) - 0.16), OFFEN_E = OFFEN + 0.44;
 const CHAT = fr(A(2) - 0.36), CHAT_E = CHAT + 0.5, WITZ = T(2, 4) - 0.1, LACH = T(2, 8) - 0.25, FRAGT = T(3, 3) - 0.06, TIPP1 = EN(3) + 0.02, ZAHL = T(4, 0) - 0.05, LOESCH = fr(T(4, 3) + 0.05), LOESCH_E = LOESCH + 0.42;
 const FELD = fr(A(5) - 0.05), JA = T(5, 3), NEIN = T(5, 5), JA2 = T(6, 0), AUF = fr(T(6, 1) - 0.06), AUF_E = AUF + 0.45, WIEGT = T(6, 6) - 0.06;
 const ROTT = auf(A(7) - 0.05), DRUECK = fr(T(7, 1) - 0.1), DRUECK_E = DRUECK + 0.62, BEL = T(7, 4);
