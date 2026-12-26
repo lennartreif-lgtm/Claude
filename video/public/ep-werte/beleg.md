@@ -16,7 +16,7 @@ Bild: Das "du" ist hier eine junge Frau. Die Gewichtsfrage nur als Nachricht zei
 
 ## Fertig (26.12.2026)
 
-`out/falle19_innere_werte.mp4`, Titelbild `out/falle19_titelbild.png`. Leitmotiv Messlatte "AB 1,80". Einstieg als Tinder-Wischen mit Kamerablitz. Frauenstimme (edge-tts, Seraphina, siehe tools/stimmen/LIESMICH.md) spricht "Auf die inneren Werte kommt es an." und "Wie groß bist du?".
+`out/falle19_innere_werte.mp4`, Titelbild `out/falle19_titelbild.png`. Leitmotiv Messlatte "AB 1,80". Einstieg als Tinder-Wischen mit Kamerablitz. Frauenstimme (Auswahl offen, siehe tools/stimmen/LIESMICH.md) spricht "Auf die inneren Werte kommt es an." und "Wie groß bist du?".
 Der Witz im Chat ("Ich koche super. Vor allem Wasser.") und die Angaben auf den Karten sind erfunden. Beide Figuren sind klar erwachsen (Karten: 24).
 
 ## Bildunterschrift (gilt)
