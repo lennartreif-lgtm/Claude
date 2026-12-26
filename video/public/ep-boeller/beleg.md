@@ -1,0 +1,11 @@
+# Ich tu keinem Tier was. (Paket 45, 26.12.2026, Freigabe des Nutzers offen)
+
+Auftrag: "ein neuer Text, wo du 2 Lager auf jeden Fall in den Kommentaren hast, wo du sehr stark provozierst ... und eben eine Doppelmoral aufzeigst."
+
+Lager A: "Mein Hund zittert tagelang wegen euch." Auslöser: "Drinnen zittert ein Hund unterm Tisch."
+Lager B: "Einmal im Jahr. Lasst uns den Spaß." Auslöser: "An Silvester nennst du es Tradition."
+Doppelmoral: im Juli Tierquäler, an Silvester Tradition.
+
+Test 4: "Warum tust du das?" fällt weg. Muss spätestens am 30.12.2026 online sein.
+Zahlen, nur aus Suchauszügen, nicht im Original gelesen, darum nicht im Text: Tasso zählte 376 entlaufene Hunde zum Jahreswechsel 2025/26; YouGov (Auftrag GdP Berlin und innn.it, gemeldet 01.12.2026): 69 % für ein Verbot, 24 % dagegen.
+Bild: Figur klar erwachsen, Böller steht am Boden, nie in der Hand, kein Anzünden als Anleitung.
