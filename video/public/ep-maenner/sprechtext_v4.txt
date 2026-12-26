@@ -7,9 +7,8 @@
 [ertappt] „Mir ist grad einer nachgelaufen.“
 [ertappt] Du sagst: „Nicht alle Männer.“
 [frage] Warum tust du das?
-[staunen] Weil du unsicher bist: Meint die etwa mich?
-[ertappt] „Ich mein doch nicht dich.“
-[provokation] Sie hat Angst. Getröstet wirst du.
-[frage] Ehrlich: Fühlst du dich gerade angegriffen? Ja oder nein.
-[ertappt] Ganz ruhig. Wir meinen doch nicht dich. War nur zum Nachdenken.
+[staunen] Weil du unsicher bist. Wer nie gegrapscht oder gepfiffen hat, fühlt sich nicht angegriffen.
+[provokation] Sie hat Angst. Sie braucht Trost, nicht du.
+[frage] Frauen: Wann hat euch zuletzt einer hinterhergepfiffen?
+[ertappt] Ganz ruhig, Junge. Wenn du nicht so bist, meinen wir nicht dich.
 [provokation] Und bevor du das nächste Mal sagst:

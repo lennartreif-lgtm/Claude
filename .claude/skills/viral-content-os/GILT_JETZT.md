@@ -22,7 +22,7 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
 - Länge: 30 bis 36 s. Nur das Testvideo aus TESTS.md hat 20 bis 30 s, also 60 bis 85 Wörter (die Stimme spricht 3 Wörter je Sekunde, Pausen eingerechnet).
 - Kein gesprochener Folg-Satz mehr. Nach der Ja-oder-nein-Frage läuft die Folgen-Animation in der Pause und unter dem Loop-Satz weiter. Vorlage: `video/src/Treu42.tsx`, ab `T9`.
 - Die Erklärung nennt ein Motiv (Angst, Scham, Selbstschutz). Der Satz "Warum tust du das?" bleibt, bis Test 3 etwas anderes zeigt.
-- Schluss: Ja-oder-nein-Frage über den Zuschauer selbst, danach `Und bevor du das nächste Mal sagst:`.
+- Schluss: Ja-oder-nein-Frage über den Zuschauer selbst, danach `Und bevor du das nächste Mal sagst:`. Ausnahme nur für #17, bis Zahlen da sind: Die Schlussfrage geht an das andere Lager, mit einer konkreten Frage nach dem letzten Mal (Nutzer, 26.12.2026: "die eher für Frauen machen. Mit einem einfachen Satz ... wann war das letzte Mal?"). Danach ein ruhiger Satz an das "du".
 - Zielgruppe höchstens 25, auch für Minderjährige passend. Eine Ausrede angreifen, nie eine Gruppe. Keine Parteien, keine Hilfe- oder Krisennummern.
 
 ## Bild
