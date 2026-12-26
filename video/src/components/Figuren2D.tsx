@@ -81,7 +81,9 @@ export const TYPEN = {
   gastA: {sb: 118, farbe: '#B9AF9E', bund: '#8E877C', kragen: 'hemd', haar: 'tolle', haarC: '#2B2620'}, gastB: {sb: 104, bb: 122, ab: 74, hals: 25, farbe: '#8E877C', bund: '#6E675C', kragen: 'rund', kopf: 'schmal', haar: 'lang', haarC: '#2B2620', wimpern: true}, gastC: {sb: 106, bb: 124, ab: 74, hals: 25, farbe: '#DDD5C6', bund: '#B9AF9E', kragen: 'rolli', kopf: 'schmal', haar: 'bob', haarC: '#8E877C', wimpern: true},
   sie: {sb: 104, bb: 124, ab: 76, hals: 25, farbe: ROT, bund: '#A92C24', kragen: 'kapuze', kopf: 'schmal', haar: 'lang', haarC: '#4A433A', wimpern: true},
   match: {sb: 114, bb: 136, farbe: '#E8A33D', bund: '#C98728', kragen: 'rund', haar: 'locken', haarC: '#2B2620', bart: 'stoppel'},
-  bruder: {sb: 112, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'kapuze', haar: 'kurz', haarC: '#2B2620'}} satisfies Record<string, Typ>;
+  bruder: {sb: 112, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'kapuze', haar: 'kurz', haarC: '#2B2620'},
+  ben: {sb: 128, bb: 150, hals: 36, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'hemd', haar: 'kurz', haarC: '#2B2620', bart: 'voll', bartC: '#2B2620'}, tim: {sb: 122, bb: 146, hals: 33, farbe: '#B9AF9E', bund: '#8E877C', kragen: 'hemd', haar: 'tolle', haarC: '#2B2620', bart: 'stoppel'},
+  finn: {sb: 124, bb: 146, hals: 34, farbe: '#6B6156', bund: '#4A443B', kragen: 'rund', haar: 'seite', bart: 'voll', bartC: GR}} satisfies Record<string, Typ>;
 export type Wer = keyof typeof TYPEN;
 const bau = (wer: Wer) => ({hb: 40, bb: 142, ab: 82, o: 170, u: 158, hals: 30, ky: -372, kb: 1, sy: -178, kopf: 'oval' as const, haarC: GR, braueC: TU, braueW: 9.5, bartC: GR, ...(TYPEN[wer] as Typ)});
 const biege = (b: number) => (p: Pt): Pt => { const h = Math.max(0, -p[1]) / 380; return [p[0] + b * 5.4 * h * h, p[1] + Math.abs(b) * 0.25 * h * Math.sign(p[0] * b)]; };
