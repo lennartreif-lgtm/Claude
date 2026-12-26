@@ -26,4 +26,4 @@ Lager A: "Gestern. Am Bahnhof." (ausgelöst durch die Frage an die Frauen). Lage
 
 Kommentare zur Herkunft nicht beantworten, Wortfilter einschalten.
 
-Nummer geändert (26.12.2026): Das Silvestervideo wird #17, dieses Video #18. Erst nach drei bis vier breiten Videos posten, weil der Nutzer aus der Nische heraus will.
+Vom Nutzer am 26.12.2026 um 12:19 Uhr als #17 veröffentlicht. Das Silvestervideo ist #18.

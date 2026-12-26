@@ -1,4 +1,4 @@
-# Ich tu keinem Tier was. (Paket 45, 26.12.2026, Psycho-Falle #17, vom Nutzer freigegeben: "Ja, dazu das perfekte Video bauen")
+# Ich tu keinem Tier was. (Paket 45, 26.12.2026, Psycho-Falle #18, vom Nutzer freigegeben: "Ja, dazu das perfekte Video bauen")
 
 Auftrag: "ein neuer Text, wo du 2 Lager auf jeden Fall in den Kommentaren hast, wo du sehr stark provozierst ... und eben eine Doppelmoral aufzeigst."
 

@@ -1,4 +1,4 @@
-// Paket 44 "Nicht alle Männer.", Psycho-Falle #18 (26.12.2026). Neuer Schnitt: Wörter groß hinter dem Kopf statt Untertitelbalken, zwei Schriften, Bilder kippen in Rot und Nacht.
+// Paket 44 "Nicht alle Männer.", Psycho-Falle #17 (26.12.2026). Neuer Schnitt: Wörter groß hinter dem Kopf statt Untertitelbalken, zwei Schriften, Bilder kippen in Rot und Nacht.
 // Zweite Fassung, 26.12.2026: neuer Text, ruhige Figuren. Je Satz eine Geste, danach steht die Pose; die Welt um die Figur wechselt.
 // Leitmotiv: der Schlusspunkt hinter "Männer." wächst und wird das nächste Bild. Szenenplan: public/ep-maenner/storyboard.md
 import React from 'react';
@@ -175,6 +175,6 @@ export const Maenner44: React.FC = () => { const t = useCurrentFrame() / FPS, bl
     <AbsoluteFill style={{pointerEvents: 'none', opacity: 0.05, mixBlendMode: 'multiply'}}><svg width={1080} height={1920}><filter id="papier"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feColorMatrix type="saturate" values="0" /></filter><rect width={1080} height={1920} filter="url(#papier)" /></svg></AbsoluteFill>
     <Audio src={staticFile('ep-maenner/mix.wav')} /></AbsoluteFill>; };
 export const MAENNER_ZEITEN = {FRESSE, MIT, N1, N1_E, OMA, CLUB, CLUB_E, GRAB, TAG, TAG_E, PFIFF, RAST, RAST_E, ACHT, ZOOM, ZOOM_E, TUER_E, OFFEN, EINER, HA, HB, ZURUECK, ZURUECK_E, WARUM, AUGE, AUGE_E, GROSS, GROSS_E, GEG, GEP, ANG, DAMPF, WOLKE, WOLKE_E, TROST, NAH, NAH_E, FELD, PFIFF2, WEH, WEH_M, WEH_E, SENK, SENK_E, KARTE, TIPP, LT};
-export const CoverMaenner: React.FC = () => <Edel.Provider value><AbsoluteFill><Svg><Grund c={P} /><text x={540} y={312} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={36} letterSpacing={10} fill="#8E877C">PSYCHO-FALLE #18</text>
+export const CoverMaenner: React.FC = () => <Edel.Provider value><AbsoluteFill><Svg><Grund c={P} /><text x={540} y={312} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={36} letterSpacing={10} fill="#8E877C">PSYCHO-FALLE #17</text>
   <Zeile t={9} x={540} y={490} gr={168} c={K} max={820} w={[['DU', 0, 'g', R], ['SAGST:', 0]]} /><Zeile t={9} x={540} y={682} gr={passt('NICHT ALLE', 'g', 850)} max={850} c={K} w={nichtAlle(0, 0)} /><Zeile t={9} x={540} y={890} gr={passt('Männer.', 's', 850)} max={850} c={K} w={[['Männer.', 0, 's']]} />
   <Ink d="M 146 520 C 190 510 270 508 336 506" size={20} color={R} seed="cv44" /><Fig wer="du" o={HK} t={0} x={540} y={2010} s={S} /></Svg></AbsoluteFill></Edel.Provider>;

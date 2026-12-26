@@ -1,4 +1,4 @@
-// Paket 45 "Ich tu keinem Tier was.", Psycho-Falle #17 (26.12.2026). Schnitt "Wortbild" wie Paket 44, ruhige Figuren.
+// Paket 45 "Ich tu keinem Tier was.", Psycho-Falle #18 (26.12.2026). Schnitt "Wortbild" wie Paket 44, ruhige Figuren.
 // Leitmotiv: die brennende Zündschnur. Sie erreicht den Böller genau auf "Doch.". Szenenplan: public/ep-boeller/storyboard.md
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
@@ -137,6 +137,6 @@ const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
 export const Boeller45: React.FC = () => { const t = useCurrentFrame() / FPS, blur = BLUR.some(([a, b]) => t >= a && t < b);
   return <AbsoluteFill style={{background: P}}><Edel.Provider value><Weichzug an={blur} n={8}><Welt /></Weichzug></Edel.Provider><Korn /><Audio src={staticFile('ep-boeller/mix.wav')} /></AbsoluteFill>; };
 export const BOELLER_ZEITEN = {FRESSE, MIT, BUM, NA, NA_E, GLUT, LACH, REIN, REIN_E, WAND, WAND_E, KAL, KAL_E, HUNDK, HUNDK_E, FRAG, JULI, JULI_E, KNALL1, STEMPEL, SILV, KNALL2, TRAD, NAH, M1, M2, M3, SPALT, SPALT_E, GEW, SEINE, FRAGE, FRAGE_E, JA, NEIN, ENDE, ENDE_E, KARTE, TIPP, HEIM, HEIM_E, LT, KN0: KN[0], KN1: KN[1], KN2: KN[2], KN3: KN[3], KN4: KN[4]};
-export const CoverBoeller: React.FC = () => <Edel.Provider value><AbsoluteFill><Svg><Grund c={P} /><text x={540} y={312} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={36} letterSpacing={10} fill="#8E877C">PSYCHO-FALLE #17</text>
+export const CoverBoeller: React.FC = () => <Edel.Provider value><AbsoluteFill><Svg><Grund c={P} /><text x={540} y={312} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={36} letterSpacing={10} fill="#8E877C">PSYCHO-FALLE #18</text>
   <Zeile t={9} x={540} y={500} gr={passt('ER ZITTERT.', 'g', 850)} max={850} c={K} w={[['ER', 0], ['ZITTERT.', 0]]} /><Zeile t={9} x={540} y={740} gr={210} max={850} c={K} w={[['DU', 0, 'g', R], ['knallst.', 0, 's']]} /><Ink d="M 122 776 C 180 764 260 762 330 758" size={20} color={R} seed="cv45" />
   <Hund2D x={490} y={1640} s={1.6} t={0.5} kauert={1} angst={1} zit={0.9} blick={[0, -0.1]} /><path d="M -20 1640 H 1100" stroke={K} strokeWidth={9} /><Boeller x={880} y={1640} s={0.9} t={0.2} schnur={0.13} /></Svg></AbsoluteFill></Edel.Provider>;
