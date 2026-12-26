@@ -1,4 +1,4 @@
-# Psycho-Falle #20: „Ich bin erwachsen.“ (Entwurf, Freigabe offen)
+# Psycho-Falle #20: „Ich bin erwachsen.“ (zurückgestellt am 26.12.2026: Lager A sind Eltern und damit nicht die Zielgruppe)
 
 Lager A: „Von meinem Kind würde ich nie Geld nehmen.“ Auslöser: „Nein? Dann sag das mal einem Vermieter.“
 Lager B: „Ich hab vom ersten Lohn an abgegeben.“ Auslöser: „Du lässt Papa alles allein zahlen.“
