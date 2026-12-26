@@ -4,6 +4,8 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
 
 ## Text
 
+Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten: 15 Punkte und der Ablauf vom ersten Einfall bis zum Nutzer. Die Regeln hier unten erklären die Punkte im Einzelnen.
+
 - Einstieg: `Halt deine Fresse mit „<Satz, auf den der Zuschauer stolz ist>.“` Zu jedem Text schreibt der autor fünf verschiedene zweite Sätze samt erstem Bild und begründet die Wahl in einer Zeile. Der zweite Satz trifft sofort, ohne Anlauf.
 - Masse und Provokation (Nutzer, 25.12.2026, zu "Die Eins hab ich mir verdient": "Ne was ist daran provokant wir müssen eine große Masse ansprechen"): Das Thema trifft fast jeden in Deutschland, egal ob 17 oder 45, wie bei "Ich liebe Tiere". Reine Schul-, Uni- oder Nischenthemen fallen raus. Die Figur bleibt jung. Der zweite Satz zeigt den Widerspruch sofort als Bild und tut weh. Probe: Würde jemand beleidigt zurückschreiben?
 - Breite Zielgruppe (Nutzer, 26.12.2026: "Aktuell ist unsere Zielgruppe ... 16- bis 25-jährige Frauen, die eher vegan sind und Männer hassen. Und davon müssen wir langfristig weg, um nicht nur eine Nische zu füllen"): Themen wählen, bei denen sich Männer und Frauen gleich ertappt fühlen. Die Lager trennen sich über Geld, Arbeit, Ehrlichkeit, Familie oder Alltag. Höchstens jedes fünfte Video zu Tieren, Ernährung oder Mann gegen Frau, nie zwei davon hintereinander. Probe für den autor: Würden sich ein 19-jähriger Azubi und seine Mutter beide angesprochen fühlen?

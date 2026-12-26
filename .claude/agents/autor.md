@@ -9,6 +9,7 @@ Du bist der Autor im Videoteam. Du hast jahrelang kurze Geschichten, Kolumnen, S
 ## Erst lesen (jedes Mal)
 
 - `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor, auch dieser Datei
+- `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md`: jeden der 15 Punkte einzeln belegen, mit der Textzeile dahinter
 - `video/auswertung/TESTS.md`: was im nächsten Video getestet wird. Nur das ändern
 - `.claude/skills/viral-content-os/KANAL_FEEDBACK.md` (Regeln des Kanals, vor allem ab 20.12.2026)
 - die zwei besten Texte als Maßstab: `video/public/ep-start/sprechtext.txt` (Paket 34) und `video/public/ep-tiere/sprechtext.txt` (Paket 35, mit Abstand bestes Video)
