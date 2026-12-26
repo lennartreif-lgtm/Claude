@@ -49,6 +49,7 @@ import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
 import {Maenner44, CoverMaenner, MAENNER_FRAMES} from './Maenner44';
+import {Werte47, CoverWerte, WERTE_FRAMES} from './Werte47';
 import {Boeller45, CoverBoeller, BOELLER_FRAMES} from './Boeller45';
 import {Drogen43, CoverDrogen, DROGEN_FRAMES} from './Drogen43';
 import {SilvesterTafel} from './SilvesterTafel';
@@ -64,7 +65,9 @@ export const Root: React.FC = () => (
       {(['leute', 'posen'] as const).map((art) => <Composition key={art} id={'Figuren-' + art} component={Figurentafel} defaultProps={{art}} durationInFrames={90} fps={FPS} width={W} height={H} />)}
       <Composition id="Maenner44" component={Maenner44} durationInFrames={MAENNER_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverMaenner" component={CoverMaenner} durationInFrames={1} fps={FPS} width={W} height={H} />
+      <Composition id="Werte47" component={Werte47} durationInFrames={WERTE_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Boeller45" component={Boeller45} durationInFrames={BOELLER_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="CoverWerte" component={CoverWerte} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="CoverBoeller" component={CoverBoeller} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="Drogen43" component={Drogen43} durationInFrames={DROGEN_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverDrogen" component={CoverDrogen} durationInFrames={1} fps={FPS} width={W} height={H} />

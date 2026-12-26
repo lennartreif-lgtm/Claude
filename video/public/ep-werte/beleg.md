@@ -13,3 +13,12 @@ Titelbild: DU LIEBST AB EINS ACHTZIG.
 Fixierter Kommentar: Wer nach der Größe fragt, darf beim Gewicht nicht beleidigt sein.
 
 Bild: Das "du" ist hier eine junge Frau. Die Gewichtsfrage nur als Nachricht zeigen, nie einen Körper bewerten.
+
+## Fertig (26.12.2026)
+
+`out/falle19_innere_werte.mp4`, Titelbild `out/falle19_titelbild.png`. Leitmotiv Messlatte "AB 1,80". Frauenstimme (tools/stimmen/qwen_frau) spricht "Auf die inneren Werte kommt es an." und "Wie groß bist du?".
+Der Witz im Chat ("Ich koche super. Vor allem Wasser.") und die Angaben auf den Karten sind erfunden. Beide Figuren sind klar erwachsen (Karten: 24).
+
+## Bildunterschrift (gilt)
+
+1,74. Und weg ist er. Wegen der Größe löschen: ja oder nein? #dating #psychofalle #psychologie #beziehung
