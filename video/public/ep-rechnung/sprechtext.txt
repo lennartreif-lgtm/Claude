@@ -10,5 +10,5 @@
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, ihm egal zu sein. Zahlt er, bist du beruhigt.
 [provokation] Aber wer keinen Mann braucht, zahlt selbst.
-[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Und bevor du das nächste Mal sagst:

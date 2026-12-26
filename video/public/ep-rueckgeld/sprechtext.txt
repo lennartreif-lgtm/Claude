@@ -6,5 +6,5 @@
 [provokation] Gibt sie dir zwanzig zu wenig, ist es Betrug. Gibt sie dir zwanzig zu viel, ist es Glück.
 [frage] Warum tust du das? Weil sich Glück besser anfühlt als Schuld.
 [provokation] Aber das Geld fehlt heute Abend in ihrer Kasse. Und sie muss es erklären.
-[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Und bevor du das nächste Mal sagst:

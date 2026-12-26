@@ -9,5 +9,5 @@
 [frage] Warum tust du das?
 [staunen] Weil alle wissen sollen, dass er nur dir vertraut.
 [provokation] Er dachte, ihr seid zu zweit. Ihr wart zu fünft.
-[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Und bevor du das nächste Mal sagst:

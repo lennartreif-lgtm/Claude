@@ -10,5 +10,5 @@
 [staunen] Weil du Angst hast, einen Korb zu kriegen. Und das wär dir peinlich.
 [ertappt] Ihm auch.
 [provokation] Wer will, meldet sich. Das gilt für beide.
-[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Und bevor du das nächste Mal sagst:

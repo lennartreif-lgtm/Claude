@@ -9,5 +9,5 @@
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, kein Kind mehr zu sein.
 [provokation] Verbietet er dir was, bist du erwachsen. Will er Geld, bist du sein Kind.
-[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Und bevor du das nächste Mal sagst:
