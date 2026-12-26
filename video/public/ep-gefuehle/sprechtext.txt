@@ -1,0 +1,13 @@
+[provokation] Halt deine Fresse mit „Männer sollen mehr Gefühle zeigen.“
+[provokation] Er zeigt sie dir. Du zeigst sie deinen drei Mädels.
+[ertappt] Er weint, weil sein Vater ihn nie lobt.
+[ertappt] Er schläft ein. Du tippst: „Leute, er hat bei mir geweint.“
+[frage] Dürfen deine Mädels das wissen? Ja oder nein.
+[frage] Schreib mir, warum. Ich will's verstehen.
+[provokation] Du sagst: „Ich wollte nur einen Rat.“
+[ertappt] Du hast aber nichts gefragt.
+[frage] Warum tust du das?
+[staunen] Weil alle wissen sollen, dass er nur dir vertraut.
+[provokation] Er dachte, ihr seid zu zweit. Ihr wart zu fünft.
+[provokation] Folg mir. Morgen bist du wieder dran.
+[provokation] Und bevor du das nächste Mal sagst:
