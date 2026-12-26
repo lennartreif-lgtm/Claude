@@ -24,5 +24,5 @@ von, bis = round((start[1] - .15) * 30), round((start[2] - .05) * 30); w = [von]
 while w[-1] < bis: n = bis - w[-1]; w.append(w[-1] + (3 if n > 24 else 4 if n > 12 else 6))
 for x in w[:-1]: dazu(x / 30, klack(900 * 2 ** (r.uniform(-2, 2) / 12), .055 if x < bis - 24 else .09))
 dazu(bis / 30 + .6, klack(170, .5, 38)); dazu(start[3] + .5, klack(1250, .12, 60))
-sf.write('/tmp/_sm.wav', out, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_sm.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), 'public/story-morgen.wav'], check=True)
+sf.write('/tmp/_sm.wav', out, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/_sm.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9,volume=2.5dB,alimiter=limit=0.85:level=false', '-ar', str(SR), 'public/story-morgen.wav'], check=True)
 json.dump([round(x, 3) for x in start] + [round(ende, 3), round(start[0] + pause(teile[0]), 3)], open('public/story-morgen.json', 'w')); print(open('public/story-morgen.json').read(), dauer)
