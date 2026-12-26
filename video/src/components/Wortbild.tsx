@@ -19,7 +19,7 @@ export const setze = ({w, gr, x = 490, max = 780, spalt = 0.26, faktor = 1}: Pic
 /** Mitte und Radius des Schlusspunkts der letzten Schrift in der Zeile */
 export const punkt = (z: Pick<ZeileP, 'w' | 'gr' | 'x' | 'max' | 'spalt' | 'faktor' | 'y'>): [number, number, number] => { const q = setze(z), e = q[q.length - 1]; return [e.l + e.b - 0.12 * e.gr, z.y - 0.055 * e.gr, 0.075 * e.gr]; };
 export const Zeile: React.FC<ZeileP> = (p) => {
-  const {t, y, w, c, bis = 99} = p, lg = setze(p), o = cl((t - bis) / 0.14);
+  const {t, y, w, c, bis = 99} = p, lg = setze(p), o = cl((t - bis + 0.1) / 0.14);
   if (o >= 1) return null;
   return <g transform={`translate(0 ${(-34 * ein(o)).toFixed(1)})`} opacity={1 - o}>{w.map(([s, ab, st = 'g', fa], i) => {
     const d = st === 's' ? 0.3 : 0.2, u = (t - ab + 0.05) / d; if (u <= 0) return null;

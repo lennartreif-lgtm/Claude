@@ -28,10 +28,10 @@ const weich = (u: number) => 0.5 * io(u) + 0.5 * sanft(u);
 const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), N1 = fr(EN(0) - 0.12), N1_E = N1 + 0.6, OMA = auf(T(1, 8) - 0.03);
 const CLUB = fr(A(2) - 0.42), CLUB_E = CLUB + 0.72, GRAB = fr(T(2, 1) - 0.12), TAG = fr(A(3) - 0.36), TAG_E = TAG + 0.56, PFIFF = T(3, 1) + 0.04;
 const RAST = fr(A(4) - 0.4), RAST_E = RAST + 0.8, ACHT = T(4, 8) - 0.05, ZOOM = fr(A(5) - 0.66), ZOOM_E = ZOOM + 0.56, TUER_E = ZOOM_E + 0.5, OFFEN = fr(T(5, 2) - 0.2), EINER = T(6, 3) - 0.1;
-const HB = fr(A(7) + 0.1), HA = HB - 0.44, ZURUECK = fr(T(7, 2) - 0.22), ZURUECK_E = ZURUECK + 0.46, WARUM = auf(A(8) - 0.03), AUGE = fr(A(9) - 0.56), AUGE_E = fr(A(9) - 0.04);
-const GROSS = fr(T(9, 4) - 0.4), GROSS_E = GROSS + 0.62, GEG = T(9, 6), GEP = T(9, 8), ANG = auf(T(9, 10) - 0.03), DAMPF = T(9, 13) + 0.12, WOLKE = fr(A(10) - 0.56), WOLKE_E = WOLKE + 0.7;
-const TROST = fr(T(10, 5) - 0.3), NAH = fr(A(11) - 0.6), NAH_E = NAH + 0.8, FELD = T(11, 4), PFIFF2 = T(11, 6) + 0.05;
-const WEH = fr(A(12) - 0.52), WEH_M = WEH + 0.36, WEH_E = WEH + 0.78, SENK = fr(A(13) - 0.42), SENK_E = SENK + 0.6, KARTE = T(13, 1), TIPP = T(13, 4) + 0.12;
+const HB = fr(A(7) + 0.1), HA = HB - 0.44, ZURUECK = fr(T(7, 2) - 0.22), ZURUECK_E = ZURUECK + 0.46, WARUM = auf(A(8) - 0.03), AUGE = fr(A(9) - 0.5), AUGE_E = fr(A(9) - 0.02);
+const GROSS = fr(T(9, 4) - 0.4), GROSS_E = GROSS + 0.62, GEG = T(9, 6), GEP = T(9, 8), ANG = auf(T(9, 10) - 0.03), DAMPF = T(9, 13) + 0.12, WOLKE = fr(A(10) - 0.56), WOLKE_E = WOLKE + 0.46;
+const TROST = fr(T(10, 5) - 0.3), NAH = fr(A(11) - 0.5), NAH_E = NAH + 0.8, FELD = T(11, 4), PFIFF2 = T(11, 6) + 0.05;
+const WEH = fr(A(12) - 0.34), WEH_M = WEH + 0.27, WEH_E = WEH + 0.58, SENK = fr(A(13) - 0.42), SENK_E = SENK + 0.6, KARTE = T(13, 1), TIPP = T(13, 4) + 0.12;
 const BLUR: [number, number][] = [[RAST + 0.1, RAST_E - 0.2], [ZOOM + 0.15, ZOOM_E], [HA, HB], [ZURUECK + 0.1, ZURUECK_E - 0.08], [AUGE + 0.12, AUGE_E], [WEH, WEH_E]];
 
 const Svg: React.FC<{children?: React.ReactNode; clip?: string}> = ({children, clip}) => <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'hidden', clipPath: clip}}>{children}</svg>;
@@ -56,7 +56,7 @@ const Loch: React.FC<{t: number; a: number; e: number; c: string; children: Reac
 const X = 490, Y = 2000, S = 2.2, KOPFP: [number, number] = [X, 1182], XF = 620;
 const HK: Rolle = {k: 1, l: [{t: -9, a: 'schild'}], r: [{t: -9, a: 'schild'}], miene: [[-9, 'empoert'], [FRESSE - 0.05, 'ertappt', 0.12], [MIT + 0.05, 'empoert', 0.25]]};
 const SIE1: Rolle = {k: 2, l: [{t: -9, a: 'herz'}, {t: CLUB, a: 'ruhe', d: 0.9}], r: [{t: -9, a: 'herz'}, {t: CLUB, a: 'ruhe', d: 0.9}], x: [[-9, 0], [T(1, 6), -0.85, 0.7], [CLUB, 0, 0.8], [GRAB + 0.42, -0.7, 0.5]], heb: [[-9, 0.2], [CLUB, 0, 0.8], [GRAB + 0.4, 0.7, 0.4]], miene: [[-9, 'sorge'], [OMA + 0.25, 'denkt', 0.4], [CLUB, 'ruhig', 0.6], [GRAB + 0.42, 'angst', 0.3]]};
-const SIE3: Rolle = {k: 2, l: [{t: -9, a: 'ruhe'}, {t: PFIFF + 0.3, a: 'herz', d: 0.9}], r: [{t: -9, a: 'ruhe'}, {t: PFIFF + 0.3, a: 'herz', d: 0.9}], x: [[-9, 0], [PFIFF + 0.22, 0.6, 0.7]], miene: [[-9, 'ruhig'], [PFIFF + 0.15, 'genervt', 0.35]]};
+const SIE3: Rolle = {k: 2, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, 0], [PFIFF + 0.22, 0.6, 0.7]], miene: [[-9, 'ruhig'], [PFIFF + 0.15, 'genervt', 0.35]]};
 const SIE5: Rolle = {k: 5, l: [{t: -9, a: 'herz'}], r: [{t: -9, a: 'herz', dy: 34}], heb: [[-9, 0.6]], x: [[-9, 0.35], [A(6) - 0.15, 0, 0.6]], miene: [[-9, 'angst'], [A(6), 'angst']]};
 const DU7: Rolle = {k: 3, l: [{t: -9, a: 'schild'}, {t: A(8) + 0.12, a: 'ruhe', d: 1}], r: [{t: -9, a: 'schild'}, {t: A(8) + 0.12, a: 'ruhe', d: 1}], miene: [[-9, 'empoert'], [A(8), 'ertappt', 0.4]]};
 const DU9: Rolle = {k: 5, l: [{t: -9, a: 'herz'}, {t: GROSS, a: 'ruhe', d: 0.9}], r: [{t: -9, a: 'ruhe'}], x: [[-9, 0]], miene: [[-9, 'sorge'], [GROSS, 'ernst', 0.5], [ANG, 'empoert', 0.2]]};
@@ -83,7 +83,7 @@ const NachtSz: React.FC<{t: number}> = ({t}) => { const u = nachtK(t), c = seg(t
     <Zeile t={t} y={430} gr={150} c={P} bis={b1} w={[['VOR', T(1, 0)], ['WEM', T(1, 1)]]} /><Zeile t={t} y={536} gr={92} c={P} bis={b1} w={[['HAT', T(1, 2)], ['DEINE', T(1, 3)], ['FREUNDIN', T(1, 4)]]} /><Zeile t={t} y={638} gr={92} c={P} bis={b1} w={[['NACHTS', T(1, 5)]]} /><Zeile t={t} y={872} gr={passt('Angst?', 's', 750)} c={P} bis={b1} w={[['Angst?', T(1, 6), 's']]} />
     <Zeile t={t} y={480} gr={170} c={P} bis={b2} w={[['VOR', T(1, 7)]]} /><Zeile t={t} y={765} gr={passt('Oma?', 's', 760)} c={P} bis={b2} w={[['Oma?', T(1, 8), 's']]} />
     <Zeile t={t} y={430} gr={150} c={P} x={270} max={340} bis={b3} w={[['WER', T(2, 0)]]} /><Zeile t={t} y={630} gr={passt('grapscht', 's', 770)} c={P} bis={b3} w={[['grapscht', T(2, 1), 's']]} /><Zeile t={t} y={762} gr={108} c={P} bis={b3} w={[['IM', T(2, 2)], ['CLUB', T(2, 3)]]} /><Zeile t={t} y={858} gr={passt('BEIM VORBEIGEHEN?', 'g', 760)} c={P} bis={b3} w={[['BEIM', T(2, 4)], ['VORBEIGEHEN?', T(2, 5)]]} />
-    <Um p={[XF, 1500]} z={schub}><Fig wer="schatz" o={SIE1} t={t} x={sx} y={sy} s={ss} />{g > 0 && <Fig wer="gastA" o={ARM} t={0} x={mix(-900, -318, g)} y={Y + 30} s={2.1} flach="#8E877C" />}</Um></Svg>; };
+    <Um p={[XF, 1500]} z={schub}><Fig wer="schatz" o={SIE1} t={t} x={sx} y={sy} s={ss} />{g > 0 && <g style={{filter: 'grayscale(1) brightness(0.5)'}}><Fig wer="gastA" o={ARM} t={0} x={mix(-960, -376, g)} y={Y + 44} s={2.1} /></g>}</Um></Svg>; };
 const ARM: Rolle = {k: 5, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'klebt', dy: -100}], miene: [[-9, 'ruhig']]};
 
 // Straße am Tag, aufgegangen aus der Kugel. Er ist nur ein Zeichen, eins von hundert
@@ -93,14 +93,15 @@ const StrasseSz: React.FC<{t: number; o?: number; weg?: number}> = ({t, o = 1, w
   <Um p={[XF, 1500]} z={1 + 0.03 * seg(t, TAG, RAST_E, lin)}><g transform={`translate(${n1(760 * weg)} 0)`}><Fig wer="schatz" o={SIE3} t={t} x={XF} y={Y} s={S} /></g></Um>{t < RAST + 0.2 && <Pfiff x={ER[0] + 14} y={1318} dt={t - PFIFF} c={R} />}</g>; };
 
 // Hundert Verdächtige. Die Kamera fährt von dem einen zurück, 98 werden rot, dann in einen Roten hinein
-const ZK = 0.98, zelle = (c: number, r: number): [number, number] => [148 + c * 76, 1006 + r * 71], VON = zelle(2, 5), NACH = zelle(4, 4);
-const RasterSz: React.FC<{t: number}> = ({t}) => { const v = seg(t, RAST, RAST_E, weich), z0 = ERK / ZK, z = mixZ(z0, 1, v), rein = seg(t, ZOOM, ZOOM_E, (u) => mix(ein(u), io(u), 0.4)), ziel: [number, number] = [NACH[0], NACH[1] - 32 * ZK], b1 = T(4, 3) - 0.1, b2 = ACHT - 0.08, b = ZOOM + 0.1, leise = 1 + 0.045 * seg(t, RAST_E, ZOOM, lin);
+const ZK = 0.94, zelle = (c: number, r: number): [number, number] => [148 + c * 76, 1062 + r * 68], VON = zelle(2, 5), NACH = zelle(4, 4);
+const RasterSz: React.FC<{t: number}> = ({t}) => { const v = seg(t, RAST, RAST_E, weich), z0 = ERK / ZK, z = mixZ(z0, 1, v), rein = seg(t, ZOOM, ZOOM_E, (u) => mix(ein(u), io(u), 0.4)), ziel: [number, number] = [NACH[0], NACH[1] - 32 * ZK], b1 = T(4, 3) - 0.1, b2 = ACHT - 0.08, b = ZOOM + 0.1, leise = 1 + 0.06 * seg(t, RAST_E, ZOOM, lin);
   return <Svg><Grund c={P} />{v < 0.6 && <Um p={ER} q={[mix(ER[0], VON[0], v), mix(ER[1], VON[1], v)]} z={z / z0}><StrasseSz t={t} o={1 - cl(v / 0.55)} weg={seg(t, RAST, RAST + 0.4, io)} /></Um>}
     <Um p={ziel} q={[mix(ziel[0], 540, rein), mix(ziel[1], 960, rein)]} z={mixZ(1, 120, rein) * leise}><Um p={VON} q={[mix(ER[0], VON[0], v), mix(ER[1], VON[1], v)]} z={z}>{Array.from({length: 100}, (_, i) => { const c = i % 10, r = Math.floor(i / 10), [x, y] = zelle(c, r), ich = c === 2 && r === 5, zwei = i >= 98, f = t - ACHT - (r + c * 0.4) * 0.055 > 0 && !zwei, h = f ? 1 + 0.16 * Math.sin(Math.PI * cl((t - ACHT - (r + c * 0.4) * 0.055) / 0.22)) : 1; return <g key={i} opacity={ich ? 1 : seg(v, 0.12, 0.7, lin)}><Mann x={x} y={y} k={ZK * h} c={f ? R : ich ? mixF(v) : zwei && t > ACHT ? HELLW : '#BDB3A1'} rand={zwei && t > ACHT ? K : undefined} /></g>; })}</Um></Um>
     <Zeile t={t} y={430} gr={140} c={K} bis={b1} w={[['STIMMT,', T(4, 0)]]} /><Zeile t={t} y={690} gr={passt('nicht alle.', 's', 770)} c={K} spalt={0.2} bis={b1} w={[['nicht', T(4, 1), 's'], ['alle.', T(4, 2), 's']]} />
     <Zeile t={t} y={380} gr={84} c={K} bis={b2} w={[['ABER', T(4, 3)], ['WERDEN', T(4, 4)]]} /><Zeile t={t} y={530} gr={160} c={K} bis={b2} w={[['FRAUEN', T(4, 5)]]} /><Zeile t={t} y={738} gr={passt('belästigt,', 's', 770)} c={K} bis={b2} w={[['belästigt,', T(4, 6), 's']]} /><Zeile t={t} y={838} gr={84} c={K} bis={b2} w={[['SIND', T(4, 7)]]} />
     <Zeile t={t} y={520} gr={372} c={R} x={318} max={440} bis={b} w={[['98', T(4, 8)]]} /><Zeile t={t} y={384} gr={118} c={K} x={712} max={330} bis={b} w={[['VON', T(4, 9)]]} /><Zeile t={t} y={518} gr={150} c={K} x={712} max={330} bis={b} w={[['100', T(4, 10)]]} /><Zeile t={t} y={636} gr={passt('VERDÄCHTIGEN', 'g', 770)} c={K} bis={b} w={[['VERDÄCHTIGEN', T(4, 11)]]} /><Zeile t={t} y={816} gr={226} c={R} bis={b} w={[['Männer.', T(4, 12), 's']]} />
-    {t > ACHT && t < ZOOM && <text x={490} y={886} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={30} fill="#6E675C" opacity={seg(t, ACHT, ACHT + 0.3, lin)}>Sexuelle Belästigung, Deutschland 2025. Quelle: BKA</text>}</Svg>; };
+    {t > ACHT && t < ZOOM && <g textAnchor="middle" fontFamily={F.sans} fill={K} opacity={seg(t, ACHT, ACHT + 0.15, lin)}><text x={490} y={890} fontWeight={750} fontSize={Math.min(44, passt(BKA1, 'g', 780))} letterSpacing={-1}>{BKA1}</text><text x={490} y={938} fontWeight={600} fontSize={34} fill="#5D564B">BKA, Deutschland 2025</text></g>}</Svg>; };
+const BKA1 = 'Verdächtige bei sexueller Belästigung';
 const mixF = (v: number) => { const a = [111, 103, 92], b = [189, 179, 161]; return `rgb(${a.map((x, i) => Math.round(mix(x, b[i], v))).join(',')})`; };
 
 // Das Rot wird deine Wohnungstür. Sie geht auf, sie steht da
@@ -134,13 +135,13 @@ const UnsicherSz: React.FC<{t: number}> = ({t}) => { const zu = seg(t, AUGE_E, A
 
 // Aus dem Dampf: sie. Sie bekommt die Decke, du stehst daneben
 const WK: [number, number, number, number][] = [[230, 1190, 0, 900], [750, 1190, 0.03, 900], [120, 760, 0.1, 760], [860, 760, 0.1, 760], [490, 480, 0.16, 800], [200, 1700, 0.12, 760], [820, 1700, 0.12, 760], [490, 1200, 0.2, 900]];
-const TrostSz: React.FC<{t: number}> = ({t}) => { const n = seg(t, NAH, NAH_E, weich), d = seg(t, TROST, TROST + 0.62, (u) => mix(aus(u), io(u), 0.5)), sie = {x: mix(664, X, n), y: mix(1985, 2050, n), s: mix(1.72, 2.3, n)}, b1 = T(10, 3) - 0.1, b2 = NAH + 0.05, schub = 1 + 0.03 * seg(t, NAH_E, WEH_M, lin);
+const TrostSz: React.FC<{t: number}> = ({t}) => { const n = seg(t, NAH, NAH_E, weich), d = seg(t, TROST, TROST + 0.62, (u) => mix(aus(u), io(u), 0.5)), sie = {x: mix(664, X, n), y: mix(1985, 2050, n), s: mix(1.72, 2.3, n)}, b1 = T(10, 3) - 0.1, b2 = NAH + 0.05, auf10 = 1050 * (1 - seg(t, WOLKE_E - 0.04, WOLKE_E + 0.42, aus)), schub = 1 + 0.03 * seg(t, NAH_E, WEH_M, lin);
   return <Svg><Grund c={P} />
     <Zeile t={t} y={440} gr={140} c={K} bis={b1} w={[['SIE', T(10, 0)], ['HAT', T(10, 1)]]} /><Zeile t={t} y={700} gr={passt('Angst.', 's', 760)} c={K} bis={b1} w={[['Angst.', T(10, 2), 's']]} />
     <Zeile t={t} y={370} gr={112} c={K} bis={b2} w={[['SIE', T(10, 3)], ['BRAUCHT', T(10, 4)]]} /><Zeile t={t} y={612} gr={268} c={R} bis={b2} w={[['Trost,', T(10, 5), 's']]} /><Zeile t={t} y={760} gr={136} c={K} bis={b2} w={[['NICHT', T(10, 6)], ['DU.', T(10, 7)]]} />
     <Zeile t={t} y={360} gr={passt('FRAUEN:', 'g', 700)} c={K} w={[['FRAUEN:', T(11, 0)]]} /><Zeile t={t} y={478} gr={82} c={K} w={[['WANN', T(11, 1)], ['HAT', T(11, 2)], ['EUCH', T(11, 3)]]} /><Zeile t={t} y={572} gr={82} c={K} w={[['ZULETZT', T(11, 4)], ['EINER', T(11, 5)]]} /><Zeile t={t} y={710} gr={passt('hinterhergepfiffen?', 's', 776)} c={R} w={[['hinterhergepfiffen?', T(11, 6), 's']]} />
-    {n < 1 && <g transform={`translate(${n1(-620 * n)} 0)`}><Fig wer="du" o={DU10} t={t} x={214} y={1985} s={1.66} /></g>}
-    <Um p={[X, 1300]} z={schub}><Fig wer="schatz" o={SIE10} t={t} x={sie.x} y={sie.y} s={sie.s} />{d > 0 && <g transform={`translate(${n1(sie.x)} ${n1(sie.y)}) scale(${sie.s.toFixed(4)})`}><clipPath id="decke44"><path d={`M -320 -320 H 320 V ${n1(mix(-290, 110, d))} Q 0 ${n1(mix(-290, 110, d) - 90 * (1 - d))} -320 ${n1(mix(-290, 110, d))} Z`} /></clipPath><g clipPath={d < 1 ? 'url(#decke44)' : undefined}><Decke /></g></g>}</Um>
+    {n < 1 && <g transform={`translate(${n1(-620 * n)} ${n1(auf10)})`}><Fig wer="du" o={DU10} t={t} x={214} y={1985} s={1.66} /></g>}
+    <g transform={`translate(0 ${n1(auf10)})`}><Um p={[X, 1300]} z={schub}><Fig wer="schatz" o={SIE10} t={t} x={sie.x} y={sie.y} s={sie.s} />{d > 0 && <g transform={`translate(${n1(sie.x)} ${n1(sie.y)}) scale(${sie.s.toFixed(4)})`}><clipPath id="decke44"><path d={`M -320 -320 H 320 V ${n1(mix(-290, 110, d))} Q 0 ${n1(mix(-290, 110, d) - 90 * (1 - d))} -320 ${n1(mix(-290, 110, d))} Z`} /></clipPath><g clipPath={d < 1 ? 'url(#decke44)' : undefined}><Decke /></g></g>}</Um></g>
     {t > PFIFF2 && <Pfiff x={70} y={1120} dt={t - PFIFF2} c={R} />}{t > FELD && <Kommentarfeld t={t - FELD} y={mix(1980, 1500, seg(t, FELD, FELD + 0.5, aus))} text="Schreib es hier" />}</Svg>; };
 
 // Weiße Fahne, sie sinkt, der Weg zurück zu Bild 0
@@ -165,7 +166,7 @@ const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
   if (t < HA) return <FlurSz t={t} />;
   if (t < WARUM) return <HandSz t={t} />;
   if (t < AUGE_E) return <WarumSz t={t} />;
-  if (t < WOLKE_E) return <><UnsicherSz t={t} />{t > WOLKE && <><svg width={0} height={0} style={{position: 'absolute'}}><clipPath id="wolke44">{WK.map(([x, y, d, r], i) => <circle key={i} cx={x} cy={y} r={n1(r * 1.25 * seg(t, WOLKE + d, WOLKE + d + 0.48, (u) => mix(u, io(u), 0.6)))} />)}</clipPath></svg><AbsoluteFill style={{clipPath: 'url(#wolke44)'}}><TrostSz t={t} /></AbsoluteFill></>}</>;
+  if (t < WOLKE_E) return <><UnsicherSz t={t} />{t > WOLKE && <Svg>{WK.map(([x, y, d, r], i) => <circle key={i} cx={x} cy={y} r={n1(r * 1.25 * seg(t, WOLKE + d * 0.6, WOLKE + d * 0.6 + 0.34, (u) => mix(u, io(u), 0.6)))} fill={P} />)}</Svg>}</>;
   return <>{t < WEH_M ? <TrostSz t={t} /> : <SchlussSz t={t} />}{t > WEH && t < WEH_E && <Tuch t={t} />}</>; };
 
 export const Maenner44: React.FC = () => { const t = useCurrentFrame() / FPS, blur = BLUR.some(([a, b]) => t >= a && t < b);

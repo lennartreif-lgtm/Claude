@@ -18,6 +18,7 @@ Rot nimmt nie mehr als 10 % der Bildfläche ein. Höhepunkt: Umkehrung (Tuschegr
 ## Schrift
 Nur Inter Tight. Hook und Schlüsselwort 800, Untertitel 600, Quelle 400. Die eine Zahl des Videos in Inter Tight 800, 300 px oder größer, in Tusche. Keine zweite Schriftart, keine Umrisse, keine Schatten, kein Halo.
 Ausnahme Schnittstil "Wortbild" (Wunsch des Nutzers, 26.12.2026, ab Paket 44, Test 3): Reizwörter in Playfair Display kursiv 700, der Satz in Inter Tight 800, kein Untertitelbalken. Dafür steht jedes gesprochene Wort im Bild (src/components/Wortbild.tsx), x 100 bis 880.
+- Ruhige Figuren ab der zweiten Fassung von Paket 44 (26.12.2026, Wunsch des Nutzers): `ruhig: true` in der Rolle (`Figuren2D.tsx`) schaltet Dauer-Schwanken, Haarwackeln und Atmen fast ganz ab. `<Edel.Provider value>` gibt Gesicht und Hals einen zweiten Ton. Je Satz eine Geste, danach steht die Pose, und die Welt um die Figur wechselt.
 
 ## Bild
 Ein Blickpunkt je Bild. Mindestens 40 % Leerraum. Höchstens drei Elemente gleichzeitig (Figur, Objekt, Text). Untertitel fest bei y 1250 bis 1420, x 100 bis 880, Tusche auf Papier, höchstens zwei Zeilen, das gesprochene Wort in Tusche, die kommenden in Grau. Bildtext außerhalb der Untertitelzone höchstens drei Wörter.

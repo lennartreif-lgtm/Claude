@@ -55,7 +55,7 @@
    "ziel": -22,
    "synth": "wind",
    "args": {
-    "dur": 3.5,
+    "dur": 3.43,
     "weg": 0.25,
     "auf": 0.2
    },
@@ -91,7 +91,7 @@
    "pan": -0.4
   },
   {
-   "t": 5.283,
+   "t": 5.217,
    "was": "Häuser sinken, Kugel kommt",
    "ziel": -15,
    "probe": "389458",
@@ -102,12 +102,12 @@
    "raum": 0.2
   },
   {
-   "t": 5.533,
+   "t": 5.467,
    "was": "Stimmen im Club",
    "ziel": -23,
    "probe": "266191",
    "start": 1.0,
-   "dur": 2.39,
+   "dur": 2.43,
    "auf": 0.3,
    "weg": 0.3,
    "lp": 1800,
@@ -116,7 +116,7 @@
    "duck": 3
   },
   {
-   "t": 6.2,
+   "t": 6.167,
    "was": "Hand auf der Schulter",
    "ziel": -12,
    "synth": "stoff",
@@ -126,7 +126,7 @@
    "pan": -0.3
   },
   {
-   "t": 7.387,
+   "t": 7.353,
    "was": "Kugel geht auf",
    "ziel": -14,
    "probe": "389458",
@@ -137,7 +137,7 @@
    "raum": 0.2
   },
   {
-   "t": 7.937,
+   "t": 7.897,
    "was": "Pfiff",
    "ziel": -11,
    "synth": "pfiff",
@@ -145,7 +145,7 @@
    "raum": 0.25
   },
   {
-   "t": 9.167,
+   "t": 9.033,
    "was": "Kamera fährt zurück",
    "ziel": -13,
    "probe": "208824",
@@ -156,13 +156,13 @@
    "raum": 0.3
   },
   {
-   "t": 12.423,
+   "t": 12.283,
    "was": "98",
    "ziel": -9,
    "synth": "stempel"
   },
   {
-   "t": 12.523,
+   "t": 12.383,
    "was": "Reihen werden rot",
    "ziel": -17,
    "synth": "ticks",
@@ -173,7 +173,7 @@
    }
   },
   {
-   "t": 14.113,
+   "t": 13.973,
    "was": "Reizwort Männer",
    "ziel": -15,
    "probe": "402238",
@@ -184,7 +184,7 @@
    "raum": 0.12
   },
   {
-   "t": 14.4,
+   "t": 14.2,
    "was": "Fahrt ins Rot",
    "ziel": -12,
    "probe": "208824",
@@ -195,7 +195,7 @@
    "raum": 0.3
   },
   {
-   "t": 15.41,
+   "t": 15.21,
    "was": "Tür sitzt",
    "ziel": -14,
    "synth": "holz",
@@ -204,7 +204,7 @@
    }
   },
   {
-   "t": 15.413,
+   "t": 15.213,
    "was": "Türklinke",
    "ziel": -13,
    "synth": "verriegeln",
@@ -212,12 +212,12 @@
    "pan": 0.3
   },
   {
-   "t": 15.533,
+   "t": 15.333,
    "was": "Nachtwind",
    "ziel": -24,
    "synth": "wind",
    "args": {
-    "dur": 3.37,
+    "dur": 3.27,
     "weg": 0.25,
     "auf": 0.2
    },
@@ -227,7 +227,7 @@
    "duck": 3
   },
   {
-   "t": 15.553,
+   "t": 15.353,
    "was": "Tür geht auf",
    "ziel": -21,
    "synth": "knarren",
@@ -238,7 +238,7 @@
    "raum": 0.2
   },
   {
-   "t": 17.262,
+   "t": 17.062,
    "was": "einer",
    "ziel": -17,
    "synth": "boom",
@@ -248,7 +248,7 @@
    }
   },
   {
-   "t": 18.48,
+   "t": 18.18,
    "was": "Hand kommt",
    "ziel": -11,
    "probe": "389458",
@@ -259,14 +259,14 @@
    "raum": 0.2
   },
   {
-   "t": 18.88,
+   "t": 18.58,
    "was": "Hand deckt zu",
    "ziel": -8,
    "synth": "klatscher",
    "raum": 0.05
   },
   {
-   "t": 19.233,
+   "t": 18.9,
    "was": "Kamera zurück",
    "ziel": -15,
    "probe": "389458",
@@ -277,7 +277,7 @@
    "raum": 0.2
   },
   {
-   "t": 20.8,
+   "t": 20.5,
    "was": "Rot auf Warum",
    "ziel": -10,
    "synth": "boom",
@@ -287,14 +287,14 @@
    }
   },
   {
-   "t": 21.659,
+   "t": 21.349,
    "was": "Herzschlag",
    "ziel": -15,
    "synth": "herz",
    "lp": 220
   },
   {
-   "t": 21.7,
+   "t": 21.367,
    "was": "Sog ins Auge",
    "ziel": -12,
    "probe": "208824",
@@ -305,7 +305,7 @@
    "raum": 0.3
   },
   {
-   "t": 22.51,
+   "t": 22.12,
    "was": "Reizwort unsicher",
    "ziel": -14,
    "probe": "402238",
@@ -316,13 +316,13 @@
    "raum": 0.12
   },
   {
-   "t": 22.593,
+   "t": 22.193,
    "was": "Pupille setzt sich",
    "ziel": -13,
    "synth": "plopp"
   },
   {
-   "t": 23.15,
+   "t": 22.75,
    "was": "Kamera kommt näher",
    "ziel": -15,
    "probe": "389458",
@@ -333,7 +333,7 @@
    "raum": 0.2
   },
   {
-   "t": 23.87,
+   "t": 23.48,
    "was": "Reizwort gegrapscht",
    "ziel": -15,
    "probe": "402238",
@@ -344,7 +344,7 @@
    "raum": 0.12
   },
   {
-   "t": 24.47,
+   "t": 24.08,
    "was": "Reizwort gepfiffen",
    "ziel": -15,
    "probe": "402238",
@@ -355,14 +355,14 @@
    "raum": 0.12
   },
   {
-   "t": 25.113,
+   "t": 24.747,
    "was": "Rot auf fühlt",
    "ziel": -9,
    "synth": "plakette",
    "raum": 0.1
   },
   {
-   "t": 25.133,
+   "t": 24.767,
    "was": "Schlag unter Rot",
    "ziel": -11,
    "synth": "boom",
@@ -372,19 +372,19 @@
    }
   },
   {
-   "t": 25.85,
+   "t": 25.46,
    "was": "Dampf aus den Ohren",
    "ziel": -14,
    "probe": "405756",
    "start": 1.9,
-   "dur": 1.18,
+   "dur": 1.03,
    "hp": 1500,
    "auf": 0.08,
    "weg": 0.3,
    "breit": true
   },
   {
-   "t": 26.383,
+   "t": 25.983,
    "was": "Dampf füllt das Bild",
    "ziel": -16,
    "probe": "389458",
@@ -395,7 +395,7 @@
    "raum": 0.2
   },
   {
-   "t": 28.267,
+   "t": 27.9,
    "was": "Decke legt sich um sie",
    "ziel": -13,
    "synth": "stoff",
@@ -405,7 +405,7 @@
    "pan": 0.2
   },
   {
-   "t": 28.963,
+   "t": 28.573,
    "was": "nicht du",
    "ziel": -13,
    "synth": "holz",
@@ -415,7 +415,7 @@
    "pan": -0.3
   },
   {
-   "t": 29.317,
+   "t": 28.883,
    "was": "Kamera zu ihr",
    "ziel": -17,
    "probe": "389458",
@@ -426,13 +426,13 @@
    "raum": 0.2
   },
   {
-   "t": 31.289,
+   "t": 30.779,
    "was": "Kommentarfeld",
    "ziel": -16,
    "synth": "plopp"
   },
   {
-   "t": 32.284,
+   "t": 31.774,
    "was": "Pfiff von fern",
    "ziel": -17,
    "synth": "pfiff",
@@ -461,7 +461,7 @@
    "raum": 0.2
   },
   {
-   "t": 34.221,
+   "t": 34.031,
    "was": "Fahne flattert",
    "ziel": -22,
    "synth": "flaps",
@@ -472,7 +472,7 @@
    "lp": 1500
   },
   {
-   "t": 36.183,
+   "t": 35.983,
    "was": "Fahne sinkt",
    "ziel": -15,
    "synth": "stoff",
@@ -482,13 +482,13 @@
    "pan": -0.2
   },
   {
-   "t": 36.651,
+   "t": 36.461,
    "was": "Karte springt auf",
    "ziel": -16,
    "synth": "plopp"
   },
   {
-   "t": 37.291,
+   "t": 37.101,
    "was": "Tippen auf Folgen",
    "ziel": -10,
    "treffer": 3.12,
@@ -498,14 +498,14 @@
    "hp": 200
   },
   {
-   "t": 37.341,
+   "t": 37.151,
    "was": "gefolgt",
    "ziel": -18,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 37.847,
+   "t": 37.647,
    "was": "Satz springt zurück",
    "ziel": -16,
    "probe": "389458",

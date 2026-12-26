@@ -1,5 +1,5 @@
 {
- "duration": 38.359,
+ "duration": 38.169,
  "platzhalter": false,
  "words": [
   {
@@ -100,542 +100,542 @@
   },
   {
    "text": "Wer",
-   "start": 5.637,
-   "end": 5.826,
+   "start": 5.597,
+   "end": 5.786,
    "line": 2
   },
   {
    "text": "grapscht",
-   "start": 5.921,
-   "end": 6.073,
+   "start": 5.881,
+   "end": 6.033,
    "line": 2
   },
   {
    "text": "im",
-   "start": 6.206,
-   "end": 6.306,
+   "start": 6.166,
+   "end": 6.266,
    "line": 2
   },
   {
    "text": "Club",
-   "start": 6.306,
-   "end": 6.526,
+   "start": 6.266,
+   "end": 6.486,
    "line": 2
   },
   {
    "text": "beim",
-   "start": 6.526,
-   "end": 6.706,
+   "start": 6.486,
+   "end": 6.666,
    "line": 2
   },
   {
    "text": "Vorbeigehen?",
-   "start": 6.706,
-   "end": 7.266,
+   "start": 6.666,
+   "end": 7.226,
    "line": 2
   },
   {
    "text": "Wer",
-   "start": 7.726,
-   "end": 7.917,
+   "start": 7.686,
+   "end": 7.877,
    "line": 3
   },
   {
    "text": "pfeift",
-   "start": 7.917,
-   "end": 8.277,
+   "start": 7.877,
+   "end": 8.237,
    "line": 3
   },
   {
    "text": "Frauen",
-   "start": 8.277,
-   "end": 8.537,
+   "start": 8.237,
+   "end": 8.497,
    "line": 3
   },
   {
    "text": "hinterher?",
-   "start": 8.537,
-   "end": 9.017,
+   "start": 8.497,
+   "end": 8.977,
    "line": 3
   },
   {
    "text": "Stimmt,",
-   "start": 9.564,
-   "end": 9.879,
+   "start": 9.424,
+   "end": 9.739,
    "line": 4
   },
   {
    "text": "nicht",
-   "start": 9.953,
-   "end": 10.153,
+   "start": 9.813,
+   "end": 10.013,
    "line": 4
   },
   {
    "text": "alle.",
-   "start": 10.153,
-   "end": 10.393,
+   "start": 10.013,
+   "end": 10.253,
    "line": 4
   },
   {
    "text": "Aber",
-   "start": 10.653,
-   "end": 11.013,
+   "start": 10.513,
+   "end": 10.873,
    "line": 4
   },
   {
    "text": "werden",
-   "start": 11.013,
-   "end": 11.273,
+   "start": 10.873,
+   "end": 11.133,
    "line": 4
   },
   {
    "text": "Frauen",
-   "start": 11.273,
-   "end": 11.593,
+   "start": 11.133,
+   "end": 11.453,
    "line": 4
   },
   {
    "text": "belästigt,",
-   "start": 11.593,
-   "end": 12.133,
+   "start": 11.453,
+   "end": 11.993,
    "line": 4
   },
   {
    "text": "sind",
-   "start": 12.253,
-   "end": 12.473,
+   "start": 12.113,
+   "end": 12.333,
    "line": 4
   },
   {
    "text": "achtundneunzig",
-   "start": 12.473,
-   "end": 13.033,
+   "start": 12.333,
+   "end": 12.893,
    "line": 4
   },
   {
    "text": "von",
-   "start": 13.033,
-   "end": 13.353,
+   "start": 12.893,
+   "end": 13.213,
    "line": 4
   },
   {
    "text": "hundert",
-   "start": 13.428,
-   "end": 13.548,
+   "start": 13.288,
+   "end": 13.408,
    "line": 4
   },
   {
    "text": "Verdächtigen",
-   "start": 13.653,
-   "end": 14.153,
+   "start": 13.513,
+   "end": 14.013,
    "line": 4
   },
   {
    "text": "Männer.",
-   "start": 14.153,
-   "end": 14.353,
+   "start": 14.013,
+   "end": 14.213,
    "line": 4
   },
   {
    "text": "Deine",
-   "start": 15.065,
-   "end": 15.252,
+   "start": 14.865,
+   "end": 15.052,
    "line": 5
   },
   {
    "text": "Freundin",
-   "start": 15.252,
-   "end": 15.632,
+   "start": 15.052,
+   "end": 15.432,
    "line": 5
   },
   {
    "text": "kommt",
-   "start": 15.632,
-   "end": 15.852,
+   "start": 15.432,
+   "end": 15.652,
    "line": 5
   },
   {
    "text": "zitternd",
-   "start": 15.852,
-   "end": 16.232,
+   "start": 15.652,
+   "end": 16.032,
    "line": 5
   },
   {
    "text": "heim.",
-   "start": 16.232,
-   "end": 16.472,
+   "start": 16.032,
+   "end": 16.272,
    "line": 5
   },
   {
    "text": "„Mir",
-   "start": 16.896,
-   "end": 17.062,
+   "start": 16.696,
+   "end": 16.862,
    "line": 6
   },
   {
    "text": "ist",
-   "start": 17.062,
-   "end": 17.202,
+   "start": 16.862,
+   "end": 17.002,
    "line": 6
   },
   {
    "text": "grad",
-   "start": 17.242,
-   "end": 17.306,
+   "start": 17.042,
+   "end": 17.106,
    "line": 6
   },
   {
    "text": "einer",
-   "start": 17.362,
-   "end": 17.582,
+   "start": 17.162,
+   "end": 17.382,
    "line": 6
   },
   {
    "text": "nachgelaufen.“",
-   "start": 17.582,
-   "end": 18.162,
+   "start": 17.382,
+   "end": 17.962,
    "line": 6
   },
   {
    "text": "Du",
-   "start": 18.802,
-   "end": 18.886,
+   "start": 18.492,
+   "end": 18.576,
    "line": 7
   },
   {
    "text": "sagst:",
-   "start": 18.886,
-   "end": 19.286,
+   "start": 18.576,
+   "end": 18.976,
    "line": 7
   },
   {
    "text": "„Nicht",
-   "start": 19.446,
-   "end": 19.786,
+   "start": 19.136,
+   "end": 19.476,
    "line": 7
   },
   {
    "text": "alle",
-   "start": 19.786,
-   "end": 20.046,
+   "start": 19.476,
+   "end": 19.736,
    "line": 7
   },
   {
    "text": "Männer.“",
-   "start": 20.046,
-   "end": 20.326,
+   "start": 19.736,
+   "end": 20.016,
    "line": 7
   },
   {
    "text": "Warum",
-   "start": 20.852,
-   "end": 21.059,
+   "start": 20.542,
+   "end": 20.749,
    "line": 8
   },
   {
    "text": "tust",
-   "start": 21.059,
-   "end": 21.339,
+   "start": 20.749,
+   "end": 21.029,
    "line": 8
   },
   {
    "text": "du",
-   "start": 21.339,
-   "end": 21.419,
+   "start": 21.029,
+   "end": 21.109,
    "line": 8
   },
   {
    "text": "das?",
-   "start": 21.419,
-   "end": 21.639,
+   "start": 21.109,
+   "end": 21.329,
    "line": 8
   },
   {
    "text": "Weil",
-   "start": 22.259,
-   "end": 22.43,
+   "start": 21.869,
+   "end": 22.04,
    "line": 9
   },
   {
    "text": "du",
-   "start": 22.43,
-   "end": 22.55,
+   "start": 22.04,
+   "end": 22.16,
    "line": 9
   },
   {
    "text": "unsicher",
-   "start": 22.55,
-   "end": 22.97,
+   "start": 22.16,
+   "end": 22.58,
    "line": 9
   },
   {
    "text": "bist.",
-   "start": 22.97,
-   "end": 23.23,
+   "start": 22.58,
+   "end": 22.84,
    "line": 9
   },
   {
    "text": "Wer",
-   "start": 23.49,
-   "end": 23.71,
+   "start": 23.1,
+   "end": 23.32,
    "line": 9
   },
   {
    "text": "nie",
-   "start": 23.71,
-   "end": 23.91,
+   "start": 23.32,
+   "end": 23.52,
    "line": 9
   },
   {
    "text": "gegrapscht",
-   "start": 23.91,
-   "end": 24.37,
+   "start": 23.52,
+   "end": 23.98,
    "line": 9
   },
   {
    "text": "oder",
-   "start": 24.37,
-   "end": 24.51,
+   "start": 23.98,
+   "end": 24.12,
    "line": 9
   },
   {
    "text": "gepfiffen",
-   "start": 24.51,
-   "end": 24.93,
+   "start": 24.12,
+   "end": 24.54,
    "line": 9
   },
   {
    "text": "hat,",
-   "start": 24.93,
-   "end": 25.09,
+   "start": 24.54,
+   "end": 24.7,
    "line": 9
   },
   {
    "text": "fühlt",
-   "start": 25.19,
-   "end": 25.39,
+   "start": 24.8,
+   "end": 25.0,
    "line": 9
   },
   {
    "text": "sich",
-   "start": 25.39,
-   "end": 25.53,
+   "start": 25.0,
+   "end": 25.14,
    "line": 9
   },
   {
    "text": "nicht",
-   "start": 25.53,
-   "end": 25.73,
+   "start": 25.14,
+   "end": 25.34,
    "line": 9
   },
   {
    "text": "angegriffen.",
-   "start": 25.73,
-   "end": 26.31,
+   "start": 25.34,
+   "end": 25.92,
    "line": 9
   },
   {
    "text": "Sie",
-   "start": 26.89,
-   "end": 27.057,
+   "start": 26.5,
+   "end": 26.667,
    "line": 10
   },
   {
    "text": "hat",
-   "start": 27.057,
-   "end": 27.237,
+   "start": 26.667,
+   "end": 26.847,
    "line": 10
   },
   {
    "text": "Angst.",
-   "start": 27.237,
-   "end": 27.557,
+   "start": 26.847,
+   "end": 27.167,
    "line": 10
   },
   {
    "text": "Sie",
-   "start": 27.777,
-   "end": 27.957,
+   "start": 27.387,
+   "end": 27.567,
    "line": 10
   },
   {
    "text": "braucht",
-   "start": 27.957,
-   "end": 28.277,
+   "start": 27.567,
+   "end": 27.887,
    "line": 10
   },
   {
    "text": "Trost,",
-   "start": 28.277,
-   "end": 28.697,
+   "start": 27.887,
+   "end": 28.307,
    "line": 10
   },
   {
    "text": "nicht",
-   "start": 28.823,
-   "end": 28.983,
+   "start": 28.433,
+   "end": 28.593,
    "line": 10
   },
   {
    "text": "du.",
-   "start": 28.983,
-   "end": 29.183,
+   "start": 28.593,
+   "end": 28.793,
    "line": 10
   },
   {
    "text": "Frauen:",
-   "start": 29.853,
-   "end": 30.309,
+   "start": 29.343,
+   "end": 29.799,
    "line": 11
   },
   {
    "text": "Wann",
-   "start": 30.569,
-   "end": 30.989,
+   "start": 30.059,
+   "end": 30.479,
    "line": 11
   },
   {
    "text": "hat",
-   "start": 30.989,
-   "end": 31.149,
+   "start": 30.479,
+   "end": 30.639,
    "line": 11
   },
   {
    "text": "euch",
-   "start": 31.149,
-   "end": 31.289,
+   "start": 30.639,
+   "end": 30.779,
    "line": 11
   },
   {
    "text": "zuletzt",
-   "start": 31.289,
-   "end": 31.669,
+   "start": 30.779,
+   "end": 31.159,
    "line": 11
   },
   {
    "text": "einer",
-   "start": 31.669,
-   "end": 31.949,
+   "start": 31.159,
+   "end": 31.439,
    "line": 11
   },
   {
    "text": "hinterhergepfiffen?",
-   "start": 32.214,
-   "end": 32.638,
+   "start": 31.704,
+   "end": 32.128,
    "line": 11
   },
   {
    "text": "Ganz",
-   "start": 33.3,
-   "end": 33.501,
+   "start": 33.11,
+   "end": 33.311,
    "line": 12
   },
   {
    "text": "ruhig,",
-   "start": 33.501,
-   "end": 33.841,
+   "start": 33.311,
+   "end": 33.651,
    "line": 12
   },
   {
    "text": "Junge.",
-   "start": 33.881,
-   "end": 34.041,
+   "start": 33.691,
+   "end": 33.851,
    "line": 12
   },
   {
    "text": "Wenn",
-   "start": 34.221,
-   "end": 34.461,
+   "start": 34.031,
+   "end": 34.271,
    "line": 12
   },
   {
    "text": "du",
-   "start": 34.461,
-   "end": 34.561,
+   "start": 34.271,
+   "end": 34.371,
    "line": 12
   },
   {
    "text": "nicht",
-   "start": 34.561,
-   "end": 34.741,
+   "start": 34.371,
+   "end": 34.551,
    "line": 12
   },
   {
    "text": "so",
-   "start": 34.741,
-   "end": 34.901,
+   "start": 34.551,
+   "end": 34.711,
    "line": 12
   },
   {
    "text": "bist,",
-   "start": 34.901,
-   "end": 35.141,
+   "start": 34.711,
+   "end": 34.951,
    "line": 12
   },
   {
    "text": "meinen",
-   "start": 35.36,
-   "end": 35.48,
+   "start": 35.17,
+   "end": 35.29,
    "line": 12
   },
   {
    "text": "wir",
-   "start": 35.48,
-   "end": 35.66,
+   "start": 35.29,
+   "end": 35.47,
    "line": 12
   },
   {
    "text": "nicht",
-   "start": 35.66,
-   "end": 35.84,
+   "start": 35.47,
+   "end": 35.65,
    "line": 12
   },
   {
    "text": "dich.",
-   "start": 35.84,
-   "end": 36.08,
+   "start": 35.65,
+   "end": 35.89,
    "line": 12
   },
   {
    "text": "Und",
-   "start": 36.553,
-   "end": 36.651,
+   "start": 36.363,
+   "end": 36.461,
    "line": 13
   },
   {
    "text": "bevor",
-   "start": 36.651,
-   "end": 36.891,
+   "start": 36.461,
+   "end": 36.701,
    "line": 13
   },
   {
    "text": "du",
-   "start": 36.891,
-   "end": 37.011,
+   "start": 36.701,
+   "end": 36.821,
    "line": 13
   },
   {
    "text": "das",
-   "start": 37.011,
-   "end": 37.171,
+   "start": 36.821,
+   "end": 36.981,
    "line": 13
   },
   {
    "text": "nächste",
-   "start": 37.171,
-   "end": 37.371,
+   "start": 36.981,
+   "end": 37.181,
    "line": 13
   },
   {
    "text": "Mal",
-   "start": 37.371,
-   "end": 37.571,
+   "start": 37.181,
+   "end": 37.381,
    "line": 13
   },
   {
    "text": "sagst:",
-   "start": 37.571,
-   "end": 37.911,
+   "start": 37.381,
+   "end": 37.721,
    "line": 13
   }
  ],
@@ -655,78 +655,78 @@
   {
    "art": "provokation",
    "text": "Wer grapscht im Club beim Vorbeigehen?",
-   "start": 5.637,
-   "end": 7.266
+   "start": 5.597,
+   "end": 7.226
   },
   {
    "art": "provokation",
    "text": "Wer pfeift Frauen hinterher?",
-   "start": 7.726,
-   "end": 9.017
+   "start": 7.686,
+   "end": 8.977
   },
   {
    "art": "staunen",
    "text": "Stimmt, nicht alle. Aber werden Frauen belästigt, sind achtundneunzig von hundert Verdächtigen Männer.",
-   "start": 9.564,
-   "end": 14.353
+   "start": 9.424,
+   "end": 14.213
   },
   {
    "art": "ertappt",
    "text": "Deine Freundin kommt zitternd heim.",
-   "start": 15.065,
-   "end": 16.472
+   "start": 14.865,
+   "end": 16.272
   },
   {
    "art": "ertappt",
    "text": "„Mir ist grad einer nachgelaufen.“",
-   "start": 16.896,
-   "end": 18.162
+   "start": 16.696,
+   "end": 17.962
   },
   {
    "art": "ertappt",
    "text": "Du sagst: „Nicht alle Männer.“",
-   "start": 18.802,
-   "end": 20.326
+   "start": 18.492,
+   "end": 20.016
   },
   {
    "art": "frage",
    "text": "Warum tust du das?",
-   "start": 20.852,
-   "end": 21.639
+   "start": 20.542,
+   "end": 21.329
   },
   {
    "art": "staunen",
    "text": "Weil du unsicher bist. Wer nie gegrapscht oder gepfiffen hat, fühlt sich nicht angegriffen.",
-   "start": 22.259,
-   "end": 26.31
+   "start": 21.869,
+   "end": 25.92
   },
   {
    "art": "provokation",
    "text": "Sie hat Angst. Sie braucht Trost, nicht du.",
-   "start": 26.89,
-   "end": 29.183
+   "start": 26.5,
+   "end": 28.793
   },
   {
    "art": "frage",
    "text": "Frauen: Wann hat euch zuletzt einer hinterhergepfiffen?",
-   "start": 29.853,
-   "end": 32.638
+   "start": 29.343,
+   "end": 32.128
   },
   {
    "art": "ertappt",
    "text": "Ganz ruhig, Junge. Wenn du nicht so bist, meinen wir nicht dich.",
-   "start": 33.3,
-   "end": 36.08
+   "start": 33.11,
+   "end": 35.89
   },
   {
    "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 36.553,
-   "end": 37.911
+   "start": 36.363,
+   "end": 37.721
   }
  ],
  "ev": {
-  "end": 38.359,
+  "end": 38.169,
   "halt0": 0.0,
   "deine0": 0.24,
   "fresse0": 0.42,
@@ -742,107 +742,107 @@
   "nachts1": 3.607,
   "angst1": 3.827,
   "oma1": 4.767,
-  "wer2": 5.637,
-  "grapscht2": 5.921,
-  "im2": 6.206,
-  "club2": 6.306,
-  "beim2": 6.526,
-  "vorbeigehen2": 6.706,
-  "wer3": 7.726,
-  "pfeift3": 7.917,
-  "frauen3": 8.277,
-  "hinterher3": 8.537,
-  "stimmt4": 9.564,
-  "nicht4": 9.953,
-  "alle4": 10.153,
-  "aber4": 10.653,
-  "werden4": 11.013,
-  "frauen4": 11.273,
-  "belaestigt4": 11.593,
-  "sind4": 12.253,
-  "achtundneunzig4": 12.473,
-  "von4": 13.033,
-  "hundert4": 13.428,
-  "verdaechtigen4": 13.653,
-  "maenner4": 14.153,
-  "deine5": 15.065,
-  "freundin5": 15.252,
-  "kommt5": 15.632,
-  "zitternd5": 15.852,
-  "heim5": 16.232,
-  "mir6": 16.896,
-  "ist6": 17.062,
-  "grad6": 17.242,
-  "einer6": 17.362,
-  "nachgelaufen6": 17.582,
-  "du7": 18.802,
-  "sagst7": 18.886,
-  "nicht7": 19.446,
-  "alle7": 19.786,
-  "maenner7": 20.046,
-  "warum8": 20.852,
-  "tust8": 21.059,
-  "du8": 21.339,
-  "das8": 21.419,
-  "weil9": 22.259,
-  "du9": 22.43,
-  "unsicher9": 22.55,
-  "bist9": 22.97,
-  "wer9": 23.49,
-  "nie9": 23.71,
-  "gegrapscht9": 23.91,
-  "oder9": 24.37,
-  "gepfiffen9": 24.51,
-  "hat9": 24.93,
-  "fuehlt9": 25.19,
-  "sich9": 25.39,
-  "nicht9": 25.53,
-  "angegriffen9": 25.73,
-  "sie10": 26.89,
-  "hat10": 27.057,
-  "angst10": 27.237,
-  "braucht10": 27.957,
-  "trost10": 28.277,
-  "nicht10": 28.823,
-  "du10": 28.983,
-  "frauen11": 29.853,
-  "wann11": 30.569,
-  "hat11": 30.989,
-  "euch11": 31.149,
-  "zuletzt11": 31.289,
-  "einer11": 31.669,
-  "hinterhergepfiffen11": 32.214,
-  "ganz12": 33.3,
-  "ruhig12": 33.501,
-  "junge12": 33.881,
-  "wenn12": 34.221,
-  "du12": 34.461,
-  "nicht12": 34.561,
-  "so12": 34.741,
-  "bist12": 34.901,
-  "meinen12": 35.36,
-  "wir12": 35.48,
-  "dich12": 35.84,
-  "und13": 36.553,
-  "bevor13": 36.651,
-  "du13": 36.891,
-  "das13": 37.011,
-  "naechste13": 37.171,
-  "mal13": 37.371,
-  "sagst13": 37.571,
+  "wer2": 5.597,
+  "grapscht2": 5.881,
+  "im2": 6.166,
+  "club2": 6.266,
+  "beim2": 6.486,
+  "vorbeigehen2": 6.666,
+  "wer3": 7.686,
+  "pfeift3": 7.877,
+  "frauen3": 8.237,
+  "hinterher3": 8.497,
+  "stimmt4": 9.424,
+  "nicht4": 9.813,
+  "alle4": 10.013,
+  "aber4": 10.513,
+  "werden4": 10.873,
+  "frauen4": 11.133,
+  "belaestigt4": 11.453,
+  "sind4": 12.113,
+  "achtundneunzig4": 12.333,
+  "von4": 12.893,
+  "hundert4": 13.288,
+  "verdaechtigen4": 13.513,
+  "maenner4": 14.013,
+  "deine5": 14.865,
+  "freundin5": 15.052,
+  "kommt5": 15.432,
+  "zitternd5": 15.652,
+  "heim5": 16.032,
+  "mir6": 16.696,
+  "ist6": 16.862,
+  "grad6": 17.042,
+  "einer6": 17.162,
+  "nachgelaufen6": 17.382,
+  "du7": 18.492,
+  "sagst7": 18.576,
+  "nicht7": 19.136,
+  "alle7": 19.476,
+  "maenner7": 19.736,
+  "warum8": 20.542,
+  "tust8": 20.749,
+  "du8": 21.029,
+  "das8": 21.109,
+  "weil9": 21.869,
+  "du9": 22.04,
+  "unsicher9": 22.16,
+  "bist9": 22.58,
+  "wer9": 23.1,
+  "nie9": 23.32,
+  "gegrapscht9": 23.52,
+  "oder9": 23.98,
+  "gepfiffen9": 24.12,
+  "hat9": 24.54,
+  "fuehlt9": 24.8,
+  "sich9": 25.0,
+  "nicht9": 25.14,
+  "angegriffen9": 25.34,
+  "sie10": 26.5,
+  "hat10": 26.667,
+  "angst10": 26.847,
+  "braucht10": 27.567,
+  "trost10": 27.887,
+  "nicht10": 28.433,
+  "du10": 28.593,
+  "frauen11": 29.343,
+  "wann11": 30.059,
+  "hat11": 30.479,
+  "euch11": 30.639,
+  "zuletzt11": 30.779,
+  "einer11": 31.159,
+  "hinterhergepfiffen11": 31.704,
+  "ganz12": 33.11,
+  "ruhig12": 33.311,
+  "junge12": 33.691,
+  "wenn12": 34.031,
+  "du12": 34.271,
+  "nicht12": 34.371,
+  "so12": 34.551,
+  "bist12": 34.711,
+  "meinen12": 35.17,
+  "wir12": 35.29,
+  "dich12": 35.65,
+  "und13": 36.363,
+  "bevor13": 36.461,
+  "du13": 36.701,
+  "das13": 36.821,
+  "naechste13": 36.981,
+  "mal13": 37.181,
+  "sagst13": 37.381,
   "z0": 0.0,
   "z1": 2.437,
-  "z2": 5.637,
-  "z3": 7.726,
-  "z4": 9.564,
-  "z5": 15.065,
-  "z6": 16.896,
-  "z7": 18.802,
-  "z8": 20.852,
-  "z9": 22.259,
-  "z10": 26.89,
-  "z11": 29.853,
-  "z12": 33.3,
-  "z13": 36.553
+  "z2": 5.597,
+  "z3": 7.686,
+  "z4": 9.424,
+  "z5": 14.865,
+  "z6": 16.696,
+  "z7": 18.492,
+  "z8": 20.542,
+  "z9": 21.869,
+  "z10": 26.5,
+  "z11": 29.343,
+  "z12": 33.11,
+  "z13": 36.363
  }
 }

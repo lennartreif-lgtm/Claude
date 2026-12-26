@@ -44,7 +44,7 @@ g(Z.AUGE_E + 0.36, "Pupille setzt sich", -13, synth="plopp"); reiz(T(9, 2), "uns
 wusch(Z.GROSS + 0.05, "Kamera kommt näher", -15, (0, 0))
 reiz(Z.GEG, "gegrapscht", -15, -0.2); reiz(Z.GEP, "gepfiffen", -15, 0.2)
 g(Z.ANG - 0.02, "Rot auf fühlt", -9, synth="plakette", raum=0.1); bumm(Z.ANG, "Schlag unter Rot", -11)
-g(Z.DAMPF, "Dampf aus den Ohren", -14, probe="405756", start=1.9, dur=round(max(0.6, Z.WOLKE_E - Z.DAMPF), 2), hp=1500, auf=0.08, weg=0.3, breit=True)
+g(Z.DAMPF, "Dampf aus den Ohren", -14, probe="405756", start=1.9, dur=round(max(0.6, Z.WOLKE_E + 0.1 - Z.DAMPF), 2), hp=1500, auf=0.08, weg=0.3, breit=True)
 wusch(Z.WOLKE + 0.05, "Dampf füllt das Bild", -16, (-0.3, 0.3))
 # Trost und Frage
 g(Z.TROST + 0.3, "Decke legt sich um sie", -13, synth="stoff", args={"dur": 0.5}, pan=0.2); g(T(10, 7) - 0.02, "nicht du", -13, synth="holz", args={"f0": 150}, pan=-0.3)
