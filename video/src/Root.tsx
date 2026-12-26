@@ -48,6 +48,7 @@ import {Story35, STORY35_FRAMES, StoryBild35, StoryBeipack, StoryMarke, StoryFol
 import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
+import {Maenner44, CoverMaenner, MAENNER_FRAMES} from './Maenner44';
 import {Drogen43, CoverDrogen, DROGEN_FRAMES} from './Drogen43';
 import {SilvesterTafel} from './SilvesterTafel';
 import {Treu42, CoverTreu, TREU_FRAMES} from './Treu42';
@@ -60,6 +61,8 @@ export const Root: React.FC = () => (
   <>
       {(['form', 'papier', 'flaeche'] as const).map((stil) => <Composition key={stil} id={'Muster-' + stil} component={Muster} defaultProps={{stil}} durationInFrames={MUSTER_FRAMES} fps={FPS} width={W} height={H} />)}
       {(['leute', 'posen'] as const).map((art) => <Composition key={art} id={'Figuren-' + art} component={Figurentafel} defaultProps={{art}} durationInFrames={90} fps={FPS} width={W} height={H} />)}
+      <Composition id="Maenner44" component={Maenner44} durationInFrames={MAENNER_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="CoverMaenner" component={CoverMaenner} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="Drogen43" component={Drogen43} durationInFrames={DROGEN_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverDrogen" component={CoverDrogen} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="SilvesterTafel" component={SilvesterTafel} durationInFrames={4} fps={FPS} width={W} height={H} />

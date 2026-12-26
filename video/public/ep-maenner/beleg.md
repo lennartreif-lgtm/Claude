@@ -9,3 +9,11 @@ Zahl, nicht gesprochen, nur für Bildunterschrift oder fixierten Kommentar: Nach
 Bild: Der Mann hinter ihr bleibt ein neutraler Umriss ohne Drohgeste. Angegriffen wird das Verteidigen, kein Satz nennt Männer Täter.
 
 Schnitt: Vorbild vom Nutzer am 26.12.2026 (Wörter groß über dem Kopf statt Untertitelbalken, ein Reizwort in zweiter Schrift, leerer Grund, ganzes Bild kippt in die Akzentfarbe, Schnitt auf den Satzteil). In Papier, Tusche und Rot übersetzen, nichts kopieren.
+
+## Bildunterschrift
+
+Sie hat Angst, du verteidigst dich. Fühlst du dich gerade angegriffen? #psychofalle #psychologie #beziehung
+
+## Fixierter Kommentar
+
+Nachts im Park fühlt sich nur jede neunte Frau sicher (11,1 %). Bei Männern ist es jeder dritte (34,8 %). BKA-Befragung SKiD 2024. Und jetzt ehrlich: Ja oder nein?

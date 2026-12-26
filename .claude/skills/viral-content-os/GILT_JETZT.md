@@ -38,3 +38,5 @@ Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTO
 3. Vor der Lieferung `video/tools/kontrolle.py`. Es misst Bild, Loop, Stillstand und Lautheit und schreibt die Stimme aus der fertigen Mischung mit.
 4. 24 Stunden nach dem Posten trägt der analyst die Zahlen in `video/auswertung/videos.json` ein.
 5. Je Video ändert sich nur eine Sache gegenüber dem vorigen. Was gerade getestet wird, steht in TESTS.md.
+
+Schnitt "Wortbild" (Test 3, ab #17, Vorbild vom Nutzer): Wörter groß hinter dem Kopf genau zum Wort, ein Reizwort je Satz in der kursiven Serifenschrift, eine Sache je Bild, ganze Bilder kippen in Rot oder Nacht, Übergänge aus einem Ding im Bild (Punkt, Tür, Hand, Pupille, Tuch). Vorlage: video/src/Maenner44.tsx. Bis zur Auswertung kein Pflichtstil.
