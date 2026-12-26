@@ -1,14 +1,14 @@
 [provokation] Halt deine Fresse mit „Das ist nur mein bester Freund.“
-[ertappt] Er liegt auf deinem Schoß. Dein Freund sitzt daneben.
-[ertappt] Du kraulst deinem besten Freund die Haare.
-[ertappt] Da schreibt Lena deinem Freund: „Danke.“
-[ertappt] Du sofort: „Wer ist Lena?“
+[ertappt] Er liegt auf deinem Schoß. Dein Freund guckt komisch.
+[ertappt] Du: „Stell dich nicht so an.“
+[ertappt] Dann schreibt deinem Freund seine beste Freundin.
+[ertappt] Du: „Was will die denn?“
 [frage] Darf dein Freund eine beste Freundin haben? Ja oder nein.
-[frage] Wer Nein sagt, erklärt mir jetzt den Unterschied.
-[provokation] „Das ist was ganz anderes“, sagst du.
-[provokation] Stimmt. Lena hat nur Danke geschrieben.
+[frage] Nein? Erklär mir, warum du das darfst.
+[provokation] Du darfst kuscheln, dein Freund nicht mal schreiben. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil du weißt, wie nah sich beste Freunde kommen.
-[provokation] Wenn Lena auf seinem Schoß liegt, machst du Schluss.
+[staunen] Weil du Angst hast, ihn zu verlieren.
+[ertappt] Die Angst hat er auch, wenn du kuschelst.
+[provokation] Muss seine beste Freundin weg, dann dein bester Freund auch.
 [provokation] Folg mir. Morgen bist du wieder dran.
 [provokation] Und bevor du das nächste Mal sagst:

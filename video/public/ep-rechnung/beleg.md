@@ -5,4 +5,4 @@ Offener Einwand: „Frauen verdienen weniger und geben vorm Date mehr aus.“
 Keine Zahl, keine Studie. Das Motiv ist ein eigener Gedanke, nie als Forschung ausgeben.
 Titelbild: Die Rechnung kommt. DU scrollst.
 Bildunterschrift: Erstes Date, eine Rechnung. Wer zahlt?
-Fixierter Kommentar: Wer nie einlädt, darf nicht „Wer einlädt, zahlt“ sagen. Überzeug mich.
+Fixierter Kommentar: Wartet er, ist er geizig. Wartest du, ist es normal? Erklär's mir.
