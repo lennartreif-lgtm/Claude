@@ -1,0 +1,10 @@
+[provokation] Halt deine Fresse mit „Ich würde nie klauen.“
+[provokation] Außer die Kassiererin verzählt sich. Dann hältst du den Mund.
+[ertappt] Zwanzig Euro zu viel. Du siehst es sofort. Und steckst sie ein.
+[ertappt] „Schönen Tag noch“, sagst du. Und gehst schneller.
+[provokation] Gibt sie dir zwanzig zu wenig, ist es Betrug. Gibt sie dir zwanzig zu viel, ist es Glück.
+[ertappt] Du denkst: „Der Laden verdient genug.“
+[staunen] Das sagst du, damit du dich nicht wie ein Dieb fühlst.
+[provokation] Aber das Geld fehlt heute Abend in ihrer Kasse. Und sie muss es erklären.
+[frage] Ehrlich: Ist Einstecken für dich schon Klauen? Ja oder nein.
+[provokation] Und bevor du das nächste Mal sagst:

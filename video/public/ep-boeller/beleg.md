@@ -1,4 +1,4 @@
-# Ich tu keinem Tier was. (Paket 45, 26.12.2026, zurückgestellt: trifft wieder vor allem Tierfreunde, der Nutzer will eine breitere Zielgruppe)
+# Ich tu keinem Tier was. (Paket 45, 26.12.2026, Psycho-Falle #17, vom Nutzer freigegeben: "Ja, dazu das perfekte Video bauen")
 
 Auftrag: "ein neuer Text, wo du 2 Lager auf jeden Fall in den Kommentaren hast, wo du sehr stark provozierst ... und eben eine Doppelmoral aufzeigst."
 
@@ -9,3 +9,13 @@ Doppelmoral: im Juli Tierquäler, an Silvester Tradition.
 Test 4: "Warum tust du das?" fällt weg. Muss spätestens am 30.12.2026 online sein.
 Zahlen, nur aus Suchauszügen, nicht im Original gelesen, darum nicht im Text: Tasso zählte 376 entlaufene Hunde zum Jahreswechsel 2025/26; YouGov (Auftrag GdP Berlin und innn.it, gemeldet 01.12.2026): 69 % für ein Verbot, 24 % dagegen.
 Bild: Figur klar erwachsen, Böller steht am Boden, nie in der Hand, kein Anzünden als Anleitung.
+
+## Bildunterschrift (gilt)
+
+„Ist doch nur einmal im Jahr.“ Erklär das mal deinem Hund. Böllern verbieten: ja oder nein? #silvester #böllern #hund #psychofalle
+
+## Fixierter Kommentar (gilt)
+
+Ja oder nein? Und schreib dazu, ob du einen Hund hast.
+
+Kein Bezug auf Verletzungen oder Zahlen in den Antworten, solange sie nicht im Original geprüft sind. Keine Tipps zum Umgang mit Feuerwerk.

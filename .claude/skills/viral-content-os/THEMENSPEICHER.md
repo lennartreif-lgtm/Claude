@@ -8,6 +8,15 @@ So ist es gemeint:
 - **Studie** ist an der Fundstelle bestätigt (meist an der Zusammenfassung, nicht am Volltext). Was mit "prüfen" markiert ist, muss der denker vor der Aufnahme klären.
 - **Benutzt?** Thema hier streichen (`~~Hook~~ benutzt in Paket X`) und in der Rangliste das nächste nachrücken lassen.
 
+## Breite Themen, ab 26.12.2026 zuerst nehmen (Zielgruppe: Männer und Frauen, 17 bis 45)
+
+1. „Ich würde nie klauen.“ Zu viel Rückgeld. Entwurf in `video/public/ep-rueckgeld/`.
+2. „Auf mich ist Verlass.“ Montag gesund krankgemeldet, die Kollegin macht die Schicht. „Mein Chef schenkt mir auch nichts“ gegen „Ich mach deine Arbeit mit“.
+3. „Unter Freunden geht's nicht um Geld.“ Abends zwei Euro fürs Eis per App zurückgefordert. „Ich bin doch keine Bank“ gegen „Bei zwei Euro schäm ich mich fremd“.
+4. „Ich behandle jeden mit Respekt.“ Der Paketbote schleppt alles in den fünften Stock, du guckst nicht hoch. „Ich zahl doch für die Lieferung“ gegen „Ich schlepp dein Zeug hoch“.
+5. „Ich bescheiße keinen.“ Ohne Ticket fahren. „Der Bus fährt auch ohne mein Geld“ gegen „Ich zahl dein Ticket mit“.
+6. „Ich bin ein ehrlicher Mensch.“ Über Betrüger schimpfen, den Maler bar ohne Rechnung zahlen. „Der Staat nimmt mir schon genug“ gegen „Ich zahl deine Steuern mit“.
+
 ## Rangliste: die 8 stärksten
 
 1. „Selber schuld.“ (Nr. 1) Jeder hat es schon gesagt, das Motiv ist dieselbe Angst wie im Auto-Text, und niemand fühlt sich als Lager angegriffen.

@@ -1,5 +1,5 @@
 import React from 'react';
-import {siTiktok, siWhatsapp} from 'simple-icons';
+import {siTiktok, siWhatsapp, siInstagram, siSnapchat} from 'simple-icons';
 import {F} from '../theme';
 
 // Paket 33 (Illustrator, 19.12.2026): echte App-Oberflächen für Ich-Sicht-Szenen nach CI 2.0 (video/ci/CI.md):
@@ -75,17 +75,19 @@ const HomeLeiste: React.FC<{y: number; hell: boolean; breite?: number}> = ({y, h
 // APP-ZEICHEN aus simple-icons, wie auf dem Homescreen. TikTok mit Cyan/Pink-Versatz, WhatsApp weiß auf Grün.
 // In SVG einsetzen; (x, y) = Mitte, size = Kantenlänge in Einheiten des umgebenden SVG.
 // =====================================================================================================
-export type AppName = 'tiktok' | 'whatsapp';
+export type AppName = 'tiktok' | 'whatsapp' | 'instagram' | 'snapchat';
+const APP = {tiktok: [siTiktok, '#000000'], whatsapp: [siWhatsapp, '#25D366'], instagram: [siInstagram, 'url(#igVerlauf)'], snapchat: [siSnapchat, '#FFFC00']} as const;
 export const AppZeichen: React.FC<{app: AppName; x: number; y: number; size: number}> = ({app, x, y, size}) => {
   const k = (size * 0.6) / 24;
   const glyph = (dx: number, dy: number, fill: string) => (
-    <path d={(app === 'tiktok' ? siTiktok : siWhatsapp).path} fill={fill} transform={`translate(${n1(x - size * 0.3 + dx)} ${n1(y - size * 0.3 + dy)}) scale(${n1(k)})`} />
+    <path d={APP[app][0].path} fill={fill} transform={`translate(${n1(x - size * 0.3 + dx)} ${n1(y - size * 0.3 + dy)}) scale(${n1(k)})`} />
   );
   const d = size * 0.022;
   return (
     <g>
-      <rect x={x - size / 2} y={y - size / 2} width={size} height={size} rx={size * 0.225} fill={app === 'tiktok' ? '#000000' : '#25D366'} />
-      {app === 'tiktok' ? <>{glyph(-d, -d, '#25F4EE')}{glyph(d, d, '#FE2C55')}{glyph(0, 0, '#FFFFFF')}</> : glyph(0, 0, '#FFFFFF')}
+      {app === 'instagram' && <radialGradient id="igVerlauf" cx="0.3" cy="1.07" r="1.1"><stop offset="0" stopColor="#FDF497" /><stop offset="0.05" stopColor="#FDF497" /><stop offset="0.45" stopColor="#FD5949" /><stop offset="0.6" stopColor="#D6249F" /><stop offset="0.9" stopColor="#285AEB" /></radialGradient>}
+      <rect x={x - size / 2} y={y - size / 2} width={size} height={size} rx={size * 0.225} fill={APP[app][1]} />
+      {app === 'tiktok' ? <>{glyph(-d, -d, '#25F4EE')}{glyph(d, d, '#FE2C55')}{glyph(0, 0, '#FFFFFF')}</> : <g stroke={app === 'snapchat' ? '#000000' : undefined} strokeWidth={app === 'snapchat' ? 1.4 : undefined} paintOrder="stroke">{glyph(0, 0, '#FFFFFF')}</g>}
     </g>
   );
 };

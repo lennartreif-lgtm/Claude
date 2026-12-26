@@ -25,3 +25,5 @@ Zahl: 98,4 % der Tatverdächtigen bei sexueller Belästigung sind männlich (13.
 Lager A: "Gestern. Am Bahnhof." (ausgelöst durch die Frage an die Frauen). Lager B: "Hab noch nie eine angefasst und fühl mich trotzdem angegriffen." (ausgelöst durch Zeile 10). Zeile 10 ist eine Zuspitzung, keine Tatsache, im Bild steht dazu keine Quelle.
 
 Kommentare zur Herkunft nicht beantworten, Wortfilter einschalten.
+
+Nummer geändert (26.12.2026): Das Silvestervideo wird #17, dieses Video #18. Erst nach drei bis vier breiten Videos posten, weil der Nutzer aus der Nische heraus will.

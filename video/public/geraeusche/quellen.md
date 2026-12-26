@@ -45,3 +45,10 @@ Alle Aufnahmen stammen von Freesound, geladen über den Datensatz FSD50K (Huggin
 | 242910 | small giggle.wav | Reitanna | CC0 1.0, https://freesound.org/s/242910 |
 | 351170 | quick giggle.wav | Reitanna | CC0 1.0, https://freesound.org/s/351170 |
 | 433921 | Woman laugh | Kalibrk | CC0 1.0, https://freesound.org/s/433921 |
+| 45650 | fuse_burning_48khz.wav | elonen | CC0 1.0, https://freesound.org/s/45650 |
+| 415333 | bang.wav | harleto | CC0 1.0, https://freesound.org/s/415333 |
+| 394174 | Single Firework.wav | morganpurkis | CC0 1.0, https://freesound.org/s/394174 |
+| 422079 | single firework.wav | johnnyguitar01 | CC0 1.0, https://freesound.org/s/422079 |
+| 394175 | Fireworks Field Recording.wav | morganpurkis | CC0 1.0, https://freesound.org/s/394175 |
+| 118969 | Dog Whine 4.wav | esperri | CC0 1.0, https://freesound.org/s/118969 |
+| 414710 | Morning birds | fauzansensei | CC0 1.0, https://freesound.org/s/414710 |

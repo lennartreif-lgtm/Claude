@@ -12,7 +12,7 @@ const zuf = (i: number, k = 1) => { const s = Math.sin(i * 127.1 * k + k * 311.7
 
 // ---------- Feuerwerk ----------
 export type Rakete = {t: number; x: number; y: number; r: number; n?: number; c?: string};
-const Burst: React.FC<{q: Rakete; t: number; k: number}> = ({q, t, k}) => { const u = (t - q.t) / 1.5; if (u < -0.35 || u >= 1) return null; const c = q.c ?? '#DDD3C2', n = q.n ?? 14;
+export const Burst: React.FC<{q: Rakete; t: number; k: number}> = ({q, t, k}) => { const u = (t - q.t) / 1.5; if (u < -0.35 || u >= 1) return null; const c = q.c ?? '#DDD3C2', n = q.n ?? 14;
   if (u < 0) { const v = 1 + u / 0.35; return <path d={`M ${n2(q.x + 14 * Math.sin(v * 9))} ${n2(q.y + 520 * (1 - v) ** 1.6 + 60)} L ${q.x} ${n2(q.y + 520 * (1 - v) ** 1.6)}`} stroke={c} strokeWidth={6} strokeLinecap="round" />; }
   const a = 1 - (1 - u) ** 3, r1 = q.r * a, r0 = q.r * Math.max(0, a - 0.46 * (1 - u)) * 0.92, f = 80 * u * u; return <g stroke={c} strokeLinecap="round" fill={c} opacity={n2(Math.min(1, (1 - u) * 2.4))}>{Array.from({length: n}, (_, i) => { const w = ((i + 0.5 * (k % 2)) / n) * Math.PI * 2, l = i % 2 ? 0.72 : 1, cx = Math.cos(w), sy = Math.sin(w); return <React.Fragment key={i}><path d={`M ${n2(q.x + cx * r0 * l)} ${n2(q.y + sy * r0 * l + f * 0.6)} L ${n2(q.x + cx * r1 * l)} ${n2(q.y + sy * r1 * l + f)}`} strokeWidth={i % 2 ? 5 : 7} />{i % 2 === 0 && <circle cx={n2(q.x + cx * (r1 + 22) * l)} cy={n2(q.y + sy * (r1 + 22) * l + f * 1.1)} r={5} stroke="none" />}</React.Fragment>; })}</g>; };
 // ---------- Raum ----------
