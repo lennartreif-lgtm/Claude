@@ -105,7 +105,7 @@ const TeilSz: React.FC<{t: number}> = ({t}) => { const u = seg(t, TEIL, TEIL_E, 
         <Stempel x={650} y={1440} dt={t - ST2} text="SOLL SICH BEMÜHEN" gr={42} b={446} /></g>}</Um></Svg>; };
 
 // ---------- 7: Rot ----------
-const RotSz: React.FC<{t: number}> = ({t}) => <Svg><Grund c={R} /><Um p={[490, 1300]} z={1 + 0.07 * seg(t, DOPP, NACHT, lin)}><Fig wer="sie" o={DU7} t={t} x={490} y={2010} s={1.75} umriss /></Um><Zeile t={t} y={400} gr={150} c={P} w={[['DAS', T(7, 0)], ['IST', T(7, 1)]]} /><Zeile t={t} y={660} gr={passt('Doppel-', 's', 776)} c={P} w={[['Doppel-', WORT7, 's']]} /><Zeile t={t} y={920} gr={passt('moral.', 's', 720)} c={P} w={[['moral.', WORT7 + 0.3, 's']]} /></Svg>;
+const RotSz: React.FC<{t: number}> = ({t}) => <Svg><Grund c={R} /><Um p={[490, 1300]} z={1 + 0.24 * seg(t, DOPP, NACHT, lin)}><Fig wer="sie" o={DU7} t={t} x={490} y={2010} s={1.75} umriss /></Um><Zeile t={t} y={400} gr={150} c={P} w={[['DAS', T(7, 0)], ['IST', T(7, 1)]]} /><Zeile t={t} y={660} gr={passt('Doppel-', 's', 776)} c={P} w={[['Doppel-', WORT7, 's']]} /><Zeile t={t} y={920} gr={passt('moral.', 's', 720)} c={P} w={[['moral.', WORT7 + 0.3, 's']]} /></Svg>;
 
 // ---------- 8 bis 11: der Korb, dann das Licht ----------
 const NachtSz: React.FC<{t: number}> = ({t}) => { const sw = seg(t, AUCH, AUCH_E, weich), h = seg(t, HELL, HELL_E, weich), dx = mix(490, 262, sw), ex = mix(1320, 742, sw), s = mix(1.95, 1.36, sw), y = mix(2010, 2004, sw), fall = ein(cl((t - KORB + 0.24) / 0.24)), wegk = seg(t, HELL - 0.02, HELL + 0.4, ein), duck = (t > KORB ? 34 * Math.exp(-(t - KORB) * 7) : 0), oben = mix(-900, 0, fall) + 0, wack = t > KORB ? 7 * Math.exp(-(t - KORB) * 4) * Math.sin((t - KORB) * 22) : 0, c = h > 0.5 ? K : P, b9 = T(9, 4) - 0.08, b9b = T(9, 8) - 0.08;
