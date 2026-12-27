@@ -1,14 +1,13 @@
 [provokation] Halt deine Fresse mit „Auf die inneren Werte kommt es an.“
-[provokation] Deine inneren Werte fangen bei eins achtzig an.
-[ertappt] Du schreibst mit einem. Er bringt dich zum Lachen.
-[ertappt] Dann fragst du: „Wie groß bist du?“
-[ertappt] „Eins vierundsiebzig.“ Du löschst ihn.
-[provokation] Den wahren Grund sagst du keinem.
+[ertappt] Du hast ein Match. Er bringt dich zum Lachen.
+[ertappt] Dann fragt er: „Wie viel wiegst du?“
+[provokation] Du bist sofort beleidigt. „Wie oberflächlich“, sagst du. Und löschst ihn.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] Er fragt: „Was wiegst du?“ Da wärst du sofort beleidigt.
+[provokation] Deine inneren Werte fangen bei eins achtzig an.
+[ertappt] Eins vierundsiebzig? Wischst du weg.
+[provokation] Bei dir heißt es Geschmack. Bei ihm heißt es oberflächlich.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, auf Absätzen größer zu sein als er.
-[provokation] Bei dir heißt es Geschmack. Bei ihm heißt es oberflächlich.
-[frage] Also: Ist Löschen okay? Ja oder nein.
-[provokation] Ja? Dann darf er dich auch löschen. Nein? Dann schreib ihm zurück.
+[frage] Also: Darfst du nach Größe sortieren? Ja oder nein.
+[provokation] Ja? Dann darf er nach dem Gewicht fragen. Nein? Dann schreib dem mit eins vierundsiebzig.
 [provokation] Und bevor du das nächste Mal sagst:

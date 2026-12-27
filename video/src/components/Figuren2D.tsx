@@ -83,6 +83,7 @@ export const TYPEN = {
   match: {sb: 114, bb: 136, farbe: '#E8A33D', bund: '#C98728', kragen: 'rund', haar: 'locken', haarC: '#2B2620', bart: 'stoppel'},
   bruder: {sb: 112, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'kapuze', haar: 'kurz', haarC: '#2B2620'},
   ben: {sb: 128, bb: 150, hals: 36, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'hemd', haar: 'kurz', haarC: '#2B2620', bart: 'voll', bartC: '#2B2620'}, tim: {sb: 122, bb: 146, hals: 33, farbe: '#B9AF9E', bund: '#8E877C', kragen: 'hemd', haar: 'tolle', haarC: '#2B2620', bart: 'stoppel'},
+  leon: {sb: 124, bb: 146, hals: 34, farbe: '#7F8A57', bund: '#66703F', kragen: 'rund', haar: 'tolle', haarC: '#6E5A40', braueC: '#4A3D2B'},
   finn: {sb: 124, bb: 146, hals: 34, farbe: '#6B6156', bund: '#4A443B', kragen: 'rund', haar: 'seite', bart: 'voll', bartC: GR}} satisfies Record<string, Typ>;
 export type Wer = keyof typeof TYPEN;
 const bau = (wer: Wer) => ({hb: 40, bb: 142, ab: 82, o: 170, u: 158, hals: 30, ky: -372, kb: 1, sy: -178, kopf: 'oval' as const, haarC: GR, braueC: TU, braueW: 9.5, bartC: GR, ...(TYPEN[wer] as Typ)});

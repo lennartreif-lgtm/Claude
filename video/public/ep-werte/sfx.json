@@ -33,14 +33,14 @@
    "pan": 0.2
   },
   {
-   "t": 0.413,
+   "t": 0.48,
    "was": "Rot auf Fresse",
    "ziel": -7,
    "synth": "plakette",
    "raum": 0.1
   },
   {
-   "t": 0.433,
+   "t": 0.5,
    "was": "Schlag unter Fresse",
    "ziel": -9,
    "synth": "boom",
@@ -79,14 +79,14 @@
    "raum": 0.2
   },
   {
-   "t": 1.205,
+   "t": 1.459,
    "was": "NOPE",
    "ziel": -13,
    "synth": "klatscher",
    "pan": 0.2
   },
   {
-   "t": 1.365,
+   "t": 1.619,
    "was": "Karte weggewischt",
    "ziel": -14,
    "probe": "389458",
@@ -97,14 +97,14 @@
    "raum": 0.2
   },
   {
-   "t": 1.65,
+   "t": 2.159,
    "was": "NOPE",
    "ziel": -14,
    "synth": "klatscher",
    "pan": 0.2
   },
   {
-   "t": 1.81,
+   "t": 2.319,
    "was": "Karte weggewischt",
    "ziel": -14,
    "probe": "389458",
@@ -115,14 +115,14 @@
    "raum": 0.2
   },
   {
-   "t": 2.095,
+   "t": 2.858,
    "was": "NOPE",
    "ziel": -13,
    "synth": "klatscher",
    "pan": 0.2
   },
   {
-   "t": 2.255,
+   "t": 3.018,
    "was": "Karte weggewischt",
    "ziel": -14,
    "probe": "389458",
@@ -133,91 +133,33 @@
    "raum": 0.2
   },
   {
-   "t": 2.9,
-   "was": "Karte geht auf",
-   "ziel": -15,
-   "probe": "208824",
-   "start": 1.35,
-   "dur": 0.42,
-   "auf": 0.1,
-   "weg": 0.05,
-   "raum": 0.25
+   "t": 3.687,
+   "was": "LIKE",
+   "ziel": -11,
+   "synth": "klatscher",
+   "pan": 0.2
   },
   {
-   "t": 3.113,
-   "was": "Schranke rastet tiefer",
-   "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 210
-   },
-   "pan": 0.3
-  },
-  {
-   "t": 3.547,
-   "was": "Schranke rastet tiefer",
-   "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 210
-   },
-   "pan": 0.3
-  },
-  {
-   "t": 3.88,
-   "was": "Schranke rastet tiefer",
-   "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 210
-   },
-   "pan": 0.3
-  },
-  {
-   "t": 4.557,
-   "was": "Schranke knallt zu",
-   "ziel": -6,
-   "synth": "holz",
-   "args": {
-    "f0": 150
-   },
-   "pan": 0.2,
-   "raum": 0.15
-  },
-  {
-   "t": 4.567,
-   "was": "Schlag auf eins achtzig",
-   "ziel": -7,
-   "synth": "boom",
-   "args": {
-    "dur": 0.8,
-    "f0": 42
-   }
-  },
-  {
-   "t": 4.737,
-   "was": "Schranke knallt zu, federt nach",
-   "ziel": -15,
-   "synth": "holz",
-   "args": {
-    "f0": 190
-   },
-   "pan": 0.2,
-   "raum": 0.15
-  },
-  {
-   "t": 4.967,
-   "was": "Rose knickt",
+   "t": 3.727,
+   "was": "LIKE klingt",
    "ziel": -17,
-   "synth": "abziehen",
-   "args": {
-    "dur": 0.18
-   },
-   "pan": 0.1
+   "synth": "pling",
+   "raum": 0.15
   },
   {
-   "t": 5.333,
-   "was": "Schranke teilt das Bild",
+   "t": 3.987,
+   "was": "Karte nach rechts",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0.2,
+    0.9
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 4.167,
+   "was": "Chat fährt hoch",
    "ziel": -12,
    "probe": "208824",
    "start": 1.35,
@@ -227,23 +169,14 @@
    "raum": 0.25
   },
   {
-   "t": 5.753,
-   "was": "Schranke sitzt",
-   "ziel": -13,
-   "synth": "holz",
-   "args": {
-    "f0": 130
-   }
-  },
-  {
-   "t": 5.873,
+   "t": 4.467,
    "was": "Match",
    "ziel": -14,
    "synth": "pling",
    "raum": 0.2
   },
   {
-   "t": 5.973,
+   "t": 4.567,
    "was": "Match, zweiter Ton",
    "ziel": -13,
    "synth": "pling",
@@ -251,21 +184,30 @@
    "pan": 0.1
   },
   {
-   "t": 6.805,
+   "t": 4.587,
+   "was": "sitzt",
+   "ziel": -13,
+   "synth": "holz",
+   "args": {
+    "f0": 130
+   }
+  },
+  {
+   "t": 4.898,
    "was": "seine Nachricht",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.2
   },
   {
-   "t": 6.835,
+   "t": 4.928,
    "was": "Ton der Nachricht",
    "ziel": -20,
    "synth": "pling",
    "raum": 0.1
   },
   {
-   "t": 7.489,
+   "t": 5.688,
    "was": "sie lacht",
    "ziel": -17,
    "probe": "351170",
@@ -274,68 +216,92 @@
    "weg": 0.1
   },
   {
-   "t": 9.217,
-   "was": "ihre Nachricht",
+   "t": 6.59,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.3
+  },
+  {
+   "t": 6.71,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.3
+  },
+  {
+   "t": 6.83,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.3
+  },
+  {
+   "t": 6.95,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.3
+  },
+  {
+   "t": 7.202,
+   "was": "seine Frage",
+   "ziel": -13,
+   "synth": "plopp",
+   "pan": 0.2
+  },
+  {
+   "t": 7.232,
+   "was": "Ton der Nachricht",
+   "ziel": -18,
+   "synth": "pling",
+   "raum": 0.1
+  },
+  {
+   "t": 8.633,
+   "was": "Bild wird rot",
+   "ziel": -7,
+   "synth": "plakette",
+   "raum": 0.1
+  },
+  {
+   "t": 8.633,
+   "was": "Schlag darunter",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 44
+   }
+  },
+  {
+   "t": 9.972,
+   "was": "ihre Antwort",
    "ziel": -16,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 10.117,
-   "was": "er tippt",
-   "ziel": -22,
-   "probe": "428634",
-   "start": 3.05,
-   "dur": 0.1,
-   "hp": 600,
-   "pan": 0.3
-  },
-  {
-   "t": 10.237,
-   "was": "er tippt",
-   "ziel": -22,
-   "probe": "428634",
-   "start": 3.05,
-   "dur": 0.1,
-   "hp": 600,
-   "pan": 0.3
-  },
-  {
-   "t": 10.357,
-   "was": "er tippt",
-   "ziel": -22,
-   "probe": "428634",
-   "start": 3.05,
-   "dur": 0.1,
-   "hp": 600,
-   "pan": 0.3
-  },
-  {
-   "t": 10.443,
-   "was": "1,74",
-   "ziel": -14,
-   "synth": "plopp",
-   "pan": 0.2
-  },
-  {
-   "t": 10.477,
-   "was": "er tippt",
-   "ziel": -22,
-   "probe": "428634",
-   "start": 3.05,
-   "dur": 0.1,
-   "hp": 600,
-   "pan": 0.3
-  },
-  {
-   "t": 10.993,
+   "t": 11.086,
    "was": "Knopf Match auflösen",
    "ziel": -18,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 11.7,
+   "t": 11.9,
    "was": "Match aufgelöst",
    "ziel": -8,
    "probe": "428634",
@@ -345,7 +311,7 @@
    "pan": -0.2
   },
   {
-   "t": 11.8,
+   "t": 12,
    "was": "er wird weggewischt",
    "ziel": -9,
    "probe": "389458",
@@ -356,7 +322,7 @@
    "raum": 0.2
   },
   {
-   "t": 12.17,
+   "t": 12.37,
    "was": "leer",
    "ziel": -13,
    "synth": "boom",
@@ -366,19 +332,13 @@
    }
   },
   {
-   "t": 12.71,
-   "was": "Feld Grund angeben",
-   "ziel": -16,
-   "synth": "plopp"
-  },
-  {
-   "t": 14.866,
+   "t": 12.888,
    "was": "Karte springt auf",
    "ziel": -14,
    "synth": "plopp"
   },
   {
-   "t": 15.435,
+   "t": 13.576,
    "was": "Tippen auf Folgen",
    "ziel": -10,
    "treffer": 3.12,
@@ -388,127 +348,122 @@
    "hp": 200
   },
   {
-   "t": 15.485,
+   "t": 13.626,
    "was": "gefolgt",
    "ziel": -16,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 17,
-   "was": "er kommt zurück",
-   "ziel": -15,
-   "probe": "389458",
-   "pan": [
-    -0.5,
-    0.3
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 17.683,
-   "was": "seine Frage",
-   "ziel": -14,
-   "synth": "plopp",
-   "pan": 0.2
-  },
-  {
-   "t": 17.713,
-   "was": "Ton der Nachricht",
-   "ziel": -19,
-   "synth": "pling",
-   "raum": 0.1
-  },
-  {
-   "t": 18.467,
-   "was": "Bild wird rot",
-   "ziel": -7,
-   "synth": "plakette",
-   "raum": 0.1
-  },
-  {
-   "t": 18.6,
-   "was": "Rot drückt ihn weg",
-   "ziel": -11,
+   "t": 15.033,
+   "was": "Bild geht auf",
+   "ziel": -12,
    "probe": "208824",
    "start": 1.35,
-   "dur": 0.62,
+   "dur": 0.5,
    "auf": 0.1,
    "weg": 0.05,
    "raum": 0.25
   },
   {
-   "t": 19.14,
-   "was": "Schlag unten",
-   "ziel": -9,
+   "t": 15.333,
+   "was": "Schranke geht hoch",
+   "ziel": -16,
+   "synth": "holz",
+   "args": {
+    "f0": 180
+   },
+   "pan": 0.3
+  },
+  {
+   "t": 15.78,
+   "was": "Schranke rastet tiefer",
+   "ziel": -15,
+   "synth": "holz",
+   "args": {
+    "f0": 210
+   },
+   "pan": 0.3
+  },
+  {
+   "t": 16.113,
+   "was": "Schranke rastet tiefer",
+   "ziel": -15,
+   "synth": "holz",
+   "args": {
+    "f0": 210
+   },
+   "pan": 0.3
+  },
+  {
+   "t": 16.79,
+   "was": "Schranke knallt zu",
+   "ziel": -6,
+   "synth": "holz",
+   "args": {
+    "f0": 150
+   },
+   "pan": 0.2,
+   "raum": 0.15
+  },
+  {
+   "t": 16.8,
+   "was": "Schlag auf eins achtzig",
+   "ziel": -7,
    "synth": "boom",
    "args": {
-    "dur": 0.7,
-    "f0": 44
+    "dur": 0.8,
+    "f0": 42
    }
   },
   {
-   "t": 19.376,
-   "was": "Reizwort beleidigt",
-   "ziel": -16,
-   "probe": "402238",
-   "start": 0.12,
-   "dur": 0.34,
-   "weg": 0.15,
-   "pan": 0.0,
-   "raum": 0.12
+   "t": 16.97,
+   "was": "Schranke knallt zu, federt nach",
+   "ziel": -15,
+   "synth": "holz",
+   "args": {
+    "f0": 190
+   },
+   "pan": 0.2,
+   "raum": 0.15
   },
   {
-   "t": 20.063,
-   "was": "Schwenk zu dir",
-   "ziel": -16,
-   "probe": "389458",
-   "pan": [
-    0.5,
-    -0.2
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 21.463,
-   "was": "Schwenk nach unten",
+   "t": 17.2,
+   "was": "Rose knickt",
    "ziel": -17,
+   "synth": "abziehen",
+   "args": {
+    "dur": 0.18
+   },
+   "pan": 0.1
+  },
+  {
+   "t": 18.008,
+   "was": "Marke 1,74",
+   "ziel": -14,
+   "synth": "klatscher",
+   "pan": 0.3
+  },
+  {
+   "t": 19.273,
+   "was": "NOPE",
+   "ziel": -9,
+   "synth": "stempel",
+   "pan": 0.2
+  },
+  {
+   "t": 19.533,
+   "was": "er wird weggewischt",
+   "ziel": -8,
    "probe": "389458",
    "pan": [
-    0,
-    0
+    0.1,
+    0.9
    ],
    "raum": 0.2
   },
   {
-   "t": 22.647,
-   "was": "Absatz klackt",
-   "ziel": -12,
-   "synth": "klatscher",
-   "pan": -0.2,
-   "raum": 0.25
-  },
-  {
-   "t": 22.867,
-   "was": "Absatz klackt höher",
-   "ziel": -8,
-   "synth": "klatscher",
-   "pan": -0.1,
-   "raum": 0.25
-  },
-  {
-   "t": 22.967,
-   "was": "Fahrt nach oben",
-   "ziel": -13,
-   "probe": "208824",
-   "start": 1.35,
-   "dur": 0.6,
-   "auf": 0.1,
-   "weg": 0.05,
-   "raum": 0.25
-  },
-  {
-   "t": 24.23,
+   "t": 19.863,
    "was": "Schwenk",
    "ziel": -17,
    "probe": "389458",
@@ -519,7 +474,7 @@
    "raum": 0.2
   },
   {
-   "t": 25.4,
+   "t": 20.933,
    "was": "sie wischt",
    "ziel": -10,
    "probe": "389458",
@@ -530,7 +485,7 @@
    "raum": 0.2
   },
   {
-   "t": 25.448,
+   "t": 20.968,
    "was": "Reizwort Geschmack",
    "ziel": -18,
    "probe": "402238",
@@ -541,7 +496,7 @@
    "raum": 0.12
   },
   {
-   "t": 26.133,
+   "t": 21.367,
    "was": "sein Feld kommt",
    "ziel": -14,
    "probe": "208824",
@@ -552,7 +507,7 @@
    "raum": 0.25
   },
   {
-   "t": 26.573,
+   "t": 21.807,
    "was": "Schranke sitzt",
    "ziel": -14,
    "synth": "holz",
@@ -561,7 +516,7 @@
    }
   },
   {
-   "t": 27.467,
+   "t": 22.433,
    "was": "er wischt",
    "ziel": -10,
    "probe": "389458",
@@ -572,13 +527,13 @@
    "raum": 0.2
   },
   {
-   "t": 27.68,
+   "t": 22.68,
    "was": "Stempel oberflächlich",
    "ziel": -6,
    "synth": "stempel"
   },
   {
-   "t": 27.7,
+   "t": 22.7,
    "was": "Schlag darunter",
    "ziel": -10,
    "synth": "boom",
@@ -588,7 +543,56 @@
    }
   },
   {
-   "t": 28.4,
+   "t": 23.163,
+   "was": "Schwenk zu dir",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    0.5,
+    -0.2
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 24.497,
+   "was": "Schwenk nach unten",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    0,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 26.013,
+   "was": "Absatz klackt",
+   "ziel": -12,
+   "synth": "klatscher",
+   "pan": -0.2,
+   "raum": 0.25
+  },
+  {
+   "t": 26.367,
+   "was": "Absatz klackt höher",
+   "ziel": -8,
+   "synth": "klatscher",
+   "pan": -0.1,
+   "raum": 0.25
+  },
+  {
+   "t": 26.4,
+   "was": "Fahrt nach oben",
+   "ziel": -13,
+   "probe": "208824",
+   "start": 1.35,
+   "dur": 0.6,
+   "auf": 0.1,
+   "weg": 0.05,
+   "raum": 0.25
+  },
+  {
+   "t": 27.667,
    "was": "Schranke wischt hoch",
    "ziel": -13,
    "probe": "208824",
@@ -599,35 +603,35 @@
    "raum": 0.25
   },
   {
-   "t": 29.751,
+   "t": 29.232,
    "was": "Feld JA",
    "ziel": -17,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 29.851,
+   "t": 29.332,
    "was": "Feld NEIN",
    "ziel": -17,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 30.231,
+   "t": 29.882,
    "was": "JA",
    "ziel": -13,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 30.951,
+   "t": 30.278,
    "was": "NEIN",
    "ziel": -13,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 31.769,
+   "t": 30.988,
    "was": "Antwort gedrückt",
    "ziel": -10,
    "treffer": 3.12,
@@ -638,18 +642,21 @@
    "pan": -0.3
   },
   {
-   "t": 33.267,
-   "was": "er wischt dich weg",
-   "ziel": -8,
-   "probe": "389458",
-   "pan": [
-    0.2,
-    -0.9
-   ],
-   "raum": 0.2
+   "t": 32.21,
+   "was": "seine Frage",
+   "ziel": -12,
+   "synth": "plopp",
+   "pan": 0.3
   },
   {
-   "t": 33.931,
+   "t": 32.25,
+   "was": "Ton der Nachricht",
+   "ziel": -17,
+   "synth": "pling",
+   "raum": 0.15
+  },
+  {
+   "t": 33.332,
    "was": "Antwort gedrückt",
    "ziel": -10,
    "treffer": 3.12,
@@ -660,25 +667,14 @@
    "pan": 0.3
   },
   {
-   "t": 33.931,
-   "was": "du bist wieder da",
-   "ziel": -17,
-   "probe": "389458",
-   "pan": [
-    -0.8,
-    -0.2
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 34.9,
+   "t": 34.533,
    "was": "deine Nachricht",
    "ziel": -11,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 34.94,
+   "t": 34.573,
    "was": "Ton der Nachricht",
    "ziel": -14,
    "synth": "pling",
@@ -691,7 +687,7 @@
    "synth": "plopp"
   },
   {
-   "t": 36.484,
+   "t": 36.628,
    "was": "Tippen auf Folgen",
    "ziel": -13,
    "treffer": 3.12,
@@ -701,7 +697,7 @@
    "hp": 200
   },
   {
-   "t": 37.133,
+   "t": 37.333,
    "was": "Tinder-Karte kommt zurück",
    "ziel": -18,
    "probe": "389458",
@@ -712,7 +708,7 @@
    "raum": 0.2
   },
   {
-   "t": 37.493,
+   "t": 37.693,
    "was": "steht",
    "ziel": -17,
    "synth": "holz",
