@@ -1,4 +1,4 @@
-# „Wenn er will, meldet er sich.“ (Text nach Abnahme 1, Freigabe offen, 26.12.2026)
+# „Wenn er will, meldet er sich.“ (Text nach Abnahme 1, vom Nutzer am 27.12.2026 freigegeben ("behalt dir die Texte"), 26.12.2026)
 
 Lager A: „Er soll sich halt bemühen.“ Lager B: „Spielchen? Ich bin sofort weg.“
 Offener Einwand: „Wenn ich sofort antworte, verliert er das Interesse.“

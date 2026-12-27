@@ -1,4 +1,4 @@
-# „Jede Frau soll leben, wie sie will.“ (Text nach Abnahme 1, Freigabe offen, 27.12.2026)
+# „Jede Frau soll leben, wie sie will.“ (Text nach Abnahme 1, vom Nutzer am 27.12.2026 freigegeben ("behalt dir die Texte"), 27.12.2026)
 
 Lager A: „Mit 21 erst mal Ausbildung.“ (Zeile: Ist einundzwanzig zu früh?)
 Lager B: „Ihr Leben, ihre Entscheidung.“ (Zeile: Ihr Leben geht dich aber was an?)

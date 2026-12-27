@@ -1,4 +1,4 @@
-# „Ein Like bedeutet doch nichts.“ (Text nach Abnahme 1, Freigabe offen, 27.12.2026)
+# „Ein Like bedeutet doch nichts.“ (Text nach Abnahme 1, vom Nutzer am 27.12.2026 freigegeben ("behalt dir die Texte"), 27.12.2026)
 
 Lager A: „Bikini liken ist respektlos.“ (Zeile: Darf man in einer Beziehung Bikinifotos liken?)
 Lager B: „Ist doch nur ein Like.“ (Zeile: dann lass ihn liken)

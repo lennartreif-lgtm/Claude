@@ -1,4 +1,4 @@
-# „Gleiche Regeln für alle.“ (Text nach Abnahme 1, Freigabe offen, 26.12.2026)
+# „Gleiche Regeln für alle.“ (Text nach Abnahme 1, vom Nutzer am 27.12.2026 freigegeben ("behalt dir die Texte"), 26.12.2026)
 
 Lager A: „Die Schlange ist halt zu lang.“ Lager B: „Andersrum gäb's Riesenärger.“
 Offener Einwand: „Vor uns muss keiner Angst haben.“ In Antworten nie kleinreden, Hetze (auch gegen trans Personen) löschen.
