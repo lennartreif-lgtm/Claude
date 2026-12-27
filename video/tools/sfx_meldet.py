@@ -29,24 +29,23 @@ wusch(Z.HOCH, "du schiebst dich davor", -17, (0, 0)); g(Z.ONLINE, "er ist online
 wusch(Z.TISCH + 0.02, "Schwenk", -17, (0, 0)); g(Z.TISCH_E + 0.04, "Handy auf den Tisch", -9, synth="holz", args={"f0": 170}, pan=0.3, raum=0.15)
 k = 8
 for i in range(k): g(Z.UHR + (Z.UHR_E - Z.UHR) * i / k, "Uhr läuft", -19 + i * 0.5, synth="holz", args={"f0": 900 if i % 2 else 760}, pan=0.4)
-# Frage
-wusch(Z.FRAG + 0.03, "Schwenk zur Frage", -16, (0.5, -0.5)); g(Z.FELDA, "Feld JA", -17, synth="plopp", pan=-0.3); g(Z.FELDA + 0.1, "Feld NEIN", -17, synth="plopp", pan=0.3)
-g(Z.JA, "JA", -13, synth="plopp", pan=-0.3); g(Z.NEIN, "NEIN", -13, synth="plopp", pan=0.3); druck(Z.JA2, "JA gedrückt", -10, -0.3)
-g(Z.KOMM, "Kommentarfeld geht auf", -14, synth="plopp")
-for i in range(6): taste(Z.WEIL + 0.1 + i * 0.1, "du tippst", -17)
+# Freundin und Folgen
+wusch(Z.FREU, "Freundin rückt dazu", -17, (0.7, 0.3)); g(Z.KARTE1, "Karte springt auf", -14, synth="plopp"); druck(Z.TIPP1, "Tippen auf Folgen"); g(Z.TIPP1 + 0.05, "gefolgt", -16, synth="pling", raum=0.15)
 # Zwei Urteile
 wusch(Z.ER6 + 0.03, "Schwenk zu ihm", -16, (0.5, -0.3)); g(Z.ST1 + 0.08, "Urteil", -13, synth="stempel")
 wusch(Z.TEIL, "deine Hälfte kommt", -13, (0, 0)); g(Z.ST2 + 0.08, "Stempel", -6, synth="stempel"); schlag(Z.ST2 + 0.1, "Schlag darunter", -11)
 g(Z.DOPP - 0.02, "Bild wird rot", -7, synth="plakette", raum=0.1); schlag(Z.WORT7, "Doppelmoral", -7, 42, 0.8)
-# Korb
-wusch(Z.KORB - 0.24, "Korb fällt", -12, (0, 0)); g(Z.KORB - 0.01, "Korb sitzt", -6, synth="holz", args={"f0": 130}, raum=0.15); schlag(Z.KORB, "Schlag unter Korb", -8, 48); g(Z.KORB + 0.16, "Korb wackelt", -15, synth="holz", args={"f0": 210})
+# Abfuhr im Kopf
+g(Z.WOLKE, "Gedanke geht auf", -16, synth="plopp"); g(Z.WOLKE + 0.12, "Gedanke groß", -15, synth="plopp"); g(Z.DEINE, "deine Nachricht im Kopf", -14, synth="plopp", pan=0.2)
+g(Z.KORB - 0.02, "die Abfuhr", -8, synth="stempel"); schlag(Z.KORB, "Schlag darunter", -9, 44); g(Z.KORB + 0.04, "Ton der Nachricht", -18, synth="pling", raum=0.2)
 reiz(Z.PEIN, "peinlich")
-wusch(Z.AUCH + 0.05, "Schwenk zu ihm", -14, (-0.4, 0.5)); g(Z.AUCH_E - 0.05, "sein Korb", -11, synth="holz", args={"f0": 150}, pan=0.4, raum=0.15)
-wusch(Z.HELL, "Körbe fliegen weg", -9, (-0.5, 0.5))
-g(Z.HEY, "deine Nachricht", -11, synth="plopp", pan=-0.3); g(Z.HEY + 0.04, "seine Nachricht", -11, synth="pling", raum=0.2, pan=0.3); g(Z.BEIDE - 0.02, "Blasen stoßen an", -14, synth="plopp")
+wusch(Z.AUCH + 0.05, "Schwenk zu ihm", -14, (-0.4, 0.5)); g(Z.WOLKE2, "sein Gedanke", -15, synth="plopp", pan=0.4); g(Z.SEINE, "seine Abfuhr", -11, synth="stempel", pan=0.4)
+wusch(Z.HELL, "es wird hell", -10, (-0.5, 0.5))
+# Frage mit beiden Antworten
+g(Z.FELDA, "Feld JA", -17, synth="plopp", pan=-0.3); g(Z.FELDA + 0.1, "Feld NEIN", -17, synth="plopp", pan=0.3)
+g(Z.JA, "JA", -13, synth="plopp", pan=-0.3); g(Z.NEIN, "NEIN", -13, synth="plopp", pan=0.3); druck(Z.JA2, "JA gedrückt", -10, -0.3); druck(Z.NEIN2, "NEIN gedrückt", -10, 0.3)
+g(Z.HEY, "deine Nachricht", -11, synth="plopp", pan=-0.3); g(Z.HEY2, "er antwortet", -11, synth="plopp", pan=0.3); g(Z.HEY2 + 0.04, "Ton der Antwort", -12, synth="pling", raum=0.2, pan=0.3)
 # Schluss
-wusch(Z.ENDE + 0.1, "zurück ins erste Bild", -19)
-g(Z.KARTE, "Karte springt auf", -16, synth="plopp"); druck(Z.TIPP, "Tippen auf Folgen"); g(Z.TIPP + 0.05, "gefolgt", -18, synth="pling", raum=0.15)
-g(Z.JA13 + 0.06, "JA noch einmal", -18, synth="plopp", pan=-0.2); g(Z.JA13 + 0.19, "NEIN noch einmal", -18, synth="plopp", pan=0.2); wusch(Z.HEIM, "Frage geht", -19, (0, 0.6))
+wusch(Z.ENDE + 0.1, "zurück ins erste Bild", -19); g(Z.KARTE, "Karte springt auf", -17, synth="plopp"); druck(Z.TIPP, "Tippen auf Folgen", -13); wusch(Z.HEIM, "Karte geht", -20, (0, 0.6))
 json.dump({"echt": True, "sfx": sorted(L, key=lambda e: e["t"])}, open("public/ep-meldet/sfx.json", "w"), ensure_ascii=False, indent=1)
 print(len(L), "Geräusche")

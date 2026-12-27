@@ -19,3 +19,10 @@ Tempo nach der Kurve von #17: drei Treffer in den ersten zehn Sekunden, die Frag
 | 10 Ihm auch. | Kamera rückt zur Seite, er hat denselben Korb auf | Schwenk | Korb, leiser |
 | 11 Wer will, meldet sich | Körbe fliegen weg, es wird hell, beide schicken gleichzeitig "Hey" | Licht | zwei Nachrichtentöne |
 | 12, 13 Schluss | Folgen-Karte, dann die Frage über JA und NEIN, dann Bild 0 | Loop | Klick |
+
+## Änderung vom 27.12.2026 (Nutzer), gilt vor der Tabelle oben
+
+- Kein Gegenstand für "Korb". In einer Gedankenwolke steht dein "Hey, wie geht's?", "Gelesen", dann die Antwort "Sorry, kein Interesse." Bei "Ihm auch." hat er dieselbe Wolke.
+- Zeile 4 und 5: Die Freundin rückt an den Tisch und nickt. Bei "Ich nicht." schauen beide nach vorn, dann springt die Folgen-Karte auf.
+- Zeile 11 bis 13: Frage erst nach der Erklärung. JA: beide starren aufs Handy. NEIN: du schickst "Hey", bei "meldet sich" kommt seins zurück.
+- Zeile 14: Folgen-Karte noch einmal stumm, kein JA und NEIN mehr.

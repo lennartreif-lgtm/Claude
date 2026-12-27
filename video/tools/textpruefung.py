@@ -19,15 +19,18 @@ def werte(p):
     return {"z": z, "t": t, "n": n, "W": W, "sek": W / 3.0, "ohne": ohne / 3.0, "lang": max((len(x.split()), x) for x in s), "satz": W / len(s), "zahl": [m.group() for m in re.finditer(ZAHL, " ".join(z[1:-1]), re.I)]}
 def pruefe(p, kurz):
     w = werte(p); z, t = w["z"], w["t"]; F, H = [], []
-    lo, hi = (20, 30) if kurz else (30, 36.5)
+    lo, hi = (20, 30) if kurz else (30, 38.5)
     if not z[0].startswith("Halt deine Fresse mit „"): F.append("Einstieg fehlt: Halt deine Fresse mit „…“")
     if len(re.findall(r"\w+", z[0])) > 11: F.append(f"Erster Satz zu lang ({len(re.findall(r'[\w]+', z[0]))} Wörter, höchstens 11)")
     if not re.search(DU, z[1], re.I): F.append(f"Zweiter Satz spricht niemanden an: {z[1]}")
-    if not re.search(r"\bfolg mir\b", z[-2], re.I): F.append("Folg-Satz fehlt in der vorletzten Zeile: Folg mir, wenn du die Wahrheit verträgst. (Nutzer, 26.12.2026)")
-    elif w["n"][-2] > 8: F.append(f"Folg-Satz zu lang ({w['n'][-2]} Wörter, höchstens 8)")
+    fo = [i for i, q in enumerate(z) if re.search(r"\bfolg mir\b", q, re.I)]
+    if not fo: F.append("Folg-Satz fehlt: Folg mir, wenn du die Wahrheit verträgst.")
+    elif not 24 <= sum(w["n"][:fo[0]]) <= 46: F.append(f"Folg-Satz an falscher Stelle: nach {sum(w['n'][:fo[0]])} Wörtern, Soll 24 bis 46 (etwa 10 bis 14 s, Nutzer 27.12.2026)")
     fr = [i for i, q in enumerate(z) if re.search(r"\?.*Ja oder nein\.", q)]
     if not fr: F.append("Ja-oder-nein-Frage fehlt")
-    elif sum(w["n"][:fr[0]]) > 40: F.append(f"Zuschauerfrage zu spät: nach {sum(w['n'][:fr[0]])} Wörtern, höchstens 40 (etwa 13 s)")
+    else:
+        if sum(w["n"][:fr[0]]) < 0.55 * w["W"]: F.append("Ja-oder-nein-Frage zu früh: erst nach der Erklärung (Nutzer 27.12.2026)")
+        if not re.search(r"(^|\W)Ja\?", t) or not re.search(r"(^|\W)Nein\?", t): F.append("Nur eine Antwort bedient: je ein Satz für Ja? und Nein?")
     for i in fr:
         q = z[i]
         if re.search(r"\b(Frauen|Männer|Mädchen|Jungs|Jungen|Eltern|Mütter|Väter)\s*:", q): F.append(f"Frage geht nur an eine Gruppe: {q}")

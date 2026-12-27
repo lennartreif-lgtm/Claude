@@ -21,9 +21,9 @@ Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. D
 
 ## Aufbau
 10. Zeile 1: Halt deine Fresse mit "Satz, auf den man stolz ist". Zeile 2 widerspricht sofort.
-11. Nach 8 bis 13 Sekunden die Frage mit "Ja oder nein.", direkt danach die Aufforderung, sich zu erklären.
+11. Nach 10 bis 14 Sekunden der Folg-Satz mit einem Grund aus der Geschichte davor. Die Frage mit "Ja oder nein." kommt erst nach der Erklärung, danach je ein Satz für "Ja?" und für "Nein?". Wer Nein sagt, muss genauso viel vom Video haben.
 12. Roter Faden: Jede Zeile folgt aus der davor (deshalb, aber, denn, dann). Jede Person ist eingeführt, jedes "er" eindeutig.
-13. Der letzte Satz vor dem Folg-Satz ist der härteste und führt zurück zu Zeile 1.
+13. Nach "Ja? …" und "Nein? …" kommt höchstens noch ein harter Satz, dann der Loop-Satz.
 14. Immer vollständig zeigen, mit "Folg mir, wenn du die Wahrheit verträgst." und "Und bevor du das nächste Mal sagst:".
 15. 30 bis 36 Sekunden, höchstens 108 Wörter, Sätze wie gesprochen.
 

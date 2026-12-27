@@ -12,7 +12,9 @@ Ein Test ändert eine Sache. Er gilt als entschieden, wenn die Kurve der Zuschau
 | 4c | #15, #16, #18, #19 | kurzer Folg-Satz ("Folg mir. Morgen bist du wieder dran.", 1,9 s) | Follower je 1.000 gegen #7 (4,3) und #8 (2,8), Verlust an der Stelle gegen #9 (17 auf 10 %) | offen |
 | 4d | ab #20 | neuer Folg-Satz ("Folg mir, wenn du die Wahrheit verträgst.") | Follower je 1.000 gegen 4c | offen |
 | 4d | #15, #18, #16, ab dann jedes Video | Kommentarprobe: Frage nach einer Haltung an alle, bester Einwand bleibt offen, kein Beschwichtigen. #15 fragt jetzt nach 11,5 s statt 28, #16 nach 7,8 s statt 22 | Kommentare je 1.000 nach 24 h. Ziel 8, bisher #8 14, #7 3,8, #17 2,1 nach 3,3 h | offen |
-| 5 | #19 | harte deutsche Zahl als Höhepunkt (wie #7 und #8) | geteilt und gemerkt je 1.000 | offen |
+| 5 | #19 | harte deutsche Zahl als Höhepunkt (wie #7 und #8) | geteilt und gemerkt je 1.000 | entfällt, die Zahl ist seit 27.12.2026 nicht mehr im Text |
+| 6 | #19, #20, ab dann jedes Video | Folg-Satz mit Grund bei 11 bis 14 s statt am Schluss, Karte am Ende noch einmal stumm (Nutzer, 27.12.2026) | Follower je 1.000 gegen #17 (1,7 ohne Folg-Satz) und #7 (4,3), Verlust in der Bindungskurve an der Stelle | offen |
+| 7 | #19, #20, ab dann jedes Video | Frage erst nach der Erklärung, je ein Satz für Ja und für Nein (Nutzer, 27.12.2026) | Kommentare je 1.000 gegen #15 (2,1 nach 6 h, frühe Frage) und #8 (14) | offen |
 
 Bekannte Störung bei Test 1: #15 hat auch den neuen Figurenstil. Darum zählt der Verlauf innerhalb des Videos, der Vergleich mit #9 bis #11 zählt nicht.
 
@@ -26,3 +28,5 @@ Folg-Satz (Nutzer, 26.12.2026): Test 1 (#15 ohne Folg-Satz) und Test 2 (#16 mit 
 #15 ist seit 27.12.2026, 12:29 Uhr online. Der Nutzer hat an die Bildunterschrift die Frage "Ab wann ist es für dich Fremdgehen?" gehängt, das zählt beim Kommentarwert mit.
 
 Test 3, Ergebnis (Bindungskurve #17, 25,3 h, aus dem Screenshot abgelesen, etwa 1 bis 2 Punkte genau): nach 3 s noch 63 % (#9: 55), nach 6 s 54 (44), nach 11 s 43 (34), nach 18 s 36 (29), nach 30 s 24 (17). Schnitt 17,8 s, 14,9 % ganz, 55 neue Follower (1,7 je 1.000, ohne Folg-Satz). Der neue Schnitt wird beibehalten. #9 hatte nur rund 400 Aufrufe und ein anderes Thema, der Vorsprung kommt also nicht sicher vom Schnitt allein.
+
+27.12.2026, #15 nach 6,1 h: 13.600 Aufrufe, 102 Likes, 2,1 Kommentare, 22,4 geteilt je 1.000. Die frühe Frage (11,5 s) hat die Kommentare nicht erhöht, Test 4b damit vorläufig negativ. Kanal: 323 Follower (13:11 Uhr: 289), in derselben Zeit rund 22.500 Aufrufe auf #15 und #17, also etwa 1,5 neue Follower je 1.000. Auf welches Video sie entfallen, ist öffentlich nicht zu sehen.

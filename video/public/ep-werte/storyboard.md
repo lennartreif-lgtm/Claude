@@ -20,3 +20,7 @@ Ruhige Figuren, eine Geste je Satz. "Du" ist eine junge Frau im roten Pulli, er 
 | 12, 13 Schluss | Folgen-Karte, dann Bild 0 mit offener Schranke | Loop | Klick |
 
 Regel: Gewicht kommt nur als Nachricht vor, nie ein Körper dazu.
+
+## Änderung vom 27.12.2026 (Nutzer), gilt vor dem Plan oben
+
+Der Durchschnittsmann ist raus (Länge). Nach dem Löschen steht unten ein leeres Feld "Warum hast du ihn gelöscht?", daraus wird die Folgen-Karte, daraus geht das Bild von ihm wieder auf. Frage am Ende mit beiden Antworten: Bei JA wischt er dich weg, bei NEIN bist du wieder da und schreibst "Kaffee?".

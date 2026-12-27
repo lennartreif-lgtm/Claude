@@ -2,13 +2,14 @@
 [provokation] Du willst ja auch. Und meldest dich nicht.
 [ertappt] Du guckst nur, ob er online ist.
 [ertappt] „Ich schreib nicht. Er schreibt schon noch“, sagst du.
-[frage] Muss er zuerst schreiben? Ja oder nein.
-[frage] Ja? Dann erklär mir, warum nicht du.
+[provokation] Deine Freundin gibt dir recht. Ich nicht.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Schreibt er nicht, hat er kein Interesse. Schreibst du nicht, soll er sich bemühen.
 [provokation] Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, einen Korb zu kriegen. Und das wär dir peinlich.
 [ertappt] Ihm auch.
-[provokation] Wer will, meldet sich. Das gilt für beide.
-[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[frage] Also: Muss er zuerst schreiben? Ja oder nein.
+[provokation] Ja? Dann wartet ihr beide. Nein? Dann schreib ihm.
+[provokation] Wer will, meldet sich.
 [provokation] Und bevor du das nächste Mal sagst:

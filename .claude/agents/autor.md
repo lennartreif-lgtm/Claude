@@ -60,7 +60,7 @@ Sammle im Kopf mindestens fünf Themen und nimm das, aus dem die beste Geschicht
 6. `[frage] Ehrlich: … ? Ja oder nein.`, eine Frage über den Zuschauer selbst.
 7. `[provokation] Und bevor du das nächste Mal sagst:` (Loop in Satz 1)
 
-Kein gesprochener Folg-Satz (seit 25.12.2026). 90 bis 108 Wörter, im Kurztest 60 bis 85, ein Satz pro Zeile, Zahlen ausgeschrieben, keine Gedankenstriche, Markierungen wie in den Vorlagen.
+Folg-Satz bei 10 bis 14 s, Frage spät mit Antwort für Ja und Nein (GILT_JETZT.md, 27.12.2026). 90 bis 108 Wörter, im Kurztest 60 bis 85, ein Satz pro Zeile, Zahlen ausgeschrieben, keine Gedankenstriche, Markierungen wie in den Vorlagen.
 
 ## Vor der Abgabe
 
