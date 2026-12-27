@@ -41,6 +41,7 @@ import {StoryWeihnacht, STORY_W_FRAMES} from './StoryWeihnacht';
 import {StoryMorgen, MORGEN_FRAMES} from './StoryMorgen';
 import {StoryGuck} from './StoryGuck';
 import {StoryTreu} from './StoryTreu';
+import {Meldet48, MELDET_FRAMES} from './Meldet48';
 import {Spass39, CoverSpass, SPASS_FRAMES} from './Spass39';
 import {StickerBild, STICKER} from './components/SpassSticker';
 import {Familie38V} from './Familie38V';
@@ -76,6 +77,7 @@ export const Root: React.FC = () => (
       <Composition id="CoverDrogen" component={CoverDrogen} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="SilvesterTafel" component={SilvesterTafel} durationInFrames={4} fps={FPS} width={W} height={H} />
       <Composition id="Treu42" component={Treu42} durationInFrames={TREU_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Meldet48" component={Meldet48} durationInFrames={MELDET_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverTreu" component={CoverTreu} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="Witz41" component={Witz41} durationInFrames={WITZ_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoverWitz" component={CoverWitz} durationInFrames={1} fps={FPS} width={W} height={H} />

@@ -1,0 +1,722 @@
+{
+ "echt": true,
+ "sfx": [
+  {
+   "t": 0.613,
+   "was": "Rot auf Fresse",
+   "ziel": -7,
+   "synth": "plakette",
+   "raum": 0.1
+  },
+  {
+   "t": 0.633,
+   "was": "Schlag unter Fresse",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 0.983,
+   "was": "zurück auf Papier",
+   "ziel": -18,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 1.845,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.5
+  },
+  {
+   "t": 1.975,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.5
+  },
+  {
+   "t": 2.105,
+   "was": "er tippt",
+   "ziel": -22,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.5
+  },
+  {
+   "t": 3.35,
+   "was": "Fahrt ins Handy",
+   "ziel": -10,
+   "probe": "389458",
+   "pan": [
+    -0.6,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 3.74,
+   "was": "Chat steht",
+   "ziel": -13,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 50
+   }
+  },
+  {
+   "t": 3.8,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 3.886,
+   "was": "du tippst",
+   "ziel": -18,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 3.973,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.059,
+   "was": "du tippst",
+   "ziel": -18,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.145,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.232,
+   "was": "du tippst",
+   "ziel": -18,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.318,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.405,
+   "was": "du tippst",
+   "ziel": -18,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.491,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.577,
+   "was": "du tippst",
+   "ziel": -18,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 4.664,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.1
+  },
+  {
+   "t": 5.29,
+   "was": "du löschst",
+   "ziel": -15,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": -0.1
+  },
+  {
+   "t": 5.484,
+   "was": "du löschst",
+   "ziel": -16,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": -0.1
+  },
+  {
+   "t": 5.678,
+   "was": "du löschst",
+   "ziel": -15,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": -0.1
+  },
+  {
+   "t": 5.873,
+   "was": "du löschst",
+   "ziel": -16,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": -0.1
+  },
+  {
+   "t": 6.067,
+   "was": "du löschst",
+   "ziel": -15,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": -0.1
+  },
+  {
+   "t": 6.261,
+   "was": "du löschst",
+   "ziel": -16,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": -0.1
+  },
+  {
+   "t": 6.475,
+   "was": "leer",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 6.667,
+   "was": "du schiebst dich davor",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    0,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 8.255,
+   "was": "er ist online",
+   "ziel": -12,
+   "synth": "pling",
+   "raum": 0.2
+  },
+  {
+   "t": 9.053,
+   "was": "Schwenk",
+   "ziel": -17,
+   "probe": "389458",
+   "pan": [
+    0,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 9.533,
+   "was": "Handy auf den Tisch",
+   "ziel": -9,
+   "synth": "holz",
+   "args": {
+    "f0": 170
+   },
+   "pan": 0.3,
+   "raum": 0.15
+  },
+  {
+   "t": 10.55,
+   "was": "Uhr läuft",
+   "ziel": -19.0,
+   "synth": "holz",
+   "args": {
+    "f0": 760
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 10.776,
+   "was": "Uhr läuft",
+   "ziel": -18.5,
+   "synth": "holz",
+   "args": {
+    "f0": 900
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 11.001,
+   "was": "Uhr läuft",
+   "ziel": -18.0,
+   "synth": "holz",
+   "args": {
+    "f0": 760
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 11.227,
+   "was": "Uhr läuft",
+   "ziel": -17.5,
+   "synth": "holz",
+   "args": {
+    "f0": 900
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 11.453,
+   "was": "Uhr läuft",
+   "ziel": -17.0,
+   "synth": "holz",
+   "args": {
+    "f0": 760
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 11.678,
+   "was": "Uhr läuft",
+   "ziel": -16.5,
+   "synth": "holz",
+   "args": {
+    "f0": 900
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 11.904,
+   "was": "Uhr läuft",
+   "ziel": -16.0,
+   "synth": "holz",
+   "args": {
+    "f0": 760
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 12.129,
+   "was": "Uhr läuft",
+   "ziel": -15.5,
+   "synth": "holz",
+   "args": {
+    "f0": 900
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 12.897,
+   "was": "Schwenk zur Frage",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    0.5,
+    -0.5
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 13.725,
+   "was": "Feld JA",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 13.825,
+   "was": "Feld NEIN",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 14.865,
+   "was": "JA",
+   "ziel": -13,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 15.375,
+   "was": "NEIN",
+   "ziel": -13,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 16.12,
+   "was": "JA gedrückt",
+   "ziel": -10,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": -0.3
+  },
+  {
+   "t": 16.635,
+   "was": "Kommentarfeld geht auf",
+   "ziel": -14,
+   "synth": "plopp"
+  },
+  {
+   "t": 17.785,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.0
+  },
+  {
+   "t": 17.885,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.0
+  },
+  {
+   "t": 17.985,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.0
+  },
+  {
+   "t": 18.085,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.0
+  },
+  {
+   "t": 18.185,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.0
+  },
+  {
+   "t": 18.285,
+   "was": "du tippst",
+   "ziel": -17,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.1,
+   "hp": 600,
+   "pan": 0.0
+  },
+  {
+   "t": 18.697,
+   "was": "Schwenk zu ihm",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    0.5,
+    -0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 21.113,
+   "was": "Urteil",
+   "ziel": -13,
+   "synth": "stempel"
+  },
+  {
+   "t": 21.467,
+   "was": "deine Hälfte kommt",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 23.98,
+   "was": "Stempel",
+   "ziel": -6,
+   "synth": "stempel"
+  },
+  {
+   "t": 24.0,
+   "was": "Schlag darunter",
+   "ziel": -11,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 24.647,
+   "was": "Bild wird rot",
+   "ziel": -7,
+   "synth": "plakette",
+   "raum": 0.1
+  },
+  {
+   "t": 25.23,
+   "was": "Doppelmoral",
+   "ziel": -7,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 29.26,
+   "was": "Korb fällt",
+   "ziel": -12,
+   "probe": "389458",
+   "pan": [
+    0,
+    0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 29.49,
+   "was": "Korb sitzt",
+   "ziel": -6,
+   "synth": "holz",
+   "args": {
+    "f0": 130
+   },
+   "raum": 0.15
+  },
+  {
+   "t": 29.5,
+   "was": "Schlag unter Korb",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 48
+   }
+  },
+  {
+   "t": 29.66,
+   "was": "Korb wackelt",
+   "ziel": -15,
+   "synth": "holz",
+   "args": {
+    "f0": 210
+   }
+  },
+  {
+   "t": 31.64,
+   "was": "Reizwort peinlich",
+   "ziel": -17,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.34,
+   "weg": 0.15,
+   "pan": 0.0,
+   "raum": 0.12
+  },
+  {
+   "t": 32.317,
+   "was": "Schwenk zu ihm",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.5
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 32.837,
+   "was": "sein Korb",
+   "ziel": -11,
+   "synth": "holz",
+   "args": {
+    "f0": 150
+   },
+   "pan": 0.4,
+   "raum": 0.15
+  },
+  {
+   "t": 33.233,
+   "was": "Körbe fliegen weg",
+   "ziel": -9,
+   "probe": "389458",
+   "pan": [
+    -0.5,
+    0.5
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 34.3,
+   "was": "deine Nachricht",
+   "ziel": -11,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 34.34,
+   "was": "seine Nachricht",
+   "ziel": -11,
+   "synth": "pling",
+   "raum": 0.2,
+   "pan": 0.3
+  },
+  {
+   "t": 36.01,
+   "was": "Blasen stoßen an",
+   "ziel": -14,
+   "synth": "plopp"
+  },
+  {
+   "t": 36.567,
+   "was": "zurück ins erste Bild",
+   "ziel": -19,
+   "probe": "389458",
+   "pan": [
+    -0.4,
+    0.4
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 36.74,
+   "was": "Karte springt auf",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 37.54,
+   "was": "Tippen auf Folgen",
+   "ziel": -10,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": 0.0
+  },
+  {
+   "t": 37.59,
+   "was": "gefolgt",
+   "ziel": -18,
+   "synth": "pling",
+   "raum": 0.15
+  },
+  {
+   "t": 39.795,
+   "was": "JA noch einmal",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": -0.2
+  },
+  {
+   "t": 39.925,
+   "was": "NEIN noch einmal",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": 0.2
+  },
+  {
+   "t": 41.413,
+   "was": "Frage geht",
+   "ziel": -19,
+   "probe": "389458",
+   "pan": [
+    0,
+    0.6
+   ],
+   "raum": 0.2
+  }
+ ]
+}
