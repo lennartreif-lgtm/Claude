@@ -14,3 +14,8 @@ Nachtrag 13:37 Uhr, Bindungskurve und Like-Kurve von #17:
 
 4. Größter später Verlust von Sekunde 31 bis 34, von 23 auf 14 %. Dort liegen das Ende der Zuschauerfrage (30,1 s) und "Ganz ruhig, Junge" (33,1 s). Die späte Frage erreichte nur noch rund ein Viertel der Zuschauer. Folge: Frage früh, Relativierung höchstens ein kurzer Satz, danach sofort der härteste Satz.
 5. Likes fallen fast alle in den ersten 10 s, Spitze bei 0:09 ("Wer pfeift Frauen hinterher?", "Stimmt, nicht alle."). Ab der Zahl bei 10,5 s kaum noch. Folge: die drei stärksten Treffer in die ersten 10 s, kurz hintereinander, keine Erklärung davor.
+
+Nachtrag 27.12.2026, abends, Wunsch des Nutzers zu #19:
+
+6. Bei Doppelmoral zuerst seine Provokation zeigen ("Wie viel wiegst du?"), sie darf sich zu Recht ärgern. Erst danach kommt ihre eigene Messlatte ("ab eins achtzig"). Der Nutzer erwartet davon mehr Wirkung. Ob es stimmt, zeigt die Bindungskurve von #19 im Vergleich zu #15 und #17.
+7. Der Folg-Satz steht bei 12,7 s mitten im Video. Bei der Auswertung von #19 dort auf einen Knick und auf neue Follower je 1.000 Aufrufe achten (Kanalschnitt bisher rund 1,5).

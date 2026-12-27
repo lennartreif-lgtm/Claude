@@ -44,7 +44,7 @@ stange(Z.FAHRT, 0.6, "Fahrt nach oben", -13)
 # Zweimal dieselbe Geste
 wusch(Z.GES + 0.03, "Schwenk", -17, (0.5, -0.5)); wusch(Z.WISCH1, "sie wischt", -10, (0.4, -0.8)); reiz(T(7, 4), "Geschmack", -18)
 stange(Z.IHM, 0.45, "sein Feld kommt", -14); g(Z.IHM_E - 0.06, "Schranke sitzt", -14, synth="holz", args={"f0": 130})
-wusch(Z.WISCH2, "er wischt", -10, (0.4, -0.8)); g(Z.STEMPEL + 0.08, "Stempel oberflächlich", -6, synth="stempel"); g(Z.STEMPEL + 0.1, "Schlag darunter", -10, synth="boom", args={"dur": 0.6, "f0": 46})
+g(Z.STEMPEL + 0.08, "Stempel oberflächlich", -6, synth="stempel"); g(Z.STEMPEL + 0.1, "Schlag darunter", -10, synth="boom", args={"dur": 0.6, "f0": 46})
 # Schluss
 stange(Z.ENDE, 0.45, "Schranke wischt hoch", -13)
 g(Z.FELDA, "Feld JA", -17, synth="plopp", pan=-0.3); g(Z.FELDA + 0.1, "Feld NEIN", -17, synth="plopp", pan=0.3); g(Z.JA, "JA", -13, synth="plopp", pan=-0.3); g(Z.NEIN, "NEIN", -13, synth="plopp", pan=0.3)

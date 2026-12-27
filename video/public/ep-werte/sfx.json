@@ -516,17 +516,6 @@
    }
   },
   {
-   "t": 22.167,
-   "was": "er wischt",
-   "ziel": -10,
-   "probe": "389458",
-   "pan": [
-    0.4,
-    -0.8
-   ],
-   "raum": 0.2
-  },
-  {
    "t": 22.413,
    "was": "Stempel oberflächlich",
    "ziel": -6,
