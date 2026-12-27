@@ -26,3 +26,7 @@ Er fragt nach dem Gewicht. Du sortierst nach der Größe. Darfst du das: ja oder
 27.12.2026, abends, neue Fassung (37,8 s): Folg-Satz früh, Frage nach der Erklärung mit je einem Satz für Ja und Nein. Die Zahl zum Durchschnittsmann kommt nicht mehr vor.
 
 27.12.2026, spätabends, dritte Fassung auf Wunsch des Nutzers: erst Match, dann fragt er "Wie viel wiegst du?", sie nennt ihn oberflächlich und löscht ihn. Danach kommt ihre eigene Messlatte ab 1,80. Leon (1,84, grün) fragt, der Mann mit 1,74 (gelb) wird weggewischt.
+
+## Neuer Text vom 27.12.2026, spätabends (sprechtext_neu.txt, Freigabe offen)
+
+Yancey und Emerson 2014, "Does Height Matter?", Journal of Family Issues, https://doi.org/10.1177/0192513x13519256. Im Original nur die Kurzfassung gelesen. Zahlen laut Mitteilung der Universität (https://www.sciencedaily.com/releases/2014/02/140210114542.htm, nur als Suchergebnis gesehen): 48,9 % der Frauen wollten nur größere Männer, 13,5 % der Männer nur kleinere Frauen, 925 Anzeigen aus den USA. "In einer US-Studie" und "fast" müssen bleiben.

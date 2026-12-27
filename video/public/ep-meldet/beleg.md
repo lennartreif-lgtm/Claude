@@ -8,3 +8,8 @@ Bildunterschrift: Muss er zuerst schreiben: ja oder nein?
 Fixierter Kommentar: Wer nie zuerst schreibt, will es auch nicht. Überzeug mich vom Gegenteil.
 
 27.12.2026, abends, auf Wunsch des Nutzers umgestellt: Folg-Satz früh, Frage nach der Erklärung mit je einem Satz für Ja und Nein. "Korb" wird als Absage im Chat gezeigt, nicht als Gegenstand.
+
+## Neuer Text vom 27.12.2026, spätabends (sprechtext_neu.txt, Freigabe offen)
+
+Zahlen aus Kreager u. a. 2014, "Where Have All the Good Men Gone?", Journal of Marriage and Family, https://pmc.ncbi.nlm.nih.gov/articles/PMC4043335/ (am 27.12.2026 im Volltext gelesen; US-Dating-Seite, 8.259 Männer, 6.274 Frauen). Abstract: "women are 4 times less likely to send messages than men". Ergebnisteil: im Schnitt schickten Männer 2,5-mal so viele Nachrichten; 79 % der Nachrichten von Männern und 58 % der von Frauen blieben ohne Antwort.
+Gegenbefund für die Kommentare: Bei Tinder schrieben nach einem Match 21 % der Frauen und 7 % der Männer zuerst (Tyson u. a. 2016, https://arxiv.org/abs/1607.01952). Deshalb nie "alle Frauen" sagen, "in den USA" bleibt drin.
