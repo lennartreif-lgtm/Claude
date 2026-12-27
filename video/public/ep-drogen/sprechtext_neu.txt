@@ -1,13 +1,14 @@
 [provokation] Halt deine Fresse mit „Ich nehm keine Drogen.“
 [ertappt] Silvester. Dein viertes Bier.
-[ertappt] Neben dir kifft einer. „Der ist süchtig“, sagst du.
-[ertappt] Er sagt: „Ist doch nur eine Pflanze.“ Tabak auch. Ihr lügt beide.
+[ertappt] Neben dir kifft einer. „Der hat ein Problem“, sagst du.
+[provokation] Er nimmt Drogen. Du feierst nur.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [fakt] An Alkohol sterben in Deutschland rund hundertzwanzig Menschen. Jeden Tag.
-[ertappt] Um eins kotzt du in den Blumentopf. Er redet mit dem Kühlschrank.
-[provokation] Trotzdem zeigst du auf ihn. Das ist Doppelmoral.
+[provokation] Trotzdem hat für dich nur der Kiffer ein Problem. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil du Angst hast, selbst süchtig zu sein. Er auch.
+[staunen] Weil Alkohol für dich normal ist. Papa trinkt, Oma trinkt.
+[ertappt] Trinkst du mal nichts, fragen alle: „Bist du krank?“
+[provokation] Gesund ist der Joint aber auch nicht.
 [frage] Also: Was ist schlimmer? Bekifft oder besoffen?
 [provokation] Bekifft? Sagt der mit der Bierfahne. Besoffen? Sagt der mit den roten Augen.
 [provokation] Und bevor du das nächste Mal sagst:
