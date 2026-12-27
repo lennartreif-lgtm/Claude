@@ -42,7 +42,7 @@ export const armBei = (ks: ArmKey[], t: number, sd: 1 | -1): ArmLage => { const 
 // ---------- Mimik ----------
 type Mienen = {braue: number; schraeg: number; mund: number; auf: number; breit: number; lid: number; gross: number};
 const M = (braue: number, schraeg: number, mund: number, auf: number, breit: number, lid = 0, gross = 1): Mienen => ({braue, schraeg, mund, auf, breit, lid, gross});
-export const MIENE = {ruhig: M(0, 0, 0.35, 0, 0.8), stolz: M(0.5, -0.2, 0.9, 0, 1), froh: M(0.5, -0.3, 1, 0, 1.05), lacht: M(0.7, -0.6, 1.15, 0.75, 1.05, 0.95), grinst: M(0.4, 0.2, 1.15, 0.12, 1.1), ertappt: M(1.1, -0.9, -0.15, 0, 0.55, 0, 1.18), sorge: M(0.7, -1.1, -0.5, 0, 0.7, 0, 1.08), angst: M(1.2, -1.3, -0.7, 0.32, 0.72, 0, 1.25), genervt: M(-0.35, 0.8, -0.35, 0, 0.75, 0.25), ernst: M(-0.1, 0.35, -0.1, 0, 0.7), traurig: M(0.3, -1, -0.45, 0, 0.7, 0.2), denkt: M(0.7, -0.3, 0.05, 0, 0.55), weich: M(0.2, -0.6, 0.5, 0, 0.8), zu: M(0.2, -0.5, 0.45, 0, 0.8, 1), empoert: M(0.3, 0.9, -0.5, 0.4, 0.8)} as const;
+export const MIENE = {ruhig: M(0, 0, 0.35, 0, 0.8), stolz: M(0.5, -0.2, 0.9, 0, 1), froh: M(0.5, -0.3, 1, 0, 1.05), lacht: M(0.7, -0.6, 1.15, 0.75, 1.05, 0.95), grinst: M(0.4, 0.2, 1.15, 0.12, 1.1), ertappt: M(1.1, -0.9, -0.15, 0, 0.55, 0, 1.18), sorge: M(0.7, -1.1, -0.5, 0, 0.7, 0, 1.08), angst: M(1.2, -1.3, -0.7, 0.32, 0.72, 0, 1.25), genervt: M(-0.35, 0.8, -0.35, 0, 0.75, 0.25), ernst: M(-0.1, 0.35, -0.1, 0, 0.7), traurig: M(0.3, -1, -0.45, 0, 0.7, 0.2), denkt: M(0.7, -0.3, 0.05, 0, 0.55), weich: M(0.2, -0.6, 0.5, 0, 0.8), zu: M(0.2, -0.5, 0.45, 0, 0.8, 1), empoert: M(0.3, 0.9, -0.5, 0.4, 0.8), muede: M(0.25, -0.35, 0.6, 0, 0.95, 0.5), muedefroh: M(0.4, -0.2, 1.15, 0.14, 1.12, 0.5)} as const;
 export type MieneKey = [number, keyof typeof MIENE, number?];
 const mieneBei = (ks: MieneKey[], t: number): Mienen => ks.slice(1).reduce((v, [a, z, d = 0.45]) => { const u = weg((t - a) / d), q = MIENE[z]; return u <= 0 ? v : (Object.fromEntries(Object.keys(v).map((k) => [k, mix(v[k as keyof Mienen], q[k as keyof Mienen], u)])) as Mienen); }, {...MIENE[ks[0][1]]} as Mienen);
 
@@ -84,6 +84,8 @@ export const TYPEN = {
   bruder: {sb: 112, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'kapuze', haar: 'kurz', haarC: '#2B2620'},
   ben: {sb: 128, bb: 150, hals: 36, farbe: '#EDE8DC', bund: '#CFC6B5', kragen: 'hemd', haar: 'kurz', haarC: '#2B2620', bart: 'voll', bartC: '#2B2620'}, tim: {sb: 122, bb: 146, hals: 33, farbe: '#B9AF9E', bund: '#8E877C', kragen: 'hemd', haar: 'tolle', haarC: '#2B2620', bart: 'stoppel'},
   leon: {sb: 124, bb: 146, hals: 34, farbe: '#7F8A57', bund: '#66703F', kragen: 'rund', haar: 'tolle', haarC: '#6E5A40', braueC: '#4A3D2B'},
+  kiffer: {sb: 118, farbe: '#7F8A57', bund: '#66703F', kragen: 'kapuze', hut: 'beanie', bart: 'stoppel'},
+  papa: {sb: 136, bb: 176, ab: 88, hals: 38, farbe: '#8E877C', bund: '#6E675C', kragen: 'hemd', kopf: 'breit', haar: 'kranz', haarC: '#6E675C', braueC: '#4A443B', bart: 'schnurr', bartC: '#6E675C', extra: 'knoepfe'},
   finn: {sb: 124, bb: 146, hals: 34, farbe: '#6B6156', bund: '#4A443B', kragen: 'rund', haar: 'seite', bart: 'voll', bartC: GR}} satisfies Record<string, Typ>;
 export type Wer = keyof typeof TYPEN;
 const bau = (wer: Wer) => ({hb: 40, bb: 142, ab: 82, o: 170, u: 158, hals: 30, ky: -372, kb: 1, sy: -178, kopf: 'oval' as const, haarC: GR, braueC: TU, braueW: 9.5, bartC: GR, ...(TYPEN[wer] as Typ)});

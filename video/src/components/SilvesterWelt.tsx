@@ -5,7 +5,7 @@ import {F} from '../theme';
 import {textBreite} from './AppEcht';
 type Pt = [number, number];
 const P = '#F3EEE4', K = '#1B1916', G = '#8E877C', R = '#C8372D', HW = '#FFFDF4', LI = '#A79F92', WAND = '#E3DACA', HIMMEL = '#6B6256', STADT = '#4F493F';
-export const BIER = '#C6B798', BIER_T = '#B3A383';
+export const BIER = '#DFA63A', BIER_T = '#B98426';
 export const TH = 1040, TV = 1252;
 const n2 = (v: number) => +v.toFixed(2), cl = (v: number) => Math.max(0, Math.min(1, v)), mix = (a: number, b: number, u: number) => a + (b - a) * u;
 const zuf = (i: number, k = 1) => { const s = Math.sin(i * 127.1 * k + k * 311.7) * 43758.5453; return s - Math.floor(s); };

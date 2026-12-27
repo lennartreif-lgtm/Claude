@@ -19,3 +19,9 @@ Fassung 2 (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran."
 Fixierter Kommentar, neu seit 26.12.2026 (ersetzt den alten): Für mich ist Bier genauso eine Droge wie ein Joint. Wer sieht das anders?
 
 Fassung 3 (26.12.2026): Frage steht nach 7,8 s, direkt nach "Dich nennst du gesellig." Gleiche Datei, etwa 30,6 s.
+
+## Fassung vom 27.12.2026 (gilt, ersetzt alles darüber außer der Zahl)
+
+Text vom Nutzer am 27.12.2026 freigegeben ("Ja perfekt"), Komposition Drogen49, posten am 30.12., 12:15 Uhr. Die Hauptaussage ist jetzt: Alkohol ist normal, deshalb sieht ihn keiner als Problem. "rund" muss vor der 120 bleiben.
+
+Kein Joint und kein Rauch im Bild. TikTok Creator Academy (https://www.tiktok.com/creator-academy/article/regulated-goods-on-tiktok, Suchergebnis vom 27.12.2026): gezeigtes Cannabis kommt nicht in den "Für dich"-Feed und bekommt eine Altersgrenze. Das Gespräch darüber ist erlaubt.
