@@ -60,7 +60,7 @@ const ER12: Rolle = {k: 4, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'glas'}], x: 
 // ---------- 0: der Satz ----------
 const Haken: React.FC<{t: number; ohne?: boolean}> = ({t, ohne}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, z = 1 + 0.04 * cl(t / A(1));
   return <Svg><Grund c={rot ? R : P} /><Um p={[490, 1500]} z={z}><g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="match" o={ERW} t={t} x={EX} y={EY} s={ES} halt={HDR} /></g>{!rot && <Tippt x={940} y={1270} t={t} dt={t < FRESSE ? 9 : t < HEYA ? 0 : t < HEYB + 0.3 ? t - HEYA : 0} />}
-      <g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="sie" o={DU0} t={t} x={X} y={Y} s={S} m={spricht(t, T(0, 4), EN(0))} halt={ohne ? undefined : HD} /></g></Um>
+      <g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="sie" o={DU0} t={t} x={X} y={Y} s={S} m={0} halt={ohne ? undefined : HD} /></g></Um>
     {rot ? <><Zeile t={t} y={560} gr={passt('HALT DEINE', 'g', 770)} c={c} w={[['HALT', -9], ['DEINE', -9]]} /><Zeile t={t} y={810} gr={passt('Fresse', 's', 760)} c={c} w={[['Fresse', FRESSE - 0.04, 's']]} /></>
       : t < FRESSE ? <><Zeile t={t} y={320} gr={76} c={c} w={[['HALT', T(0, 0) + 0.05], ['DEINE', T(0, 1)]]} /><Satz t={t} c={c} z={LANG} /></>
       : <><Zeile t={t} y={320} gr={76} c={c} w={[['MIT', T(0, 3)]]} /><Satz t={t} c={c} z={[4, 5, 6, 7, 8, 9].map((i) => T(0, i))} /></>}</Svg>; };

@@ -26,11 +26,14 @@ def pruefe(p, kurz):
     fo = [i for i, q in enumerate(z) if re.search(r"\bfolg mir\b", q, re.I)]
     if not fo: F.append("Folg-Satz fehlt: Folg mir, wenn du die Wahrheit verträgst.")
     elif not 24 <= sum(w["n"][:fo[0]]) <= 46: F.append(f"Folg-Satz an falscher Stelle: nach {sum(w['n'][:fo[0]])} Wörtern, Soll 24 bis 46 (etwa 10 bis 14 s, Nutzer 27.12.2026)")
-    fr = [i for i, q in enumerate(z) if re.search(r"\?.*Ja oder nein\.", q)]
-    if not fr: F.append("Ja-oder-nein-Frage fehlt")
+    # Zwei Formen (Nutzer 27.12.2026): "... Ja oder nein." oder "Was ist schlimmer? Bekifft oder besoffen?"
+    wahl = next(((i, m) for i, q in enumerate(z) if (m := re.search(r"^Also:.*?(\w+) oder (\w+)[?.]$", q)) and m[2].lower() != "nein"), None)
+    a, b = (wahl[1][1], wahl[1][2]) if wahl else ("Ja", "Nein")
+    fr = [wahl[0]] if wahl else [i for i, q in enumerate(z) if re.search(r"\?.*Ja oder nein\.", q)]
+    if not fr: F.append("Zuschauerfrage fehlt: Ja oder nein. oder eine Wahl zwischen zwei Lagern")
     else:
-        if sum(w["n"][:fr[0]]) < 0.55 * w["W"]: F.append("Ja-oder-nein-Frage zu früh: erst nach der Erklärung (Nutzer 27.12.2026)")
-        if not re.search(r"(^|\W)Ja\?", t) or not re.search(r"(^|\W)Nein\?", t): F.append("Nur eine Antwort bedient: je ein Satz für Ja? und Nein?")
+        if sum(w["n"][:fr[0]]) < 0.55 * w["W"]: F.append("Zuschauerfrage zu früh: erst nach der Erklärung (Nutzer 27.12.2026)")
+        if not re.search(rf"(^|\W){a}\? \w", t, re.I) or not re.search(rf"(^|\W){b}\? \w", t, re.I): F.append(f"Nur eine Antwort bedient: je ein Satz für {a}? und {b}?")
     for i in fr:
         q = z[i]
         if re.search(r"\b(Frauen|Männer|Mädchen|Jungs|Jungen|Eltern|Mütter|Väter)\s*:", q): F.append(f"Frage geht nur an eine Gruppe: {q}")

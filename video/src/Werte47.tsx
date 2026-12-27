@@ -62,7 +62,7 @@ const Stapel: React.FC<{t: number}> = ({t}) => { const Z5 = [...WISCHE, LIKE], M
 const ZK = 1.035;
 const Haken: React.FC<{t: number}> = ({t}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, bw = A(1) - 0.06;
   return <Svg><Grund c={rot ? R : P} /><g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><Stapel t={t} /></g>
-    <Um p={KOPF} z={1 + (ZK - 1) * cl(t / CHAT)}><Fig wer="sie" o={HK} t={t} x={X} y={Y} s={S} m={spricht(t, T(0, 4), EN(0))} umriss={rot} /></Um><Blitz dt={t - 0.05} x={690} y={1230} />
+    <Um p={KOPF} z={1 + (ZK - 1) * cl(t / CHAT)}><Fig wer="sie" o={HK} t={t} x={X} y={Y} s={S} m={0} umriss={rot} /></Um><Blitz dt={t - 0.05} x={690} y={1230} />
     {rot ? <><Zeile t={t} y={560} gr={passt('HALT DEINE', 'g', 770)} c={c} w={[['HALT', -9], ['DEINE', -9]]} /><Zeile t={t} y={810} gr={passt('Fresse', 's', 760)} c={c} w={[['Fresse', FRESSE - 0.04, 's']]} /></>
       : t < FRESSE ? <><Zeile t={t} y={332} gr={76} c={c} w={[['HALT', T(0, 0) + 0.05], ['DEINE', T(0, 1)]]} /><Satz t={t} c={c} z={LANG} /></>
       : t < bw ? <><Zeile t={t} y={332} gr={76} c={c} w={[['MIT', T(0, 3)]]} /><Satz t={t} c={c} z={[4, 5, 6, 7, 8, 9, 10].map((i) => T(0, i))} /></>

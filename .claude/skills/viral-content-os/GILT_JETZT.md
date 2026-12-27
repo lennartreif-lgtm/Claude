@@ -51,7 +51,7 @@ Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten: 15 Punkt
 
 ## Ton
 
-- Zitate einer Frau spricht eine Frauenstimme (Nutzer, 26.12.2026).
+- Zitate einer Frau spricht eine Frauenstimme (Nutzer, 26.12.2026). Ausnahme seit 27.12.2026, zu #19 und #20: Den ganzen ersten Satz samt Zitat spricht der Erzähler, weil die Frauenstimme am Anfang zu künstlich wirkt. Die Figur hält dabei den Mund zu.
 - Stimme qwen_e, -14 LUFS, echte CC0-Geräusche aus `video/public/geraeusche/`. Keine Musik, der Nutzer legt in TikTok SYNTHTOPIA darunter.
 
 ## Ablauf und Prüfung
