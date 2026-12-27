@@ -24,3 +24,5 @@ Folg-Satz (Nutzer, 26.12.2026): Test 1 (#15 ohne Folg-Satz) und Test 2 (#16 mit 
 
 27.12.2026, #17 nach 24,8 h: 3,9 Kommentare je 1.000 (120 von 30.700), Ziel 8 verfehlt, #8 hatte nach 23,3 h 14,3 (646 von 45.300). Dafür 32,6 geteilt je 1.000 gegen 9,1 bei #8 und 261 Likes gegen 113. Der Unterschied ist bei diesen Mengen kein Zufall. Test 3 bleibt offen, bis die Bindungskurve vorliegt.
 #15 ist seit 27.12.2026, 12:29 Uhr online. Der Nutzer hat an die Bildunterschrift die Frage "Ab wann ist es für dich Fremdgehen?" gehängt, das zählt beim Kommentarwert mit.
+
+Test 3, Ergebnis (Bindungskurve #17, 25,3 h, aus dem Screenshot abgelesen, etwa 1 bis 2 Punkte genau): nach 3 s noch 63 % (#9: 55), nach 6 s 54 (44), nach 11 s 43 (34), nach 18 s 36 (29), nach 30 s 24 (17). Schnitt 17,8 s, 14,9 % ganz, 55 neue Follower (1,7 je 1.000, ohne Folg-Satz). Der neue Schnitt wird beibehalten. #9 hatte nur rund 400 Aufrufe und ein anderes Thema, der Vorsprung kommt also nicht sicher vom Schnitt allein.

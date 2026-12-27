@@ -9,3 +9,8 @@ Kanal: 289 Follower, 17.000 Likes, 36 Videos (Vortag, 00:43 Uhr: 267 Follower, 1
 1. #17 wird geteilt, aber wenig kommentiert: 32,6 geteilt und 3,9 Kommentare je 1.000 (#8: 9,1 und 14,3). Beide griffen einen Widerspruch an, bei #8 standen die zwei Lager nach 5 bis 8 s fest, bei #17 kam die Frage erst nach 29 s. Folge: frühe Frage und Lager beibehalten, #15 ist das erste Video damit.
 2. Wachstum nicht nachts beurteilen. #17 bekam von 12,4 bis 23,5 h rund 560 Aufrufe je Stunde, von 23,5 bis 24,8 h (Mittag) rund 1.600. "Läuft aus" erst sagen, wenn auch der Nachmittag schwach ist.
 3. #15 nach 0,7 h: 330 Aufrufe, 28 Likes (85 je 1.000), 2 Kommentare. #17 hatte nach 1,1 h 1.246 Aufrufe und 212 Likes je 1.000. Bei 330 Aufrufen noch kein Urteil, nächster Stand morgen.
+
+Nachtrag 13:37 Uhr, Bindungskurve und Like-Kurve von #17:
+
+4. Größter später Verlust von Sekunde 31 bis 34, von 23 auf 14 %. Dort liegen das Ende der Zuschauerfrage (30,1 s) und "Ganz ruhig, Junge" (33,1 s). Die späte Frage erreichte nur noch rund ein Viertel der Zuschauer. Folge: Frage früh, Relativierung höchstens ein kurzer Satz, danach sofort der härteste Satz.
+5. Likes fallen fast alle in den ersten 10 s, Spitze bei 0:09 ("Wer pfeift Frauen hinterher?", "Stimmt, nicht alle."). Ab der Zahl bei 10,5 s kaum noch. Folge: die drei stärksten Treffer in die ersten 10 s, kurz hintereinander, keine Erklärung davor.
