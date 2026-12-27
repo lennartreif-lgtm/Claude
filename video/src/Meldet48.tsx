@@ -42,7 +42,7 @@ const Satz: React.FC<{t: number; c: string; z: number[]}> = ({t, c, z}) => <><Ze
 const LANG = [-9, -9, -9, -9, -9, -9];
 // ---------- Rollen: eine Geste je Satz ----------
 const ERW: Rolle = {k: 4, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'glas'}], x: [[-9, 0.35]], y: [[-9, 0.95]], miene: [[-9, 'denkt'], [HEYA, 'froh', 0.4], [HEYB, 'sorge', 0.4]]};
-const DU0: Rolle = {k: 1, l: [{t: -9, a: 'glas'}], r: [{t: -9, a: 'ruhe'}, {t: MIT - 0.1, a: 'finger', d: 0.75}], x: [[-9, 0.1]], y: [[-9, 0], [REIN - 0.25, 0.7, 0.5]], miene: [[-9, 'stolz'], [FRESSE - 0.05, 'ertappt', 0.12], [MIT + 0.05, 'stolz', 0.3]]};
+const DU0: Rolle = {k: 1, l: [{t: -9, a: 'glas'}], r: [{t: -9, a: 'ruhe'}, {t: MIT - 0.1, a: 'herz', d: 0.75}], x: [[-9, 0.1]], y: [[-9, 0], [REIN - 0.25, 0.7, 0.5]], miene: [[-9, 'stolz'], [FRESSE - 0.05, 'ertappt', 0.12], [MIT + 0.05, 'stolz', 0.3]]};
 const DU2: Rolle = {k: 2, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, -0.1], [ONLINE + 0.25, 0.3, 0.6]], y: [[-9, -1.15]], miene: [[-9, 'denkt'], [ONLINE + 0.05, 'ertappt', 0.2]]};
 const DU3: Rolle = {k: 5, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'finger'}, {t: T(3, 3), a: 'ruhe', d: 0.9}], x: [[-9, -0.55], [SCHIEL - 0.1, 0.85, 0.45]], y: [[-9, -0.3], [SCHIEL - 0.1, 0.9, 0.45]], miene: [[-9, 'stolz'], [T(3, 3), 'froh', 0.4], [SCHIEL - 0.05, 'ertappt', 0.25]]};
 const DU4: Rolle = {k: 3, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'glas'}], x: [[-9, 0.8], [JA - 0.1, 0.1, 0.4], [T(5, 6) - 0.15, 0, 0.4]], y: [[-9, 0], [JA - 0.1, -0.95, 0.4], [T(5, 6) - 0.1, -0.2, 0.4]], miene: [[-9, 'denkt'], [JA2, 'stolz', 0.3], [T(5, 5) - 0.05, 'ertappt', 0.2]]};
@@ -89,11 +89,11 @@ const FrageSz: React.FC<{t: number}> = ({t}) => { const b1 = A(5) - 0.04, b2 = T
     {t > fz && t < FELDER_WEG + 0.05 && <g transform={`translate(${n1(mix(520, 330, seg(t, fz, JA2, weich)))} ${n1(mix(1230, 1030, seg(t, fz, JA2, weich)))})`}><circle r={n1(t > JA2 ? mix(44, 120, aus(cl((t - JA2) / 0.3))) : 44)} fill="none" stroke={R} strokeWidth={9} opacity={n1(t > JA2 ? 1 - cl((t - JA2) / 0.3) : 1)} /><circle r={40} fill={R} opacity={0.85} /></g>}
     <Kommentar x={490} y={990} dt={t - KOMM} t={t} text={txt} />
     <Zeile t={t} y={420} gr={passt('DANN ERKLÄR', 'g', 760)} c={K} bis={b2} w={[['DANN', T(5, 1)], ['ERKLÄR', T(5, 2)]]} /><Zeile t={t} y={690} gr={320} c={R} bis={b2} w={[['mir,', T(5, 3), 's']]} />
-    <Zeile t={t} y={420} gr={passt('WARUM NICHT', 'g', 760)} c={K} w={[['WARUM', T(5, 4)], ['NICHT', T(5, 5)]]} /><Zeile t={t} y={740} gr={440} c={R} w={[['du.', T(5, 6), 's']]} /></Svg>; };
+    <Zeile t={t} y={420} gr={passt('WARUM NICHT', 'g', 760)} c={K} w={[['WARUM', T(5, 4)], ['NICHT', T(5, 5)]]} /><Zeile t={t} y={735} gr={350} c={R} w={[['du.', T(5, 6), 's']]} /></Svg>; };
 
 // ---------- 6: dieselbe Haltung, zwei Urteile ----------
 const SM = 960;
-const TeilSz: React.FC<{t: number}> = ({t}) => { const u = seg(t, TEIL, TEIL_E, weich), sy = mix(1990, SM, u), x = mix(490, 235, u), s = mix(1.85, 1.16, u), y = mix(2010, SM + 6, u), b = TEIL + 0.12, kx = mix(490, 660, u), ky = mix(1500, 700, u), ks = mix(1.15, 0.755, u);
+const TeilSz: React.FC<{t: number}> = ({t}) => { const u = seg(t, TEIL, TEIL_E, weich), sy = mix(1990, SM, u), x = mix(490, 235, u), s = mix(1.85, 1.16, u), y = mix(2010, SM + 6, u), b = TEIL + 0.12, kx = mix(490, 660, u), ky = mix(1735, 700, u), ks = mix(1.15, 0.755, u);
   return <Svg><Grund c={SAND} /><Um p={[490, SM]} z={1 + 0.035 * seg(t, ST2, DOPP, lin)}><clipPath id="to"><rect width={1080} height={n1(sy)} /></clipPath><g clipPath="url(#to)"><FigH wer="match" o={ER6R} t={t} x={x} y={y} s={s} halt={HDR} /></g>
       <Zeile t={t} y={420} gr={passt('SCHREIBT ER', 'g', 760)} c={K} bis={T(6, 3) - 0.08} w={[['SCHREIBT', T(6, 0)], ['ER', T(6, 1)]]} /><Zeile t={t} y={690} gr={passt('nicht,', 's', 660)} c={R} bis={T(6, 3) - 0.08} w={[['nicht,', T(6, 2), 's']]} />
       <Zeile t={t} y={420} gr={passt('HAT ER KEIN', 'g', 760)} c={K} bis={b} w={[['HAT', T(6, 3)], ['ER', T(6, 4)], ['KEIN', T(6, 5)]]} /><Zeile t={t} y={670} gr={passt('Interesse.', 's', 770)} c={R} bis={b} w={[['Interesse.', T(6, 6), 's']]} />
@@ -138,7 +138,7 @@ const Schieb: React.FC<{u: number; a: React.ReactNode; b: React.ReactNode; hoch?
 const HP: [number, number] = [118, 1870]; // dein Handy im ersten Bild
 const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
   if (t < REIN) return <Haken t={t} />;
-  if (t < REIN_E) { const u = seg(t, REIN, REIN_E, (q) => mix(io(q), ein(q), 0.35)), z = mixZ(1, 9, u), v = seg(t, REIN + 0.22, REIN_E, aus); return <><AbsoluteFill style={{transformOrigin: `${HP[0]}px ${HP[1]}px`, transform: `translate(${n1((490 - HP[0]) * u)}px, ${n1((1760 - HP[1]) * u)}px) scale(${z.toFixed(4)})`}}><Haken t={t} /></AbsoluteFill><AbsoluteFill style={{opacity: cl(v * 2.2), transformOrigin: '490px 1500px', transform: `scale(${mix(0.4, 1, v).toFixed(4)})`}}><ChatSz t={t} /></AbsoluteFill></>; }
+  if (t < REIN_E) { const u = seg(t, REIN, REIN_E, (q) => mix(io(q), ein(q), 0.35)), z = mixZ(1, 9, u), v = seg(t, REIN + 0.22, REIN_E, aus); return <><AbsoluteFill style={{transformOrigin: `${HP[0]}px ${HP[1]}px`, transform: `translate(${n1((490 - HP[0]) * u)}px, ${n1((1760 - HP[1]) * u)}px) scale(${z.toFixed(4)})`}}><Haken t={t} /></AbsoluteFill><AbsoluteFill style={{opacity: cl(v * 2.6 - 0.5), background: P}} /><AbsoluteFill style={{opacity: cl(v * 2.2), transformOrigin: '490px 1500px', transform: `scale(${mix(0.4, 1, v).toFixed(4)})`}}><ChatSz t={t} /></AbsoluteFill></>; }
   if (t < TISCH) return <ChatSz t={t} />;
   if (t < TISCH_E) return <Schieb u={seg(t, TISCH, TISCH_E, weich)} a={<ChatSz t={t} />} b={<TischSz t={t} />} hoch />;
   if (t < FRAG) return <TischSz t={t} />;
