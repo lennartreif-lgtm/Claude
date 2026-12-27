@@ -427,7 +427,7 @@
    "pan": -0.3
   },
   {
-   "t": 13.734,
+   "t": 13.594,
    "was": "Kommentarfeld geht auf",
    "ziel": -14,
    "synth": "plopp"
@@ -659,7 +659,13 @@
    "synth": "plopp"
   },
   {
-   "t": 30.0,
+   "t": 30.146,
+   "was": "Karte springt auf",
+   "ziel": -16,
+   "synth": "plopp"
+  },
+  {
+   "t": 30.233,
    "was": "zurück ins erste Bild",
    "ziel": -19,
    "probe": "389458",
@@ -668,12 +674,6 @@
     0.4
    ],
    "raum": 0.2
-  },
-  {
-   "t": 30.146,
-   "was": "Karte springt auf",
-   "ziel": -16,
-   "synth": "plopp"
   },
   {
    "t": 30.668,

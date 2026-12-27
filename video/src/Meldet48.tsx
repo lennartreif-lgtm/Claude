@@ -27,11 +27,11 @@ const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), HEYA = T(0, 6), HEYB = T(0, 9) 
 const REIN = fr(A(1) - 0.42), REIN_E = REIN + 0.52, TIPPA = T(1, 0) + 0.08, TIPPB = T(1, 3) + 0.22, WEGA = T(1, 5) - 0.02, WEGB = EN(1) + 0.02;
 const HOCH = fr(A(2) - 0.12), ONLINE = T(2, 5) - 0.04;
 const TISCH = fr(A(3) - 0.32), TISCH_E = TISCH + 0.46, UHR = T(3, 3) - 0.1, UHR_E = T(3, 7) + 0.1, SCHIEL = T(3, 7);
-const FRAG = fr(A(4) - 0.34), FRAG_E = FRAG + 0.46, FELDA = T(4, 2), JA = T(4, 4), NEIN = T(4, 6), JA2 = T(5, 0) + 0.04, FELDER_WEG = T(5, 1) + 0.02, KOMM = T(5, 1) + 0.12, WEIL = T(5, 4);
+const FRAG = fr(A(4) - 0.34), FRAG_E = FRAG + 0.46, FELDA = T(4, 2), JA = T(4, 4), NEIN = T(4, 6), JA2 = T(5, 0) + 0.04, FELDER_WEG = T(5, 1) - 0.14, KOMM = T(5, 1) - 0.02, WEIL = T(5, 4);
 const ER6 = fr(A(6) - 0.34), ER6_E = ER6 + 0.46, ST1 = auf(T(6, 6) + 0.02), TEIL = fr(T(6, 7) - 0.3), TEIL_E = TEIL + 0.46, ST2 = auf(T(6, 13) + 0.05);
 const DOPP = auf(A(7) - 0.03), WORT7 = T(7, 2), NACHT = fr(A(8) - 0.04), KORB = fr(T(9, 5) + 0.02), PEIN = T(9, 12);
 const AUCH = fr(A(10) - 0.3), AUCH_E = AUCH + 0.62, HELL = fr(A(11) - 0.3), HELL_E = HELL + 0.5, HEY = auf(T(11, 2)), BEIDE = T(11, 7);
-const ENDE = fr(A(12) - 0.3), KARTE = T(12, 0) - 0.04, TIPP = T(12, 2) - 0.02, KWEG = A(13) + 0.05, HEIM = LT - 0.72;
+const ENDE = fr(A(12) - 0.06), KARTE = T(12, 0) - 0.04, TIPP = T(12, 2) - 0.02, KWEG = A(13) + 0.05, HEIM = LT - 0.72;
 const BLUR: [number, number][] = [[REIN, REIN_E], [HOCH, HOCH + 0.4], [TISCH, TISCH_E], [FRAG, FRAG_E], [ER6, ER6_E], [TEIL, TEIL_E], [KORB - 0.2, KORB + 0.02], [AUCH, AUCH_E], [HELL, HELL_E]];
 
 // ---------- Grundstellung: du links vorn, er rechts dahinter ----------
@@ -52,22 +52,23 @@ const DU6R: Rolle = {k: 2, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'glas'}], x: 
 const DU7: Rolle = {k: 2, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], miene: [[-9, 'ertappt']]};
 const DU8: Rolle = {k: 5, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, 0.7], [T(8, 2), 0, 0.5]], y: [[-9, 0.4], [T(8, 2), 0, 0.5], [T(9, 4) - 0.1, -1, 0.35]], duck: [[-9, 0], [KORB - 0.02, 34, 0.14], [KORB + 0.2, 8, 0.6]], miene: [[-9, 'ernst'], [T(8, 2), 'ertappt', 0.4], [A(9), 'sorge', 0.5], [T(9, 4) - 0.1, 'angst', 0.3], [HELL, 'ruhig', 0.3], [HEY - 0.1, 'froh', 0.4]]};
 const ER8: Rolle = {k: 6, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], miene: [[-9, 'ruhig'], [HEY - 0.1, 'froh', 0.4]]};
-const DU12: Rolle = {k: 1, l: [{t: -9, a: 'glas'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, 0.6], [ENDE + 0.1, 0, 0.6], [LT - 1.2, 0.1, 0.7]], miene: [[-9, 'froh'], [ENDE + 0.2, 'denkt', 0.5], [T(12, 5) - 0.1, 'ertappt', 0.35], [LT - 1.2, 'stolz', 0.7]]};
-const ER12: Rolle = {k: 4, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'glas'}], x: [[-9, -0.6], [ENDE + 0.1, 0.35, 0.8]], y: [[-9, 0], [ENDE + 0.1, 0.95, 0.8]], miene: [[-9, 'froh'], [LT - 1.4, 'denkt', 0.8]]};
+const DU12: Rolle = {k: 1, l: [{t: -9, a: 'glas'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, 0.7], [ENDE + 0.1, 0, 0.6], [LT - 1.2, 0.1, 0.7]], miene: [[-9, 'froh'], [ENDE + 0.2, 'denkt', 0.5], [T(12, 5) - 0.1, 'ertappt', 0.35], [LT - 1.2, 'stolz', 0.7]]};
+const ER12: Rolle = {k: 4, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'glas'}], x: [[-9, -0.7], [ENDE + 0.1, 0.35, 0.8]], y: [[-9, 0], [ENDE + 0.1, 0.95, 0.8]], miene: [[-9, 'froh'], [LT - 1.4, 'denkt', 0.8]]};
 
 // ---------- 0: der Satz ----------
-const Haken: React.FC<{t: number}> = ({t}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, z = 1 + 0.04 * cl(t / A(1));
+const Haken: React.FC<{t: number; ohne?: boolean}> = ({t, ohne}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, z = 1 + 0.04 * cl(t / A(1));
   return <Svg><Grund c={rot ? R : P} /><Um p={[490, 1500]} z={z}><g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="match" o={ERW} t={t} x={EX} y={EY} s={ES} halt={HDR} /></g>{!rot && <Tippt x={940} y={1270} t={t} dt={t < FRESSE ? 9 : t < HEYA ? 0 : t < HEYB + 0.3 ? t - HEYA : 0} />}
-      <g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="sie" o={DU0} t={t} x={X} y={Y} s={S} m={spricht(t, T(0, 4), EN(0))} halt={HD} /></g></Um>
+      <g style={rot ? {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'} : undefined}><FigH wer="sie" o={DU0} t={t} x={X} y={Y} s={S} m={spricht(t, T(0, 4), EN(0))} halt={ohne ? undefined : HD} /></g></Um>
     {rot ? <><Zeile t={t} y={560} gr={passt('HALT DEINE', 'g', 770)} c={c} w={[['HALT', -9], ['DEINE', -9]]} /><Zeile t={t} y={810} gr={passt('Fresse', 's', 760)} c={c} w={[['Fresse', FRESSE - 0.04, 's']]} /></>
       : t < FRESSE ? <><Zeile t={t} y={320} gr={76} c={c} w={[['HALT', T(0, 0) + 0.05], ['DEINE', T(0, 1)]]} /><Satz t={t} c={c} z={LANG} /></>
       : <><Zeile t={t} y={320} gr={76} c={c} w={[['MIT', T(0, 3)]]} /><Satz t={t} c={c} z={[4, 5, 6, 7, 8, 9].map((i) => T(0, i))} /></>}</Svg>; };
 
 // ---------- 1, 2: der leere Chat ----------
 const Bild = <Fig wer="match" o={{miene: [[-9, 'froh']]}} t={0.6} x={290} y={318} s={0.5} />;
-const CHY = 880;
-const ChatSz: React.FC<{t: number}> = ({t}) => { const text = getippt('Hey, wie geht’s?', t, TIPPA, TIPPB, WEGA, WEGB), h = seg(t, HOCH, HOCH + 0.42, aus), b1 = T(1, 4) - 0.1, b2 = A(2) - 0.1, b3 = T(2, 3) - 0.08, z = 1 + 0.045 * seg(t, REIN_E, HOCH, lin) + 0.03 * seg(t, HOCH, TISCH_E, lin);
-  return <Svg><Grund c={P} /><Um p={[490, CHY]} z={z}><g><Chat y={CHY} t={t} text={text} on={(t - ONLINE) / 0.2} bild={Bild} hoch={930} /></g>{t > ONLINE && t < ONLINE + 0.5 && <circle cx={336} cy={CHY + 166} r={n1(mix(20, 92, aus((t - ONLINE) / 0.5)))} fill="none" stroke="#5E8C4A" strokeWidth={9} opacity={1 - cl((t - ONLINE) / 0.5)} />}</Um>
+const CHY = 880, HP: [number, number] = [168, 1805]; // dein Handy im ersten Bild
+const ChatSz: React.FC<{t: number; rein?: number}> = ({t, rein}) => { const text = getippt('Hey, wie geht’s?', t, TIPPA, TIPPB, WEGA, WEGB), h = seg(t, HOCH, HOCH + 0.42, aus), b1 = T(1, 4) - 0.1, b2 = A(2) - 0.1, b3 = T(2, 3) - 0.08, z = 1 + 0.045 * seg(t, REIN_E, HOCH, lin) + 0.03 * seg(t, HOCH, TISCH_E, lin);
+  const w = rein === undefined ? '' : `translate(${n1(mix(HP[0], 490, rein))} ${n1(mix(HP[1], CHY + 473, rein))}) rotate(${n1(14 * (1 - rein))}) scale(${mixZ(0.2, 1, rein).toFixed(4)}) translate(-490 ${-CHY - 473})`;
+  return <Svg>{rein === undefined && <Grund c={P} />}<Um p={[490, CHY]} z={z}><g transform={w || undefined}><Chat y={CHY} t={t} text={text} on={(t - ONLINE) / 0.2} bild={Bild} hoch={930} /></g>{t > ONLINE && t < ONLINE + 0.5 && <circle cx={336} cy={CHY + 166} r={n1(mix(20, 92, aus((t - ONLINE) / 0.5)))} fill="none" stroke="#5E8C4A" strokeWidth={9} opacity={1 - cl((t - ONLINE) / 0.5)} />}</Um>
     <g transform={`translate(0 ${n1(980 * (1 - h))})`}><Fig wer="sie" o={DU2} t={t} x={490} y={2150} s={1.72} /></g>
     <Zeile t={t} y={440} gr={passt('DU WILLST', 'g', 740)} c={K} bis={b1} w={[['DU', T(1, 0)], ['WILLST', T(1, 1)]]} /><Zeile t={t} y={690} gr={passt('ja auch.', 's', 740)} c={R} bis={b1} w={[['ja', T(1, 2), 's'], ['auch.', T(1, 3), 's']]} />
     <Zeile t={t} y={420} gr={passt('UND MELDEST DICH', 'g', 776)} c={K} bis={b2} w={[['UND', T(1, 4)], ['MELDEST', T(1, 5)], ['DICH', T(1, 6)]]} /><Zeile t={t} y={710} gr={passt('nicht.', 's', 700)} c={R} bis={b2} w={[['nicht.', T(1, 7), 's']]} />
@@ -82,7 +83,7 @@ const TischSz: React.FC<{t: number}> = ({t}) => { const b1 = T(3, 3) - 0.1, std 
     <Zeile t={t} y={420} gr={passt('ER SCHREIBT', 'g', 760)} c={K} w={[['ER', T(3, 3)], ['SCHREIBT', T(3, 4)]]} /><Zeile t={t} y={660} gr={passt('schon noch.', 's', 760)} c={R} w={[['schon', T(3, 5), 's'], ['noch.', T(3, 6), 's']]} /></Svg>; };
 
 // ---------- 4, 5: die Frage, dann das Kommentarfeld ----------
-const FrageSz: React.FC<{t: number}> = ({t}) => { const b1 = A(5) - 0.04, b2 = T(5, 4) - 0.1, w = seg(t, FELDER_WEG, FELDER_WEG + 0.22, lin), txt = getippt('Weil ich …', t, WEIL + 0.1, WEIL + 0.75), fz = JA2 - 0.32;
+const FrageSz: React.FC<{t: number}> = ({t}) => { const b1 = FELDER_WEG, b2 = T(5, 4) - 0.1, w = seg(t, FELDER_WEG, FELDER_WEG + 0.22, lin), txt = getippt('Weil ich …', t, WEIL + 0.1, WEIL + 0.75), fz = JA2 - 0.32;
   return <Svg><Grund c={P} /><Um p={[490, 1500]} z={1 + 0.04 * seg(t, FRAG_E, ER6_E, lin)}><FigH wer="sie" o={DU4} t={t} x={258} y={2004} s={1.36} halt={HDR} /><FigH wer="match" o={ER4} t={t} x={742} y={2004} s={1.3} halt={HD} /></Um>
     <Zeile t={t} y={350} gr={190} c={K} bis={b1} w={[['MUSS', T(4, 0)], ['ER', T(4, 1)]]} /><Zeile t={t} y={570} gr={passt('zuerst', 's', 640)} c={R} bis={b1} w={[['zuerst', T(4, 2), 's']]} /><Zeile t={t} y={750} gr={passt('SCHREIBEN?', 'g', 760)} c={K} bis={b1} w={[['SCHREIBEN?', T(4, 3)]]} />
     <Antwort x={285} y={970} wort="JA" t={t} pop={FELDA} an={JA} aus1={NEIN} an2={JA2} weg={w} /><Antwort x={695} y={970} wort="NEIN" t={t} pop={FELDA + 0.1} an={NEIN} aus1={JA2 - 0.15} weg={cl(w * 1.4)} />
@@ -93,52 +94,52 @@ const FrageSz: React.FC<{t: number}> = ({t}) => { const b1 = A(5) - 0.04, b2 = T
 
 // ---------- 6: dieselbe Haltung, zwei Urteile ----------
 const SM = 960;
-const TeilSz: React.FC<{t: number}> = ({t}) => { const u = seg(t, TEIL, TEIL_E, weich), sy = mix(1990, SM, u), x = mix(490, 235, u), s = mix(1.85, 1.16, u), y = mix(2010, SM + 6, u), b = TEIL + 0.12, kx = mix(490, 660, u), ky = mix(1735, 700, u), ks = mix(1.15, 0.755, u);
+const TeilSz: React.FC<{t: number}> = ({t}) => { const u = seg(t, TEIL, TEIL_E, weich), sy = mix(1990, SM, u), x = mix(490, 235, u), s = mix(1.85, 1.16, u), y = mix(2010, SM + 6, u), b = TEIL + 0.12, kx = mix(490, 650, u), ky = mix(1735, 700, u), ks = mix(1.15, 0.7, u);
   return <Svg><Grund c={SAND} /><Um p={[490, SM]} z={1 + 0.035 * seg(t, ST2, DOPP, lin)}><clipPath id="to"><rect width={1080} height={n1(sy)} /></clipPath><g clipPath="url(#to)"><FigH wer="match" o={ER6R} t={t} x={x} y={y} s={s} halt={HDR} /></g>
       <Zeile t={t} y={420} gr={passt('SCHREIBT ER', 'g', 760)} c={K} bis={T(6, 3) - 0.08} w={[['SCHREIBT', T(6, 0)], ['ER', T(6, 1)]]} /><Zeile t={t} y={690} gr={passt('nicht,', 's', 660)} c={R} bis={T(6, 3) - 0.08} w={[['nicht,', T(6, 2), 's']]} />
       <Zeile t={t} y={420} gr={passt('HAT ER KEIN', 'g', 760)} c={K} bis={b} w={[['HAT', T(6, 3)], ['ER', T(6, 4)], ['KEIN', T(6, 5)]]} /><Zeile t={t} y={670} gr={passt('Interesse.', 's', 770)} c={R} bis={b} w={[['Interesse.', T(6, 6), 's']]} />
       <Zeile t={t} y={430} gr={82} x={670} max={420} c={K} w={[['ER', TEIL + 0.22], ['SCHREIBT', TEIL + 0.26]]} /><Zeile t={t} y={530} gr={82} x={670} max={420} c={K} w={[['NICHT:', TEIL + 0.3]]} />
       <g transform={`translate(${n1(kx)} ${n1(ky)}) scale(${n1(ks * 100) / 100})`}>{t > TEIL && <Stempel x={0} y={0} dt={t - ST1} text="KEIN INTERESSE" gr={72} b={630} />}</g>
-      {u > 0 && <g transform={`translate(0 ${n1(sy - SM)})`}><rect y={SM} width={1080} height={1000} fill={P} /><path d={`M 0 ${SM} H 1080`} stroke={K} strokeWidth={10} /><FigH wer="sie" o={DU6R} t={t} x={235} y={1846} s={1.24} halt={HDR} />
+      {u > 0 && <g transform={`translate(0 ${n1(sy - SM)})`}><rect y={SM} width={1080} height={1000} fill={P} /><path d={`M 0 ${SM} H 1080`} stroke={K} strokeWidth={10} /><FigH wer="sie" o={DU6R} t={t} x={235} y={1892} s={1.24} halt={HDR} />
         <Zeile t={t} y={1170} gr={82} x={670} max={420} c={K} w={[['DU', T(6, 8)], ['SCHREIBST', T(6, 7)]]} /><Zeile t={t} y={1270} gr={82} x={670} max={420} c={K} w={[['NICHT:', T(6, 9)]]} />
-        <Stempel x={660} y={1440} dt={t - ST2} text="SOLL SICH BEMÜHEN" gr={44} b={476} /></g>}</Um></Svg>; };
+        <Stempel x={650} y={1440} dt={t - ST2} text="SOLL SICH BEMÜHEN" gr={42} b={446} /></g>}</Um></Svg>; };
 
 // ---------- 7: Rot ----------
 const RotSz: React.FC<{t: number}> = ({t}) => <Svg><Grund c={R} /><Um p={[490, 1300]} z={1 + 0.07 * seg(t, DOPP, NACHT, lin)}><Fig wer="sie" o={DU7} t={t} x={490} y={2010} s={1.75} umriss /></Um><Zeile t={t} y={400} gr={150} c={P} w={[['DAS', T(7, 0)], ['IST', T(7, 1)]]} /><Zeile t={t} y={660} gr={passt('Doppel-', 's', 776)} c={P} w={[['Doppel-', WORT7, 's']]} /><Zeile t={t} y={920} gr={passt('moral.', 's', 720)} c={P} w={[['moral.', WORT7 + 0.3, 's']]} /></Svg>;
 
 // ---------- 8 bis 11: der Korb, dann das Licht ----------
 const NachtSz: React.FC<{t: number}> = ({t}) => { const sw = seg(t, AUCH, AUCH_E, weich), h = seg(t, HELL, HELL_E, weich), dx = mix(490, 262, sw), ex = mix(1320, 742, sw), s = mix(1.95, 1.36, sw), y = mix(2010, 2004, sw), fall = ein(cl((t - KORB + 0.24) / 0.24)), wegk = seg(t, HELL - 0.02, HELL + 0.4, ein), duck = (t > KORB ? 34 * Math.exp(-(t - KORB) * 7) : 0), oben = mix(-900, 0, fall) + 0, wack = t > KORB ? 7 * Math.exp(-(t - KORB) * 4) * Math.sin((t - KORB) * 22) : 0, c = h > 0.5 ? K : P, b9 = T(9, 4) - 0.08, b9b = T(9, 8) - 0.08;
-  const o8: Rolle = t < HELL ? DU8 : {...DU8, r: [{t: -9, a: 'ruhe'}, {t: HELL + 0.05, a: 'glas', d: 0.5}], x: [[-9, 0], [HEY - 0.2, 0.7, 0.5]], y: [[-9, 0]]}, oe: Rolle = t < HELL ? ER8 : {...ER8, l: [{t: -9, a: 'ruhe'}, {t: HELL + 0.05, a: 'glas', d: 0.5}], x: [[-9, 0], [HEY - 0.2, -0.7, 0.5]]};
+  const o8: Rolle = t < HELL ? DU8 : {...DU8, l: [{t: -9, a: 'ruhe'}, {t: HELL + 0.05, a: 'glas', d: 0.5}], x: [[-9, 0], [HEY - 0.2, 0.7, 0.5]], y: [[-9, 0]]}, oe: Rolle = t < HELL ? ER8 : {...ER8, r: [{t: -9, a: 'ruhe'}, {t: HELL + 0.05, a: 'glas', d: 0.5}], x: [[-9, 0], [HEY - 0.2, -0.7, 0.5]]};
   const zu = Math.sin(Math.PI * cl((t - BEIDE + 0.05) / 0.3)) * 14;
-  return <Svg><Grund c={TIEF} />{h < 1 && <circle cx={dx} cy={1250} r={mix(540, 470, sw)} fill="#4A443B" />}{h < 1 && sw > 0 && <circle cx={ex} cy={1250} r={470} fill="#4A443B" />}{h > 0 && <circle cx={490} cy={1500} r={n1(1750 * h)} fill={P} />}
-    <Um p={[490, 1250]} z={1 + 0.05 * seg(t, NACHT, AUCH, lin) * (1 - sw)}><FigH wer="sie" o={o8} t={t} x={dx} y={y} s={s} halt={t > HELL + 0.3 ? HDR : undefined} /><g transform={`translate(${n1(dx)} ${n1(y - 372 * s + (oben + duck) * s - 1500 * wegk)}) scale(${n1(s * 1000) / 1000}) rotate(${n1(-24 * wegk)})`}>{t > KORB - 0.26 && wegk < 1 && <KorbHut rot={seg(t, PEIN - 0.1, PEIN + 0.35, lin)} blick={[mix(0, 0.9, seg(t, PEIN, PEIN + 0.2, sanft)) * (1 - sw) + 0.8 * sw, 0.2]} schraeg={wack} />}</g></Um>
-    {sw > 0 && <><FigH wer="match" o={oe} t={t} x={ex} y={2004} s={1.3} halt={t > HELL + 0.3 ? HD : undefined} />{wegk < 1 && <g transform={`translate(${n1(ex)} ${n1(2004 - 372 * 1.3 - 1500 * wegk)}) scale(1.3) rotate(${n1(24 * wegk)})`}><KorbHut rot={1} blick={[-0.8 * sw, 0.2]} /></g>}</>}
+  return <Svg><Grund c={TIEF} />{h < 1 && <circle cx={dx} cy={1250} r={n1(mix(540, 470, sw) * mix(0.55, 1, seg(t, NACHT, NACHT + 0.75, aus)))} fill="#4A443B" />}{h < 1 && sw > 0 && <circle cx={ex} cy={1250} r={470} fill="#4A443B" />}{h > 0 && <circle cx={490} cy={1500} r={n1(1750 * h)} fill={P} />}
+    <Um p={[490, 1250]} z={1 + 0.05 * seg(t, NACHT, AUCH, lin) * (1 - sw)}><FigH wer="sie" o={o8} t={t} x={dx} y={y} s={s} halt={t > HELL + 0.3 ? HD : undefined} /><g transform={`translate(${n1(dx)} ${n1(y - 372 * s + (oben + duck) * s - 1500 * wegk)}) scale(${n1(s * 1000) / 1000}) rotate(${n1(-24 * wegk)})`}>{t > KORB - 0.26 && wegk < 1 && <KorbHut rot={seg(t, PEIN - 0.1, PEIN + 0.35, lin)} blick={[mix(0, 0.9, seg(t, PEIN, PEIN + 0.2, sanft)) * (1 - sw) + 0.8 * sw, 0.2]} schraeg={wack} />}</g></Um>
+    {sw > 0 && <><FigH wer="match" o={oe} t={t} x={ex} y={2004} s={1.3} halt={t > HELL + 0.3 ? HDR : undefined} />{wegk < 1 && <g transform={`translate(${n1(ex)} ${n1(2004 - 372 * 1.3 - 1500 * wegk)}) scale(1.3) rotate(${n1(24 * wegk)})`}><KorbHut rot={1} blick={[-0.8 * sw, 0.2]} /></g>}</>}
     <Zeile t={t} y={420} gr={passt('WARUM TUST', 'g', 776)} c={P} bis={A(9) - 0.08} w={[['WARUM', T(8, 0)], ['TUST', T(8, 1)]]} /><Zeile t={t} y={700} gr={300} max={740} c={P} bis={A(9) - 0.08} w={[['du', T(8, 2), 's'], ['das?', T(8, 3), 's']]} />
     <Zeile t={t} y={330} gr={130} c={P} bis={b9} w={[['WEIL', T(9, 0)], ['DU', T(9, 1)]]} /><Zeile t={t} y={580} gr={passt('Angst', 's', 690)} c="#E4574C" bis={b9} w={[['Angst', T(9, 2), 's']]} /><Zeile t={t} y={740} gr={118} c={P} bis={b9} w={[['HAST,', T(9, 3)]]} />
     <Zeile t={t} y={330} gr={130} c={P} bis={b9b} w={[['EINEN', T(9, 4)]]} /><Zeile t={t} y={590} gr={passt('Korb', 's', 640)} c="#E8A33D" bis={b9b} w={[['Korb', T(9, 5), 's']]} /><Zeile t={t} y={740} gr={118} c={P} bis={b9b} w={[['ZU', T(9, 6)], ['KRIEGEN.', T(9, 7)]]} />
     <Zeile t={t} y={400} gr={passt('UND DAS WÄR DIR', 'g', 776)} c={P} bis={AUCH + 0.1} w={[['UND', T(9, 8)], ['DAS', T(9, 9)], ['WÄR', T(9, 10)], ['DIR', T(9, 11)]]} /><Zeile t={t} y={640} gr={passt('peinlich.', 's', 776)} c="#E4574C" bis={AUCH + 0.1} w={[['peinlich.', T(9, 12), 's']]} />
     <Zeile t={t} y={430} gr={230} c={P} bis={HELL + 0.08} w={[['IHM', T(10, 0)]]} /><Zeile t={t} y={760} gr={passt('auch.', 's', 720)} c="#E8A33D" bis={HELL + 0.08} w={[['auch.', T(10, 1), 's']]} />
     {t > HELL + 0.1 && <><Zeile t={t} y={420} gr={passt('WER WILL,', 'g', 760)} c={c} bis={T(11, 4) - 0.08} w={[['WER', T(11, 0)], ['WILL,', T(11, 1)]]} /><Zeile t={t} y={670} gr={passt('meldet sich.', 's', 770)} c={R} bis={T(11, 4) - 0.08} w={[['meldet', T(11, 2), 's'], ['sich.', T(11, 3), 's']]} />
-      <Zeile t={t} y={420} gr={passt('DAS GILT FÜR', 'g', 760)} c={K} bis={ENDE + 0.12} w={[['DAS', T(11, 4)], ['GILT', T(11, 5)], ['FÜR', T(11, 6)]]} /><Zeile t={t} y={720} gr={passt('beide.', 's', 760)} c={R} bis={ENDE + 0.12} w={[['beide.', T(11, 7), 's']]} />
-      {t < ENDE + 0.3 && <g opacity={1 - seg(t, ENDE + 0.05, ENDE + 0.25, lin)}><g transform={`translate(${n1(zu)} 0)`}><Blase x={150} y={1160} dt={t - HEY} seite="l" zeilen={['Hey']} gr={104} fett={800} /></g><g transform={`translate(${n1(-zu)} 0)`}><Blase x={835} y={1160} dt={t - HEY - 0.03} seite="r" zeilen={['Hey']} gr={104} fett={800} /></g></g>}</>}</Svg>; };
+      <Zeile t={t} y={420} gr={passt('DAS GILT FÜR', 'g', 760)} c={K} bis={ENDE - 0.16} w={[['DAS', T(11, 4)], ['GILT', T(11, 5)], ['FÜR', T(11, 6)]]} /><Zeile t={t} y={720} gr={passt('beide.', 's', 760)} c={R} bis={ENDE - 0.16} w={[['beide.', T(11, 7), 's']]} />
+      {t < ENDE && <g opacity={1 - seg(t, ENDE - 0.18, ENDE - 0.02, lin)}><g transform={`translate(${n1(zu)} 0)`}><Blase x={150} y={1160} dt={t - HEY} seite="l" zeilen={['Hey']} gr={104} fett={800} /></g><g transform={`translate(${n1(-zu)} 0)`}><Blase x={835} y={1160} dt={t - HEY - 0.03} seite="r" zeilen={['Hey']} gr={104} fett={800} /></g></g>}</>}</Svg>; };
 
 // ---------- 12, 13: Schluss ----------
 const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.42, f = T(12, 2) - 0.08, g = A(13) - 0.06, h = LT - 0.27, w = t - LT, u = seg(t, ENDE, ENDE + 0.8, weich), dx = mix(262, X, u), ds = mix(1.36, S, u), ex = mix(742, EX, u), es = mix(1.3, ES, u), q = seg(t, HEIM, HEIM + 0.3, ein);
-  return <Svg><Grund c={P} /><Um p={[490, 1500]} z={1}><FigH wer="match" o={ER12} t={t} w={w} x={ex} y={EY} s={es} halt={u < 0.5 ? (t < ENDE + 0.4 ? undefined : HDR) : HDR} /><Tippt x={940} y={1270} t={t - LT} dt={t - (LT - 0.5)} /><FigH wer="sie" o={DU12} t={t} w={w} x={dx} y={mix(2004, Y, u)} s={ds} halt={HD} /></Um>
+  return <Svg><Grund c={P} /><Um p={[490, 1500]} z={1}><FigH wer="match" o={ER12} t={t} w={w} x={ex} y={EY} s={es} halt={HDR} /><Tippt x={940} y={1270} t={t - LT} dt={t - (LT - 0.5)} /><FigH wer="sie" o={DU12} t={t} w={w} x={dx} y={mix(2004, Y, u)} s={ds} halt={HD} /></Um>
     <Zeile t={t} y={620} gr={passt('Folg mir,', 's', 770)} c={R} bis={f} w={[['Folg', T(12, 0), 's'], ['mir,', T(12, 1), 's']]} />
     <Zeile t={t} y={330} gr={passt('WENN DU DIE', 'g', 740)} c={K} bis={g} w={[['WENN', T(12, 2)], ['DU', T(12, 3)], ['DIE', T(12, 4)]]} /><Zeile t={t} y={580} gr={passt('Wahrheit', 's', 776)} c={R} bis={g} w={[['Wahrheit', T(12, 5), 's']]} /><Zeile t={t} y={740} gr={passt('VERTRÄGST.', 'g', 740)} c={K} bis={g} w={[['VERTRÄGST.', T(12, 6)]]} />
     <Zeile t={t} y={380} gr={118} c={K} bis={b} w={[['UND', T(13, 0)], ['BEVOR', T(13, 1)], ['DU', T(13, 2)]]} /><Zeile t={t} y={490} gr={92} c={K} bis={b} w={[['DAS', T(13, 3)]]} /><Zeile t={t} y={670} gr={passt('nächste Mal', 's', 770)} c={R} bis={b} spalt={0.2} w={[['nächste', T(13, 4), 's'], ['Mal', T(13, 5), 's']]} /><Zeile t={t} y={800} gr={118} c={K} bis={b} w={[['SAGST:', T(13, 6)]]} />
     <Satz t={t} c={K} z={[h, h, h, h, h, h]} />
     <FolgenKarte t={t} an={KARTE} tipp={TIPP} weg={KWEG} y={905} />
-    {t > A(13) + 0.08 && q < 1 && <g transform={`translate(${n1(700 * q)} 0)`} opacity={cl((t - A(13) - 0.08) / 0.1)}><text x={490} y={930} textAnchor="middle" fontFamily={F.sans} fontWeight={850} fontSize={57} letterSpacing={-1.8} fill={R}>MUSS ER ZUERST SCHREIBEN?</text></g>}<g transform="translate(0 -36)"><Wahl x={320} y={1066} wort="JA" dt={t - A(13) - 0.05} weg={q} /><Wahl x={660} y={1066} wort="NEIN" dt={t - A(13) - 0.18} weg={q} /></g></Svg>; };
+    {q < 1 && <g transform={`translate(490 980) scale(${n1((1 - q) * 100) / 100}) translate(-490 -980)`}>{t > A(13) + 0.08 && <g opacity={cl((t - A(13) - 0.08) / 0.1)}><text x={490} y={930} textAnchor="middle" fontFamily={F.sans} fontWeight={850} fontSize={57} letterSpacing={-1.8} fill={R}>MUSS ER ZUERST SCHREIBEN?</text></g>}<g transform="translate(0 -36)"><Wahl x={320} y={1066} wort="JA" dt={t - A(13) - 0.05} /><Wahl x={660} y={1066} wort="NEIN" dt={t - A(13) - 0.18} /></g></g>}</Svg>; };
 
 // ---------- Ablauf ----------
 const Ein: React.FC<{x?: number; y?: number; children: React.ReactNode}> = ({x = 0, y = 0, children}) => <AbsoluteFill style={{transform: `translate(${n1(x)}px, ${n1(y)}px)`}}>{children}</AbsoluteFill>;
 const Schieb: React.FC<{u: number; a: React.ReactNode; b: React.ReactNode; hoch?: boolean}> = ({u, a, b, hoch}) => hoch ? <><Ein y={-1920 * u}>{a}</Ein><Ein y={1920 * (1 - u)}>{b}</Ein></> : <><Ein x={-1080 * u}>{a}</Ein><Ein x={1080 * (1 - u)}>{b}</Ein></>;
-const HP: [number, number] = [118, 1870]; // dein Handy im ersten Bild
 const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
   if (t < REIN) return <Haken t={t} />;
-  if (t < REIN_E) { const u = seg(t, REIN, REIN_E, (q) => mix(io(q), ein(q), 0.35)), z = mixZ(1, 9, u), v = seg(t, REIN + 0.22, REIN_E, aus); return <><AbsoluteFill style={{transformOrigin: `${HP[0]}px ${HP[1]}px`, transform: `translate(${n1((490 - HP[0]) * u)}px, ${n1((1760 - HP[1]) * u)}px) scale(${z.toFixed(4)})`}}><Haken t={t} /></AbsoluteFill><AbsoluteFill style={{opacity: cl(v * 2.6 - 0.5), background: P}} /><AbsoluteFill style={{opacity: cl(v * 2.2), transformOrigin: '490px 1500px', transform: `scale(${mix(0.4, 1, v).toFixed(4)})`}}><ChatSz t={t} /></AbsoluteFill></>; }
+  if (t < REIN_E) { const u = seg(t, REIN, REIN_E, weich), v = seg(t, REIN + 0.04, REIN_E - 0.06, (q) => mix(io(q), ein(q), 0.5)); // sie hebt das Handy vors Bild, die Szene sinkt weg
+    return <><Ein y={1960 * v}><Haken t={t} ohne /></Ein><AbsoluteFill style={{background: P, height: 1960 * v}} /><ChatSz t={t} rein={u} /></>; }
   if (t < TISCH) return <ChatSz t={t} />;
   if (t < TISCH_E) return <Schieb u={seg(t, TISCH, TISCH_E, weich)} a={<ChatSz t={t} />} b={<TischSz t={t} />} hoch />;
   if (t < FRAG) return <TischSz t={t} />;
