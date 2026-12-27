@@ -25,3 +25,8 @@ Fassung 3 (26.12.2026): Frage steht nach 7,8 s, direkt nach "Dich nennst du gese
 Text vom Nutzer am 27.12.2026 freigegeben ("Ja perfekt"), Komposition Drogen49, posten am 30.12., 12:15 Uhr. Die Hauptaussage ist jetzt: Alkohol ist normal, deshalb sieht ihn keiner als Problem. "rund" muss vor der 120 bleiben.
 
 Kein Joint und kein Rauch im Bild. TikTok Creator Academy (https://www.tiktok.com/creator-academy/article/regulated-goods-on-tiktok, Suchergebnis vom 27.12.2026): gezeigtes Cannabis kommt nicht in den "Für dich"-Feed und bekommt eine Altersgrenze. Das Gespräch darüber ist erlaubt.
+Fertig am 27.12.2026: video/out/falle16_keine_drogen.mp4 (37,8 s), Titelbild out/falle16_titelbild.png. Regisseur: Wirkung 8,6, Handwerk 8,2, Gesamt 8,5, Sekunde 0 bis 3: 9,0. Seine fünf Punkte sind behoben.
+
+Bildunterschrift: Was ist schlimmer: bekifft oder besoffen? #psychologie #silvester #doppelmoral #alkohol #haltdeinefresse
+
+Fixierter Kommentar: Für mich besoffen. Harmlos ist beides nicht. Wer sieht das anders?
