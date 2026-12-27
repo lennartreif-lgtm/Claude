@@ -22,3 +22,5 @@ Der Witz im Chat ("Ich koche super. Vor allem Wasser.") und die Angaben auf den 
 ## Bildunterschrift (gilt)
 
 1,74. Und weg ist er. Wegen der Größe löschen: ja oder nein? #dating #psychofalle #psychologie #beziehung
+
+27.12.2026, abends, neue Fassung (37,8 s): Folg-Satz früh, Frage nach der Erklärung mit je einem Satz für Ja und Nein. Die Zahl zum Durchschnittsmann kommt nicht mehr vor.

@@ -5,11 +5,11 @@ Täglich 12:15 Uhr. Reihenfolge ab #22 ist ein Vorschlag, je nach Zahlen von #19
 | Tag | Video | Stand |
 |---|---|---|
 | 27.12. | #15 Ich würde nie fremdgehen. | fertig |
-| 28.12. | #19 Auf die inneren Werte kommt es an. | fertig |
-| 29.12. | #20 Wenn er will, meldet er sich. (ep-meldet) | gebaut am 27.12. (Meldet48) |
-| 30.12. | #16 Ich nehm keine Drogen. | fertig |
-| 31.12. | #18 Ich tu keinem Tier was. | fertig |
-| 01.01. | #21 Ein Like bedeutet doch nichts. (ep-like) | Text frei, bauen bis 31.12. |
-| danach | Jede Frau soll leben (ep-leben), Bester Freund (ep-bester), Männerklo (ep-klo), Ich brauch keinen Mann (ep-keinenmann) | Texte frei |
+| 28.12. | #19 Auf die inneren Werte kommt es an. | neue Fassung vom 27.12. abends (Folg-Satz früh, Frage spät), alte Datei nicht mehr posten |
+| 29.12. | #20 Wenn er will, meldet er sich. (ep-meldet) | neue Fassung vom 27.12. abends (Absage im Chat statt Korb) |
+| 30.12. | #16 Ich nehm keine Drogen. | Video fertig im alten Aufbau, neuer Text in ep-drogen/sprechtext_neu.txt, Umbau offen |
+| 31.12. | #18 Ich tu keinem Tier was. | Video fertig im alten Aufbau, neuer Text in ep-boeller/sprechtext_neu.txt, Umbau offen |
+| 01.01. | #21 Ein Like bedeutet doch nichts. (ep-like) | neuer Text in sprechtext_neu.txt, bauen bis 31.12. |
+| danach | Jede Frau soll leben (ep-leben), Bester Freund (ep-bester), Männerklo (ep-klo), Ich brauch keinen Mann (ep-keinenmann) | Texte frei, vor dem Bau auf den neuen Aufbau umstellen |
 
 Nach zwei Frauen-Themen ein Thema für alle dazwischen (TEXT_CHECKLISTE.md, Punkt 2). Dafür fehlt noch ein Text.

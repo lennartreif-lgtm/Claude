@@ -45,7 +45,7 @@ Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten: 15 Punkt
 
 - Figuren im Stil "Klare Form" (`video/src/components/Figuren2D.tsx`). Alles 2D. Kein Mischen mit 3D, Fotos, KI-Clips oder gemalten Bildern.
 - Ruhige, natürliche Bewegung: eine klare Geste je Satz, 0,7 bis 1,1 s je Weg, danach steht die Pose. Kein Dauer-Schwanken, Kamera und Figur nicht gleichzeitig (Nutzer, 26.12.2026: "die Figuren zappeln noch zu viel"). In der Haltezeit bewegen sich Schrift, Lider oder ein Gegenstand.
-- Redewendungen so zeigen, wie sie gemeint sind, und zwar in der Welt des Videos (Nutzer, 27.12.2026, zu #20: erst ein Flechtkorb auf dem Kopf, "kein wirklicher Wäschekorb", dann ein Basketballwurf, "das ist ja out of context"). Vor dem Zeichnen fragen: Was würde der Figur in genau dieser Geschichte wirklich passieren? Bei "Korb" war das die Absage im Chat.
+- Redewendungen so zeigen, wie sie gemeint sind, und zwar in der Welt des Videos (Nutzer, 27.12.2026, zu #20: erst ein Flechtkorb auf dem Kopf, "kein wirklicher Wäschekorb", dann ein Basketballwurf, "das ist ja out of context"). Vor dem Zeichnen fragen: Was würde der Figur in genau dieser Geschichte wirklich passieren? Bei "Korb" war das die Absage im Chat. Zeigt eine Wolke die Angst von jemandem, muss seine eigene Nachricht mit drinstehen, sonst liest sie sich als seine Meinung (Abnahme #20).
 - Übergänge kommen aus der Handlung. Papier, Tusche, Grau, Rot. Rot gehört dem "du" und dem Rotstift (was nur im Kopf passiert).
 - Untertitel y 1250 bis 1420, x 100 bis 880. Cover im Profil sichtbar von y 243 bis 1677, rotes unterstrichenes "DU", Zeichnung nur in Tusche.
 
