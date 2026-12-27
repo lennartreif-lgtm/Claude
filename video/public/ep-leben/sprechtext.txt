@@ -1,0 +1,15 @@
+[provokation] Halt deine Fresse mit „Jede Frau soll leben, wie sie will.“
+[provokation] Deine Cousine ist einundzwanzig und kriegt ein Kind.
+[ertappt] Du sagst: „Wie schön.“
+[ertappt] Und hintenrum: „Die wirft ihr Leben weg.“
+[frage] Ist einundzwanzig zu früh? Ja oder nein.
+[frage] Ja? Dann erklär mir, was dich das angeht.
+[ertappt] Fragt Oma: „Und wann kommt deins?“
+[ertappt] Du: „Das geht keinen was an!“
+[provokation] Ihr Leben geht dich aber was an? Das ist Doppelmoral.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, dass sie glücklicher wird als du.
+[ertappt] Die Angst hat sie auch.
+[provokation] In Wahrheit soll jede Frau leben wie du.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[provokation] Und bevor du das nächste Mal sagst:

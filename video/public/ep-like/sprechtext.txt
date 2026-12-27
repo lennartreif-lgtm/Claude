@@ -1,0 +1,13 @@
+[provokation] Halt deine Fresse mit „Ein Like bedeutet doch nichts.“
+[provokation] Bis dein Freund einen verteilt.
+[ertappt] Du likst einen Typen mit Sixpack. Wegen der Übungen, sagst du.
+[ertappt] Dein Freund likt ein Bikinifoto. Du redest zwei Tage nicht mit ihm.
+[frage] Darf man in einer Beziehung Bikinifotos liken? Ja oder nein.
+[frage] Nein? Dann erklär mir deinen Like.
+[provokation] Deiner bedeutet nichts. Seiner bedeutet alles. Das ist Doppelmoral.
+[frage] Warum tust du das?
+[staunen] Weil du Angst hast, dass ihm die andere besser gefällt.
+[ertappt] Das denkt er beim Sixpack auch.
+[provokation] Wenn ein Like nichts bedeutet, dann lass ihn liken.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[provokation] Und bevor du das nächste Mal sagst:
