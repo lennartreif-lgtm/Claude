@@ -4,11 +4,11 @@
 [provokation] Er nimmt Drogen. Du feierst nur.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [fakt] An Alkohol sterben in Deutschland rund hundertzwanzig Menschen. Jeden Tag.
-[provokation] Trotzdem hat für dich nur der Kiffer ein Problem. Das ist Doppelmoral.
+[provokation] Trotzdem hat nur der Kiffer ein Problem. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil Alkohol für dich normal ist. Papa trinkt, Oma trinkt.
-[ertappt] Trinkst du mal nichts, fragen alle: „Bist du krank?“
-[provokation] Gesund ist der Joint aber auch nicht.
+[staunen] Weil Alkohol normal ist. Papa trinkt jeden Abend. Oma auch.
+[provokation] Aber die haben natürlich kein Problem. Die kennst du ja.
+[provokation] Den Kiffer kennst du nicht. Also ist er süchtig.
+[provokation] Und du mit dem Joint, grins nicht. Gesund ist das auch nicht.
 [frage] Also: Was ist schlimmer? Bekifft oder besoffen?
-[provokation] Bekifft? Sagt der mit der Bierfahne. Besoffen? Sagt der mit den roten Augen.
 [provokation] Und bevor du das nächste Mal sagst:

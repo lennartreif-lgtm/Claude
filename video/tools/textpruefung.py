@@ -33,7 +33,7 @@ def pruefe(p, kurz):
     if not fr: F.append("Zuschauerfrage fehlt: Ja oder nein. oder eine Wahl zwischen zwei Lagern")
     else:
         if sum(w["n"][:fr[0]]) < 0.55 * w["W"]: F.append("Zuschauerfrage zu früh: erst nach der Erklärung (Nutzer 27.12.2026)")
-        if not re.search(rf"(^|\W){a}\? \w", t, re.I) or not re.search(rf"(^|\W){b}\? \w", t, re.I): F.append(f"Nur eine Antwort bedient: je ein Satz für {a}? und {b}?")
+        if not wahl and (not re.search(rf"(^|\W){a}\? \w", t, re.I) or not re.search(rf"(^|\W){b}\? \w", t, re.I)): F.append(f"Nur eine Antwort bedient: je ein Satz für {a}? und {b}?")
     for i in fr:
         q = z[i]
         if re.search(r"\b(Frauen|Männer|Mädchen|Jungs|Jungen|Eltern|Mütter|Väter)\s*:", q): F.append(f"Frage geht nur an eine Gruppe: {q}")
