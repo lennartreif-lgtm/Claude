@@ -24,3 +24,7 @@ Regel: Gewicht kommt nur als Nachricht vor, nie ein Körper dazu.
 ## Änderung vom 27.12.2026 (Nutzer), gilt vor dem Plan oben
 
 Der Durchschnittsmann ist raus (Länge). Nach dem Löschen steht unten ein leeres Feld "Warum hast du ihn gelöscht?", daraus wird die Folgen-Karte, daraus geht das Bild von ihm wieder auf. Frage am Ende mit beiden Antworten: Bei JA wischt er dich weg, bei NEIN bist du wieder da und schreibst "Kaffee?".
+
+### Dritte Fassung, gilt vor allem darüber
+
+Ablauf: Wischen mit NOPE, LIKE für Leon (1,84). Match, Witz, Lachen. "Wie viel wiegst du?" Oben wird es rot, "Wie oberflächlich.", Match aufgelöst. Folgen-Karte im leeren Feld. Die Schranke zwischen den Chats wird zur Messlatte ab 1,80, der Mann mit 1,74 bekommt NOPE. Geschmack und oberflächlich, Warum, Absätze, Frage nach dem Sortieren mit beiden Antworten.

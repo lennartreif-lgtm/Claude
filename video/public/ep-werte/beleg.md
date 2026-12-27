@@ -10,7 +10,7 @@ Lager A: "Mein Geschmack ist meine Sache." (Zeile "Bei dir heißt es Geschmack."
 Offener Einwand, nicht im Text einräumen: "Gewicht kann man ändern, Größe nicht."
 
 Titelbild: DU LIEBST AB EINS ACHTZIG.
-Fixierter Kommentar: Wer nach der Größe fragt, darf beim Gewicht nicht beleidigt sein.
+Fixierter Kommentar: Wer nach der Größe sortiert, darf beim Gewicht nicht beleidigt sein.
 
 Bild: Das "du" ist hier eine junge Frau. Die Gewichtsfrage nur als Nachricht zeigen, nie einen Körper bewerten.
 
@@ -21,6 +21,8 @@ Der Witz im Chat ("Ich koche super. Vor allem Wasser.") und die Angaben auf den 
 
 ## Bildunterschrift (gilt)
 
-1,74. Und weg ist er. Wegen der Größe löschen: ja oder nein? #dating #psychofalle #psychologie #beziehung
+Er fragt nach dem Gewicht. Du sortierst nach der Größe. Darfst du das: ja oder nein? #dating #psychofalle #psychologie #beziehung
 
 27.12.2026, abends, neue Fassung (37,8 s): Folg-Satz früh, Frage nach der Erklärung mit je einem Satz für Ja und Nein. Die Zahl zum Durchschnittsmann kommt nicht mehr vor.
+
+27.12.2026, spätabends, dritte Fassung auf Wunsch des Nutzers: erst Match, dann fragt er "Wie viel wiegst du?", sie nennt ihn oberflächlich und löscht ihn. Danach kommt ihre eigene Messlatte ab 1,80. Leon (1,84, grün) fragt, der Mann mit 1,74 (gelb) wird weggewischt.
