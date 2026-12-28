@@ -17,6 +17,7 @@ def stange(t, d, was, ziel=-12): g(t, was, ziel, probe="208824", start=1.35, dur
 # Haken: Story mit "Gesehen von"
 g(0.04, "Jonas hat geguckt", -11, synth="pling", raum=0.15, pan=0.2); g(0.02, "Zeile springt", -13, synth="plopp", pan=0.2)
 g(Z.FRESSE - 0.02, "Rot auf Fresse", -7, synth="plakette", raum=0.1); g(Z.FRESSE, "Schlag unter Fresse", -9, synth="boom", args={"dur": 0.7, "f0": 46}); wusch(Z.MIT - 0.05, "zurück auf Papier", -18); reiz(T(0, 7), "meldet")
+for q in Z.ROLL: g(q + 0.05, "noch jemand guckt", -19, synth="plopp", pan=0.3)
 wusch(Z.KNIPS - 0.42, "Handy hoch", -17, (-0.4, -0.5))
 for q, z in ((0.0, -6), (0.07, -9)): g(Z.KNIPS + q, "Auslöser der Kamera", z, probe="428634", start=3.05, dur=0.12, hp=1200, pan=-0.2)
 wusch(Z.KNIPS, "Blitz zischt", -17, (-0.2, 0.0)); wusch(Z.LISTE, "Liste geht auf", -16, (0.3, 0.3))

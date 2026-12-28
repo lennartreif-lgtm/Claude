@@ -17,6 +17,13 @@
    "pan": 0.2
   },
   {
+   "t": 0.12,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
    "t": 0.413,
    "was": "Rot auf Fresse",
    "ziel": -7,
@@ -45,6 +52,20 @@
    "raum": 0.2
   },
   {
+   "t": 1.003,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 1.595,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
    "t": 1.928,
    "was": "Reizwort meldet",
    "ziel": -16,
@@ -54,6 +75,27 @@
    "weg": 0.15,
    "pan": 0.0,
    "raum": 0.12
+  },
+  {
+   "t": 2.187,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 2.778,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 3.37,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
   },
   {
    "t": 3.48,
@@ -170,7 +212,7 @@
    "raum": 0.2
   },
   {
-   "t": 5.971,
+   "t": 5.638,
    "was": "Selfie",
    "ziel": -16,
    "probe": "428634",
@@ -180,7 +222,7 @@
    "pan": -0.5
   },
   {
-   "t": 6.108,
+   "t": 5.758,
    "was": "Selfie",
    "ziel": -15,
    "probe": "428634",
@@ -190,7 +232,7 @@
    "pan": -0.25
   },
   {
-   "t": 6.227,
+   "t": 5.861,
    "was": "Selfie",
    "ziel": -14,
    "probe": "428634",
@@ -200,7 +242,7 @@
    "pan": 0.0
   },
   {
-   "t": 6.336,
+   "t": 5.956,
    "was": "Selfie",
    "ziel": -16,
    "probe": "428634",
@@ -210,7 +252,7 @@
    "pan": 0.25
   },
   {
-   "t": 6.439,
+   "t": 6.046,
    "was": "Selfie",
    "ziel": -15,
    "probe": "428634",
@@ -220,7 +262,7 @@
    "pan": 0.5
   },
   {
-   "t": 6.537,
+   "t": 6.132,
    "was": "Selfie",
    "ziel": -14,
    "probe": "428634",
@@ -230,7 +272,7 @@
    "pan": -0.5
   },
   {
-   "t": 6.632,
+   "t": 6.215,
    "was": "Selfie",
    "ziel": -16,
    "probe": "428634",
@@ -240,7 +282,7 @@
    "pan": -0.25
   },
   {
-   "t": 6.724,
+   "t": 6.295,
    "was": "Selfie",
    "ziel": -15,
    "probe": "428634",
@@ -250,7 +292,7 @@
    "pan": 0.0
   },
   {
-   "t": 6.814,
+   "t": 6.373,
    "was": "Selfie",
    "ziel": -14,
    "probe": "428634",
@@ -260,7 +302,7 @@
    "pan": 0.25
   },
   {
-   "t": 6.902,
+   "t": 6.449,
    "was": "Selfie",
    "ziel": -16,
    "probe": "428634",
@@ -270,7 +312,7 @@
    "pan": 0.5
   },
   {
-   "t": 6.987,
+   "t": 6.524,
    "was": "Selfie",
    "ziel": -15,
    "probe": "428634",
@@ -280,7 +322,7 @@
    "pan": -0.5
   },
   {
-   "t": 7.071,
+   "t": 6.597,
    "was": "Selfie",
    "ziel": -14,
    "probe": "428634",
@@ -290,7 +332,7 @@
    "pan": -0.25
   },
   {
-   "t": 7.154,
+   "t": 6.669,
    "was": "Selfie",
    "ziel": -16,
    "probe": "428634",
@@ -817,14 +859,14 @@
    "raum": 0.2
   },
   {
-   "t": 30.554,
+   "t": 30.234,
    "was": "er schreibt",
    "ziel": -9,
    "synth": "plopp",
    "pan": 0.2
   },
   {
-   "t": 30.594,
+   "t": 30.274,
    "was": "Ton der Nachricht",
    "ziel": -13,
    "synth": "pling",
