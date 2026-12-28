@@ -2,12 +2,12 @@
 [provokation] Bei ihm zählst du jeden einzelnen.
 [ertappt] Er likt einen Bikini: zwei Tage Funkstille. Du likst einen Sixpack: „Wegen der Übungen.“
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[staunen] In einer US-Umfrage gaben vier von zehn Frauen zu: heimlich in sein Handy geguckt.
-[staunen] Bei den Männern nur jeder vierte.
+[staunen] In einer US-Umfrage haben vier von zehn Frauen heimlich sein Handy durchsucht.
+[staunen] Bei Männern nur jeder vierte.
 [provokation] Und du willst mir was von Vertrauen erzählen?
 [provokation] Likt er, ist es Betrug. Likst du, ist es Motivation. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, dass ihm die andere besser gefällt.
-[provokation] Die Angst hat er beim Sixpack auch. Er sagt nur nichts.
+[provokation] Die Angst hat er beim Sixpack auch.
 [frage] Also: Was ist schlimmer? Einer, der jeden Bikini likt, oder eine, die sein Handy durchsucht?
 [provokation] Und bevor du das nächste Mal sagst:

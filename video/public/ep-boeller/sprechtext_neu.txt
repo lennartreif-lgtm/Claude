@@ -1,12 +1,12 @@
 [provokation] Halt deine Fresse mit „Ich tu keinem Tier was.“
-[provokation] Um Mitternacht jagst du jedem Hund in der Straße Todesangst ein.
+[provokation] Um Mitternacht jagst du den Hunden Todesangst ein.
 [ertappt] Und dann postest du: „Frohes Neues, ihr Lieben!“
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [staunen] In einer Umfrage hatte jeder zweite Hund Angst vor Feuerwerk.
 [provokation] Und du willst mir was von Tierliebe erzählen?
-[provokation] Knallt einer im Juli neben einem Hund, ist er ein Tierquäler. Knallst du an Silvester, ist es Tradition. Das ist Doppelmoral.
+[provokation] Knallt einer im Juli neben Hunden, ist er ein Tierquäler. Knallst du an Silvester, ist es Tradition. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil es alle machen. Dann ist keiner schuld.
-[provokation] Und du mit Hund? Der bellt das ganze Jahr. Aber eine Nacht Lärm ist dir zu viel.
+[provokation] Und du mit Hund? Der bellt das ganze Jahr. Eine Nacht Lärm ist dir zu viel.
 [frage] Also: Was ist schlimmer? Ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?
 [provokation] Und bevor du das nächste Mal sagst:
