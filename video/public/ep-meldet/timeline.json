@@ -1,5 +1,5 @@
 {
- "duration": 35.609,
+ "duration": 38.0,
  "platzhalter": false,
  "words": [
   {
@@ -17,662 +17,704 @@
   {
    "text": "Fresse",
    "start": 0.44,
-   "end": 0.8,
+   "end": 0.84,
    "line": 0
   },
   {
    "text": "mit",
-   "start": 0.8,
-   "end": 0.98,
+   "start": 0.84,
+   "end": 1.04,
    "line": 0
   },
   {
    "text": "„Wenn",
-   "start": 1.06,
-   "end": 1.18,
+   "start": 0.898,
+   "end": 1.298,
    "line": 0
   },
   {
    "text": "er",
-   "start": 1.18,
-   "end": 1.34,
+   "start": 1.298,
+   "end": 1.418,
    "line": 0
   },
   {
    "text": "will,",
-   "start": 1.34,
-   "end": 1.56,
+   "start": 1.418,
+   "end": 1.658,
    "line": 0
   },
   {
    "text": "meldet",
-   "start": 1.823,
-   "end": 2.063,
+   "start": 1.968,
+   "end": 2.188,
    "line": 0
   },
   {
    "text": "er",
-   "start": 2.063,
-   "end": 2.203,
+   "start": 2.188,
+   "end": 2.368,
    "line": 0
   },
   {
    "text": "sich.“",
-   "start": 2.203,
-   "end": 2.443,
+   "start": 2.368,
+   "end": 2.628,
    "line": 0
   },
   {
-   "text": "Du",
-   "start": 2.723,
-   "end": 2.903,
-   "line": 1
-  },
-  {
-   "text": "willst",
-   "start": 2.903,
-   "end": 3.143,
-   "line": 1
-  },
-  {
-   "text": "ja",
-   "start": 3.143,
-   "end": 3.283,
-   "line": 1
-  },
-  {
-   "text": "auch.",
-   "start": 3.283,
-   "end": 3.523,
-   "line": 1
-  },
-  {
    "text": "Und",
-   "start": 3.523,
-   "end": 3.728,
+   "start": 2.937,
+   "end": 3.045,
    "line": 1
-  },
-  {
-   "text": "meldest",
-   "start": 3.728,
-   "end": 4.068,
-   "line": 1
-  },
-  {
-   "text": "dich",
-   "start": 4.068,
-   "end": 4.268,
-   "line": 1
-  },
-  {
-   "text": "nicht.",
-   "start": 4.268,
-   "end": 4.508,
-   "line": 1
-  },
-  {
-   "text": "Du",
-   "start": 4.868,
-   "end": 5.062,
-   "line": 2
-  },
-  {
-   "text": "guckst",
-   "start": 5.062,
-   "end": 5.362,
-   "line": 2
-  },
-  {
-   "text": "nur,",
-   "start": 5.362,
-   "end": 5.522,
-   "line": 2
-  },
-  {
-   "text": "ob",
-   "start": 5.542,
-   "end": 5.682,
-   "line": 2
-  },
-  {
-   "text": "er",
-   "start": 5.682,
-   "end": 5.782,
-   "line": 2
-  },
-  {
-   "text": "online",
-   "start": 5.782,
-   "end": 6.082,
-   "line": 2
-  },
-  {
-   "text": "ist.",
-   "start": 6.082,
-   "end": 6.362,
-   "line": 2
-  },
-  {
-   "text": "„Ich",
-   "start": 6.679,
-   "end": 6.86,
-   "line": 3
-  },
-  {
-   "text": "schreib",
-   "start": 6.859,
-   "end": 7.179,
-   "line": 3
-  },
-  {
-   "text": "nicht.",
-   "start": 7.179,
-   "end": 7.5,
-   "line": 3
-  },
-  {
-   "text": "Er",
-   "start": 7.7,
-   "end": 7.9,
-   "line": 3
-  },
-  {
-   "text": "schreibt",
-   "start": 7.899,
-   "end": 8.28,
-   "line": 3
-  },
-  {
-   "text": "schon",
-   "start": 8.28,
-   "end": 8.499,
-   "line": 3
-  },
-  {
-   "text": "noch“,",
-   "start": 8.499,
-   "end": 8.76,
-   "line": 3
-  },
-  {
-   "text": "sagst",
-   "start": 8.974,
-   "end": 9.255,
-   "line": 3
-  },
-  {
-   "text": "du.",
-   "start": 9.255,
-   "end": 9.374,
-   "line": 3
-  },
-  {
-   "text": "Deine",
-   "start": 9.826,
-   "end": 10.03,
-   "line": 4
-  },
-  {
-   "text": "Freundin",
-   "start": 10.03,
-   "end": 10.431,
-   "line": 4
-  },
-  {
-   "text": "gibt",
-   "start": 10.431,
-   "end": 10.591,
-   "line": 4
-  },
-  {
-   "text": "dir",
-   "start": 10.591,
-   "end": 10.73,
-   "line": 4
-  },
-  {
-   "text": "recht.",
-   "start": 10.73,
-   "end": 11.011,
-   "line": 4
-  },
-  {
-   "text": "Ich",
-   "start": 11.191,
-   "end": 11.39,
-   "line": 4
-  },
-  {
-   "text": "nicht.",
-   "start": 11.39,
-   "end": 11.611,
-   "line": 4
-  },
-  {
-   "text": "Folg",
-   "start": 12.266,
-   "end": 12.527,
-   "line": 5
-  },
-  {
-   "text": "mir,",
-   "start": 12.527,
-   "end": 12.686,
-   "line": 5
   },
   {
    "text": "wenn",
-   "start": 12.816,
-   "end": 12.955,
+   "start": 3.045,
+   "end": 3.165,
+   "line": 1
+  },
+  {
+   "text": "du",
+   "start": 3.165,
+   "end": 3.265,
+   "line": 1
+  },
+  {
+   "text": "willst?",
+   "start": 3.265,
+   "end": 3.625,
+   "line": 1
+  },
+  {
+   "text": "Story",
+   "start": 3.915,
+   "end": 4.135,
+   "line": 1
+  },
+  {
+   "text": "posten",
+   "start": 4.135,
+   "end": 4.575,
+   "line": 1
+  },
+  {
+   "text": "und",
+   "start": 4.575,
+   "end": 4.735,
+   "line": 1
+  },
+  {
+   "text": "gucken,",
+   "start": 4.735,
+   "end": 4.995,
+   "line": 1
+  },
+  {
+   "text": "ob",
+   "start": 5.095,
+   "end": 5.215,
+   "line": 1
+  },
+  {
+   "text": "er",
+   "start": 5.215,
+   "end": 5.335,
+   "line": 1
+  },
+  {
+   "text": "guckt.",
+   "start": 5.335,
+   "end": 5.595,
+   "line": 1
+  },
+  {
+   "text": "Vierzig",
+   "start": 5.835,
+   "end": 6.275,
+   "line": 2
+  },
+  {
+   "text": "Selfies",
+   "start": 6.275,
+   "end": 6.755,
+   "line": 2
+  },
+  {
+   "text": "dafür.",
+   "start": 6.755,
+   "end": 7.035,
+   "line": 2
+  },
+  {
+   "text": "Aber",
+   "start": 7.295,
+   "end": 7.575,
+   "line": 2
+  },
+  {
+   "text": "ein",
+   "start": 7.575,
+   "end": 7.815,
+   "line": 2
+  },
+  {
+   "text": "„Hey“",
+   "start": 7.815,
+   "end": 8.095,
+   "line": 2
+  },
+  {
+   "text": "ist",
+   "start": 8.095,
+   "end": 8.472,
+   "line": 2
+  },
+  {
+   "text": "dir",
+   "start": 8.472,
+   "end": 8.592,
+   "line": 2
+  },
+  {
+   "text": "zu",
+   "start": 8.592,
+   "end": 8.772,
+   "line": 2
+  },
+  {
+   "text": "viel.",
+   "start": 8.772,
+   "end": 9.052,
+   "line": 2
+  },
+  {
+   "text": "Folg",
+   "start": 9.544,
+   "end": 9.804,
+   "line": 3
+  },
+  {
+   "text": "mir,",
+   "start": 9.804,
+   "end": 9.904,
+   "line": 3
+  },
+  {
+   "text": "wenn",
+   "start": 10.004,
+   "end": 10.064,
+   "line": 3
+  },
+  {
+   "text": "du",
+   "start": 10.064,
+   "end": 10.144,
+   "line": 3
+  },
+  {
+   "text": "die",
+   "start": 10.144,
+   "end": 10.264,
+   "line": 3
+  },
+  {
+   "text": "Wahrheit",
+   "start": 10.264,
+   "end": 10.564,
+   "line": 3
+  },
+  {
+   "text": "verträgst.",
+   "start": 10.564,
+   "end": 11.104,
+   "line": 3
+  },
+  {
+   "text": "In",
+   "start": 11.361,
+   "end": 11.461,
+   "line": 4
+  },
+  {
+   "text": "einer",
+   "start": 11.461,
+   "end": 11.681,
+   "line": 4
+  },
+  {
+   "text": "US-Studie",
+   "start": 11.861,
+   "end": 12.149,
+   "line": 4
+  },
+  {
+   "text": "schrieben",
+   "start": 12.401,
+   "end": 12.721,
+   "line": 4
+  },
+  {
+   "text": "Frauen",
+   "start": 12.721,
+   "end": 13.081,
+   "line": 4
+  },
+  {
+   "text": "viermal",
+   "start": 13.081,
+   "end": 13.521,
+   "line": 4
+  },
+  {
+   "text": "seltener",
+   "start": 13.521,
+   "end": 13.961,
+   "line": 4
+  },
+  {
+   "text": "zuerst.",
+   "start": 13.961,
+   "end": 14.441,
+   "line": 4
+  },
+  {
+   "text": "Gleichberechtigung",
+   "start": 14.96,
+   "end": 15.48,
+   "line": 5
+  },
+  {
+   "text": "willst",
+   "start": 15.48,
+   "end": 15.7,
    "line": 5
   },
   {
    "text": "du",
-   "start": 12.955,
-   "end": 13.035,
+   "start": 15.7,
+   "end": 15.82,
    "line": 5
   },
   {
-   "text": "die",
-   "start": 13.035,
-   "end": 13.155,
+   "text": "überall.",
+   "start": 15.82,
+   "end": 16.22,
    "line": 5
   },
   {
-   "text": "Wahrheit",
-   "start": 13.155,
-   "end": 13.515,
+   "text": "Nur",
+   "start": 16.48,
+   "end": 16.66,
    "line": 5
   },
   {
-   "text": "verträgst.",
-   "start": 13.515,
-   "end": 13.995,
+   "text": "nicht",
+   "start": 16.66,
+   "end": 16.84,
+   "line": 5
+  },
+  {
+   "text": "beim",
+   "start": 16.84,
+   "end": 17.02,
+   "line": 5
+  },
+  {
+   "text": "ersten",
+   "start": 17.02,
+   "end": 17.3,
+   "line": 5
+  },
+  {
+   "text": "„Hey“.",
+   "start": 17.3,
+   "end": 17.56,
    "line": 5
   },
   {
    "text": "Schreibt",
-   "start": 14.569,
-   "end": 14.835,
+   "start": 17.921,
+   "end": 18.182,
    "line": 6
   },
   {
    "text": "er",
-   "start": 14.835,
-   "end": 14.954,
+   "start": 18.182,
+   "end": 18.302,
    "line": 6
   },
   {
    "text": "nicht,",
-   "start": 14.954,
-   "end": 15.134,
+   "start": 18.302,
+   "end": 18.522,
    "line": 6
   },
   {
    "text": "hat",
-   "start": 15.194,
-   "end": 15.294,
+   "start": 18.682,
+   "end": 18.822,
    "line": 6
   },
   {
    "text": "er",
-   "start": 15.294,
-   "end": 15.394,
+   "start": 18.822,
+   "end": 18.922,
    "line": 6
   },
   {
    "text": "kein",
-   "start": 15.394,
-   "end": 15.575,
+   "start": 18.922,
+   "end": 19.102,
    "line": 6
   },
   {
    "text": "Interesse.",
-   "start": 15.575,
-   "end": 16.014,
+   "start": 19.102,
+   "end": 19.522,
    "line": 6
   },
   {
    "text": "Schreibst",
-   "start": 16.274,
-   "end": 16.595,
+   "start": 19.782,
+   "end": 20.142,
    "line": 6
   },
   {
    "text": "du",
-   "start": 16.595,
-   "end": 16.694,
+   "start": 20.142,
+   "end": 20.242,
    "line": 6
   },
   {
    "text": "nicht,",
-   "start": 16.694,
-   "end": 16.834,
+   "start": 20.242,
+   "end": 20.422,
    "line": 6
   },
   {
    "text": "soll",
-   "start": 16.915,
-   "end": 17.014,
+   "start": 20.493,
+   "end": 20.713,
    "line": 6
   },
   {
    "text": "er",
-   "start": 17.014,
-   "end": 17.134,
+   "start": 20.713,
+   "end": 20.833,
    "line": 6
   },
   {
-   "text": "sich",
-   "start": 17.134,
-   "end": 17.235,
-   "line": 6
-  },
-  {
-   "text": "bemühen.",
-   "start": 17.235,
-   "end": 17.654,
+   "text": "kämpfen.",
+   "start": 20.833,
+   "end": 21.193,
    "line": 6
   },
   {
    "text": "Das",
-   "start": 18.203,
-   "end": 18.34,
-   "line": 7
+   "start": 21.473,
+   "end": 21.613,
+   "line": 6
   },
   {
    "text": "ist",
-   "start": 18.34,
-   "end": 18.459,
-   "line": 7
+   "start": 21.613,
+   "end": 21.733,
+   "line": 6
   },
   {
    "text": "Doppelmoral.",
-   "start": 18.459,
-   "end": 19.04,
-   "line": 7
+   "start": 21.733,
+   "end": 22.273,
+   "line": 6
   },
   {
    "text": "Warum",
-   "start": 19.509,
-   "end": 19.79,
-   "line": 8
+   "start": 22.567,
+   "end": 22.827,
+   "line": 7
   },
   {
    "text": "tust",
-   "start": 19.79,
-   "end": 20.069,
-   "line": 8
+   "start": 22.827,
+   "end": 23.107,
+   "line": 7
   },
   {
    "text": "du",
-   "start": 20.069,
-   "end": 20.169,
-   "line": 8
+   "start": 23.107,
+   "end": 23.227,
+   "line": 7
   },
   {
    "text": "das?",
-   "start": 20.169,
-   "end": 20.369,
-   "line": 8
+   "start": 23.227,
+   "end": 23.467,
+   "line": 7
   },
   {
    "text": "Weil",
-   "start": 20.91,
-   "end": 21.034,
-   "line": 9
+   "start": 23.768,
+   "end": 23.911,
+   "line": 8
   },
   {
    "text": "du",
-   "start": 21.034,
-   "end": 21.133,
-   "line": 9
+   "start": 23.911,
+   "end": 24.031,
+   "line": 8
   },
   {
    "text": "Angst",
-   "start": 21.133,
-   "end": 21.393,
-   "line": 9
+   "start": 24.031,
+   "end": 24.291,
+   "line": 8
   },
   {
-   "text": "hast,",
-   "start": 21.393,
-   "end": 21.593,
-   "line": 9
+   "text": "vor",
+   "start": 24.291,
+   "end": 24.431,
+   "line": 8
   },
   {
-   "text": "einen",
-   "start": 21.713,
-   "end": 21.854,
-   "line": 9
+   "text": "einer",
+   "start": 24.431,
+   "end": 24.591,
+   "line": 8
   },
   {
-   "text": "Korb",
-   "start": 21.854,
-   "end": 22.113,
-   "line": 9
+   "text": "Abfuhr",
+   "start": 24.591,
+   "end": 25.011,
+   "line": 8
   },
   {
-   "text": "zu",
-   "start": 22.113,
-   "end": 22.253,
-   "line": 9
+   "text": "hast.",
+   "start": 25.011,
+   "end": 25.271,
+   "line": 8
   },
   {
-   "text": "kriegen.",
-   "start": 22.253,
-   "end": 22.514,
-   "line": 9
+   "text": "Die",
+   "start": 25.531,
+   "end": 25.671,
+   "line": 8
   },
   {
-   "text": "Und",
-   "start": 22.694,
-   "end": 22.873,
-   "line": 9
-  },
-  {
-   "text": "das",
-   "start": 22.873,
-   "end": 23.034,
-   "line": 9
-  },
-  {
-   "text": "wär",
-   "start": 23.069,
-   "end": 23.125,
-   "line": 9
-  },
-  {
-   "text": "dir",
-   "start": 23.174,
-   "end": 23.293,
-   "line": 9
-  },
-  {
-   "text": "peinlich.",
-   "start": 23.293,
-   "end": 23.753,
-   "line": 9
-  },
-  {
-   "text": "Ihm",
-   "start": 24.523,
-   "end": 24.692,
-   "line": 10
-  },
-  {
-   "text": "auch.",
-   "start": 24.692,
-   "end": 24.953,
-   "line": 10
-  },
-  {
-   "text": "Also:",
-   "start": 25.608,
-   "end": 25.892,
-   "line": 11
-  },
-  {
-   "text": "Muss",
-   "start": 26.072,
-   "end": 26.552,
-   "line": 11
+   "text": "soll",
+   "start": 25.671,
+   "end": 25.911,
+   "line": 8
   },
   {
    "text": "er",
-   "start": 26.552,
-   "end": 26.671,
-   "line": 11
+   "start": 25.911,
+   "end": 26.051,
+   "line": 8
   },
   {
-   "text": "zuerst",
-   "start": 26.671,
-   "end": 27.011,
-   "line": 11
+   "text": "kassieren.",
+   "start": 26.051,
+   "end": 26.571,
+   "line": 8
   },
   {
-   "text": "schreiben?",
-   "start": 27.011,
-   "end": 27.351,
-   "line": 11
+   "text": "Acht",
+   "start": 26.865,
+   "end": 27.094,
+   "line": 9
   },
   {
-   "text": "Ja",
-   "start": 27.631,
-   "end": 27.912,
-   "line": 11
+   "text": "von",
+   "start": 27.094,
+   "end": 27.254,
+   "line": 9
+  },
+  {
+   "text": "zehn",
+   "start": 27.254,
+   "end": 27.514,
+   "line": 9
+  },
+  {
+   "text": "Nachrichten",
+   "start": 27.514,
+   "end": 27.954,
+   "line": 9
+  },
+  {
+   "text": "von",
+   "start": 27.954,
+   "end": 28.154,
+   "line": 9
+  },
+  {
+   "text": "Männern",
+   "start": 28.154,
+   "end": 28.514,
+   "line": 9
+  },
+  {
+   "text": "bleiben",
+   "start": 28.514,
+   "end": 28.854,
+   "line": 9
+  },
+  {
+   "text": "ohne",
+   "start": 28.854,
+   "end": 29.154,
+   "line": 9
+  },
+  {
+   "text": "Antwort.",
+   "start": 29.154,
+   "end": 29.494,
+   "line": 9
+  },
+  {
+   "text": "Er",
+   "start": 29.774,
+   "end": 30.254,
+   "line": 9
+  },
+  {
+   "text": "schreibt",
+   "start": 30.254,
+   "end": 30.574,
+   "line": 9
+  },
+  {
+   "text": "trotzdem.",
+   "start": 30.574,
+   "end": 30.974,
+   "line": 9
+  },
+  {
+   "text": "Also:",
+   "start": 31.3,
+   "end": 31.55,
+   "line": 10
+  },
+  {
+   "text": "Was",
+   "start": 31.73,
+   "end": 32.11,
+   "line": 10
+  },
+  {
+   "text": "ist",
+   "start": 32.11,
+   "end": 32.29,
+   "line": 10
+  },
+  {
+   "text": "schlimmer?",
+   "start": 32.29,
+   "end": 32.65,
+   "line": 10
+  },
+  {
+   "text": "Ein",
+   "start": 32.75,
+   "end": 33.07,
+   "line": 10
+  },
+  {
+   "text": "Feigling,",
+   "start": 33.07,
+   "end": 33.55,
+   "line": 10
+  },
+  {
+   "text": "der",
+   "start": 33.67,
+   "end": 33.75,
+   "line": 10
+  },
+  {
+   "text": "nicht",
+   "start": 33.75,
+   "end": 33.93,
+   "line": 10
+  },
+  {
+   "text": "schreibt,",
+   "start": 33.93,
+   "end": 34.31,
+   "line": 10
   },
   {
    "text": "oder",
-   "start": 27.912,
-   "end": 28.091,
-   "line": 11
+   "start": 34.226,
+   "end": 34.566,
+   "line": 10
   },
   {
-   "text": "nein.",
-   "start": 28.091,
-   "end": 28.351,
-   "line": 11
+   "text": "eine",
+   "start": 34.566,
+   "end": 34.746,
+   "line": 10
   },
   {
-   "text": "Ja?",
-   "start": 29.297,
-   "end": 29.471,
-   "line": 12
+   "text": "Prinzessin,",
+   "start": 34.746,
+   "end": 35.306,
+   "line": 10
   },
   {
-   "text": "Dann",
-   "start": 29.752,
-   "end": 29.951,
-   "line": 12
+   "text": "die",
+   "start": 35.366,
+   "end": 35.426,
+   "line": 10
   },
   {
-   "text": "wartet",
-   "start": 29.951,
-   "end": 30.271,
-   "line": 12
-  },
-  {
-   "text": "ihr",
-   "start": 30.271,
-   "end": 30.392,
-   "line": 12
-  },
-  {
-   "text": "beide.",
-   "start": 30.392,
-   "end": 30.671,
-   "line": 12
-  },
-  {
-   "text": "Nein?",
-   "start": 30.671,
-   "end": 31.131,
-   "line": 12
-  },
-  {
-   "text": "Dann",
-   "start": 31.392,
-   "end": 31.511,
-   "line": 12
-  },
-  {
-   "text": "schreib",
-   "start": 31.511,
-   "end": 31.831,
-   "line": 12
-  },
-  {
-   "text": "ihm.",
-   "start": 31.831,
-   "end": 32.051,
-   "line": 12
-  },
-  {
-   "text": "Wer",
-   "start": 32.455,
-   "end": 32.661,
-   "line": 13
-  },
-  {
-   "text": "will,",
-   "start": 32.661,
-   "end": 32.922,
-   "line": 13
-  },
-  {
-   "text": "meldet",
-   "start": 33.13,
-   "end": 33.331,
-   "line": 13
-  },
-  {
-   "text": "sich.",
-   "start": 33.331,
-   "end": 33.571,
-   "line": 13
+   "text": "wartet?",
+   "start": 35.426,
+   "end": 35.746,
+   "line": 10
   },
   {
    "text": "Und",
-   "start": 33.71,
-   "end": 33.925,
-   "line": 14
+   "start": 36.06,
+   "end": 36.157,
+   "line": 11
   },
   {
    "text": "bevor",
-   "start": 33.925,
-   "end": 34.145,
-   "line": 14
+   "start": 36.157,
+   "end": 36.417,
+   "line": 11
   },
   {
    "text": "du",
-   "start": 34.145,
-   "end": 34.266,
-   "line": 14
+   "start": 36.417,
+   "end": 36.537,
+   "line": 11
   },
   {
    "text": "das",
-   "start": 34.266,
-   "end": 34.425,
-   "line": 14
+   "start": 36.537,
+   "end": 36.737,
+   "line": 11
   },
   {
    "text": "nächste",
-   "start": 34.425,
-   "end": 34.645,
-   "line": 14
+   "start": 36.737,
+   "end": 36.997,
+   "line": 11
   },
   {
    "text": "Mal",
-   "start": 34.645,
-   "end": 34.825,
-   "line": 14
+   "start": 36.997,
+   "end": 37.217,
+   "line": 11
   },
   {
    "text": "sagst:",
-   "start": 34.825,
-   "end": 35.185,
-   "line": 14
+   "start": 37.217,
+   "end": 37.797,
+   "line": 11
   }
  ],
  "segs": [
@@ -680,216 +722,201 @@
    "art": "provokation",
    "text": "Halt deine Fresse mit „Wenn er will, meldet er sich.“",
    "start": 0.0,
-   "end": 2.443
-  },
-  {
-   "art": "provokation",
-   "text": "Du willst ja auch. Und meldest dich nicht.",
-   "start": 2.723,
-   "end": 4.508
+   "end": 2.628
   },
   {
    "art": "ertappt",
-   "text": "Du guckst nur, ob er online ist.",
-   "start": 4.868,
-   "end": 6.362
-  },
-  {
-   "art": "ertappt",
-   "text": "„Ich schreib nicht. Er schreibt schon noch“, sagst du.",
-   "start": 6.679,
-   "end": 9.374
+   "text": "Und wenn du willst? Story posten und gucken, ob er guckt.",
+   "start": 2.937,
+   "end": 5.595
   },
   {
    "art": "provokation",
-   "text": "Deine Freundin gibt dir recht. Ich nicht.",
-   "start": 9.826,
-   "end": 11.611
+   "text": "Vierzig Selfies dafür. Aber ein „Hey“ ist dir zu viel.",
+   "start": 5.835,
+   "end": 9.052
   },
   {
    "art": "provokation",
    "text": "Folg mir, wenn du die Wahrheit verträgst.",
-   "start": 12.266,
-   "end": 13.995
+   "start": 9.544,
+   "end": 11.104
+  },
+  {
+   "art": "staunen",
+   "text": "In einer US-Studie schrieben Frauen viermal seltener zuerst.",
+   "start": 11.361,
+   "end": 14.441
   },
   {
    "art": "provokation",
-   "text": "Schreibt er nicht, hat er kein Interesse. Schreibst du nicht, soll er sich bemühen.",
-   "start": 14.569,
-   "end": 17.654
+   "text": "Gleichberechtigung willst du überall. Nur nicht beim ersten „Hey“.",
+   "start": 14.96,
+   "end": 17.56
   },
   {
    "art": "provokation",
-   "text": "Das ist Doppelmoral.",
-   "start": 18.203,
-   "end": 19.04
+   "text": "Schreibt er nicht, hat er kein Interesse. Schreibst du nicht, soll er kämpfen. Das ist Doppelmoral.",
+   "start": 17.921,
+   "end": 22.273
   },
   {
    "art": "frage",
    "text": "Warum tust du das?",
-   "start": 19.509,
-   "end": 20.369
+   "start": 22.567,
+   "end": 23.467
   },
   {
    "art": "staunen",
-   "text": "Weil du Angst hast, einen Korb zu kriegen. Und das wär dir peinlich.",
-   "start": 20.91,
-   "end": 23.753
+   "text": "Weil du Angst vor einer Abfuhr hast. Die soll er kassieren.",
+   "start": 23.768,
+   "end": 26.571
   },
   {
-   "art": "ertappt",
-   "text": "Ihm auch.",
-   "start": 24.523,
-   "end": 24.953
+   "art": "provokation",
+   "text": "Acht von zehn Nachrichten von Männern bleiben ohne Antwort. Er schreibt trotzdem.",
+   "start": 26.865,
+   "end": 30.974
   },
   {
    "art": "frage",
-   "text": "Also: Muss er zuerst schreiben? Ja oder nein.",
-   "start": 25.608,
-   "end": 28.351
-  },
-  {
-   "art": "provokation",
-   "text": "Ja? Dann wartet ihr beide. Nein? Dann schreib ihm.",
-   "start": 29.297,
-   "end": 32.051
-  },
-  {
-   "art": "provokation",
-   "text": "Wer will, meldet sich.",
-   "start": 32.455,
-   "end": 33.571
+   "text": "Also: Was ist schlimmer? Ein Feigling, der nicht schreibt, oder eine Prinzessin, die wartet?",
+   "start": 31.3,
+   "end": 35.746
   },
   {
    "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 33.71,
-   "end": 35.185
+   "start": 36.06,
+   "end": 37.797
   }
  ],
  "ev": {
-  "end": 35.609,
+  "end": 38.0,
   "halt0": 0.0,
   "deine0": 0.24,
   "fresse0": 0.44,
-  "mit0": 0.8,
-  "wenn0": 1.06,
-  "er0": 1.18,
-  "will0": 1.34,
-  "meldet0": 1.823,
-  "sich0": 2.203,
-  "du1": 2.723,
-  "willst1": 2.903,
-  "ja1": 3.143,
-  "auch1": 3.283,
-  "und1": 3.523,
-  "meldest1": 3.728,
-  "dich1": 4.068,
-  "nicht1": 4.268,
-  "du2": 4.868,
-  "guckst2": 5.062,
-  "nur2": 5.362,
-  "ob2": 5.542,
-  "er2": 5.682,
-  "online2": 5.782,
-  "ist2": 6.082,
-  "ich3": 6.679,
-  "schreib3": 6.859,
-  "nicht3": 7.179,
-  "er3": 7.7,
-  "schreibt3": 7.899,
-  "schon3": 8.28,
-  "noch3": 8.499,
-  "sagst3": 8.974,
-  "du3": 9.255,
-  "deine4": 9.826,
-  "freundin4": 10.03,
-  "gibt4": 10.431,
-  "dir4": 10.591,
-  "recht4": 10.73,
-  "ich4": 11.191,
-  "nicht4": 11.39,
-  "folg5": 12.266,
-  "mir5": 12.527,
-  "wenn5": 12.816,
-  "du5": 12.955,
-  "die5": 13.035,
-  "wahrheit5": 13.155,
-  "vertraegst5": 13.515,
-  "schreibt6": 14.569,
-  "er6": 14.835,
-  "nicht6": 14.954,
-  "hat6": 15.194,
-  "kein6": 15.394,
-  "interesse6": 15.575,
-  "schreibst6": 16.274,
-  "du6": 16.595,
-  "soll6": 16.915,
-  "sich6": 17.134,
-  "bemuehen6": 17.235,
-  "das7": 18.203,
-  "ist7": 18.34,
-  "doppelmoral7": 18.459,
-  "warum8": 19.509,
-  "tust8": 19.79,
-  "du8": 20.069,
-  "das8": 20.169,
-  "weil9": 20.91,
-  "du9": 21.034,
-  "angst9": 21.133,
-  "hast9": 21.393,
-  "einen9": 21.713,
-  "korb9": 21.854,
-  "zu9": 22.113,
-  "kriegen9": 22.253,
-  "und9": 22.694,
-  "das9": 22.873,
-  "waer9": 23.069,
-  "dir9": 23.174,
-  "peinlich9": 23.293,
-  "ihm10": 24.523,
-  "auch10": 24.692,
-  "also11": 25.608,
-  "muss11": 26.072,
-  "er11": 26.552,
-  "zuerst11": 26.671,
-  "schreiben11": 27.011,
-  "ja11": 27.631,
-  "oder11": 27.912,
-  "nein11": 28.091,
-  "ja12": 29.297,
-  "dann12": 29.752,
-  "wartet12": 29.951,
-  "ihr12": 30.271,
-  "beide12": 30.392,
-  "nein12": 30.671,
-  "schreib12": 31.511,
-  "ihm12": 31.831,
-  "wer13": 32.455,
-  "will13": 32.661,
-  "meldet13": 33.13,
-  "sich13": 33.331,
-  "und14": 33.71,
-  "bevor14": 33.925,
-  "du14": 34.145,
-  "das14": 34.266,
-  "naechste14": 34.425,
-  "mal14": 34.645,
-  "sagst14": 34.825,
+  "mit0": 0.84,
+  "wenn0": 0.898,
+  "er0": 1.298,
+  "will0": 1.418,
+  "meldet0": 1.968,
+  "sich0": 2.368,
+  "und1": 2.937,
+  "wenn1": 3.045,
+  "du1": 3.165,
+  "willst1": 3.265,
+  "story1": 3.915,
+  "posten1": 4.135,
+  "gucken1": 4.735,
+  "ob1": 5.095,
+  "er1": 5.215,
+  "guckt1": 5.335,
+  "vierzig2": 5.835,
+  "selfies2": 6.275,
+  "dafuer2": 6.755,
+  "aber2": 7.295,
+  "ein2": 7.575,
+  "hey2": 7.815,
+  "ist2": 8.095,
+  "dir2": 8.472,
+  "zu2": 8.592,
+  "viel2": 8.772,
+  "folg3": 9.544,
+  "mir3": 9.804,
+  "wenn3": 10.004,
+  "du3": 10.064,
+  "die3": 10.144,
+  "wahrheit3": 10.264,
+  "vertraegst3": 10.564,
+  "in4": 11.361,
+  "einer4": 11.461,
+  "usstudie4": 11.861,
+  "schrieben4": 12.401,
+  "frauen4": 12.721,
+  "viermal4": 13.081,
+  "seltener4": 13.521,
+  "zuerst4": 13.961,
+  "gleichberechtigung5": 14.96,
+  "willst5": 15.48,
+  "du5": 15.7,
+  "ueberall5": 15.82,
+  "nur5": 16.48,
+  "nicht5": 16.66,
+  "beim5": 16.84,
+  "ersten5": 17.02,
+  "hey5": 17.3,
+  "schreibt6": 17.921,
+  "er6": 18.182,
+  "nicht6": 18.302,
+  "hat6": 18.682,
+  "kein6": 18.922,
+  "interesse6": 19.102,
+  "schreibst6": 19.782,
+  "du6": 20.142,
+  "soll6": 20.493,
+  "kaempfen6": 20.833,
+  "das6": 21.473,
+  "ist6": 21.613,
+  "doppelmoral6": 21.733,
+  "warum7": 22.567,
+  "tust7": 22.827,
+  "du7": 23.107,
+  "das7": 23.227,
+  "weil8": 23.768,
+  "du8": 23.911,
+  "angst8": 24.031,
+  "vor8": 24.291,
+  "einer8": 24.431,
+  "abfuhr8": 24.591,
+  "hast8": 25.011,
+  "die8": 25.531,
+  "soll8": 25.671,
+  "er8": 25.911,
+  "kassieren8": 26.051,
+  "acht9": 26.865,
+  "von9": 27.094,
+  "zehn9": 27.254,
+  "nachrichten9": 27.514,
+  "maennern9": 28.154,
+  "bleiben9": 28.514,
+  "ohne9": 28.854,
+  "antwort9": 29.154,
+  "er9": 29.774,
+  "schreibt9": 30.254,
+  "trotzdem9": 30.574,
+  "also10": 31.3,
+  "was10": 31.73,
+  "ist10": 32.11,
+  "schlimmer10": 32.29,
+  "ein10": 32.75,
+  "feigling10": 33.07,
+  "der10": 33.67,
+  "nicht10": 33.75,
+  "schreibt10": 33.93,
+  "oder10": 34.226,
+  "eine10": 34.566,
+  "prinzessin10": 34.746,
+  "die10": 35.366,
+  "wartet10": 35.426,
+  "und11": 36.06,
+  "bevor11": 36.157,
+  "du11": 36.417,
+  "das11": 36.537,
+  "naechste11": 36.737,
+  "mal11": 36.997,
+  "sagst11": 37.217,
   "z0": 0.0,
-  "z1": 2.723,
-  "z2": 4.868,
-  "z3": 6.679,
-  "z4": 9.826,
-  "z5": 12.266,
-  "z6": 14.569,
-  "z7": 18.203,
-  "z8": 19.509,
-  "z9": 20.91,
-  "z10": 24.523,
-  "z11": 25.608,
-  "z12": 29.297,
-  "z13": 32.455,
-  "z14": 33.71
+  "z1": 2.937,
+  "z2": 5.835,
+  "z3": 9.544,
+  "z4": 11.361,
+  "z5": 14.96,
+  "z6": 17.921,
+  "z7": 22.567,
+  "z8": 23.768,
+  "z9": 26.865,
+  "z10": 31.3,
+  "z11": 36.06
  }
 }

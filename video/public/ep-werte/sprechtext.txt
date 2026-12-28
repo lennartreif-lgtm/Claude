@@ -1,13 +1,13 @@
-[provokation] Halt deine Fresse mit „Auf die inneren Werte kommt es an.“
-[ertappt] Du hast ein Match. Er bringt dich zum Lachen.
-[ertappt] Dann fragt er: „Wie viel wiegst du?“
-[provokation] Du bist sofort beleidigt. „Wie oberflächlich“, sagst du. Und löschst ihn.
+[provokation] Halt deine Fresse mit deiner Doppelmoral. Von wegen innere Werte.
+[provokation] Fragt er nach deinem Gewicht, bist du beleidigt.
+[ertappt] Aber deine erste Frage: „Wie groß bist du?“
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] Deine inneren Werte fangen bei eins achtzig an.
-[ertappt] Eins vierundsiebzig? Wischst du weg.
-[provokation] Bei dir heißt es Geschmack. Bei ihm heißt es oberflächlich.
+[staunen] In einer US-Studie wollte fast jede zweite Frau nur einen Größeren.
+[staunen] Nur jeder siebte Mann war so wählerisch.
+[provokation] Und du willst mir was von inneren Werten erzählen?
+[provokation] Sortiert er nach Gewicht, ist er ein Schwein. Sortierst du nach Größe, hast du Standards.
 [frage] Warum tust du das?
-[staunen] Weil du Angst hast, auf Absätzen größer zu sein als er.
-[frage] Also: Darfst du nach Größe sortieren? Ja oder nein.
-[provokation] Ja? Dann darf er nach dem Gewicht fragen. Nein? Dann schreib dem mit eins vierundsiebzig.
-[provokation] Und bevor du das nächste Mal sagst:
+[staunen] Weil du dich vor deinen Freundinnen schämst, wenn er kleiner ist.
+[provokation] Männer sind auch oberflächlich. Die geben es zu.
+[frage] Also: Was ist schlimmer? Nach Gewicht sortieren oder nach Größe?
+[provokation] Und bevor du wieder von inneren Werten redest:

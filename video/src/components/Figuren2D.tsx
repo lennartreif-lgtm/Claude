@@ -25,7 +25,7 @@ export type ArmPose = {h: Pt; w: number; hand: HandArt};
 export const POSE = {
   ruhe: {h: [65, 80], w: 168, hand: 'locker'}, herz: {h: [58, -118], w: 196, hand: 'herz'}, offen: {h: [214, -128], w: -38, hand: 'offen'}, abwehr: {h: [176, -196], w: -82, hand: 'offen'}, schulterz: {h: [190, -146], w: -62, hand: 'offen', e: [192, -46]},
   mund: {h: [62, -262], w: 232, hand: 'locker', e: [172, -84]}, kopf: {h: [172, -392], w: 189, hand: 'zeig'}, finger: {h: [196, -214], w: -86, hand: 'zeig'}, quer: {h: [-66, -146], w: 207, hand: 'zeig', e: [66, -22]}, winkt: {h: [196, -236], w: -84, hand: 'offen'},
-  hoch: {h: [150, -506], w: -90, hand: 'offen'}, schild: {h: [150, -318], w: -98, hand: 'offen'}, haare: {h: [112, -452], w: 208, hand: 'locker'},
+  hoch: {h: [150, -506], w: -90, hand: 'offen'}, schildHoch: {h: [150, -452], w: 196, hand: 'griff', e: [212, -250]}, schild: {h: [150, -318], w: -98, hand: 'offen'}, haare: {h: [112, -452], w: 208, hand: 'locker'},
   glas: {h: [92, -46], w: 220, hand: 'griff'}, prost: {h: [160, -112], w: 242, hand: 'griff'}, gabel: {h: [96, -64], w: 205, hand: 'griff'}, isst: {h: [74, -208], w: 226, hand: 'griff', e: [182, -70]}, tisch: {h: [176, -18], w: 185, hand: 'locker'}, ausholen: {h: [190, -168], w: 215, hand: 'locker'},
   gitter: {h: [74, -196], w: 180, hand: 'griff'}, tuete: {h: [104, -92], w: 196, hand: 'griff'}, greift: {h: [-34, -150], w: 176, hand: 'locker'}, wirft: {h: [206, -262], w: -78, hand: 'offen'}, vorn: {h: [30, -84], w: 190, hand: 'locker'},
   krug: {h: [334, -150], w: 186, hand: 'griff'}, krugHoch: {h: [322, -262], w: 190, hand: 'griff'}, krugRaus: {h: [178, -238], w: -8, hand: 'griff', e: [214, -84]}, trinkt: {h: [166, -232], w: 184, hand: 'griff', e: [262, -92]}, klebt: {h: [300, -128], w: -6, hand: 'offen'}, wasser: {h: [158, -150], w: 236, hand: 'griff'},
@@ -90,7 +90,7 @@ export const TYPEN = {
 export type Wer = keyof typeof TYPEN;
 const bau = (wer: Wer) => ({hb: 40, bb: 142, ab: 82, o: 170, u: 158, hals: 30, ky: -372, kb: 1, sy: -178, kopf: 'oval' as const, haarC: GR, braueC: TU, braueW: 9.5, bartC: GR, ...(TYPEN[wer] as Typ)});
 const biege = (b: number) => (p: Pt): Pt => { const h = Math.max(0, -p[1]) / 380; return [p[0] + b * 5.4 * h * h, p[1] + Math.abs(b) * 0.25 * h * Math.sign(p[0] * b)]; };
-const lage = (wer: Wer, q: Haltung) => { const B = bau(wer), W = biege(q.biegen), Y = (v: number) => v - q.atem * 4 * c01(-v / 200) + q.duck * c01(-v / 120), hp = W([0, Y(B.ky)]), kw = q.biegen * 1.25 + q.roll; return {B, W, Y, hp, kw}; };
+export const lage = (wer: Wer, q: Haltung) => { const B = bau(wer), W = biege(q.biegen), Y = (v: number) => v - q.atem * 4 * c01(-v / 200) + q.duck * c01(-v / 120), hp = W([0, Y(B.ky)]), kw = q.biegen * 1.25 + q.roll; return {B, W, Y, hp, kw}; };
 /** Mundmitte in Figurkoordinaten (für Sprechblasen und Dinge, die in den Mund fliegen) */
 export const mundOrt = (wer: Wer, q: Haltung): Pt => { const {B, hp, kw} = lage(wer, q), x = (q.x * 28.5) * B.kb, y = (q.y * 14 + 60) * B.kb, c = Math.cos(kw * RAD), s = Math.sin(kw * RAD); return [hp[0] + x * c - y * s, hp[1] + x * s + y * c]; };
 

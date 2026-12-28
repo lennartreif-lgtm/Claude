@@ -41,7 +41,7 @@ import {StoryWeihnacht, STORY_W_FRAMES} from './StoryWeihnacht';
 import {StoryMorgen, MORGEN_FRAMES} from './StoryMorgen';
 import {StoryGuck} from './StoryGuck';
 import {StoryTreu} from './StoryTreu';
-import {Meldet48, CoverMeldet, MELDET_FRAMES} from './Meldet48';
+import {Meldet51, CoverMeldet, MELDET_FRAMES} from './Meldet51';
 import {Drogen49, CoverDrogen49, DROGEN49_FRAMES} from './Drogen49';
 import {Spass39, CoverSpass, SPASS_FRAMES} from './Spass39';
 import {StickerBild, STICKER} from './components/SpassSticker';
@@ -54,7 +54,7 @@ import {Avatar, Banner} from './Profil';
 import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
 import {Maenner44, CoverMaenner, MAENNER_FRAMES} from './Maenner44';
-import {Werte47, CoverWerte, WERTE_FRAMES} from './Werte47';
+import {Werte50, CoverWerte, WERTE_FRAMES} from './Werte50';
 import {Boeller45, CoverBoeller, BOELLER_FRAMES} from './Boeller45';
 import {Drogen43, CoverDrogen, DROGEN_FRAMES} from './Drogen43';
 import {SilvesterTafel} from './SilvesterTafel';
@@ -70,7 +70,7 @@ export const Root: React.FC = () => (
       {(['leute', 'posen'] as const).map((art) => <Composition key={art} id={'Figuren-' + art} component={Figurentafel} defaultProps={{art}} durationInFrames={90} fps={FPS} width={W} height={H} />)}
       <Composition id="Maenner44" component={Maenner44} durationInFrames={MAENNER_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverMaenner" component={CoverMaenner} durationInFrames={1} fps={FPS} width={W} height={H} />
-      <Composition id="Werte47" component={Werte47} durationInFrames={WERTE_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Werte50" component={Werte50} durationInFrames={WERTE_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Boeller45" component={Boeller45} durationInFrames={BOELLER_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverWerte" component={CoverWerte} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="CoverBoeller" component={CoverBoeller} durationInFrames={1} fps={FPS} width={W} height={H} />
@@ -80,7 +80,7 @@ export const Root: React.FC = () => (
       <Composition id="Treu42" component={Treu42} durationInFrames={TREU_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Drogen49" component={Drogen49} durationInFrames={DROGEN49_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverDrogen49" component={CoverDrogen49} durationInFrames={1} fps={FPS} width={W} height={H} />
-      <Composition id="Meldet48" component={Meldet48} durationInFrames={MELDET_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Meldet51" component={Meldet51} durationInFrames={MELDET_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverMeldet" component={CoverMeldet} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="CoverTreu" component={CoverTreu} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="Witz41" component={Witz41} durationInFrames={WITZ_FRAMES} fps={FPS} width={W} height={H} />
