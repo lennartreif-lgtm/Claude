@@ -70,25 +70,43 @@
    "raum": 0.12
   },
   {
-   "t": 1.637,
+   "t": 1.412,
    "was": "noch jemand guckt",
    "ziel": -19,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 2.37,
+   "t": 1.92,
    "was": "noch jemand guckt",
    "ziel": -19,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 3.103,
+   "t": 2.428,
    "was": "noch jemand guckt",
    "ziel": -19,
    "synth": "plopp",
    "pan": 0.3
+  },
+  {
+   "t": 2.937,
+   "was": "noch jemand guckt",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 3.467,
+   "was": "Karte dreht sich",
+   "ziel": -15,
+   "probe": "389458",
+   "pan": [
+    0.4,
+    0.2
+   ],
+   "raum": 0.2
   },
   {
    "t": 3.539,
@@ -102,25 +120,7 @@
    "raum": 0.12
   },
   {
-   "t": 3.837,
-   "was": "noch jemand guckt",
-   "ziel": -19,
-   "synth": "plopp",
-   "pan": 0.3
-  },
-  {
-   "t": 4.367,
-   "was": "Karte dreht sich",
-   "ziel": -15,
-   "probe": "389458",
-   "pan": [
-    0.4,
-    0.2
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 4.667,
+   "t": 3.767,
    "was": "leerer Chat",
    "ziel": -17,
    "synth": "plopp",
@@ -396,14 +396,7 @@
    "pan": 0.3
   },
   {
-   "t": 9.527,
-   "was": "jemand guckt",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0.3
-  },
-  {
-   "t": 9.83,
+   "t": 9.497,
    "was": "Jonas guckt",
    "ziel": -10,
    "synth": "pling",
@@ -411,11 +404,18 @@
    "pan": 0.2
   },
   {
-   "t": 9.83,
+   "t": 9.497,
    "was": "Zeile springt rein",
    "ziel": -12,
    "synth": "plopp",
    "pan": 0.2
+  },
+  {
+   "t": 9.527,
+   "was": "jemand guckt",
+   "ziel": -21,
+   "synth": "plopp",
+   "pan": 0.3
   },
   {
    "t": 10.097,
@@ -796,77 +796,77 @@
    "pan": 0.4
   },
   {
-   "t": 29.684,
+   "t": 29.254,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.4
   },
   {
-   "t": 29.719,
+   "t": 29.289,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 29.734,
+   "t": 29.304,
    "was": "Ton der Nachricht",
    "ziel": -13,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 29.754,
+   "t": 29.324,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.0
   },
   {
-   "t": 29.789,
+   "t": 29.359,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.2
   },
   {
-   "t": 29.824,
+   "t": 29.394,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.4
   },
   {
-   "t": 29.859,
+   "t": 29.429,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.4
   },
   {
-   "t": 29.894,
+   "t": 29.464,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 29.929,
+   "t": 29.499,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.0
   },
   {
-   "t": 29.964,
+   "t": 29.534,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.2
   },
   {
-   "t": 29.999,
+   "t": 29.569,
    "was": "dasselbe Hey",
    "ziel": -15,
    "synth": "plopp",
