@@ -15,3 +15,6 @@ Zahlen aus Kreager u. a. 2014, "Where Have All the Good Men Gone?", Journal of M
 Gegenbefund für die Kommentare: Bei Tinder schrieben nach einem Match 21 % der Frauen und 7 % der Männer zuerst (Tyson u. a. 2016, https://arxiv.org/abs/1607.01952). Deshalb nie "alle Frauen" sagen, "in den USA" bleibt drin.
 
 28.12.2026: neue Fassung (Meldet51.tsx), im Bild steht "Kreager u. a. 2014, Dating-Portal, USA" und "79 % ohne Antwort". Der Text sagt "In einer US-Studie", das muss drinbleiben (Gegenbefund Tinder oben).
+
+28.12.2026, nachgelesen: "viermal seltener zuerst" stimmt. Kreager u. a. 2014, Methodenteil: "users sent 177,404 first contacts ... 142,444 were sent by men and 34,960 were sent by women: a 4-to-1 male-to-female ratio." Eine US-Stadt, 6 Monate 2010/2011.
+Text vom 28.12. mit autor (zwei Fassungen) und regisseur (frisch gelesen) überarbeitet, Freigabe des Nutzers offen.

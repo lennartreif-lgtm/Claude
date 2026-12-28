@@ -1,12 +1,12 @@
-[provokation] Halt deine Fresse mit „Wenn er will, meldet er sich.“
-[provokation] Du willst doch auch. Und bist zu feige für ein „Hey“.
-[provokation] Meldet er sich nicht, ist er ein Arsch. Meldest du dich nicht, bist du eine Prinzessin. Das ist Doppelmoral.
-[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[provokation] Halt deine Fresse mit deinem Prinzessinnengetue. Von wegen „Wenn er will, meldet er sich.“
+[provokation] Du willst doch auch. Bist nur zu feige für ein „Hey“.
 [ertappt] Lieber postest du vierzig Selfies und guckst, ob er guckt.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
 [staunen] In einer US-Studie schrieben Frauen viermal seltener zuerst.
 [provokation] Und du willst mir was von Gleichberechtigung erzählen?
+[provokation] Schreibt er nicht, ist er ein Arsch. Schreibst du nicht, kennst du deinen Wert. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst vor einer Abfuhr hast. Die soll er kassieren.
-[provokation] Und er? Schickt zehn Frauen dasselbe „Hey“ und wundert sich.
+[provokation] Und er? Schickt zehn Frauen dasselbe „Hey“.
 [frage] Also: Was ist schlimmer? Ein Player, der allen schreibt, oder eine Prinzessin, die keinem schreibt?
-[provokation] Und bevor du das nächste Mal sagst:
+[provokation] Und bevor du wieder auf ihn wartest:
