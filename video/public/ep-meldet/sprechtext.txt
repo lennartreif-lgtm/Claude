@@ -1,12 +1,12 @@
-[provokation] Halt deine Fresse mit „Wenn er will, meldet er sich.“
-[ertappt] Und wenn du willst? Story posten und gucken, ob er guckt.
-[provokation] Vierzig Selfies dafür. Aber ein „Hey“ ist dir zu viel.
+[provokation] Halt deine Fresse mit deinem Prinzessinnengetue. Von wegen „Wenn er will, meldet er sich.“
+[provokation] Du willst doch auch. Bist nur zu feige für ein „Hey“.
+[ertappt] Lieber postest du vierzig Selfies und guckst, ob er guckt.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [staunen] In einer US-Studie schrieben Frauen viermal seltener zuerst.
-[provokation] Gleichberechtigung willst du überall. Nur nicht beim ersten „Hey“.
-[provokation] Schreibt er nicht, hat er kein Interesse. Schreibst du nicht, soll er kämpfen. Das ist Doppelmoral.
+[provokation] Und du willst mir was von Gleichberechtigung erzählen?
+[provokation] Schreibt er nicht, ist er ein Arsch. Schreibst du nicht, kennst du deinen Wert. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst vor einer Abfuhr hast. Die soll er kassieren.
-[provokation] Acht von zehn Nachrichten von Männern bleiben ohne Antwort. Er schreibt trotzdem.
-[frage] Also: Was ist schlimmer? Ein Feigling, der nicht schreibt, oder eine Prinzessin, die wartet?
-[provokation] Und bevor du das nächste Mal sagst:
+[provokation] Und er? Schickt zehn Frauen dasselbe „Hey“.
+[frage] Also: Was ist schlimmer? Ein Player, der allen schreibt, oder eine Prinzessin, die keinem schreibt?
+[provokation] Und bevor du wieder auf ihn wartest:

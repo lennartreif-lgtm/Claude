@@ -28,6 +28,7 @@ für --engine voxcpm zusätzlich voxcpm):
 Rechenzeit auf 4 CPU-Kernen: etwa das Sechsfache der Audiolänge je Versuch.
 """
 import argparse
+import os
 import difflib
 import re
 import subprocess
@@ -151,7 +152,7 @@ def main():
     if a.engine == "qwen":
         # fp32: auf der CPU der Cloud-Sitzung etwa fünfmal schneller als bf16
         from qwen_tts import Qwen3TTSModel
-        tts = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu",
+        tts = Qwen3TTSModel.from_pretrained(os.environ.get("QWEN_ORDNER", "Qwen/Qwen3-TTS-12Hz-1.7B-Base"), device_map="cpu",
                                             dtype=torch.float32, attn_implementation="sdpa")
         prompt = tts.create_voice_clone_prompt(ref_audio=ref_wav, ref_text=ref_text)
 
