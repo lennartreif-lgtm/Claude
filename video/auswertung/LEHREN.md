@@ -19,3 +19,11 @@ Nachtrag 27.12.2026, abends, Wunsch des Nutzers zu #19:
 
 6. Bei Doppelmoral zuerst seine Provokation zeigen ("Wie viel wiegst du?"), sie darf sich zu Recht ärgern. Erst danach kommt ihre eigene Messlatte ("ab eins achtzig"). Der Nutzer erwartet davon mehr Wirkung. Ob es stimmt, zeigt die Bindungskurve von #19 im Vergleich zu #15 und #17.
 7. Der Folg-Satz steht bei 12,7 s mitten im Video. Bei der Auswertung von #19 dort auf einen Knick und auf neue Follower je 1.000 Aufrufe achten (Kanalschnitt bisher rund 1,5).
+
+## 28.12.2026 (13:11 Uhr)
+
+Kanal: 363 Follower (+74 seit gestern Mittag), 25.800 Likes (+8.800), 37 Videos.
+
+1. #15 hält bei den Aufrufen mit #17 mit: 31.400 nach 24,7 h gegen 30.700 nach 24,8 h. Je 1.000 Aufrufe aber 106 Likes gegen 261 und 26,5 geteilt gegen 32,6.
+2. Die frühe Ja-Nein-Frage (11,5 s) hat bei #15 keine Kommentare gebracht: 45 von 31.400, also 1,4 je 1.000, gegen 3,9 bei #17 mit später Frage und 14,3 bei #8. Bei diesen Mengen kein Zufall, das Thema ist aber ein anderes. Folge: bei der neuen Form bleiben (Frage am Ende, zwei Extreme zur Wahl), #19 ist der erste Test.
+3. #17 wächst weiter: von 31.700 (25,3 h) auf 51.300 (48,8 h), Likes je 1.000 stabil bei 261. Ein Angriff mit klarem Vorwurf in den ersten 10 s bringt weiter die meisten Likes.
