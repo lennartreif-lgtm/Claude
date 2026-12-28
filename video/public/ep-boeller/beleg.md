@@ -25,3 +25,8 @@ Kein Bezug auf Verletzungen oder Zahlen in den Antworten, solange sie nicht im O
 Fassung 3 (26.12.2026): kurzer Folg-Satz "Folg mir. Morgen bist du wieder dran.", 35,3 s.
 
 Fixierter Kommentar, neu seit 26.12.2026 (ersetzt den alten): Für deine zehn Sekunden Spaß zittert ein Hund die halbe Nacht. Wer böllert trotzdem?
+
+## Neue Fassung 28.12.2026 nach der Vorlage von #19 (Freigabe offen)
+
+Zahl: Riemer 2019, PLoS ONE, doi 10.1371/journal.pone.0218150, Online-Umfrage unter Hundehaltern, 639 von 1.225 Hunden (52,2 %) mit Angst vor Feuerwerk (gelesen bei PMC6730926). Nicht repräsentativ, darum im Text "In einer Umfrage". Im Bild: "Riemer 2019, 1.225 Hunde, Online-Umfrage".
+Bildunterschrift: Was ist schlimmer: ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?

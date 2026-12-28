@@ -1,12 +1,12 @@
 [provokation] Halt deine Fresse mit „Ich tu keinem Tier was.“
-[provokation] Doch. Du böllerst.
-[ertappt] Silvester, kurz nach zwölf. Du zündest einen an und lachst.
-[ertappt] Drinnen zittert ein Hund unterm Tisch. Deiner oder der vom Nachbarn.
+[provokation] Um Mitternacht jagst du jedem Hund in der Straße Todesangst ein.
+[ertappt] Und dann postest du: „Frohes Neues, ihr Lieben!“
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] Du sagst: „Ist doch nur einmal im Jahr.“ Der Hund weiß das nicht.
-[provokation] Knallt einer im Juli neben einem Hund, nennst du ihn Tierquäler. An Silvester nennst du es Tradition.
+[staunen] In einer Umfrage hatte jeder zweite Hund Angst vor Feuerwerk.
+[provokation] Und du willst mir was von Tierliebe erzählen?
+[provokation] Knallt einer im Juli neben einem Hund, ist er ein Tierquäler. Knallst du an Silvester, ist es Tradition. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil du Angst hast, was zu verpassen.
-[frage] Also: Würdest du das Böllern verbieten? Ja oder nein.
-[provokation] Ja? Dann lass deine Böller im Laden. Nein? Dann erklär es dem Hund.
+[staunen] Weil es alle machen. Dann ist keiner schuld.
+[provokation] Und du mit Hund? Der bellt das ganze Jahr. Aber eine Nacht Lärm ist dir zu viel.
+[frage] Also: Was ist schlimmer? Ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?
 [provokation] Und bevor du das nächste Mal sagst:

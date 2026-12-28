@@ -1,11 +1,13 @@
-[provokation] Halt deine Fresse mit „Ein Like bedeutet doch nichts.“
-[ertappt] Du likst einen Typen mit Sixpack. Wegen der Übungen, sagst du.
-[ertappt] Dein Freund likt ein Bikinifoto. Du redest zwei Tage nicht mit ihm.
+[provokation] Halt deine Fresse mit „Ist doch nur ein Like.“
+[provokation] Bei ihm zählst du jeden einzelnen.
+[ertappt] Er likt einen Bikini: zwei Tage Funkstille. Du likst einen Sixpack: „Wegen der Übungen.“
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] Deiner bedeutet nichts. Seiner bedeutet alles. Das ist Doppelmoral.
+[staunen] In einer US-Umfrage gaben vier von zehn Frauen zu: heimlich in sein Handy geguckt.
+[staunen] Bei den Männern nur jeder vierte.
+[provokation] Und du willst mir was von Vertrauen erzählen?
+[provokation] Likt er, ist es Betrug. Likst du, ist es Motivation. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, dass ihm die andere besser gefällt.
-[ertappt] Das denkt er beim Sixpack auch.
-[frage] Also: Darf er Bikinifotos liken? Ja oder nein.
-[provokation] Ja? Dann hör auf, seine Likes zu kontrollieren. Nein? Dann lösch deinen beim Sixpack.
+[provokation] Die Angst hat er beim Sixpack auch. Er sagt nur nichts.
+[frage] Also: Was ist schlimmer? Einer, der jeden Bikini likt, oder eine, die sein Handy durchsucht?
 [provokation] Und bevor du das nächste Mal sagst:
