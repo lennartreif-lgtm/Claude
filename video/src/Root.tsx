@@ -41,6 +41,7 @@ import {StoryWeihnacht, STORY_W_FRAMES} from './StoryWeihnacht';
 import {StoryMorgen, MORGEN_FRAMES} from './StoryMorgen';
 import {StoryGuck} from './StoryGuck';
 import {StoryTreu} from './StoryTreu';
+import {StoryKlein} from './StoryKlein';
 import {Meldet51, CoverMeldet, MELDET_FRAMES} from './Meldet51';
 import {Drogen49, CoverDrogen49, DROGEN49_FRAMES} from './Drogen49';
 import {Spass39, CoverSpass, SPASS_FRAMES} from './Spass39';
@@ -126,6 +127,7 @@ export const Root: React.FC = () => (
     <Composition id="StoryMorgen" component={StoryMorgen} defaultProps={{tag: 't15' as const}} durationInFrames={MORGEN_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="StoryGuck" component={StoryGuck} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StoryTreu" component={StoryTreu} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="StoryKlein" component={StoryKlein} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickerBild" component={StickerBild} durationInFrames={Object.keys(STICKER).length} fps={30} width={720} height={720} />
     <Composition id="TestSpass" component={TestSpass} durationInFrames={90} fps={30} width={1080} height={1920} />
       <Composition id="Familie38V" component={Familie38V} durationInFrames={FAMILIE_FRAMES} fps={FPS} width={W} height={H} />

@@ -59,7 +59,7 @@ const SIE13: Rolle = {k: 1, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], x:
 const ER13: Rolle = {k: 4, r: [{t: -9, a: 'ruhe'}], l: [{t: -9, a: 'ruhe'}], x: [[-9, -0.8], [FELDER, -0.2, 0.4], [F1, 0, 0.35], [F2 + 0.1, -0.8, 0.4]], y: [[-9, 0], [F1, -0.4, 0.35], [F2 + 0.1, 0, 0.35]], miene: [[-9, 'genervt'], [F1, 'ertappt', 0.2], [F2 + 0.1, 'grinst', 0.3]]};
 const SIE12: Rolle = {k: 1, r: [{t: -9, a: 'ruhe'}], l: [{t: -9, a: 'ruhe'}, {t: LT - 1.1, a: 'herz', d: 0.95}], x: [[-9, 0], [SCHL + 0.1, 0.4, 0.5], [LT - 1.0, 0, 0.7]], miene: [[-9, 'ertappt'], [SCHL + 0.3, 'stolz', 0.4], [LT - 1.1, 'weich', 0.6]]};
 /** Er mit Schweinsnase, du mit Krone */
-const Schwein: React.FC<{o: Rolle; t: number; x: number; y: number; s: number; ab: number; m?: number}> = ({o, t, x, y, s, ab}) => { const k = {wer: 'leon' as const, o, t, x, y, s}; return <><Fig {...k} /><AmKopf {...k}><Schweineohren dt={t - ab} /></AmKopf><AmKopf {...k} gesicht><Schnauze dt={t - ab} /></AmKopf></>; };
+export const Schwein: React.FC<{o: Rolle; t: number; x: number; y: number; s: number; ab: number; m?: number}> = ({o, t, x, y, s, ab}) => { const k = {wer: 'leon' as const, o, t, x, y, s}; return <><Fig {...k} /><AmKopf {...k}><Schweineohren dt={t - ab} /></AmKopf><AmKopf {...k} gesicht><Schnauze dt={t - ab} /></AmKopf></>; };
 const Dame: React.FC<{o: Rolle; t: number; w?: number; x: number; y: number; s: number; ab: number; schief?: number; weg?: number}> = ({o, t, w, x, y, s, ab, schief, weg}) => { const k = {wer: 'sie' as const, o, t, w, x, y, s}; return <><Fig {...k} /><AmKopf {...k}><Krone dt={t - ab} schief={schief} weg={weg} /></AmKopf></>; };
 
 // =====================================================================================================
