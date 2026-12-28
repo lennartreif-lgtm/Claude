@@ -12,3 +12,6 @@ Fixierter Kommentar: Wer Sixpacks likt, darf bei Bikinis nicht ausrasten. Siehst
 Zahl: Pew Research Center, "Dating and Relationships in the Digital Age", 08.05.2020, 4.860 Erwachsene in den USA, Oktober 2019: 42 % der Frauen und 25 % der Männer in einer Beziehung haben ohne Wissen des Partners in dessen Handy geguckt. Nur im Suchauszug der Pew-Seite gelesen, Seite selbst in der Cloud gesperrt. Im Bild: "Pew Research 2020, Befragte in Beziehungen, USA".
 Satz 1 geändert, damit er zur Story passt ("Ist doch nur ein Like" ist die Ausrede für den eigenen Like).
 Bildunterschrift: Was ist schlimmer: einer, der jeden Bikini likt, oder eine, die sein Handy durchsucht?
+
+28.12.2026, abends: Text mit autor und regisseur überarbeitet (sprechtext_neu.txt), Freigabe des Nutzers offen. Pew-Zahl in mehreren Zweitquellen gleich gefunden (u. a. peekdapp.com/cheating-statistics, hilainie.com/research/texting-statistics): 4.860 Befragte in den USA, Oktober 2019, veröffentlicht 08.05.2020; 42 % der Frauen und 25 % der Männer mit Partner, 18 bis 29 Jahre 52 %. Originalseite von hier gesperrt, also "aus Zweitquellen". Im Bild müssen "Pew 2020, USA" und die 25 % der Männer stehen.
+Neue Schlussfrage für die Bildunterschrift: Was ist schlimmer: ein Gaffer, der Bikinis likt, oder eine Schnüfflerin, die sein Handy durchsucht?

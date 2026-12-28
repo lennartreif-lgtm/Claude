@@ -1,13 +1,12 @@
-[provokation] Halt deine Fresse mit „Ist doch nur ein Like.“
-[provokation] Bei ihm zählst du jeden einzelnen.
-[ertappt] Er likt einen Bikini: zwei Tage Funkstille. Du likst einen Sixpack: „Wegen der Übungen.“
+[provokation] Halt deine Fresse mit deinem Drama. Von wegen „Ich bin nicht eifersüchtig.“
+[provokation] Dein Freund likt ein Bikinifoto, du durchsuchst sein Handy.
+[ertappt] Aber du likst jeden Sixpack. „Wegen der Übungen.“
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[staunen] In einer US-Umfrage haben vier von zehn Frauen heimlich sein Handy durchsucht.
-[staunen] Bei Männern nur jeder vierte.
-[provokation] Und du willst mir was von Vertrauen erzählen?
+[staunen] In einer US-Umfrage haben vier von zehn Frauen heimlich ins Handy vom Partner geguckt.
+[provokation] Und du willst mir erzählen, du bist nicht eifersüchtig?
 [provokation] Likt er, ist es Betrug. Likst du, ist es Motivation. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du Angst hast, dass ihm die andere besser gefällt.
-[provokation] Die Angst hat er beim Sixpack auch.
-[frage] Also: Was ist schlimmer? Einer, der jeden Bikini likt, oder eine, die sein Handy durchsucht?
-[provokation] Und bevor du das nächste Mal sagst:
+[provokation] Und er? Likt nachts Bikinis und nennt dich verrückt.
+[frage] Also: Was ist schlimmer? Ein Gaffer, der Bikinis likt, oder eine Schnüfflerin, die sein Handy durchsucht?
+[provokation] Und bevor du wieder Drama machst:

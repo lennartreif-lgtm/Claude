@@ -30,3 +30,5 @@ Fixierter Kommentar, neu seit 26.12.2026 (ersetzt den alten): Für deine zehn Se
 
 Zahl: Riemer 2019, PLoS ONE, doi 10.1371/journal.pone.0218150, Online-Umfrage unter Hundehaltern, 639 von 1.225 Hunden (52,2 %) mit Angst vor Feuerwerk (gelesen bei PMC6730926). Nicht repräsentativ, darum im Text "In einer Umfrage". Im Bild: "Riemer 2019, 1.225 Hunde, Online-Umfrage".
 Bildunterschrift: Was ist schlimmer: ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?
+
+28.12.2026, abends: Text mit autor und regisseur überarbeitet (sprechtext_neu.txt), Freigabe des Nutzers offen. regisseur hat bei PMC nachgelesen: 639 von 1.225 Hunden (52,2 %), Umfrage international über Hundegruppen bei Facebook. Nie "in Deutschland" sagen, "Umfrage unter Hundehaltern" bleibt drin.
