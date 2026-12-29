@@ -37,3 +37,5 @@ Kanal: 403 Follower (+40 seit gestern Mittag), 28.800 Likes (+3.000), 37 Videos.
 3. Folge: #20 läuft als zweiter Test derselben Bauweise und derselben Zielscheibe. Bleibt auch #20 nach 24 h unter 2.000 Aufrufen, geht #21 (wieder Frauen als Ziel) nicht am 01.01. raus, stattdessen ein Thema, das alle trifft. #18 (Tierliebe) bleibt, #8 mit Tieren hatte 45.300 nach 23,3 h.
 
 Nachtrag 19:01 Uhr: #20 ist seit 15:54 Uhr online, mit der geplanten Bildunterschrift. Nach 3,1 h 584 Aufrufe, 35 Likes (60 je 1.000), 3 Kommentare (5,1), 11 geteilt (18,8). #17 hatte nach 3,3 h 6.761 Aufrufe. #19 steht bei 881 nach 30,2 h, seit Mittag 14 dazu, also ausgelaufen. Urteil über #20 erst nach 24 h (30.12., gegen 16 Uhr). Kanal: 411 Follower, 29.300 Likes.
+
+Nachtrag 30.12.2026, 00:24 Uhr: #20 nach 8,5 h 710 Aufrufe, 50 Likes (70 je 1.000), 10 Kommentare (14,1, eigener fixierter Kommentar evtl. mitgezählt), 11 geteilt (15,5). Kommentarquote so hoch wie bei #8 (14,3), aber nur 126 Aufrufe in den letzten 5,4 h. #19 steht bei 898, #15 bei 42.600 (53 Kommentare). Kanal: 417 Follower, 29.900 Likes.
