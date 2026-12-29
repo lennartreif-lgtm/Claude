@@ -12,7 +12,8 @@ import {Zeile, passt} from './components/Wortbild';
 import {Himmel} from './components/BoellerWelt';
 import {Aufkleber, BierInnen} from './components/SilvesterWelt';
 import type {Rakete} from './components/SilvesterWelt';
-import {GRUEN, Bier, Gelaender, Chips, Likoer, Rahmen, Klebt, Feld, Konfetti, Joint} from './components/KifferWelt';
+import {GRUEN, Bier, Gelaender, Chips, Likoer, Rahmen, Klebt, Feld, Joint, Suff} from './components/KifferWelt';
+import {WhatsAppChat} from './components/AppEcht';
 import {AmKopf} from './components/DoppelWelt';
 import {Weichzug} from './components/Uebergaenge';
 import {Svg, Grund, Um, FigH, FolgenKarte, Korn, sprecher, n1, weich, lin} from './components/Wortbuehne';
@@ -26,7 +27,7 @@ const LT = (DROGEN49_FRAMES - 1) / FPS, fr = (s: number) => Math.round(s * FPS) 
 // ---------- Zeitplan ----------
 const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), SCHWAPP = T(0, 7);
 const BALK = fr(A(1) - 0.3), BALK_E = BALK + 0.5, LEER = [T(1, 1), T(1, 1) + 0.16, T(1, 1) + 0.32], VIER = T(1, 2), APFEL = auf(T(1, 5) + 0.06);
-const KOMMT = fr(A(2) - 0.26), PROB = auf(T(2, 7) + 0.1), DROG = T(3, 2), FEIER = T(3, 4);
+const KOMMT = fr(A(2) - 0.26), PROB = auf(T(2, 7) + 0.1), CHIPS = auf(T(3, 3)), EX = auf(T(3, 4) - 0.12), EX_E = A(4) - 0.1, EXN = [EX + 0.16, EX + 0.62, T(3, 7) + 0.14];
 const KARTE1 = T(4, 0) - 0.04, TIPP1 = T(4, 2) - 0.02;
 const ZOOM = fr(A(5) - 0.34), ZOOM_E = ZOOM + 0.5, TOD = T(5, 6) + 0.1, TOD_E = T(5, 7) + 0.42, TAG = T(5, 8);
 const ABFL = fr(A(6) - 0.32), ABFL_E = ABFL + 0.5, PROB2 = auf(T(6, 6));
@@ -35,7 +36,7 @@ const NORM = auf(T(8, 2) + 0.06), PAPA = T(8, 4) - 0.1, OMA = T(8, 8) - 0.1, KEI
 const NAH = fr(A(11) - 0.3), NAH_E = NAH + 0.5, GRINS = T(11, 6), UNGES = auf(T(11, 9));
 const WAHL = fr(A(12) - 0.32), WAHL_E = WAHL + 0.5, FELDA = T(12, 3) - 0.02, BEK = T(12, 4), BES = T(12, 6);
 const ENDE = fr(A(13) - 0.06), KARTE = ENDE + 0.12, TIPP = T(13, 3), HEIM = LT - 0.42;
-const BLUR: [number, number][] = [[BALK, BALK_E], [KOMMT, KOMMT + 0.45], [ZOOM, ZOOM_E], [ABFL, ABFL_E], [HELL, HELL_E], [FREMD, FREMD_E], [NAH, NAH_E], [WAHL, WAHL_E], [ENDE, ENDE + 0.4]];
+const BLUR: [number, number][] = [[BALK, BALK_E], [ZOOM, ZOOM_E], [ABFL, ABFL_E], [HELL, HELL_E], [FREMD, FREMD_E], [NAH, NAH_E], [WAHL, WAHL_E], [ENDE, ENDE + 0.4]];
 
 // ---------- Grundstellung ----------
 const X = 330, Y = 2010, S = 1.72, DX = 262, DY = 2004, DS = 1.36, KX = 778, KS = 1.3;
@@ -47,13 +48,16 @@ const Ganz: React.FC<{t: number; an: number}> = ({t, an}) => <><Zeile t={t} y={3
 const Apfel: React.FC<{t: number}> = ({t}) => { const d = t - APFEL; return d < 0 ? null : <g transform={`translate(-6 -18) rotate(-7) scale(${n1((0.6 + 0.35 * Math.exp(-d * 16)) * 100) / 100})`}><Aufkleber kopf="100 %" wort="APFELSAFT" /></g>; };
 /** mit: Joint, Rauch und rote Augen (Wunsch des Nutzers) */
 const MitJoint = React.createContext(false);
-const Kiffer: React.FC<{o: Rolle; t: number; x: number; y: number; s: number; halt?: {l?: React.ReactNode; r?: React.ReactNode}}> = (p) => { const mit = React.useContext(MitJoint); return <><FigH wer="kiffer" {...p} />{mit && <AmKopf wer="kiffer" o={p.o} t={p.t} x={p.x} y={p.y} s={p.s} gesicht><Joint t={p.t} /></AmKopf>}</>; };
+const Kiffer: React.FC<{o: Rolle; t: number; w?: number; x: number; y: number; s: number; halt?: {l?: React.ReactNode; r?: React.ReactNode}}> = (p) => { const mit = React.useContext(MitJoint); return <><FigH wer="kiffer" {...p} />{mit && <AmKopf wer="kiffer" o={p.o} t={p.t} w={p.w} x={p.x} y={p.y} s={p.s} gesicht><Joint t={p.w ?? p.t} /></AmKopf>}</>; };
+/** du, angetrunken: rote Nase und Wangen */
+const Du: React.FC<{o: Rolle; t: number; w?: number; x: number; y: number; s: number; m?: number; halt?: {l?: React.ReactNode; r?: React.ReactNode}}> = (p) => <><FigH wer="du" {...p} /><AmKopf wer="du" o={p.o} t={p.t} w={p.w} x={p.x} y={p.y} s={p.s} gesicht><Suff t={p.w ?? p.t} /></AmKopf></>;
 const Problem: React.FC = () => <Aufkleber kopf="ER HAT EIN" wort="PROBLEM" />;
 const SCHATTEN = {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'};
 // ---------- Rollen: eine Geste je Satz ----------
-const DU0: Rolle = {k: 1, ...HAND, r: [{t: -9, a: 'ruhe'}, {t: MIT - 0.1, a: 'offen', dx: -30, d: 0.7}, {t: BALK - 0.1, a: 'ruhe', d: 0.7}], x: [[-9, 0.1], [SCHWAPP, 0.2, 0.4]], miene: [[-9, 'stolz'], [FRESSE - 0.05, 'ertappt', 0.12], [MIT + 0.05, 'stolz', 0.3]]};
-const DU1: Rolle = {k: 2, l: [{t: -9, a: 'gitter', dx: -54}, {t: T(1, 4) - 0.2, a: 'gitter', dx: -185, dy: -112, d: 0.4}, {t: T(2, 2), a: 'gitter', dx: -54, d: 0.7}], r: [{t: -9, a: 'ruhe'}, {t: PROB - 0.52, a: 'klebt', dx: 6, dy: -322, d: 0.5}, {t: PROB + 0.2, a: 'ruhe', d: 0.8}], x: [[-9, 0.1], [T(1, 1) - 0.1, 0.55, 0.5], [T(3, 3) - 0.1, 0, 0.5], [T(4, 2), 0, 0.5]], y: [[-9, 0], [A(1), -0.6, 0.5], [T(1, 1) - 0.1, 0.2, 0.5], [A(2), 0, 0.5]], miene: [[-9, 'stolz'], [A(1), 'froh', 0.4], [APFEL, 'ertappt', 0.15], [A(2) + 0.1, 'genervt', 0.35], [PROB + 0.2, 'stolz', 0.4], [T(3, 3), 'lacht', 0.3], [A(4) - 0.1, 'ertappt', 0.4], [T(4, 5), 'ruhig', 0.5]]};
-const KI1: Rolle = {k: 5, ...TUETE, x: [[-9, 0.2], [T(2, 4), -0.75, 0.45], [T(3, 1), 0.7, 0.45], [T(3, 4), -0.6, 0.5], [A(4), 0, 0.6]], y: [[-9, 0], [PROB + 0.12, -0.9, 0.35], [T(3, 1), -0.4, 0.4], [T(3, 4), 0, 0.5]], miene: [[-9, 'muedefroh'], [PROB, 'ertappt', 0.2], [T(3, 1), 'denkt', 0.4], [T(3, 4), 'muede', 0.4]]};
+const DU0: Rolle = {k: 2, ...HAND, r: [{t: -9, a: 'deutet'}, {t: BALK + 0.1, a: 'ruhe', d: 0.7}], x: [[-9, 0.6], [T(0, 4), -0.1, 0.4]], y: [[-9, 0]], miene: [[-9, 'genervt'], [T(0, 4) - 0.1, 'stolz', 0.3]]};
+const KI0: Rolle = {k: 5, ...TUETE, x: [[-9, -0.6], [SCHWAPP, -0.8, 0.4]], miene: [[-9, 'muedefroh'], [SCHWAPP, 'ertappt', 0.25]]};
+const DU1: Rolle = {k: 2, l: [{t: -9, a: 'gitter', dx: -54}, {t: T(1, 4) - 0.2, a: 'gitter', dx: -185, dy: -112, d: 0.4}, {t: T(2, 2), a: 'gitter', dx: -54, d: 0.7}], r: [{t: -9, a: 'deutet'}, {t: BALK + 0.1, a: 'ruhe', d: 0.7}, {t: PROB - 0.52, a: 'klebt', dx: 6, dy: -322, d: 0.5}, {t: PROB + 0.2, a: 'ruhe', d: 0.8}], x: [[-9, 0.1], [T(1, 1) - 0.1, 0.55, 0.5], [EX - 0.1, 0, 0.5], [T(4, 2), 0, 0.5]], y: [[-9, 0], [A(1), -0.6, 0.5], [T(1, 1) - 0.1, 0.2, 0.5], [A(2), 0, 0.5]], miene: [[-9, 'stolz'], [A(1), 'froh', 0.4], [APFEL, 'ertappt', 0.15], [A(2) + 0.1, 'genervt', 0.35], [PROB + 0.2, 'stolz', 0.4], [EX, 'ertappt', 0.2], [T(4, 5), 'ruhig', 0.5]]};
+const KI1: Rolle = {k: 5, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'tuete'}, {t: CHIPS - 0.3, a: 'tuete', dx: -40, dy: -96, d: 0.4}, {t: EX_E, a: 'tuete', d: 0.6}], x: [[-9, -0.8], [T(1, 2), 0.2, 0.5], [T(2, 4), -0.75, 0.45], [T(3, 1), 0.3, 0.45], [EX_E, -0.6, 0.5]], y: [[-9, 0], [PROB + 0.12, -0.9, 0.35], [T(3, 0), 0.8, 0.4], [EX_E, 0, 0.4]], miene: [[-9, 'ertappt'], [T(1, 5) + 0.1, 'muedefroh', 0.3], [PROB, 'ertappt', 0.2], [T(3, 0), 'muedefroh', 0.3]]};
 const KI6: Rolle = {k: 3, r: [{t: -9, a: 'tuete'}], l: [{t: -9, a: 'ruhe'}, {t: T(6, 2), a: 'schulterz', d: 0.6}, {t: DOPP + 9, a: 'ruhe'}], x: [[-9, 0], [T(6, 2), -0.2, 0.5]], y: [[-9, -0.8], [T(6, 2) - 0.1, 0, 0.5], [PROB2, -0.8, 0.4]], miene: [[-9, 'muede'], [T(6, 2), 'sorge', 0.4], [PROB2, 'ertappt', 0.25]]};
 const DU6: Rolle = {k: 2, ...HAND, ...RU, miene: [[-9, 'ertappt']]};
 const DU7: Rolle = {k: 5, ...HAND, ...RU, x: [[-9, 0.6], [T(7, 2), 0, 0.5]], y: [[-9, 0.9], [T(7, 2), 0, 0.5]], miene: [[-9, 'ernst'], [T(7, 2), 'ertappt', 0.35]]};
@@ -65,23 +69,27 @@ const DU12: Rolle = {k: 1, ...HAND, r: [{t: -9, a: 'ruhe'}, {t: BEK - 0.1, a: 'o
 const KI12: Rolle = {k: 3, r: [{t: -9, a: 'tuete', dy: 50}, {t: WAHL + 0.02, a: 'tuete', d: 0.5}], l: [{t: -9, a: 'ruhe'}], x: [[-9, -0.3], [FELDA, -0.7, 0.5]], y: [[-9, 0.9], [WAHL + 0.02, 0, 0.45], [FELDA - 0.2, -0.5, 0.4], [BEK, 0, 0.4]], miene: [[-9, 'traurig'], [WAHL + 0.05, 'muede', 0.45], [BEK, 'ertappt', 0.2], [BES - 0.1, 'genervt', 0.3]]};
 
 // ---------- 0: der Satz ----------
-const Haken: React.FC<{t: number; v?: number}> = ({t, v = 0}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, z = 1 + 0.04 * cl(t / BALK) * (1 - v);
-  return <Svg>{v <= 0 && <Grund c={rot ? R : P} />}<Um p={[490, 1500]} z={z}><g style={rot ? SCHATTEN : undefined}><FigH wer="du" o={DU0} t={t} x={mix(X, DX, v)} y={mix(Y, DY, v)} s={mix(S, DS, v)} halt={{l: <Bier t={t} ueber={seg(t, SCHWAPP - 0.05, SCHWAPP + 0.6, aus)} kipp={5 * Math.sin((t - SCHWAPP) * 14) * (t > SCHWAPP ? Math.exp(-(t - SCHWAPP) * 4) : 0)} />}} /></g></Um>
+const Haken: React.FC<{t: number}> = ({t}) => { const rot = t >= FRESSE && t < MIT, c = rot ? P : K, z = 1 + 0.035 * seg(t, 0, BALK, lin) + (rot ? 0.05 : 0);
+  return <Svg><Grund c={rot ? R : P} /><Um p={[490, 1500]} z={z}><g style={rot ? SCHATTEN : undefined}><Kiffer o={KI0} t={t} x={KX} y={DY} s={KS} halt={{r: <Chips />}} /><Du o={DU0} t={t} x={DX} y={DY} s={DS} m={spricht(t, T(0, 4), T(0, 7) + 0.4)} halt={{l: <Bier t={t} ueber={seg(t, SCHWAPP - 0.05, SCHWAPP + 0.6, aus)} kipp={5 * Math.sin((t - SCHWAPP) * 14) * (t > SCHWAPP ? Math.exp(-(t - SCHWAPP) * 4) : 0)} />}} /></g></Um>
     {rot ? <><Zeile t={t} y={560} gr={passt('HALT DEINE', 'g', 770)} c={c} w={[['HALT', -9], ['DEINE', -9]]} /><Zeile t={t} y={810} gr={passt('Fresse', 's', 760)} c={c} w={[['Fresse', FRESSE - 0.04, 's']]} /></>
       : t < FRESSE ? <Ganz t={t} an={-9} />
-      : v <= 0 ? <><Zeile t={t} y={320} gr={76} c={c} bis={BALK} w={[['MIT', T(0, 3)]]} /><Satz t={t} c={c} z={[4, 5, 6, 7].map((i) => T(0, i))} /></> : null}</Svg>; };
+      : <><Zeile t={t} y={320} gr={76} c={c} bis={BALK + 1} w={[['MIT', T(0, 3)]]} /><Satz t={t} c={c} z={[4, 5, 6, 7].map((i) => T(0, i))} /></>}</Svg>; };
 
 // ---------- 1 bis 4: Balkon ----------
-const RAK: Rakete[] = [{t: BALK, x: 760, y: 600, r: 330, c: GELB}, {t: BALK + 0.9, x: 250, y: 1010, r: 210}, {t: BALK + 2, x: 870, y: 1010, r: 200, c: GELB}, {t: BALK + 3.3, x: 480, y: 1060, r: 190}, {t: BALK + 4.6, x: 170, y: 1010, r: 200, c: GELB}, {t: FEIER - 0.1, x: 260, y: 960, r: 240, c: GELB}, {t: FEIER + 1.1, x: 900, y: 1180, r: 170}, {t: FEIER + 2.2, x: 90, y: 1160, r: 170, c: GELB}];
-const Zwei: React.FC<{t: number}> = ({t}) => { const k = seg(t, KOMMT, KOMMT + 0.5, weich); return <><Kiffer o={KI1} t={t} x={n1(mix(1480, KX, k))} y={DY} s={KS} halt={{r: <Chips />}} /><FigH wer="du" o={DU1} t={t} x={DX} y={DY} s={DS} m={spricht(t, T(2, 4), T(2, 7) + 0.4)} halt={{l: <><Bier t={t} ueber={0} kipp={6 * Math.sin((t - VIER) * 16) * (t > VIER ? Math.exp(-(t - VIER) * 5) : 0)} /><g transform="translate(127 0)"><Apfel t={t} /></g></>}} /><Klebt t={t} an={PROB} dauer={0.5} glatt a={[600, 1800]} b={[KX - 4, 1386]} s={1.04}><Problem /></Klebt></>; };
+const RAK: Rakete[] = [{t: BALK, x: 760, y: 600, r: 330, c: GELB}, {t: BALK + 0.9, x: 250, y: 1010, r: 210}, {t: BALK + 2, x: 870, y: 1010, r: 200, c: GELB}, {t: BALK + 3.3, x: 480, y: 1060, r: 190}, {t: BALK + 4.6, x: 170, y: 1010, r: 200, c: GELB}, {t: EX - 0.1, x: 260, y: 960, r: 240, c: GELB}, {t: EX + 1.1, x: 900, y: 1180, r: 170}, {t: EX + 2.2, x: 90, y: 1160, r: 170, c: GELB}];
+const Zwei: React.FC<{t: number}> = ({t}) => { return <><Kiffer o={KI1} t={t} x={KX} y={DY} s={KS} halt={{r: <Chips />}} /><Du o={DU1} t={t} x={DX} y={DY} s={DS} m={spricht(t, T(2, 4), T(2, 7) + 0.4)} halt={{l: <><Bier t={t} ueber={0} kipp={6 * Math.sin((t - VIER) * 16) * (t > VIER ? Math.exp(-(t - VIER) * 5) : 0)} /><g transform="translate(127 0)"><Apfel t={t} /></g></>}} /><Klebt t={t} an={PROB} dauer={0.5} glatt a={[600, 1800]} b={[KX - 4, 1386]} s={1.04}><Problem /></Klebt></>; };
+/** Nachts um 03:12: das Handy schiebt sich hoch, drei Nachrichten an die Ex */
+const EXCHAT = ['bist du wach?', 'ich vermis dich', 'bin nich betrunkn'].map((text, i) => ({an: EXN[i], text, zeit: ['03:09', '03:11', '03:12'][i]}));
+const Handy: React.FC<{t: number}> = ({t}) => { const u = aus(cl((t - EX) / 0.3)), v = ein(cl((t - EX_E) / 0.3)); if (u <= 0 || v >= 1) return null;
+  return <div style={{position: 'absolute', left: 130, top: 800, width: 720, height: 1320, borderRadius: 84, background: K, transform: `translateY(${n1(1200 * (1 - u) + 1300 * v)}px) rotate(${n1(-3 + 5 * (1 - u) + 6 * v)}deg)`}}><div style={{position: 'absolute', inset: 18, borderRadius: 68, overflow: 'hidden'}}><WhatsAppChat w={684} h={1284} name="Ex (NICHT SCHREIBEN)" avatar="lena" status="online" uhr="03:12" datum="" gross insel={false} nachrichten={EXCHAT.map(({an, ...m}) => ({...m, von: 'ich' as const, pop: t - an > 1 ? undefined : t - an}))} versatz={-255} /></div></div>; };
 const BalkonSz: React.FC<{t: number}> = ({t}) => { const b1 = T(1, 5) - 0.04, b2 = A(2) - 0.1, b3 = T(2, 4) - 0.1, b4 = A(3) - 0.08, b5 = A(4) - 0.1;
-  return <Svg><Grund c={TIEF} /><Um p={[490, 1560]} z={1 + 0.04 * seg(t, BALK_E, ZOOM, lin)}><Himmel t={t} r={RAK} /><Gelaender y={1560} t={t} leer={[440, 552, 664].map((x, i) => ({x, ab: LEER[i]}))} />{t >= BALK_E && <Zwei t={t} />}<Konfetti t={t} ab={T(3, 3)} x={DX} y={900} b={440} h={900} /></Um>
+  return <Svg><Grund c={TIEF} /><Um p={[490, 1560]} z={1 + 0.04 * seg(t, BALK_E, ZOOM, lin)}><Himmel t={t} r={RAK} /><Gelaender y={1560} t={t} leer={[440, 552, 664].map((x, i) => ({x, ab: LEER[i]}))} /><Zwei t={t} /></Um>
     <Zeile t={t} y={370} gr={passt('UND DEIN', 'g', 640)} c={P} bis={b1} w={[['UND', T(1, 0)], ['DEIN', T(1, 1)]]} /><Zeile t={t} y={590} gr={passt('viertes Bier', 's', 776)} c={GELB} bis={b1} w={[['viertes', T(1, 2) - 0.04, 's'], ['Bier', T(1, 2) - 0.01, 's']]} /><Zeile t={t} y={760} gr={150} c={P} bis={b1} w={[['IST', T(1, 4)]]} />
     <Zeile t={t} y={560} gr={passt('Apfelsaft?', 's', 780)} c={GELB} bis={b2} w={[['Apfelsaft?', T(1, 5), 's']]} />
     <Zeile t={t} y={400} gr={passt('NEBEN DIR', 'g', 740)} c={P} bis={b3} w={[['NEBEN', T(2, 0)], ['DIR', T(2, 1)]]} /><Zeile t={t} y={660} gr={passt('kifft einer.', 's', 770)} c="#B9C48E" bis={b3} w={[['kifft', T(2, 2), 's'], ['einer.', T(2, 3), 's']]} />
     <Zeile t={t} y={400} gr={passt('„DER HAT EIN', 'g', 760)} c={P} bis={b4} w={[['„DER', T(2, 4)], ['HAT', T(2, 5)], ['EIN', T(2, 6)]]} /><Zeile t={t} y={660} gr={passt('Problem.“', 's', 770)} c={ROTH} bis={b4} w={[['Problem.“', T(2, 7), 's']]} />
-    <Zeile t={t} y={390} gr={150} c={P} bis={b5} w={[['ER', T(3, 0)], ['NIMMT', T(3, 1)]]} /><Zeile t={t} y={600} gr={230} c="#B9C48E" bis={b5} w={[['Drogen.', T(3, 2), 's']]} />
-    <Zeile t={t} y={850} gr={150} c={P} bis={b5} w={[['DU', T(3, 3)], ['FEIERST', T(3, 4)]]} /><Zeile t={t} y={1080} gr={270} c={GELB} bis={b5} w={[['nur.', T(3, 5), 's']]} />
+    <Zeile t={t} y={400} gr={passt('SPÄTER ISST ER', 'g', 776)} c={P} bis={EX - 0.02} w={[['SPÄTER', T(3, 0)], ['ISST', T(3, 1)], ['ER', T(3, 2)]]} /><Zeile t={t} y={680} gr={passt('Chips.', 's', 700)} c="#B9C48E" bis={EX - 0.02} w={[['Chips.', T(3, 3) - 0.04, 's']]} />
+    <Zeile t={t} y={390} gr={passt('DU SCHREIBST', 'g', 776)} c={P} bis={b5} w={[['DU', T(3, 4)], ['SCHREIBST', T(3, 5)]]} /><Zeile t={t} y={640} gr={passt('deiner Ex.', 's', 770)} c={ROTH} bis={b5} w={[['deiner', T(3, 6), 's'], ['Ex.', T(3, 7), 's']]} />
     <Zeile t={t} y={560} gr={passt('Folg mir,', 's', 770)} c={ROTH} bis={T(4, 2) + 0.1} w={[['Folg', T(4, 0), 's'], ['mir,', T(4, 1), 's']]} />
     <Zeile t={t} y={320} gr={passt('WENN DU DIE', 'g', 740)} c={P} w={[['WENN', Math.max(T(4, 2), T(4, 2) + 0.13)], ['DU', Math.max(T(4, 3), T(4, 2) + 0.19)], ['DIE', Math.max(T(4, 4), T(4, 2) + 0.25)]]} /><Zeile t={t} y={560} gr={passt('Wahrheit', 's', 776)} c={ROTH} w={[['Wahrheit', T(4, 5), 's']]} /><Zeile t={t} y={710} gr={passt('VERTRÄGST.', 'g', 740)} c={P} w={[['VERTRÄGST.', T(4, 6)]]} />
     <FolgenKarte t={t} an={KARTE1} tipp={TIPP1} weg={99} y={900} /></Svg>; };
@@ -98,7 +106,7 @@ const BierSz: React.FC<{t: number}> = ({t}) => { const neu = t >= TAG, a = neu ?
 const KiffSz: React.FC<{t: number}> = ({t}) => { const b = T(6, 5) - 0.08; return <><Grund c={SAND} /><Um p={[490, 1500]} z={1 + 0.05 * seg(t, ABFL_E, DOPP, lin)}><Kiffer o={KI6} t={t} x={490} y={2010} s={1.5} halt={{r: <Chips />}} /><g transform={`translate(484 1276) rotate(-5) scale(${n1((1.25 + (t > PROB2 ? 0.14 * Math.exp(-(t - PROB2) * 9) * Math.cos((t - PROB2) * 26) : 0)) * 100) / 100})`}><Problem /></g></Um>
   <Zeile t={t} y={360} gr={passt('TROTZDEM HAT', 'g', 776)} c={K} bis={b} w={[['TROTZDEM', T(6, 0)], ['HAT', T(6, 1)]]} /><Zeile t={t} y={490} gr={130} c={K} bis={b} w={[['NUR', T(6, 2)], ['DER', T(6, 3)]]} /><Zeile t={t} y={740} gr={passt('Kiffer', 's', 700)} c="#66703F" bis={b} w={[['Kiffer', T(6, 4), 's']]} />
   <Zeile t={t} y={400} gr={200} c={K} w={[['EIN', T(6, 5)]]} /><Zeile t={t} y={680} gr={passt('Problem.', 's', 776)} c={R} w={[['Problem.', T(6, 6), 's']]} /></>; };
-const RotSz: React.FC<{t: number}> = ({t}) => <Svg><Grund c={R} /><Um p={[490, 1300]} z={1 + 0.24 * seg(t, DOPP, NACHT, lin)}><g style={SCHATTEN}><FigH wer="du" o={DU6} t={t} x={490} y={2010} s={1.7} halt={{l: <Bier t={t} />}} /></g></Um><Zeile t={t} y={400} gr={150} c={P} w={[['DAS', T(6, 7)], ['IST', T(6, 8)]]} /><Zeile t={t} y={660} gr={passt('Doppel-', 's', 776)} c={P} w={[['Doppel-', WORT, 's']]} /><Zeile t={t} y={920} gr={passt('moral.', 's', 720)} c={P} w={[['moral.', WORT + 0.3, 's']]} /></Svg>;
+const RotSz: React.FC<{t: number}> = ({t}) => <Svg><Grund c={R} /><Um p={[490, 1300]} z={1 + 0.24 * seg(t, DOPP, NACHT, lin)}><g style={SCHATTEN}><Du o={DU6} t={t} x={490} y={2010} s={1.7} halt={{l: <Bier t={t} />}} /></g></Um><Zeile t={t} y={400} gr={150} c={P} w={[['DAS', T(6, 7)], ['IST', T(6, 8)]]} /><Zeile t={t} y={660} gr={passt('Doppel-', 's', 776)} c={P} w={[['Doppel-', WORT, 's']]} /><Zeile t={t} y={920} gr={passt('moral.', 's', 720)} c={P} w={[['moral.', WORT + 0.3, 's']]} /></Svg>;
 
 // ---------- 7 bis 11: Warum, dann die Wand mit den Bildern ----------
 const RB = 350, RH = 440, RY = 1140;
@@ -111,7 +119,7 @@ const WandSz: React.FC<{t: number}> = ({t}) => { const h = seg(t, HELL, HELL_E, 
     {f > 0 && <><Rahmen x={kx} y={mix(RY, 960, v)} b={mix(430, 1400, v)} h={mix(480, 2300, v)} hg={HGRUEN} rand={24} dreh={v > 0 ? 0 : schw(FREMD_E - 0.1)}>{w > 0 && <rect width={1080} height={1920} fill={P} opacity={w} />}<Kiffer o={w > 0 ? KI12 : KI10} t={t} x={n1(kfx)} y={n1(kfy)} s={ks} halt={{r: <Chips />}} /></Rahmen>
       {hoch && w <= 0 && t < UNGES - 0.3 && <Klebt t={t} an={SUCHT} a={[940, 1700]} b={[n1(kfx - 3 * ks), n1(kfy - 490 * ks)]} s={ks * 0.98}><Aufkleber kopf="DER IST" wort="SÜCHTIG" /></Klebt>}{!hoch && <Klebt t={t} an={SUCHT} a={[940, 1700]} b={[n1(kfx - 3 * ks), n1(kfy - 490 * ks)]} s={ks * 0.98}><Aufkleber kopf="DER IST" wort="SÜCHTIG" /></Klebt>}
       {t >= UNGES - 0.3 && t < WAHL + 0.4 && <g transform={`translate(0 ${n1(1300 * ein((t - WAHL) / 0.36))})`}><g transform={`translate(${n1(490 - 3 * 1.6)} ${n1(2010 - 490 * 1.6)}) rotate(-5) scale(1.57)`}><Aufkleber kopf="DER IST" wort="SÜCHTIG" /></g><Klebt t={t} an={UNGES} a={[800, 1640]} b={[490, 2010 - 490 * 1.6 + 4]} s={1.6} r={3}><Aufkleber kopf="AUCH NICHT" wort="GESUND" /></Klebt></g>}</>}
-    {(v < 1 || w > 0) && <Um p={[490, 1500]} z={1 + 0.05 * seg(t, NACHT, HELL, lin) * (1 - h)}><FigH wer="du" o={w > 0 ? DU12 : t < HELL ? DU7 : DU8} t={t} x={n1(dx)} y={n1(dy)} s={ds} halt={{l: <Bier t={t} />}} /></Um>}
+    {(v < 1 || w > 0) && <Um p={[490, 1500]} z={1 + 0.05 * seg(t, NACHT, HELL, lin) * (1 - h)}><Du o={w > 0 ? DU12 : t < HELL ? DU7 : DU8} t={t} x={n1(dx)} y={n1(dy)} s={ds} halt={{l: <Bier t={t} />}} /></Um>}
     {w <= 0 && v < 1 && <Klebt t={t} an={NORM} a={[800, 1660]} b={[n1(dx - 4), n1(dy - 478 * ds)]} s={ds * 0.86} r={4}><Aufkleber kopf="GANZ" wort="NORMAL" /></Klebt>}
     <Zeile t={t} y={420} gr={passt('WARUM TUST', 'g', 776)} c={P} bis={HELL + 0.08} w={[['WARUM', T(7, 0)], ['TUST', T(7, 1)]]} /><Zeile t={t} y={700} gr={300} max={740} c={P} bis={HELL + 0.08} w={[['du', T(7, 2), 's'], ['das?', T(7, 3), 's']]} />
     {t > HELL + 0.1 && <><Zeile t={t} y={400} gr={passt('WEIL ALKOHOL', 'g', 776)} c={K} bis={b1} w={[['WEIL', T(8, 0) + 0.06], ['ALKOHOL', T(8, 1)]]} /><Zeile t={t} y={650} gr={passt('normal', 's', 740)} c={R} bis={b1} w={[['normal', T(8, 2), 's']]} /><Zeile t={t} y={800} gr={140} c={K} bis={b1} w={[['IST.', T(8, 3)]]} />
@@ -128,9 +136,10 @@ const WandSz: React.FC<{t: number}> = ({t}) => { const h = seg(t, HELL, HELL_E, 
       <Feld x={290} y={920} wort="BESOFFEN" t={t} pop={FELDA + 0.1} an={BES} weg={0} /><Feld x={690} y={920} wort="BEKIFFT" t={t} pop={FELDA} an={BEK} weg={0} /></>}</Svg>; };
 
 // ---------- 13: Schluss ----------
-const DUE: Rolle = {k: 1, ...HAND, r: [{t: -9, a: 'offen'}, {t: ENDE, a: 'ruhe', d: 0.7}], x: [[-9, 0.75], [ENDE + 0.05, 0.1, 0.7]], miene: [[-9, 'ertappt'], [ENDE + 0.1, 'ruhig', 0.5], [T(13, 4), 'stolz', 0.5]]};
-const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.42, h = LT - 0.27, w = t - LT, u = seg(t, ENDE, ENDE + 0.8, weich), fw = seg(t, ENDE, ENDE + 0.18, lin);
-  return <Svg><Grund c={P} />{u < 1 && <Kiffer o={KI12} t={t} x={n1(mix(KX, 1560, seg(t, ENDE, ENDE + 0.6, weich)))} y={DY} s={KS} halt={{r: <Chips />}} />}<FigH wer="du" o={DUE} t={t} w={w} x={mix(DX, X, u)} y={mix(DY, Y, u)} s={mix(DS, S, u)} halt={{l: <Bier t={w} />}} />
+const DUE: Rolle = {k: 2, ...HAND, r: [{t: -9, a: 'offen'}, {t: ENDE, a: 'ruhe', d: 0.5}, {t: T(13, 4), a: 'deutet', d: 0.7}], x: [[-9, 0.75], [ENDE + 0.05, 0, 0.5], [T(13, 4), 0.6, 0.6]], miene: [[-9, 'ertappt'], [ENDE + 0.1, 'stolz', 0.4], [T(13, 4), 'genervt', 0.4]]};
+const KIE: Rolle = {...KI12, k: 5, x: [[-9, -0.7], [T(13, 1), 0, 0.5], [T(13, 4) + 0.1, -0.6, 0.5]], y: [[-9, 0]], miene: [[-9, 'genervt'], [ENDE + 0.2, 'muedefroh', 0.4]]};
+const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.42, h = LT - 0.27, w = t - LT, fw = seg(t, ENDE, ENDE + 0.18, lin);
+  return <Svg><Grund c={P} /><Kiffer o={KIE} t={t} w={w} x={KX} y={DY} s={KS} halt={{r: <Chips />}} /><Du o={DUE} t={t} w={w} x={DX} y={DY} s={DS} halt={{l: <Bier t={w} />}} />
     <Feld x={290} y={920} wort="BESOFFEN" t={t} pop={FELDA} an={99} weg={fw} /><Feld x={690} y={920} wort="BEKIFFT" t={t} pop={FELDA} an={99} weg={fw} />
     <Zeile t={t} y={380} gr={118} c={K} bis={b} w={[['UND', T(13, 0) + 0.06], ['BEVOR', T(13, 1)], ['DU', T(13, 2)]]} /><Zeile t={t} y={490} gr={92} c={K} bis={b} w={[['DAS', T(13, 3)]]} /><Zeile t={t} y={670} gr={passt('nächste Mal', 's', 770)} c={R} bis={b} spalt={0.2} w={[['nächste', T(13, 4), 's'], ['Mal', T(13, 5), 's']]} /><Zeile t={t} y={800} gr={118} c={K} bis={b} w={[['SAGST:', T(13, 6)]]} />
     <Ganz t={t} an={h} /><FolgenKarte t={t} an={KARTE} tipp={TIPP} weg={HEIM + 0.24} y={985} /></Svg>; };
@@ -139,8 +148,8 @@ const SchlussSz: React.FC<{t: number}> = ({t}) => { const b = LT - 0.42, h = LT 
 const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
   if (t < BALK) return <Haken t={t} />;
   if (t < BALK_E) { const r = 2100 * seg(t, BALK, BALK_E - 0.06, sanft); // die erste Rakete platzt, aus ihr kommt die Nacht
-    return <><Haken t={BALK - 0.001} /><AbsoluteFill style={{clipPath: `circle(${n1(r)}px at 760px 600px)`}}><BalkonSz t={t} /><Haken t={t} v={Math.max(0.001, seg(t, BALK, BALK_E, weich))} /></AbsoluteFill></>; }
-  if (t < ZOOM) return <BalkonSz t={t} />;
+    return <><Haken t={t} /><AbsoluteFill style={{clipPath: `circle(${n1(r)}px at 760px 600px)`}}><BalkonSz t={t} /></AbsoluteFill></>; }
+  if (t < ZOOM) return <><BalkonSz t={t} /><Handy t={t} /></>;
   if (t < ABFL) { const z = seg(t, ZOOM, ZOOM_E, weich); return <>{z < 1 && <BalkonSz t={t} />}<AbsoluteFill style={{clipPath: z < 1 ? `circle(${n1(mix(60, 1950, z))}px at 390px 1730px)` : undefined}}><Svg><BierSz t={t} /></Svg></AbsoluteFill></>; }
   if (t < DOPP) { const u = seg(t, ABFL, ABFL_E, weich); return <Svg><KiffSz t={t} />{u < 1 && <g transform={`translate(0 ${n1(2060 * u)})`}><BierSz t={t} /></g>}</Svg>; }
   if (t < NACHT) return <RotSz t={t} />;
@@ -149,9 +158,9 @@ const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
 
 export const Drogen49: React.FC = () => { const t = useCurrentFrame() / FPS, blur = BLUR.some(([a, b]) => t >= a && t < b);
   return <AbsoluteFill style={{background: P}}><Edel.Provider value><Weichzug an={blur} n={8}><Welt /></Weichzug></Edel.Provider><Korn /><Audio src={staticFile('ep-drogen/mix.wav')} /></AbsoluteFill>; };
-export const DROGEN49_ZEITEN = {FRESSE, MIT, SCHWAPP, BALK, BALK_E, LEER, VIER, APFEL, KOMMT, PROB, DROG, FEIER, KARTE1, TIPP1, ZOOM, ZOOM_E, TOD, TOD_E, TAG, ABFL, ABFL_E, PROB2, DOPP, WORT, NACHT, HELL, HELL_E, PAPA, OMA, KEIN1, KEIN2, FREMD, FREMD_E, SUCHT, NAH, NAH_E, GRINS, UNGES, NORM, WAHL, WAHL_E, FELDA, BEK, BES, ENDE, KARTE, TIPP, HEIM, LT};
+export const DROGEN49_ZEITEN = {FRESSE, MIT, SCHWAPP, BALK, BALK_E, LEER, VIER, APFEL, KOMMT, PROB, CHIPS, EX, EX_E, EXN, KARTE1, TIPP1, ZOOM, ZOOM_E, TOD, TOD_E, TAG, ABFL, ABFL_E, PROB2, DOPP, WORT, NACHT, HELL, HELL_E, PAPA, OMA, KEIN1, KEIN2, FREMD, FREMD_E, SUCHT, NAH, NAH_E, GRINS, UNGES, NORM, WAHL, WAHL_E, FELDA, BEK, BES, ENDE, KARTE, TIPP, HEIM, LT};
 export const CoverDrogen49: React.FC = () => <Edel.Provider value><AbsoluteFill><Svg><Grund c={P} /><text x={540} y={312} textAnchor="middle" fontFamily={F.sans} fontWeight={600} fontSize={36} letterSpacing={10} fill="#8E877C">PSYCHO-FALLE #16</text>
   <Zeile t={9} x={540} y={515} gr={200} max={860} c={K} w={[['BIER', 0], ['IST', 0]]} /><Zeile t={9} x={540} y={675} gr={passt('KEINE DROGE.', 'g', 850)} max={860} c={K} w={[['KEINE', 0], ['DROGE.', 0]]} /><Zeile t={9} x={540} y={900} gr={215} max={820} c={K} w={[['Sagst', 0, 's'], ['DU.', 0, 'g', R]]} /><path d="M 640 934 C 720 918 830 916 934 926" fill="none" stroke={R} strokeWidth={13} strokeLinecap="round" />
-  <FigH wer="kiffer" o={{k: 5, ...TUETE, x: [[-9, -0.7]], miene: [[-9, 'ertappt']]}} t={1.1} x={800} y={2004} s={1.5} halt={{r: <Chips />}} /><FigH wer="du" o={{k: 1, ...HAND, ...RU, x: [[-9, 0.2]], miene: [[-9, 'stolz']]}} t={1.1} x={310} y={2004} s={1.7} halt={{l: <Bier t={1} />}} /><g transform="translate(796 1294) rotate(-5) scale(1.18)"><Problem /></g></Svg></AbsoluteFill></Edel.Provider>;
+  <FigH wer="kiffer" o={{k: 5, ...TUETE, x: [[-9, -0.7]], miene: [[-9, 'ertappt']]}} t={1.1} x={800} y={2004} s={1.5} halt={{r: <Chips />}} /><Du o={{k: 1, ...HAND, ...RU, x: [[-9, 0.2]], miene: [[-9, 'stolz']]}} t={1.1} x={310} y={2004} s={1.7} halt={{l: <Bier t={1} />}} /><g transform="translate(796 1294) rotate(-5) scale(1.18)"><Problem /></g></Svg></AbsoluteFill></Edel.Provider>;
 
 export const Drogen49Joint: React.FC = () => <MitJoint.Provider value><Drogen49 /></MitJoint.Provider>;
