@@ -43,7 +43,7 @@ import {StoryGuck} from './StoryGuck';
 import {StoryTreu} from './StoryTreu';
 import {StoryKlein} from './StoryKlein';
 import {Meldet51, CoverMeldet, MELDET_FRAMES} from './Meldet51';
-import {Drogen49, CoverDrogen49, DROGEN49_FRAMES} from './Drogen49';
+import {Drogen49, Drogen49Joint, CoverDrogen49, DROGEN49_FRAMES} from './Drogen49';
 import {Spass39, CoverSpass, SPASS_FRAMES} from './Spass39';
 import {StickerBild, STICKER} from './components/SpassSticker';
 import {Familie38V} from './Familie38V';
@@ -80,6 +80,7 @@ export const Root: React.FC = () => (
       <Composition id="SilvesterTafel" component={SilvesterTafel} durationInFrames={4} fps={FPS} width={W} height={H} />
       <Composition id="Treu42" component={Treu42} durationInFrames={TREU_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Drogen49" component={Drogen49} durationInFrames={DROGEN49_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Drogen49Joint" component={Drogen49Joint} durationInFrames={DROGEN49_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverDrogen49" component={CoverDrogen49} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="Meldet51" component={Meldet51} durationInFrames={MELDET_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverMeldet" component={CoverMeldet} durationInFrames={1} fps={FPS} width={W} height={H} />

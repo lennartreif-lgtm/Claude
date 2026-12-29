@@ -1,5 +1,5 @@
 {
- "duration": 37.901,
+ "duration": 38.0,
  "platzhalter": false,
  "words": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "text": "„Ich",
-   "start": 1.067,
+   "start": 1.087,
    "end": 1.287,
    "line": 0
   },
@@ -51,639 +51,651 @@
    "line": 0
   },
   {
-   "text": "Silvester.",
-   "start": 2.685,
-   "end": 3.205,
+   "text": "Und",
+   "start": 2.429,
+   "end": 2.682,
    "line": 1
   },
   {
-   "text": "Dein",
-   "start": 3.465,
-   "end": 3.665,
+   "text": "dein",
+   "start": 2.682,
+   "end": 2.862,
    "line": 1
   },
   {
    "text": "viertes",
-   "start": 3.665,
-   "end": 4.125,
+   "start": 2.862,
+   "end": 3.222,
    "line": 1
   },
   {
-   "text": "Bier.",
-   "start": 4.125,
-   "end": 4.385,
+   "text": "Bier",
+   "start": 3.222,
+   "end": 3.442,
+   "line": 1
+  },
+  {
+   "text": "ist",
+   "start": 3.442,
+   "end": 3.702,
+   "line": 1
+  },
+  {
+   "text": "Apfelsaft?",
+   "start": 3.702,
+   "end": 4.242,
    "line": 1
   },
   {
    "text": "Neben",
-   "start": 4.754,
-   "end": 4.987,
+   "start": 4.585,
+   "end": 4.786,
    "line": 2
   },
   {
    "text": "dir",
-   "start": 4.987,
-   "end": 5.147,
+   "start": 4.786,
+   "end": 4.966,
    "line": 2
   },
   {
    "text": "kifft",
-   "start": 5.147,
-   "end": 5.447,
+   "start": 4.966,
+   "end": 5.246,
    "line": 2
   },
   {
    "text": "einer.",
-   "start": 5.447,
-   "end": 5.707,
+   "start": 5.246,
+   "end": 5.526,
    "line": 2
   },
   {
    "text": "„Der",
-   "start": 5.907,
-   "end": 6.207,
+   "start": 5.786,
+   "end": 6.086,
    "line": 2
   },
   {
    "text": "hat",
-   "start": 6.207,
-   "end": 6.387,
+   "start": 6.086,
+   "end": 6.246,
    "line": 2
   },
   {
    "text": "ein",
-   "start": 6.387,
-   "end": 6.527,
+   "start": 6.246,
+   "end": 6.386,
    "line": 2
   },
   {
    "text": "Problem“,",
-   "start": 6.527,
-   "end": 6.907,
+   "start": 6.386,
+   "end": 6.766,
    "line": 2
   },
   {
    "text": "sagst",
-   "start": 7.049,
-   "end": 7.369,
+   "start": 6.913,
+   "end": 7.233,
    "line": 2
   },
   {
    "text": "du.",
-   "start": 7.369,
-   "end": 7.489,
+   "start": 7.233,
+   "end": 7.353,
    "line": 2
   },
   {
    "text": "Er",
-   "start": 7.8,
-   "end": 7.919,
+   "start": 7.692,
+   "end": 7.802,
    "line": 3
   },
   {
    "text": "nimmt",
-   "start": 7.919,
-   "end": 8.119,
+   "start": 7.802,
+   "end": 8.002,
    "line": 3
   },
   {
    "text": "Drogen.",
-   "start": 8.119,
-   "end": 8.479,
+   "start": 8.002,
+   "end": 8.362,
    "line": 3
   },
   {
    "text": "Du",
-   "start": 8.719,
-   "end": 8.939,
+   "start": 8.622,
+   "end": 8.822,
    "line": 3
   },
   {
    "text": "feierst",
-   "start": 8.939,
-   "end": 9.379,
+   "start": 8.822,
+   "end": 9.262,
    "line": 3
   },
   {
    "text": "nur.",
-   "start": 9.379,
-   "end": 9.599,
+   "start": 9.262,
+   "end": 9.482,
    "line": 3
   },
   {
    "text": "Folg",
-   "start": 9.955,
-   "end": 10.269,
+   "start": 9.859,
+   "end": 10.166,
    "line": 4
   },
   {
    "text": "mir,",
-   "start": 10.269,
-   "end": 10.429,
+   "start": 10.166,
+   "end": 10.346,
    "line": 4
   },
   {
    "text": "wenn",
-   "start": 10.529,
-   "end": 10.629,
+   "start": 10.466,
+   "end": 10.526,
    "line": 4
   },
   {
    "text": "du",
-   "start": 10.629,
-   "end": 10.709,
+   "start": 10.526,
+   "end": 10.606,
    "line": 4
   },
   {
    "text": "die",
-   "start": 10.709,
-   "end": 10.809,
+   "start": 10.606,
+   "end": 10.726,
    "line": 4
   },
   {
    "text": "Wahrheit",
-   "start": 10.809,
-   "end": 11.169,
+   "start": 10.726,
+   "end": 11.066,
    "line": 4
   },
   {
    "text": "verträgst.",
-   "start": 11.169,
-   "end": 11.649,
+   "start": 11.066,
+   "end": 11.546,
    "line": 4
   },
   {
    "text": "An",
-   "start": 12.188,
-   "end": 12.325,
+   "start": 12.112,
+   "end": 12.261,
    "line": 5
   },
   {
    "text": "Alkohol",
-   "start": 12.325,
-   "end": 12.845,
+   "start": 12.261,
+   "end": 12.761,
    "line": 5
   },
   {
    "text": "sterben",
-   "start": 12.845,
-   "end": 13.165,
+   "start": 12.761,
+   "end": 13.081,
    "line": 5
   },
   {
    "text": "in",
-   "start": 13.165,
-   "end": 13.285,
+   "start": 13.081,
+   "end": 13.201,
    "line": 5
   },
   {
    "text": "Deutschland",
-   "start": 13.285,
-   "end": 13.585,
+   "start": 13.201,
+   "end": 13.521,
    "line": 5
   },
   {
    "text": "rund",
-   "start": 13.585,
-   "end": 13.945,
+   "start": 13.521,
+   "end": 13.841,
    "line": 5
   },
   {
    "text": "hundertzwanzig",
-   "start": 14.075,
-   "end": 14.283,
+   "start": 13.966,
+   "end": 14.166,
    "line": 5
   },
   {
    "text": "Menschen.",
-   "start": 14.465,
-   "end": 14.965,
+   "start": 14.341,
+   "end": 14.881,
    "line": 5
   },
   {
    "text": "Jeden",
-   "start": 15.205,
-   "end": 15.725,
+   "start": 15.141,
+   "end": 15.661,
    "line": 5
   },
   {
    "text": "Tag.",
-   "start": 15.725,
-   "end": 15.985,
+   "start": 15.661,
+   "end": 15.901,
    "line": 5
   },
   {
    "text": "Trotzdem",
-   "start": 16.288,
-   "end": 16.664,
+   "start": 16.216,
+   "end": 16.589,
    "line": 6
   },
   {
    "text": "hat",
-   "start": 16.664,
-   "end": 16.884,
+   "start": 16.589,
+   "end": 16.809,
    "line": 6
   },
   {
    "text": "nur",
-   "start": 16.884,
-   "end": 17.004,
+   "start": 16.809,
+   "end": 16.929,
    "line": 6
   },
   {
    "text": "der",
-   "start": 17.004,
-   "end": 17.164,
+   "start": 16.929,
+   "end": 17.089,
    "line": 6
   },
   {
    "text": "Kiffer",
-   "start": 17.164,
-   "end": 17.424,
+   "start": 17.089,
+   "end": 17.349,
    "line": 6
   },
   {
    "text": "ein",
-   "start": 17.424,
-   "end": 17.624,
+   "start": 17.349,
+   "end": 17.549,
    "line": 6
   },
   {
    "text": "Problem.",
-   "start": 17.624,
-   "end": 17.944,
+   "start": 17.549,
+   "end": 17.869,
    "line": 6
   },
   {
    "text": "Das",
-   "start": 18.204,
-   "end": 18.464,
+   "start": 18.129,
+   "end": 18.549,
    "line": 6
   },
   {
    "text": "ist",
-   "start": 18.464,
-   "end": 18.704,
+   "start": 18.549,
+   "end": 18.789,
    "line": 6
   },
   {
    "text": "Doppelmoral.",
-   "start": 18.704,
-   "end": 19.284,
+   "start": 18.789,
+   "end": 19.369,
    "line": 6
   },
   {
    "text": "Warum",
-   "start": 19.654,
-   "end": 19.869,
+   "start": 19.775,
+   "end": 19.975,
    "line": 7
   },
   {
    "text": "tust",
-   "start": 19.869,
-   "end": 20.109,
+   "start": 19.975,
+   "end": 20.215,
    "line": 7
   },
   {
    "text": "du",
-   "start": 20.109,
-   "end": 20.189,
+   "start": 20.215,
+   "end": 20.295,
    "line": 7
   },
   {
    "text": "das?",
-   "start": 20.189,
-   "end": 20.409,
+   "start": 20.295,
+   "end": 20.515,
    "line": 7
   },
   {
    "text": "Weil",
-   "start": 20.757,
-   "end": 20.935,
+   "start": 20.885,
+   "end": 21.058,
    "line": 8
   },
   {
    "text": "Alkohol",
-   "start": 20.935,
-   "end": 21.435,
+   "start": 21.058,
+   "end": 21.558,
    "line": 8
   },
   {
    "text": "normal",
-   "start": 21.435,
-   "end": 21.655,
+   "start": 21.558,
+   "end": 21.778,
    "line": 8
   },
   {
    "text": "ist.",
-   "start": 21.655,
-   "end": 21.995,
+   "start": 21.778,
+   "end": 22.118,
    "line": 8
   },
   {
    "text": "Papa",
-   "start": 22.255,
-   "end": 22.655,
+   "start": 22.378,
+   "end": 22.858,
    "line": 8
   },
   {
    "text": "trinkt",
-   "start": 22.655,
-   "end": 23.015,
+   "start": 22.858,
+   "end": 23.238,
    "line": 8
   },
   {
    "text": "jeden",
-   "start": 23.015,
-   "end": 23.235,
+   "start": 23.238,
+   "end": 23.438,
    "line": 8
   },
   {
    "text": "Abend.",
-   "start": 23.235,
-   "end": 23.555,
+   "start": 23.438,
+   "end": 23.758,
    "line": 8
   },
   {
    "text": "Oma",
-   "start": 23.815,
-   "end": 24.155,
+   "start": 24.018,
+   "end": 24.398,
    "line": 8
   },
   {
    "text": "auch.",
-   "start": 24.155,
-   "end": 24.415,
+   "start": 24.398,
+   "end": 24.658,
    "line": 8
   },
   {
    "text": "Aber",
-   "start": 24.717,
-   "end": 25.066,
+   "start": 24.96,
+   "end": 25.304,
    "line": 9
   },
   {
    "text": "die",
-   "start": 25.066,
-   "end": 25.186,
+   "start": 25.304,
+   "end": 25.444,
    "line": 9
   },
   {
    "text": "haben",
-   "start": 25.186,
-   "end": 25.366,
+   "start": 25.444,
+   "end": 25.604,
    "line": 9
   },
   {
    "text": "natürlich",
-   "start": 25.366,
-   "end": 25.686,
+   "start": 25.604,
+   "end": 25.924,
    "line": 9
   },
   {
    "text": "kein",
-   "start": 25.686,
-   "end": 25.886,
+   "start": 25.924,
+   "end": 26.124,
    "line": 9
   },
   {
    "text": "Problem.",
-   "start": 25.886,
-   "end": 26.186,
+   "start": 26.124,
+   "end": 26.444,
    "line": 9
   },
   {
    "text": "Die",
-   "start": 26.406,
-   "end": 26.566,
+   "start": 26.664,
+   "end": 26.824,
    "line": 9
   },
   {
    "text": "kennst",
-   "start": 26.566,
-   "end": 26.846,
+   "start": 26.824,
+   "end": 27.104,
    "line": 9
   },
   {
    "text": "du",
-   "start": 26.846,
-   "end": 26.946,
+   "start": 27.104,
+   "end": 27.184,
    "line": 9
   },
   {
    "text": "ja.",
-   "start": 26.946,
-   "end": 27.106,
+   "start": 27.184,
+   "end": 27.344,
    "line": 9
   },
   {
    "text": "Den",
-   "start": 27.449,
-   "end": 27.564,
+   "start": 27.71,
+   "end": 27.82,
    "line": 10
   },
   {
    "text": "Kiffer",
-   "start": 27.564,
-   "end": 27.824,
+   "start": 27.82,
+   "end": 28.08,
    "line": 10
   },
   {
    "text": "kennst",
-   "start": 27.824,
-   "end": 28.084,
+   "start": 28.08,
+   "end": 28.339,
    "line": 10
   },
   {
    "text": "du",
-   "start": 28.084,
-   "end": 28.184,
+   "start": 28.339,
+   "end": 28.44,
    "line": 10
   },
   {
    "text": "nicht.",
-   "start": 28.184,
-   "end": 28.324,
+   "start": 28.44,
+   "end": 28.6,
    "line": 10
   },
   {
    "text": "Also",
-   "start": 28.584,
-   "end": 28.764,
+   "start": 28.6,
+   "end": 28.882,
    "line": 10
   },
   {
    "text": "ist",
-   "start": 28.764,
-   "end": 28.884,
+   "start": 28.882,
+   "end": 29.002,
    "line": 10
   },
   {
    "text": "er",
-   "start": 28.884,
-   "end": 28.984,
+   "start": 29.002,
+   "end": 29.122,
    "line": 10
   },
   {
    "text": "süchtig.",
-   "start": 28.984,
-   "end": 29.424,
+   "start": 29.122,
+   "end": 29.542,
    "line": 10
   },
   {
    "text": "Und",
-   "start": 29.796,
-   "end": 29.917,
+   "start": 29.88,
+   "end": 30.003,
    "line": 11
   },
   {
    "text": "du",
-   "start": 29.917,
-   "end": 30.037,
+   "start": 30.003,
+   "end": 30.123,
    "line": 11
   },
   {
    "text": "mit",
-   "start": 30.037,
-   "end": 30.197,
+   "start": 30.123,
+   "end": 30.283,
    "line": 11
   },
   {
    "text": "dem",
-   "start": 30.197,
-   "end": 30.337,
+   "start": 30.283,
+   "end": 30.422,
    "line": 11
   },
   {
    "text": "Joint,",
-   "start": 30.337,
-   "end": 30.597,
+   "start": 30.422,
+   "end": 30.663,
    "line": 11
   },
   {
    "text": "grins",
-   "start": 30.687,
-   "end": 30.831,
+   "start": 30.757,
+   "end": 30.909,
    "line": 11
   },
   {
    "text": "nicht.",
-   "start": 30.957,
-   "end": 31.177,
+   "start": 31.043,
+   "end": 31.263,
    "line": 11
   },
   {
    "text": "Gesund",
-   "start": 31.457,
-   "end": 31.737,
+   "start": 31.523,
+   "end": 31.782,
    "line": 11
   },
   {
    "text": "ist",
-   "start": 31.737,
-   "end": 31.897,
+   "start": 31.782,
+   "end": 31.943,
    "line": 11
   },
   {
    "text": "das",
-   "start": 31.897,
-   "end": 32.037,
+   "start": 31.943,
+   "end": 32.083,
    "line": 11
   },
   {
    "text": "auch",
-   "start": 32.037,
-   "end": 32.257,
+   "start": 32.083,
+   "end": 32.303,
    "line": 11
   },
   {
    "text": "nicht.",
-   "start": 32.257,
-   "end": 32.457,
+   "start": 32.303,
+   "end": 32.502,
    "line": 11
   },
   {
    "text": "Also:",
-   "start": 32.788,
-   "end": 33.11,
+   "start": 32.854,
+   "end": 33.19,
    "line": 12
   },
   {
    "text": "Was",
-   "start": 33.31,
-   "end": 33.69,
+   "start": 33.37,
+   "end": 33.77,
    "line": 12
   },
   {
    "text": "ist",
-   "start": 33.69,
-   "end": 33.85,
+   "start": 33.77,
+   "end": 33.91,
    "line": 12
   },
   {
    "text": "schlimmer?",
-   "start": 33.85,
-   "end": 34.19,
+   "start": 33.91,
+   "end": 34.27,
    "line": 12
   },
   {
    "text": "Bekifft",
-   "start": 34.45,
-   "end": 34.89,
+   "start": 34.47,
+   "end": 34.95,
    "line": 12
   },
   {
    "text": "oder",
-   "start": 34.89,
-   "end": 35.116,
+   "start": 34.95,
+   "end": 35.172,
    "line": 12
   },
   {
    "text": "besoffen?",
-   "start": 35.116,
-   "end": 35.536,
+   "start": 35.172,
+   "end": 35.612,
    "line": 12
   },
   {
    "text": "Und",
-   "start": 35.896,
-   "end": 36.112,
+   "start": 35.992,
+   "end": 36.206,
    "line": 13
   },
   {
    "text": "bevor",
-   "start": 36.112,
-   "end": 36.352,
+   "start": 36.206,
+   "end": 36.446,
    "line": 13
   },
   {
    "text": "du",
-   "start": 36.352,
-   "end": 36.472,
+   "start": 36.446,
+   "end": 36.586,
    "line": 13
   },
   {
    "text": "das",
-   "start": 36.472,
-   "end": 36.652,
+   "start": 36.586,
+   "end": 36.746,
    "line": 13
   },
   {
    "text": "nächste",
-   "start": 36.652,
-   "end": 36.892,
+   "start": 36.746,
+   "end": 37.006,
    "line": 13
   },
   {
    "text": "Mal",
-   "start": 36.892,
-   "end": 37.112,
+   "start": 37.006,
+   "end": 37.206,
    "line": 13
   },
   {
    "text": "sagst:",
-   "start": 37.112,
-   "end": 37.492,
+   "start": 37.206,
+   "end": 37.586,
    "line": 13
   }
  ],
@@ -696,210 +708,212 @@
   },
   {
    "art": "ertappt",
-   "text": "Silvester. Dein viertes Bier.",
-   "start": 2.685,
-   "end": 4.385
+   "text": "Und dein viertes Bier ist Apfelsaft?",
+   "start": 2.429,
+   "end": 4.242
   },
   {
    "art": "ertappt",
    "text": "Neben dir kifft einer. „Der hat ein Problem“, sagst du.",
-   "start": 4.754,
-   "end": 7.489
+   "start": 4.585,
+   "end": 7.353
   },
   {
    "art": "provokation",
    "text": "Er nimmt Drogen. Du feierst nur.",
-   "start": 7.8,
-   "end": 9.599
+   "start": 7.692,
+   "end": 9.482
   },
   {
    "art": "provokation",
    "text": "Folg mir, wenn du die Wahrheit verträgst.",
-   "start": 9.955,
-   "end": 11.649
+   "start": 9.859,
+   "end": 11.546
   },
   {
    "art": "fakt",
    "text": "An Alkohol sterben in Deutschland rund hundertzwanzig Menschen. Jeden Tag.",
-   "start": 12.188,
-   "end": 15.985
+   "start": 12.112,
+   "end": 15.901
   },
   {
    "art": "provokation",
    "text": "Trotzdem hat nur der Kiffer ein Problem. Das ist Doppelmoral.",
-   "start": 16.288,
-   "end": 19.284
+   "start": 16.216,
+   "end": 19.369
   },
   {
    "art": "frage",
    "text": "Warum tust du das?",
-   "start": 19.654,
-   "end": 20.409
+   "start": 19.775,
+   "end": 20.515
   },
   {
    "art": "staunen",
    "text": "Weil Alkohol normal ist. Papa trinkt jeden Abend. Oma auch.",
-   "start": 20.757,
-   "end": 24.415
+   "start": 20.885,
+   "end": 24.658
   },
   {
    "art": "provokation",
    "text": "Aber die haben natürlich kein Problem. Die kennst du ja.",
-   "start": 24.717,
-   "end": 27.106
+   "start": 24.96,
+   "end": 27.344
   },
   {
    "art": "provokation",
    "text": "Den Kiffer kennst du nicht. Also ist er süchtig.",
-   "start": 27.449,
-   "end": 29.424
+   "start": 27.71,
+   "end": 29.542
   },
   {
    "art": "provokation",
    "text": "Und du mit dem Joint, grins nicht. Gesund ist das auch nicht.",
-   "start": 29.796,
-   "end": 32.457
+   "start": 29.88,
+   "end": 32.502
   },
   {
    "art": "frage",
    "text": "Also: Was ist schlimmer? Bekifft oder besoffen?",
-   "start": 32.788,
-   "end": 35.536
+   "start": 32.854,
+   "end": 35.612
   },
   {
    "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 35.896,
-   "end": 37.492
+   "start": 35.992,
+   "end": 37.586
   }
  ],
  "ev": {
-  "end": 37.901,
+  "end": 38.0,
   "halt0": 0.0,
   "deine0": 0.24,
   "fresse0": 0.42,
   "mit0": 0.84,
-  "ich0": 1.067,
+  "ich0": 1.087,
   "nehm0": 1.287,
   "keine0": 1.467,
   "drogen0": 1.807,
-  "silvester1": 2.685,
-  "dein1": 3.465,
-  "viertes1": 3.665,
-  "bier1": 4.125,
-  "neben2": 4.754,
-  "dir2": 4.987,
-  "kifft2": 5.147,
-  "einer2": 5.447,
-  "der2": 5.907,
-  "hat2": 6.207,
-  "ein2": 5.447,
-  "problem2": 6.527,
-  "sagst2": 7.049,
-  "du2": 7.369,
-  "er3": 7.8,
-  "nimmt3": 7.919,
-  "drogen3": 8.119,
-  "du3": 8.719,
-  "feierst3": 8.939,
-  "nur3": 9.379,
-  "folg4": 9.955,
-  "mir4": 10.269,
-  "wenn4": 10.529,
-  "du4": 10.629,
-  "die4": 10.709,
-  "wahrheit4": 10.809,
-  "vertraegst4": 11.169,
-  "an5": 12.188,
-  "alkohol5": 12.325,
-  "sterben5": 12.845,
-  "in5": 13.165,
-  "deutschland5": 13.285,
-  "rund5": 13.585,
-  "hundertzwanzig5": 14.075,
-  "menschen5": 14.465,
-  "jeden5": 15.205,
-  "tag5": 15.725,
-  "trotzdem6": 16.288,
-  "hat6": 16.664,
-  "nur6": 16.884,
-  "der6": 17.004,
-  "kiffer6": 17.164,
-  "ein6": 17.424,
-  "problem6": 17.624,
-  "das6": 18.204,
-  "ist6": 18.464,
-  "doppelmoral6": 18.704,
-  "warum7": 19.654,
-  "tust7": 19.869,
-  "du7": 20.109,
-  "das7": 20.189,
-  "weil8": 20.757,
-  "alkohol8": 20.935,
-  "normal8": 21.435,
-  "ist8": 21.655,
-  "papa8": 22.255,
-  "trinkt8": 22.655,
-  "jeden8": 23.015,
-  "abend8": 23.235,
-  "oma8": 23.815,
-  "auch8": 24.155,
-  "aber9": 24.717,
-  "die9": 25.066,
-  "haben9": 25.186,
-  "natuerlich9": 25.366,
-  "kein9": 25.686,
-  "problem9": 25.886,
-  "kennst9": 26.566,
-  "du9": 26.846,
-  "ja9": 26.946,
-  "den10": 27.449,
-  "kiffer10": 27.564,
-  "kennst10": 27.824,
-  "du10": 28.084,
-  "nicht10": 28.184,
-  "also10": 28.584,
-  "ist10": 28.764,
-  "er10": 28.884,
-  "suechtig10": 28.984,
-  "und11": 29.796,
-  "du11": 29.917,
-  "mit11": 30.037,
-  "dem11": 30.197,
-  "joint11": 30.337,
-  "grins11": 30.687,
-  "nicht11": 30.957,
-  "gesund11": 31.457,
-  "ist11": 31.737,
-  "das11": 31.897,
-  "auch11": 32.037,
-  "also12": 32.788,
-  "was12": 33.31,
-  "ist12": 33.69,
-  "schlimmer12": 33.85,
-  "bekifft12": 34.45,
-  "oder12": 34.89,
-  "besoffen12": 35.116,
-  "und13": 35.896,
-  "bevor13": 36.112,
-  "du13": 36.352,
-  "das13": 36.472,
-  "naechste13": 36.652,
-  "mal13": 36.892,
-  "sagst13": 37.112,
+  "und1": 2.467,
+  "dein1": 2.72,
+  "viertes1": 2.9,
+  "bier1": 3.26,
+  "ist1": 3.48,
+  "apfelsaft1": 3.74,
+  "neben2": 4.729,
+  "dir2": 4.93,
+  "kifft2": 5.11,
+  "einer2": 5.39,
+  "der2": 5.93,
+  "hat2": 6.23,
+  "ein2": 5.39,
+  "problem2": 6.53,
+  "sagst2": 7.057,
+  "du2": 7.377,
+  "er3": 7.951,
+  "nimmt3": 8.061,
+  "drogen3": 8.261,
+  "du3": 8.881,
+  "feierst3": 9.081,
+  "nur3": 9.521,
+  "folg4": 10.212,
+  "mir4": 10.519,
+  "wenn4": 10.819,
+  "du4": 10.879,
+  "die4": 10.959,
+  "wahrheit4": 11.079,
+  "vertraegst4": 11.419,
+  "an5": 12.58,
+  "alkohol5": 12.729,
+  "sterben5": 13.229,
+  "in5": 13.549,
+  "deutschland5": 13.669,
+  "rund5": 13.989,
+  "hundertzwanzig5": 14.434,
+  "menschen5": 14.809,
+  "jeden5": 15.609,
+  "tag5": 16.129,
+  "trotzdem6": 16.81,
+  "hat6": 17.183,
+  "nur6": 17.403,
+  "der6": 17.523,
+  "kiffer6": 17.683,
+  "ein6": 17.943,
+  "problem6": 18.143,
+  "das6": 18.723,
+  "ist6": 19.143,
+  "doppelmoral6": 19.383,
+  "warum7": 20.513,
+  "tust7": 20.713,
+  "du7": 20.953,
+  "das7": 21.033,
+  "weil8": 21.747,
+  "alkohol8": 21.92,
+  "normal8": 22.42,
+  "ist8": 22.64,
+  "papa8": 23.24,
+  "trinkt8": 23.72,
+  "jeden8": 24.1,
+  "abend8": 24.3,
+  "oma8": 24.88,
+  "auch8": 25.26,
+  "aber9": 25.86,
+  "die9": 26.204,
+  "haben9": 26.344,
+  "natuerlich9": 26.504,
+  "kein9": 26.824,
+  "problem9": 27.024,
+  "kennst9": 27.724,
+  "du9": 28.004,
+  "ja9": 28.084,
+  "den10": 28.722,
+  "kiffer10": 28.832,
+  "kennst10": 29.092,
+  "du10": 29.351,
+  "nicht10": 29.452,
+  "also10": 29.612,
+  "ist10": 29.894,
+  "er10": 30.014,
+  "suechtig10": 30.134,
+  "und11": 31.012,
+  "du11": 31.135,
+  "mit11": 31.255,
+  "dem11": 31.415,
+  "joint11": 31.554,
+  "grins11": 31.889,
+  "nicht11": 32.175,
+  "gesund11": 32.655,
+  "ist11": 32.914,
+  "das11": 33.075,
+  "auch11": 33.215,
+  "also12": 34.104,
+  "was12": 34.62,
+  "ist12": 35.02,
+  "schlimmer12": 35.16,
+  "bekifft12": 35.72,
+  "oder12": 36.2,
+  "besoffen12": 36.422,
+  "und13": 37.457,
+  "bevor13": 37.671,
+  "du13": 37.911,
+  "das13": 38.051,
+  "naechste13": 38.211,
+  "mal13": 38.471,
+  "sagst13": 38.671,
   "z0": 0.0,
-  "z1": 2.685,
-  "z2": 4.754,
-  "z3": 7.8,
-  "z4": 9.955,
-  "z5": 12.188,
-  "z6": 16.288,
-  "z7": 19.654,
-  "z8": 20.757,
-  "z9": 24.717,
-  "z10": 27.449,
-  "z11": 29.796,
-  "z12": 32.788,
-  "z13": 35.896
+  "z1": 2.467,
+  "z2": 4.729,
+  "z3": 7.951,
+  "z4": 10.212,
+  "z5": 12.58,
+  "z6": 16.81,
+  "z7": 20.513,
+  "z8": 21.747,
+  "z9": 25.86,
+  "z10": 28.722,
+  "z11": 31.012,
+  "z12": 34.104,
+  "z13": 37.457
  }
 }

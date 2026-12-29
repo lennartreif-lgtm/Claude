@@ -1,5 +1,5 @@
 [provokation] Halt deine Fresse mit „Ich nehm keine Drogen.“
-[ertappt] Silvester. Dein viertes Bier.
+[ertappt] Und dein viertes Bier ist Apfelsaft?
 [ertappt] Neben dir kifft einer. „Der hat ein Problem“, sagst du.
 [provokation] Er nimmt Drogen. Du feierst nur.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.

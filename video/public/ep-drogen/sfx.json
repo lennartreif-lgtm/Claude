@@ -30,7 +30,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.4,
+   "t": 2.133,
    "was": "die Nacht geht auf",
    "ziel": -13,
    "probe": "389458",
@@ -41,7 +41,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.44,
+   "t": 2.173,
    "was": "Rakete platzt",
    "ziel": -8,
    "synth": "boom",
@@ -51,7 +51,7 @@
    }
   },
   {
-   "t": 3.665,
+   "t": 2.882,
    "was": "leerer Krug aufs Geländer",
    "ziel": -13,
    "synth": "holz",
@@ -62,7 +62,7 @@
    "raum": 0.15
   },
   {
-   "t": 3.825,
+   "t": 3.042,
    "was": "leerer Krug aufs Geländer",
    "ziel": -13,
    "synth": "holz",
@@ -73,7 +73,7 @@
    "raum": 0.15
   },
   {
-   "t": 3.985,
+   "t": 3.202,
    "was": "leerer Krug aufs Geländer",
    "ziel": -13,
    "synth": "holz",
@@ -84,7 +84,25 @@
    "raum": 0.15
   },
   {
-   "t": 4.5,
+   "t": 3.733,
+   "was": "Etikett Apfelsaft klatscht auf den Krug",
+   "ziel": -6,
+   "synth": "klatscher",
+   "raum": 0.1,
+   "pan": -0.2
+  },
+  {
+   "t": 3.743,
+   "was": "Schlag darunter",
+   "ziel": -11,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 52
+   }
+  },
+  {
+   "t": 4.333,
    "was": "der Kiffer kommt ins Bild",
    "ziel": -15,
    "probe": "389458",
@@ -95,14 +113,14 @@
    "raum": 0.2
   },
   {
-   "t": 6.6,
+   "t": 6.467,
    "was": "Schild PROBLEM",
    "ziel": -6,
    "synth": "stempel",
    "pan": 0.3
   },
   {
-   "t": 6.62,
+   "t": 6.487,
    "was": "Schlag darunter",
    "ziel": -11,
    "synth": "boom",
@@ -112,7 +130,7 @@
    }
   },
   {
-   "t": 8.079,
+   "t": 7.962,
    "was": "Reizwort Drogen",
    "ziel": -16,
    "probe": "402238",
@@ -123,7 +141,7 @@
    "raum": 0.12
   },
   {
-   "t": 8.879,
+   "t": 8.762,
    "was": "Rakete",
    "ziel": -15,
    "synth": "boom",
@@ -133,20 +151,20 @@
    }
   },
   {
-   "t": 8.939,
+   "t": 8.822,
    "was": "Konfetti",
    "ziel": -14,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 9.915,
+   "t": 9.819,
    "was": "Karte springt auf",
    "ziel": -14,
    "synth": "plopp"
   },
   {
-   "t": 10.509,
+   "t": 10.446,
    "was": "Tippen auf Folgen",
    "ziel": -10,
    "treffer": 3.12,
@@ -157,14 +175,14 @@
    "pan": 0.0
   },
   {
-   "t": 10.559,
+   "t": 10.496,
    "was": "gefolgt",
    "ziel": -16,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 11.863,
+   "t": 11.797,
    "was": "Fahrt in den Krug",
    "ziel": -10,
    "probe": "389458",
@@ -175,7 +193,7 @@
    "raum": 0.2
   },
   {
-   "t": 14.175,
+   "t": 14.066,
    "was": "120",
    "ziel": -8,
    "synth": "boom",
@@ -185,7 +203,7 @@
    }
   },
   {
-   "t": 15.205,
+   "t": 15.141,
    "was": "jeden Tag",
    "ziel": -8,
    "synth": "boom",
@@ -195,7 +213,7 @@
    }
   },
   {
-   "t": 15.997,
+   "t": 15.93,
    "was": "Bier läuft ab",
    "ziel": -14,
    "probe": "389458",
@@ -206,20 +224,20 @@
    "raum": 0.2
   },
   {
-   "t": 17.6,
+   "t": 17.533,
    "was": "Schild sitzt",
    "ziel": -9,
    "synth": "stempel"
   },
   {
-   "t": 18.147,
+   "t": 18.047,
    "was": "Bild wird rot",
    "ziel": -7,
    "synth": "plakette",
    "raum": 0.1
   },
   {
-   "t": 18.704,
+   "t": 18.789,
    "was": "Doppelmoral",
    "ziel": -7,
    "synth": "boom",
@@ -229,7 +247,7 @@
    }
   },
   {
-   "t": 20.633,
+   "t": 20.767,
    "was": "es wird hell",
    "ziel": -12,
    "probe": "389458",
@@ -240,13 +258,13 @@
    "raum": 0.2
   },
   {
-   "t": 21.467,
+   "t": 21.6,
    "was": "GANZ NORMAL",
    "ziel": -8,
    "synth": "stempel"
   },
   {
-   "t": 22.455,
+   "t": 22.578,
    "was": "Bild Papa hängt",
    "ziel": -11,
    "synth": "holz",
@@ -257,7 +275,7 @@
    "raum": 0.15
   },
   {
-   "t": 24.015,
+   "t": 24.218,
    "was": "Bild Oma hängt",
    "ziel": -11,
    "synth": "holz",
@@ -268,21 +286,21 @@
    "raum": 0.15
   },
   {
-   "t": 25.667,
+   "t": 25.9,
    "was": "KEIN PROBLEM",
    "ziel": -8,
    "synth": "stempel",
    "pan": -0.35
   },
   {
-   "t": 25.867,
+   "t": 26.1,
    "was": "KEIN PROBLEM",
    "ziel": -8,
    "synth": "stempel",
    "pan": 0.35
   },
   {
-   "t": 27.163,
+   "t": 27.43,
    "was": "Schwenk zum Fremden",
    "ziel": -14,
    "probe": "389458",
@@ -293,13 +311,13 @@
    "raum": 0.2
   },
   {
-   "t": 28.933,
+   "t": 29.1,
    "was": "SÜCHTIG",
    "ziel": -6,
    "synth": "stempel"
   },
   {
-   "t": 28.953,
+   "t": 29.12,
    "was": "Schlag darunter",
    "ziel": -10,
    "synth": "boom",
@@ -309,7 +327,7 @@
    }
   },
   {
-   "t": 29.53,
+   "t": 29.597,
    "was": "Fahrt an den Kiffer",
    "ziel": -12,
    "probe": "389458",
@@ -320,7 +338,7 @@
    "raum": 0.2
   },
   {
-   "t": 30.957,
+   "t": 31.043,
    "was": "grins nicht",
    "ziel": -11,
    "synth": "boom",
@@ -330,13 +348,13 @@
    }
   },
   {
-   "t": 31.867,
+   "t": 31.933,
    "was": "AUCH NICHT GESUND",
    "ziel": -7,
    "synth": "stempel"
   },
   {
-   "t": 32.497,
+   "t": 32.563,
    "was": "beide nebeneinander",
    "ziel": -14,
    "probe": "389458",
@@ -347,21 +365,21 @@
    "raum": 0.2
   },
   {
-   "t": 33.83,
+   "t": 33.89,
    "was": "Feld BEKIFFT",
    "ziel": -16,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 33.93,
+   "t": 33.99,
    "was": "Feld BESOFFEN",
    "ziel": -16,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 34.45,
+   "t": 34.47,
    "was": "BEKIFFT gedrückt",
    "ziel": -9,
    "treffer": 3.12,
@@ -372,7 +390,7 @@
    "pan": 0.3
   },
   {
-   "t": 35.116,
+   "t": 35.172,
    "was": "BESOFFEN gedrückt",
    "ziel": -9,
    "treffer": 3.12,
@@ -383,7 +401,7 @@
    "pan": -0.3
   },
   {
-   "t": 35.933,
+   "t": 36.033,
    "was": "zurück ins erste Bild",
    "ziel": -19,
    "probe": "389458",
@@ -394,13 +412,13 @@
    "raum": 0.2
   },
   {
-   "t": 35.953,
+   "t": 36.053,
    "was": "Karte springt auf",
    "ziel": -17,
    "synth": "plopp"
   },
   {
-   "t": 36.472,
+   "t": 36.586,
    "was": "Tippen auf Folgen",
    "ziel": -13,
    "treffer": 3.12,
@@ -411,7 +429,7 @@
    "pan": 0.0
   },
   {
-   "t": 37.313,
+   "t": 37.413,
    "was": "Karte geht",
    "ziel": -20,
    "probe": "389458",

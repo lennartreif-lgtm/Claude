@@ -15,6 +15,7 @@ wusch(Z.MIT - 0.05, "zurück auf Papier", -18)
 # Balkon
 schlag(Z.BALK + 0.04, "Rakete platzt", -8, 52, 0.6); wusch(Z.BALK, "die Nacht geht auf", -13)
 for i, t in enumerate(Z.LEER): g(t + 0.2, "leerer Krug aufs Geländer", -13, synth="holz", args={"f0": 420 - 40 * i}, pan=-0.1 + 0.12 * i, raum=0.15)
+g(Z.APFEL, "Etikett Apfelsaft klatscht auf den Krug", -6, synth="klatscher", raum=0.1, pan=-0.2); schlag(Z.APFEL + 0.01, "Schlag darunter", -11, 52, 0.5)
 wusch(Z.KOMMT, "der Kiffer kommt ins Bild", -15, (0.7, 0.3)); g(Z.PROB, "Schild PROBLEM", -6, synth="stempel", pan=0.3); schlag(Z.PROB + 0.02, "Schlag darunter", -11)
 reiz(Z.DROG, "Drogen", -16, 0.3); g(Z.FEIER, "Konfetti", -14, synth="plopp", pan=-0.3); schlag(Z.FEIER - 0.06, "Rakete", -15, 55, 0.5)
 g(Z.KARTE1, "Karte springt auf", -14, synth="plopp"); druck(Z.TIPP1, "Tippen auf Folgen"); g(Z.TIPP1 + 0.05, "gefolgt", -16, synth="pling", raum=0.15)

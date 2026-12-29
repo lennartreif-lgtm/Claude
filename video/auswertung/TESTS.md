@@ -5,7 +5,7 @@ Ein Test ändert eine Sache. Er gilt als entschieden, wenn die Kurve der Zuschau
 | Nr. | Video | Was sich ändert | Woran man es sieht | Ergebnis |
 |---|---|---|---|---|
 | 1 | #15 Fremdgehen | kein gesprochener Folg-Satz, 33,8 s statt 36,6 s | Verlust in den letzten 4 s der Bindungskurve. #9 fiel dort von 17 auf etwa 10 % | offen |
-| 2 | #16 | 28,1 s (Ich nehm keine Drogen.) | Abschluss und Sehdauer in Sekunden gegen #9 bis #15 | gebaut, posten am 29.12.2026 |
+| 2 | #16 | neuer Einstieg: ganzer Satz im ersten Bild, Widerspruch ("viertes Bier ist Apfelsaft?") nach 4 s statt 9 s, Aufforderung zum Verschicken in der Bildunterschrift | Bindung nach 3 und 6 s gegen #19, geteilt je 1.000 | gebaut, posten am 30.12.2026 |
 | 3 | #17 Nicht alle Männer. | neuer Schnitt: Wörter groß im Bild statt Untertitelbalken, zwei Schriften, ganze Bilder kippen in Rot und Nacht (Nicht alle Männer., 38 s, zweite Fassung mit ruhigen Figuren und Frauenstimme im Zitat) | Anteil nach 3 s und mittlere Sehdauer gegen #9 bis #16, Shares je 1.000 | veröffentlicht 26.12.2026, 12:19. Nach 1,1 h: 212 Likes, 23 geteilt, 14 gemerkt, 0,8 Kommentare je 1.000, 16,4 s, 13,7 % ganz |
 | 4 | #18 Silvester | "Warum tust du das?" fällt weg, die Erklärung bleibt | Bindung an der Stelle, Kommentare je 1.000 | offen |
 | 4b | #18 Silvester (Fassung 2), ab dann jedes Video | Zuschauerfrage nach 12,5 s statt nach 27 bis 32 s | Kommentare je 1.000, Bindung direkt nach der Frage | offen |

@@ -30,3 +30,10 @@ Fertig am 27.12.2026: video/out/falle16_keine_drogen.mp4 (37,8 s), Titelbild out
 Bildunterschrift: Was ist schlimmer: bekifft oder besoffen? #psychologie #silvester #doppelmoral #alkohol #haltdeinefresse
 
 Fixierter Kommentar: Für mich besoffen. Harmlos ist beides nicht. Wer sieht das anders?
+
+## Fassung vom 29.12.2026 (gilt)
+
+Auftrag des Nutzers: "Ändere es so ab dass es ... viral geht geteilt wird Kommentare entstehen und Follower" und "Mach da kiffer und alles hin das wird nicht gesperrt". Geändert: Zeile 2 heißt "Und dein viertes Bier ist Apfelsaft?" (statt "Silvester. Dein viertes Bier."), erstes Bild zeigt den ganzen Satz mit "Fresse" in Rot, Etikett "100 % Apfelsaft" auf dem Krug, Kiffer mit Joint, Rauch und roten Augen.
+Dateien: out/falle16_apfelsaft.mp4 (mit Joint, Komposition Drogen49Joint), out/falle16_apfelsaft_ohne_joint.mp4 (Reserve, Drogen49). Das Risiko mit dem Für-dich-Feed (Creator Academy, oben) wurde dem Nutzer genannt, er entscheidet.
+Bildunterschrift: Was ist schlimmer: bekifft oder besoffen? Schick das dem mit dem vierten Bier. #psychologie #silvester #doppelmoral #alkohol #haltdeinefresse
+Fixierter Kommentar: Für mich besoffen. Harmlos ist beides nicht. Wer sieht das anders?
