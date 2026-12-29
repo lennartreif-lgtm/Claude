@@ -20,11 +20,12 @@ g(Z.PROB, "Schild PROBLEM", -6, synth="stempel", pan=0.3); schlag(Z.PROB + 0.02,
 reiz(Z.CHIPS, "Chips", -17, 0.3)
 wusch(Z.EX, "Handy schiebt sich hoch", -12, (0.0, 0.0))
 for i, t in enumerate(Z.EXN):
-    g(t, f"Nachricht {i + 1} an die Ex", -11, synth="plopp", raum=0.05)
+    g(t, f"Nachricht {i + 1} an die Ex", -14, synth="plopp", raum=0.05)
     if i: [g(t - 0.3 + k * 0.09, "du tippst", -17, probe="428634", start=3.05, dur=0.1, hp=600) for k in range(3)]
-schlag(Z.EXN[2], "bin nich betrunkn", -10, 46, 0.6); wusch(Z.EX_E, "Handy fällt weg", -16, (0.0, 0.0))
+schlag(Z.EXN[2], "bin nich betrunkn", -14, 46, 0.6); wusch(Z.EX_E, "Handy fällt weg", -16, (0.0, 0.0))
 g(Z.KARTE1, "Karte springt auf", -14, synth="plopp"); druck(Z.TIPP1, "Tippen auf Folgen"); g(Z.TIPP1 + 0.05, "gefolgt", -16, synth="pling", raum=0.15)
 # Im Bier
+wusch(Z.EINER, 'aus einem werden 120', -13, (0.0, 0.0))
 wusch(Z.ZOOM + 0.03, "Fahrt in den Krug", -10, (-0.6, 0.0)); schlag(Z.TOD, "120", -8, 40, 0.9); schlag(Z.TAG, "jeden Tag", -8, 42, 0.8)
 wusch(Z.ABFL + 0.03, "Bier läuft ab", -14, (0.2, -0.2)); g(Z.PROB2, "Schild sitzt", -9, synth="stempel")
 g(Z.DOPP - 0.02, "Bild wird rot", -7, synth="plakette", raum=0.1); schlag(Z.WORT, "Doppelmoral", -7, 42, 0.8)
@@ -33,6 +34,8 @@ wusch(Z.HELL, "es wird hell", -12, (-0.5, 0.5)); g(Z.NORM, "GANZ NORMAL", -8, sy
 g(Z.KEIN1, "KEIN PROBLEM", -8, synth="stempel", pan=-0.35); g(Z.KEIN2, "KEIN PROBLEM", -8, synth="stempel", pan=0.35)
 wusch(Z.FREMD + 0.03, "Schwenk zum Fremden", -14, (0.6, 0.0)); g(Z.SUCHT, "SÜCHTIG", -6, synth="stempel"); schlag(Z.SUCHT + 0.02, "Schlag darunter", -10)
 wusch(Z.NAH + 0.03, "Fahrt an den Kiffer", -12, (0, 0)); schlag(Z.GRINS, "grins nicht", -11, 48, 0.5); g(Z.UNGES, "AUCH NICHT GESUND", -7, synth="stempel")
+wusch(Z.REIN, "Fahrt zu Papa", -16, (0.0, -0.3)); wusch(Z.OMAF, "Schwenk zu Oma", -17, (-0.3, 0.3)); wusch(Z.RAUS, "zurück auf beide", -17, (0.3, 0.0))
+for i in range(4): g(Z.JEDEN - 0.04 + i * 0.12 + 0.16, "leerer Krug", -14, synth="holz", args={"f0": 430 - 35 * i}, raum=0.12)
 # Wahl
 wusch(Z.WAHL + 0.03, "beide nebeneinander", -14, (-0.5, 0.3)); g(Z.FELDA, "Feld BEKIFFT", -16, synth="plopp", pan=0.3); g(Z.FELDA + 0.1, "Feld BESOFFEN", -16, synth="plopp", pan=-0.3)
 druck(Z.BEK, "BEKIFFT gedrückt", -9, 0.3); druck(Z.BES, "BESOFFEN gedrückt", -9, -0.3)

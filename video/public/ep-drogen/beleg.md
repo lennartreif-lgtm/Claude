@@ -31,9 +31,10 @@ Bildunterschrift: Was ist schlimmer: bekifft oder besoffen? #psychologie #silves
 
 Fixierter Kommentar: Für mich besoffen. Harmlos ist beides nicht. Wer sieht das anders?
 
-## Fassung vom 29.12.2026 (gilt)
+## Fassung vom 29.12.2026, spät (gilt)
 
-Auftrag des Nutzers: "Ändere es so ab dass es ... viral geht geteilt wird Kommentare entstehen und Follower" und "Mach da kiffer und alles hin das wird nicht gesperrt". Geändert: Zeile 2 heißt "Und dein viertes Bier ist Apfelsaft?" (statt "Silvester. Dein viertes Bier."), erstes Bild zeigt den ganzen Satz mit "Fresse" in Rot, Etikett "100 % Apfelsaft" auf dem Krug, Kiffer mit Joint, Rauch und roten Augen.
-Dateien: out/falle16_apfelsaft.mp4 (mit Joint, Komposition Drogen49Joint), out/falle16_apfelsaft_ohne_joint.mp4 (Reserve, Drogen49). Das Risiko mit dem Für-dich-Feed (Creator Academy, oben) wurde dem Nutzer genannt, er entscheidet.
-Bildunterschrift: Was ist schlimmer: bekifft oder besoffen? Schick das dem mit dem vierten Bier. #psychologie #silvester #doppelmoral #alkohol #haltdeinefresse
+Auftrag des Nutzers: "nicht 10 von 10, dann muss das Video deutlich besser werden", dazu "Mach da kiffer und alles hin". Zeile 2 heißt "Und dein viertes Bier ist Apfelsaft?", Zeile 4 "Später isst er Chips. Du schreibst deiner Ex." (Vorschlag des autors, ersetzt "Er nimmt Drogen. Du feierst nur.").
+Bild: beide Lager ab Bild 0, "du" betrunken (rote Nase), Nahaufnahme bei "Ich nehm keine Drogen.", Chat an "Ex (NICHT SCHREIBEN)", erst ein Mensch, dann 120, Doppelmoral mit beiden Schildern, Fahrt in die Bilder von Papa und Oma, Frage als Duell Gelb gegen Grün.
+Dateien: out/falle16_v3_ohne_joint.mp4 (Drogen49, rote Augen, kein Joint, empfohlen) und out/falle16_v3_joint.mp4 (Drogen49Joint, mit Joint und Rauch). Titelbild out/falle16_titelbild.png. Abnahme regisseur: Freigabe, 8,6 (Provokation 9, triggert 9, Lager 9, Kommentare 8,5, Verarbeitung 8,5). Alle früheren Dateien falle16_* sind überholt.
+Bildunterschrift: Was ist schlimmer: bekifft oder besoffen? Markier den, der um 3 Uhr der Ex schreibt. #psychologie #silvester #doppelmoral #alkohol #haltdeinefresse
 Fixierter Kommentar: Für mich besoffen. Harmlos ist beides nicht. Wer sieht das anders?

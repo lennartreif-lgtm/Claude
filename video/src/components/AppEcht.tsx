@@ -334,9 +334,11 @@ export const WhatsAppChat: React.FC<{
   gross?: boolean;
   /** Nachrichten um so viele pt nach unten geschoben (sanftes Nachrutschen) */
   versatz?: number;
+  /** Größerer Name im Kopf, dann ohne Anrufzeichen */
+  namePt?: number;
   /** Wortvorschläge der Tastatur, passend zum getippten Text */
   vorschlaege?: string[];
-}> = ({w, h, thema = 'hell', name, avatar = 'mama', herz, status = 'online', nachrichten, uhr = '21:47', datum = 'Heute', ungelesen, eingabe = '', cursor, ohne, insel = true, tastatur = false, gross = false, vorschlaege, versatz = 0}) => {
+}> = ({w, h, thema = 'hell', name, avatar = 'mama', herz, status = 'online', nachrichten, uhr = '21:47', datum = 'Heute', ungelesen, eingabe = '', cursor, ohne, insel = true, tastatur = false, gross = false, vorschlaege, versatz = 0, namePt}) => {
   const WA_PT = gross ? WA_GROSS : WA_NORMAL;
   const eg = gross ? 28 : 16, eh = gross ? 50 : 34, em = 8 + eh / 2; // Eingabe: Schriftgröße, Feldhöhe, Mitte
   const hell = thema === 'hell';
@@ -398,13 +400,13 @@ export const WhatsAppChat: React.FC<{
       {(() => {
         const nx = ungelesen !== undefined ? 96 : 78;
         return <>
-          <text x={nx} y={statusText ? 75 : 84} fontFamily={F.sans} fontWeight={600} fontSize={16.5} fill={c.name}>{name}</text>
+          <text x={nx} y={namePt ? 79 : statusText ? 75 : 84} fontFamily={F.sans} fontWeight={namePt ? 700 : 600} fontSize={namePt ?? 16.5} fill={c.name}>{name}</text>
           {herz && <HerzEmoji x={nx + textBreite(name, 16.5, 600) + 12} y={69.5} s={15} />}
-          {statusText && <text x={nx} y={92} fontFamily={F.sans} fontWeight={400} fontSize={12.5} fill={c.sub}>{statusText}</text>}
+          {statusText && <text x={nx} y={namePt ? 99 : 92} fontFamily={F.sans} fontWeight={400} fontSize={namePt ? 16 : 12.5} fill={c.sub}>{statusText}</text>}
         </>;
       })()}
-      {Ico.video(318, 80, c.ico)}
-      {Ico.telefon(360, 80, c.ico)}
+      {!namePt && Ico.video(318, 80, c.ico)}
+      {!namePt && Ico.telefon(360, 80, c.ico)}
       {/* Eingabeleiste */}
       <rect x={0} y={ly} width={390} height={H - ly} fill={c.leiste} />
       <rect x={0} y={ly} width={390} height={0.5} fill={c.linie} />
