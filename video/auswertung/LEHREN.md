@@ -54,3 +54,8 @@ Screenshots des Nutzers, 30.12.2026, 00:28 Uhr (alle Werte in videos.json). Neue
 Kanalanalyse, neun Screenshots des Nutzers vom 30.12.2026, 00:30 Uhr. Zeitraum 22. bis 28.12.: 194.600 Beitragsaufrufe, 1.600 Profilaufrufe (0,8 je 100 Aufrufe), 28.500 Likes, 2.100 Kommentare, 3.800 geteilt, 91.800 Zuschauer, davon 90.100 neu (98 %). 69 % weiblich, 30 % männlich, 1 % andere.
 - Aktive Zeiten: an allen Tagen Anstieg ab 8 Uhr, ab 12 Uhr bis etwa 22 Uhr ungefähr gleich hoch. 12:15 Uhr bleibt. Spitzen um 0 Uhr am 24., 28. und 29.12. brechen eine Stunde später ein, vermutlich Zählweise, nicht als Postzeit nutzen.
 - Offen: TikTok zählt 2.100 Kommentare in sieben Tagen, an den Videos stehen zusammen nur rund 1.200. Likes und geteilt passen dagegen zusammen. Möglich: gefilterte, gelöschte oder zurückgehaltene Kommentare. Nutzer soll den Kommentarfilter prüfen.
+
+Kommentarkurve, Screenshot vom 30.12.2026, 00:36 Uhr, aus der Grafik abgelesen (etwa): 22.12. 750, 23.12. 860, 24.12. 130, 25.12. 40, 26.12. 140, 27.12. 155, 28.12. 90. Summe rund 2.160, passt zu 2,1K.
+- Die Lücke liegt vor allem bei #8: Am 22. und 23.12. zählte TikTok rund 1.600 Kommentare, unter #8 standen am 23.12. um 23:39 Uhr rund 827, andere Videos hatten da nur wenige. Es fehlt also etwa die Hälfte.
+- 26. bis 28.12. rund 385 gezählt, sichtbar neu nach Schätzung rund 250 (#17, #15, #8). Lücke dort kleiner.
+- Ursache weiter offen (Filter, gelöscht, von TikTok entfernt).
