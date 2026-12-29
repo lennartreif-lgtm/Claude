@@ -27,3 +27,11 @@ Kanal: 363 Follower (+74 seit gestern Mittag), 25.800 Likes (+8.800), 37 Videos.
 1. #15 hält bei den Aufrufen mit #17 mit: 31.400 nach 24,7 h gegen 30.700 nach 24,8 h. Je 1.000 Aufrufe aber 106 Likes gegen 261 und 26,5 geteilt gegen 32,6.
 2. Die frühe Ja-Nein-Frage (11,5 s) hat bei #15 keine Kommentare gebracht: 45 von 31.400, also 1,4 je 1.000, gegen 3,9 bei #17 mit später Frage und 14,3 bei #8. Bei diesen Mengen kein Zufall, das Thema ist aber ein anderes. Folge: bei der neuen Form bleiben (Frage am Ende, zwei Extreme zur Wahl), #19 ist der erste Test.
 3. #17 wächst weiter: von 31.700 (25,3 h) auf 51.300 (48,8 h), Likes je 1.000 stabil bei 261. Ein Angriff mit klarem Vorwurf in den ersten 10 s bringt weiter die meisten Likes.
+
+## 29.12.2026 (13:11 Uhr)
+
+Kanal: 403 Follower (+40 seit gestern Mittag), 28.800 Likes (+3.000), 37 Videos. #20 ist um 13:11 Uhr noch nicht zu sehen.
+
+1. #19 ist in der ersten Testgruppe hängen geblieben: 867 Aufrufe nach 24,3 h (#15: 31.400, #17: 30.700). Je 1.000 Aufrufe 51 Likes (44 Stück) gegen 106 bei #15, 8,1 geteilt (7 Stück) gegen 26,5. Der Abstand bei den Likes ist bei 867 Aufrufen kein Zufall. Ein Kommentar sagt noch nichts, das Ziel 8 je 1.000 ist aber verfehlt.
+2. Ursache offen. Mögliche Gründe: Die Zuschauerinnen, die über #17 kamen, werden hier selbst angegriffen; der Einstieg verliert Leute; die Bildunterschrift war eine andere als geplant ("Erkennst du dich da wieder? Was ist für dich legitim?" statt der Wahl zwischen zwei Extremen). Erst die Bindungskurve trennt das: viel Verlust bis 3 s spricht gegen den Einstieg, gute Bindung bei wenig Likes gegen das Thema.
+3. Folge: #20 läuft als zweiter Test derselben Bauweise und derselben Zielscheibe. Bleibt auch #20 nach 24 h unter 2.000 Aufrufen, geht #21 (wieder Frauen als Ziel) nicht am 01.01. raus, stattdessen ein Thema, das alle trifft. #18 (Tierliebe) bleibt, #8 mit Tieren hatte 45.300 nach 23,3 h.
