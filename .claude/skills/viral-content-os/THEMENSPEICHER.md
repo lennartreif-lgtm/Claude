@@ -245,3 +245,10 @@ Anlass war der Kanal @zukunftgesund (Screenshot des Nutzers). Er ist ohne Anmeld
 - **Moralforderungen** (spende, verzichte, melde dich): Sie erzeugen Trotz und lassen nur eine richtige Antwort zu.
 - **Fitnessstudio-Verträge:** starke Studie (DellaVigna und Malmendier 2006), aber nur nach Rücksprache mit dem Nutzer.
 - **Wacklige Studien** (Fachwissen, vor jeder Nutzung prüfen): Unterschrift oben auf dem Formular macht ehrlich (zurückgezogen), Zehn Gebote gegen Schummeln, Machtposen, Willenskraft als Akku, Stanford-Prison, Handy auf dem Tisch macht dumm. Belegt: Der Zeigarnik-Effekt hält einer Meta-Analyse nicht stand (Ghibellini und Meier 2025).
+
+## Themen für Kommentare und Teilen (30.12.2026, autor)
+1. „Ich bin immer ehrlich.“ Text fertig in video/public/ep-ehrlich, nicht direkt nach #15 posten.
+2. „Ich sag jedem alles ins Gesicht.“ Lästern, sobald Lea auf dem Klo ist.
+3. „Meine Ex ist mir egal.“ Nachts um zwei ihre Story mit dem Zweitaccount gucken.
+4. „Auf mich ist Verlass.“ „Bin in fünf Minuten da“ und noch unter der Dusche.
+5. „Unter Freunden geht's nicht um Geld.“ Zwei Euro fürs Eis einfordern.

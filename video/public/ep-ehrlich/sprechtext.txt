@@ -1,0 +1,12 @@
+[provokation] Halt deine Fresse mit „Ich bin immer ehrlich.“
+[ertappt] Du hast den Freund deiner Besten knutschen sehen. Nur nicht mit ihr.
+[ertappt] Dann kommentierst du ihr Pärchenfoto: „Traumpaar.“
+[provokation] Schweigst du, hältst du dich nur raus. Verschweigt sie dir sowas, ist sie eine Schlange. Das ist Doppelmoral.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[provokation] Und du willst mir was von Ehrlichkeit erzählen?
+[frage] Warum tust du das?
+[ertappt] Weil du Angst hast: Sie glaubt ihm. Und hasst dich.
+[staunen] In Experimenten mochte man den weniger, der schlechte Nachrichten brachte. Obwohl er nichts dafür konnte.
+[provokation] Und du, der sofort petzt? Dir geht's nur ums Drama.
+[frage] Also: Was ist schlimmer? Ein Feigling oder eine Petze?
+[provokation] Und bevor du das nächste Mal sagst:

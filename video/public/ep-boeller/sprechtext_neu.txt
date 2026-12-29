@@ -6,7 +6,7 @@
 [provokation] Und du willst mir was von Tierliebe erzählen?
 [provokation] Knallt einer im Juli: Tierquäler. Knallst du an Silvester: Tradition. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil alle knallen. Da fühlst du dich nicht schuldig.
-[provokation] Und dein Nachbar? Sein Hund kläfft das ganze Jahr. Aber wehe, du knallst einmal.
+[staunen] Weil alle knallen. Da fühlt sich keiner schuldig.
+[provokation] Und du mit Hund, grins nicht. Deiner kläfft das ganze Jahr. Aber wehe, es knallt einmal.
 [frage] Also: Was ist schlimmer? Ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?
 [provokation] Und bevor du das nächste Mal sagst:
