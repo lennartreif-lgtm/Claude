@@ -1,4 +1,4 @@
-# Postplan (Stand 28.12.2026)
+# Postplan (Stand 29.12.2026, 19 Uhr)
 
 Täglich 12:15 Uhr. Reihenfolge ab #22 ist ein Vorschlag, je nach Zahlen von #19 und #20 tauschen.
 
@@ -6,8 +6,8 @@ Täglich 12:15 Uhr. Reihenfolge ab #22 ist ein Vorschlag, je nach Zahlen von #19
 |---|---|---|
 | 27.12. | #15 Ich würde nie fremdgehen. | fertig |
 | 28.12. | #19 Halt deine Fresse mit deiner Doppelmoral. (ep-werte) | online seit 28.12., 12:51 Uhr |
-| 29.12. | #20 Prinzessinnengetue (ep-meldet) | fertig und geliefert: out/paket20_prinzessin.mp4 (Prinzessin gegen Player, Meldet51); paket20_meldet_er_sich.mp4 ist überholt |
-| 30.12. | #16 Ich nehm keine Drogen. | Fertig in neuer Fassung (Drogen49), Titelbild, Bildunterschrift und Kommentar in ep-drogen/beleg.md |
+| 29.12. | #20 Prinzessinnengetue (ep-meldet) | online seit 29.12., 15:54 Uhr. Urteil nach 24 h am 30.12., gegen 16 Uhr |
+| 30.12. | #16 Ich nehm keine Drogen. | fertig: out/falle16_keine_drogen.mp4, out/falle16_titelbild.png, Bildunterschrift und Kommentar in ep-drogen/beleg.md |
 | 31.12. | #18 Tierliebe (ep-boeller) | neuer Text vom Team in sprechtext_neu.txt, Freigabe offen, Video bis 30.12. abends bauen |
 | 01.01. | #21 Drama / Ein Like (ep-like) | neuer Text, Freigabe offen. Erst bauen, wenn #20 nach 24 h über 2.000 Aufrufen liegt, sonst Thema für alle |
 | danach | Jede Frau soll leben (ep-leben), Bester Freund (ep-bester), Männerklo (ep-klo), Ich brauch keinen Mann (ep-keinenmann) | Texte frei, vor dem Bau auf den neuen Aufbau umstellen |
