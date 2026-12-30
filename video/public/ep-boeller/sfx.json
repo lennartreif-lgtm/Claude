@@ -19,7 +19,7 @@
    }
   },
   {
-   "t": 0.8,
+   "t": 0.933,
    "was": "Plakette weg",
    "ziel": -17,
    "probe": "389458",
@@ -74,7 +74,7 @@
    }
   },
   {
-   "t": 4.233,
+   "t": 4.433,
    "was": "Kamera zurück",
    "ziel": -21,
    "probe": "389458",
@@ -594,7 +594,7 @@
    }
   },
   {
-   "t": 36.3,
+   "t": 36.2,
    "was": "Folgen-Karte",
    "ziel": -17,
    "synth": "plopp"
