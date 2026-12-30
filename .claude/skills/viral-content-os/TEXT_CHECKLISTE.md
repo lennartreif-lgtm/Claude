@@ -43,6 +43,7 @@ Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. D
 11c. Alle paar Sekunden etwas Neues, das zur Geschichte gehört: eine Person, ein Zitat, eine Zahl, ein peinliches Bild. Zwei Zeilen hintereinander mit derselben Aussage werden eine.
 11d. Eine Diskussion je Text, und die Antwort auf "Warum tust du das?" nennt deren wirklichen Kern (Nutzer, 27.12.2026, zu #16: "weil einfach Alkohol viel normalisierter ist und das dann nicht als Problem gesehen wird. Das ist ja die Hauptdiskussion"). Das geht vor Punkt 9: Angst nur, wenn sie der echte Grund ist. Nebenthemen fliegen raus (abgelehnt: "Tabak auch. Ihr lügt beide.").
 12. Roter Faden: Jede Zeile folgt aus der davor (deshalb, aber, denn, dann). Jede Person ist eingeführt, jedes "er" eindeutig.
+12b. Wer redet gerade? Nach einer Frage an den Zuschauer klingt ein Zitat wie die Antwort darauf (Nutzer, 30.12.2026, zu #18: "Und wenn deine Freundin fremdgeht?" und danach „Ist Tradition.“ "hört sich das wie eine Antwort an"). Vor die nächste Ausrede gehört dann eine Ansage wie "Nächste Ausrede:". Probe: jede Zeile nur mit der Zeile davor laut lesen.
 13. Nach "Ja? …" und "Nein? …" kommt höchstens noch ein harter Satz, dann der Loop-Satz.
 14. Immer vollständig zeigen, mit "Folg mir, wenn du die Wahrheit verträgst." und "Und bevor du das nächste Mal sagst:".
 15. 30 bis 38 Sekunden, höchstens 115 Wörter, Sätze wie gesprochen.
