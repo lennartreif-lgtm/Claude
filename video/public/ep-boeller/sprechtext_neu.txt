@@ -1,12 +1,12 @@
 [provokation] Halt deine Fresse mit „Ich böller doch nur einmal im Jahr.“
-[provokation] Geht deine Freundin einmal im Jahr fremd, ist das okay?
-[provokation] „Ist aber Tradition.“ Kinder schlagen war auch mal Tradition.
+[provokation] Und wenn deine Freundin nur einmal im Jahr fremdgeht?
+[provokation] „Ist Tradition.“ Kinder schlagen war auch mal Tradition.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[staunen] „Macht doch Spaß.“ Der Notaufnahme nicht. In Berlin arbeiten über fünftausend Retter und Polizisten, statt zu feiern.
-[staunen] „Ich pass doch auf.“ Etwa jeder zweite Augenverletzte stand nur daneben.
-[provokation] „Ist doch erlaubt.“ Klar, geldgeile Firmen verdienen an dir.
-[provokation] Böllert einer im Juli, ist er asozial. An Silvester bist du es. Das ist Doppelmoral.
+[staunen] „Macht Spaß.“ Rund eine Million Leute in Klinik und Pflege schuften an Silvester, statt zu feiern. Die Polizei auch. Und du scheißt drauf.
+[staunen] „Ich pass auf.“ Etwa jeder zweite Augenverletzte stand nur daneben.
+[provokation] „Ist erlaubt.“ Ja, und geldgeile Firmen verdienen an dir.
+[provokation] Böllert einer im Juli, ist er asozial. Böllerst du, ist es Tradition. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du ein Feuerzeug hast. Und kein Argument.
-[frage] Also: Noch eine Ausrede oder einfach scheißegal?
+[frage] Noch eine Ausrede oder einfach scheißegal?
 [provokation] Und bevor du das nächste Mal sagst:
