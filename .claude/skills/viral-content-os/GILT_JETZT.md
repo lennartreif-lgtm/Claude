@@ -1,10 +1,10 @@
-# Gilt jetzt (Stand 27.12.2026)
+# Gilt jetzt (Stand 30.12.2026)
 
 Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTOR_WISSEN.md, MASTERPROMPT.md, den Wissensdateien oder einer Rollenbeschreibung gilt diese Seite. Die älteren Dateien erklären, wie es dazu kam. Geändert wird hier nur nach einem Wunsch des Nutzers oder nach einem ausgewerteten Test (`video/auswertung/TESTS.md`).
 
 ## Text
 
-Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten: 15 Punkte und der Ablauf vom ersten Einfall bis zum Nutzer. Die Regeln hier unten erklären die Punkte im Einzelnen.
+Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten, zuerst den Block "Stand 30.12.2026" (Fragen A bis G, geht den Regeln hier unten vor), dann die 15 Punkte und der Ablauf vom ersten Einfall bis zum Nutzer. Die Regeln hier unten erklären die Punkte im Einzelnen.
 
 - Einstieg: `Halt deine Fresse mit „<Satz, auf den der Zuschauer stolz ist>.“` Zu jedem Text schreibt der autor fünf verschiedene zweite Sätze samt erstem Bild und begründet die Wahl in einer Zeile. Der zweite Satz trifft sofort, ohne Anlauf.
 - Masse und Provokation (Nutzer, 25.12.2026, zu "Die Eins hab ich mir verdient": "Ne was ist daran provokant wir müssen eine große Masse ansprechen"): Das Thema trifft fast jeden in Deutschland, egal ob 17 oder 45, wie bei "Ich liebe Tiere". Reine Schul-, Uni- oder Nischenthemen fallen raus. Die Figur bleibt jung. Der zweite Satz zeigt den Widerspruch sofort als Bild und tut weh. Probe: Würde jemand beleidigt zurückschreiben?

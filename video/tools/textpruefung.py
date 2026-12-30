@@ -30,6 +30,8 @@ def pruefe(p, kurz):
     wahl = next(((i, m) for i, q in enumerate(z) if (m := re.search(r"^Also:.*?(\w+) oder (\w+)[?.]$", q)) and m[2].lower() != "nein"), None)
     # dritte Form: "Was ist schlimmer? Nach Gewicht sortieren oder nach Größe?" mit längeren Antworten
     if not wahl: wahl = next(((i, m) for i, q in enumerate(z) if (m := re.search(r"^Also: Was ist \w+\? (.+?),? oder (.+)\?$", q))), None)
+    # vierte Form seit 30.12.2026: "Noch eine Ausrede oder einfach scheißegal?" im letzten Drittel, ohne "Also:"
+    if not wahl: wahl = next(((i, m) for i, q in reversed(list(enumerate(z))) if i >= len(z) - 3 and (m := re.search(r"^(.+?),? oder (.+)\?$", q))), None)
     a, b = (wahl[1][1], wahl[1][2]) if wahl else ("Ja", "Nein")
     fr = [wahl[0]] if wahl else [i for i, q in enumerate(z) if re.search(r"\?.*Ja oder nein\.", q)]
     if not fr: F.append("Zuschauerfrage fehlt: Ja oder nein. oder eine Wahl zwischen zwei Lagern")

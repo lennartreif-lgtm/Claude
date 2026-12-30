@@ -2,6 +2,20 @@
 
 Zusammengezogen aus allen Rückmeldungen des Nutzers. Der autor füllt sie vor der Abgabe aus, der regisseur prüft jeden Punkt einzeln und schreibt die Textzeile dahinter, die ihn erfüllt. Fehlt ein Punkt, sieht der Nutzer den Text nicht.
 
+## Zuerst prüfen: Stand 30.12.2026 (Nutzer: "dass wir nicht 20 mal den Text aktualisieren müssen")
+
+Geht den älteren Punkten unten vor. Vorlage ist `video/public/ep-boeller/sprechtext_final.txt`. Jede Zeile muss alle sieben Fragen bestehen, sonst sieht der Nutzer den Text nicht.
+
+A. Klarer Gegner: Der Text greift die Leute mit einer Haltung an und macht sie "argumentativ fertig". Die andere Seite wird nur dann auch angegriffen, wenn es keinen klaren Gegner gibt (ändert Punkt 8b und 11e).
+B. Bauweise: Ausrede in Anführungszeichen, ein kurzer Satz schlägt sie, nächste Ausrede. Die Ausreden müssen Leute wirklich sagen. Jedes Gegenargument gegen den besten Konter testen.
+C. Der zweite Satz trifft persönlich und sofort ("Und wenn deine Freundin nur einmal im Jahr fremdgeht?").
+D. Macht das ein 16- bis 25-Jähriger wirklich? (abgelehnt: um elf mit der Polizei drohen)
+E. Versteht man die Zeile allein und beim ersten Hören? (abgelehnt: "Alles gut?", Rückfrage "Was soll alles gut?")
+F. Zahl: bundesweit, belegt, über Menschen, mit einem Vergleich, der sie riesig macht ("Das ist ganz Köln"). Abgelehnt: Vögel, Hunde, 5.000 in Berlin. Sagt der Nutzer etwas, das nicht belegbar ist (Steuern), die belegbare Variante einbauen (Umsatz der Firmen).
+G. Keine persönliche Geschichte zwischen den Argumenten (abgelehnt: Mama im OP). Solche Szenen gehören ins Bild.
+
+Dem Nutzer immer den ganzen Text zeigen, eine Fassung. Länge: 105 bis 115 Wörter. Die Schlussfrage darf zwei Extreme anbieten ("Noch eine Ausrede oder einfach scheißegal?"), "Ja oder nein" ist nicht mehr nötig.
+
 ## Wohin der Kanal will (Nutzer, 27.12.2026)
 Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. Darum zeigen wir zuerst die Doppelmoral von Frauen: Sie fühlen sich gemeint, und Männer kommen dazu. Ziel ist das Gleichgewicht. Danach zeigen wir Doppelmoral überall im Leben. Der analyst prüft nach jedem Video, wer zuschaut und kommentiert. Verschiebt sich das Publikum, verschieben sich Thema und Alter der Lager mit, und diese Seite wird angepasst.
 
@@ -31,7 +45,7 @@ Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. D
 12. Roter Faden: Jede Zeile folgt aus der davor (deshalb, aber, denn, dann). Jede Person ist eingeführt, jedes "er" eindeutig.
 13. Nach "Ja? …" und "Nein? …" kommt höchstens noch ein harter Satz, dann der Loop-Satz.
 14. Immer vollständig zeigen, mit "Folg mir, wenn du die Wahrheit verträgst." und "Und bevor du das nächste Mal sagst:".
-15. 30 bis 36 Sekunden, höchstens 108 Wörter, Sätze wie gesprochen.
+15. 30 bis 38 Sekunden, höchstens 115 Wörter, Sätze wie gesprochen.
 
 ## Neuer Ablauf
 1. Idee zuerst: Der Nutzer bekommt je Thema drei Zeilen (Satz, was du machst und was er macht, die zwei Lager). Erst nach seinem Ja wird geschrieben.
