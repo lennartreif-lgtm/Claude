@@ -49,23 +49,36 @@
   {
    "t": 2.657,
    "was": "Böller knallt, Übergang",
-   "ziel": -3,
+   "ziel": 6,
    "probe": "422079",
-   "dur": 1.1,
-   "weg": 0.8,
-   "raum": 0.12,
+   "dur": 0.9,
+   "weg": 0.7,
+   "raum": 0.3,
    "hp": 45,
-   "duck": 4
+   "duck": 0
+  },
+  {
+   "t": 2.667,
+   "was": "derselbe Knall, tiefer und länger",
+   "ziel": 4,
+   "probe": "422079",
+   "tempo": 0.6,
+   "dur": 0.7,
+   "weg": 0.5,
+   "hp": 40,
+   "duck": 0
   },
   {
    "t": 2.667,
    "was": "Druck darunter",
-   "ziel": -7,
+   "ziel": 2,
    "synth": "boom",
    "args": {
-    "dur": 0.5,
-    "f0": 40
-   }
+    "dur": 0.45,
+    "f0": 52
+   },
+   "weg": 0.25,
+   "duck": 0
   },
   {
    "t": 3.867,
