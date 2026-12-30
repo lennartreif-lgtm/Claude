@@ -9,7 +9,7 @@ Lager B: "Einmal im Jahr. Lasst uns den Spaß." Auslöser: "An Silvester nennst 
 Doppelmoral: im Juli Tierquäler, an Silvester Tradition.
 
 Test 4: "Warum tust du das?" fällt weg. Muss spätestens am 30.12.2026 online sein.
-Zahlen, nur aus Suchauszügen, nicht im Original gelesen, darum nicht im Text: Tasso zählte 376 entlaufene Hunde zum Jahreswechsel 2025/26; YouGov (Auftrag GdP Berlin und innn.it, gemeldet 01.12.2026): 69 % für ein Verbot, 24 % dagegen.
+Stand 26.12., für TASSO überholt (siehe Ergänzung 30.12.). Zahlen, nur aus Suchauszügen: Tasso zählte 376 entlaufene Hunde zum Jahreswechsel 2025/26; YouGov (Auftrag GdP Berlin und innn.it, gemeldet 01.12.2026): 69 % für ein Verbot, 24 % dagegen.
 Bild: Figur klar erwachsen, Böller steht am Boden, nie in der Hand, kein Anzünden als Anleitung.
 
 ## Bildunterschrift (gilt)
@@ -36,3 +36,9 @@ Bildunterschrift: Was ist schlimmer: ein Tierquäler mit Böllern oder eine Spa�
 ## Ergänzung 30.12.2026: Vögel (ersetzt die Hunde-Umfrage im Sprechtext)
 Hoekstra u. a. 2023, Fireworks disturbance across bird communities, Frontiers in Ecology and the Environment, https://doi.org/10.1002/fee.2694. Wetterradar und Vogelzählungen, Niederlande. Abstract gelesen: im Schnitt etwa 1000-mal so viele Vögel im Flug wie in anderen Nächten, bis etwa 10 km Entfernung noch zehnfach erhöht.
 Quelle im Bild: „Hoekstra u. a. 2023, Wetterradar, Niederlande“. Nie „in Deutschland“.
+
+## Ergänzung 30.12.2026: entlaufene Hunde (ersetzt die Vögel, Nutzer: "Die Vögel kann man nicht so relaten")
+TASSO e. V., Pressemitteilung vom 30.10.2026, im Original gelesen: https://www.tasso.net/Presse/Pressemitteilungen/2026/silvester-mit-tier-ueberstehen
+"An keinem anderen Tag im Jahr entlaufen so viele Hunde. Zum Jahreswechsel 2025/2026 waren es 376 entlaufene Hunde: das sind zweieinhalb Mal so viele wie an einem gewöhnlichen Tag."
+Meldungen beim Haustierregister, 31.12. und 1.1. zusammen. Quelle im Bild: "TASSO, 31.12.2025 und 1.1.2026, gemeldete Hunde". TASSO setzt sich für ein Böllerverbot ein, das nicht verschweigen, falls jemand nachfragt.
+Rekord: 667 Hunde am 31.12.2022 und 1.1.2023, normal 88 am Tag (TASSO, 04.01.2023).

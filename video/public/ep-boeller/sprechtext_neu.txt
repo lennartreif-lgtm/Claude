@@ -2,7 +2,7 @@
 [ertappt] An Silvester böllerst du, bis der Nachbarshund unterm Bett zittert.
 [provokation] Im Juli nennst du das Tierquälerei, an Silvester Tradition. Das ist Doppelmoral.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[staunen] Der Hund hat wenigstens ein Bett. Vögel nicht. Laut Studie fliegen in der Silvesternacht tausendmal so viele wie sonst.
+[staunen] Der Hund hat noch Glück. An keinem Tag laufen so viele weg wie an Silvester. Letzten Jahreswechsel fast vierhundert.
 [provokation] Du zündest den nächsten Böller und willst mir was von Tierliebe erzählen?
 [frage] Warum tust du das?
 [staunen] Weil alle knallen. Da fühlt sich keiner schuldig.
