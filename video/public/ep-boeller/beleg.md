@@ -32,3 +32,7 @@ Zahl: Riemer 2019, PLoS ONE, doi 10.1371/journal.pone.0218150, Online-Umfrage un
 Bildunterschrift: Was ist schlimmer: ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?
 
 28.12.2026, abends: Text mit autor und regisseur überarbeitet (sprechtext_neu.txt), Freigabe des Nutzers offen. regisseur hat bei PMC nachgelesen: 639 von 1.225 Hunden (52,2 %), Umfrage international über Hundegruppen bei Facebook. Nie "in Deutschland" sagen, "Umfrage unter Hundehaltern" bleibt drin.
+
+## Ergänzung 30.12.2026: Vögel (ersetzt die Hunde-Umfrage im Sprechtext)
+Hoekstra u. a. 2023, Fireworks disturbance across bird communities, Frontiers in Ecology and the Environment, https://doi.org/10.1002/fee.2694. Wetterradar und Vogelzählungen, Niederlande. Abstract gelesen: im Schnitt etwa 1000-mal so viele Vögel im Flug wie in anderen Nächten, bis etwa 10 km Entfernung noch zehnfach erhöht.
+Quelle im Bild: „Hoekstra u. a. 2023, Wetterradar, Niederlande“. Nie „in Deutschland“.

@@ -1,4 +1,5 @@
 # Belege „Ich bin immer ehrlich“
-Zeile 9: John, Blunden, Liu 2019, „Shooting the messenger“, https://doi.org/10.1037/xge0000586, elf Experimente. Nur die Zusammenfassung über Europe PMC gelesen, Volltext nicht. Es ging nicht um Untreue. Wiederholungen ungeprüft.
-Verworfen: YouGov Großbritannien (75 % wollen es wissen, 53 % würden es sagen), nur aus Suchauszügen bekannt, bei 18- bis 24-Jährigen rund 81 %, für das Publikum irreführend.
-Zeile 8 ist eigener Gedanke, keine Quelle ins Bild.
+Zeile 6: Feldman, Forrest, Happ 2002, Basic and Applied Social Psychology, https://doi.org/10.1207/S15324834BASP2402_8. 121 Studentenpaare, USA, zehn Minuten Kennenlerngespräch. 60 Prozent logen mindestens einmal, vielen fiel es erst beim Ansehen des Videos auf. Zahlen aus Scientific American (https://www.scientificamerican.com/article/fibbing-common-in-everyda/), Abstract über OpenAlex gelesen, Volltext nicht. Ein Teil der Teilnehmer sollte sympathisch oder kompetent wirken und log mehr.
+Quelle im Bild: „Feldman u. a. 2002, USA“.
+Zeile 9 (Sie glaubt ihm) ist eigener Gedanke, keine Quelle ins Bild.
+Verworfen: YouGov Großbritannien (bei 18- bis 24-Jährigen rund 81 %, irreführend), John u. a. 2019 (schwächer als Feldman).
