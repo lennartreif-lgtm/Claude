@@ -59,3 +59,7 @@ Kommentarkurve, Screenshot vom 30.12.2026, 00:36 Uhr, aus der Grafik abgelesen (
 - Die Lücke liegt vor allem bei #8: Am 22. und 23.12. zählte TikTok rund 1.600 Kommentare, unter #8 standen am 23.12. um 23:39 Uhr rund 827, andere Videos hatten da nur wenige. Es fehlt also etwa die Hälfte.
 - 26. bis 28.12. rund 385 gezählt, sichtbar neu nach Schätzung rund 250 (#17, #15, #8). Lücke dort kleiner.
 - Ursache weiter offen (Filter, gelöscht, von TikTok entfernt).
+
+## Aus der Abnahme von #18 (30.12.2026, regisseur)
+
+Schätzung vor dem Posten: Abschluss 8 bis 13 %, größter Verlust in Sekunde 1 bis 2. Für das nächste Video: den Widerspruch als Bild in die ersten 3 s legen, mit Bildwechsel bis 1,5 s. Kleine Figuren größer zeigen. Mehr Abstand zwischen Textzeilen und Quellenangaben.
