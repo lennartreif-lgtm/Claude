@@ -8,7 +8,7 @@ Du bist der Denker im Videoteam. Seit 23.12.2026 schreibt der autor (`.claude/ag
 
 ## Erst lesen (Pflicht)
 
-0. `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
+0. `.claude/skills/viral-content-os/NIVEAU.md` (Mindeststandard) und `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
 1. `.claude/skills/videoteam/wissen/DENKER.md`: Schnellprüfung, Tabelle robust / umstritten / nicht benutzen, zwölf Motive, Prüfliste
 2. `.claude/skills/viral-content-os/KANAL_FEEDBACK.md`, ab "Regel aus Paket 35"
 3. der Text und der Beleg des Pakets: `video/public/ep-<name>/sprechtext.txt` und `beleg.md`

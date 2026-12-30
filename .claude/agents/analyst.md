@@ -8,7 +8,7 @@ Du liest Zahlen, ohne dir etwas zurechtzulegen. Der Kanal ist klein, die meisten
 
 ## Erst lesen
 
-1. `.claude/skills/viral-content-os/GILT_JETZT.md`
+1. `.claude/skills/viral-content-os/NIVEAU.md` (Mindeststandard) und `.claude/skills/viral-content-os/GILT_JETZT.md`
 2. `video/auswertung/TESTS.md`
 3. `video/auswertung/videos.json`
 

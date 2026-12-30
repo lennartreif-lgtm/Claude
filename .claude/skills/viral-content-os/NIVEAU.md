@@ -1,0 +1,58 @@
+# Niveau (Mindeststandard ab 31.12.2026)
+
+Nutzer, 30.12.2026, nach neun Fassungen von #18: "das Niveau erwarte ich doch von Anfang an. Auch für alle folgenden Sachen. Das kann ja nicht sein, dass ich 7-mal sagen muss, mach besser."
+
+Maßstab ist `video/src/Boeller60.tsx`, geliefert als boeller18_v9.mp4. Fassung 1 jedes neuen Videos muss mindestens so gut sein. Der Nutzer bekommt keine Zwischenstände, die eine der Prüfungen unten nicht bestanden haben. Bei Widerspruch zu älteren Dateien gilt diese Seite.
+
+## Warum #18 neun Fassungen brauchte
+
+Vor der Lieferung wurden Standbilder angesehen, die Übergänge aber nie Bild für Bild. Texte wurden Zeile für Zeile auf Zuruf geändert, statt die ganze Fassung laut gegenzulesen. Beides ist jetzt Pflicht vor der ersten Lieferung.
+
+## Text
+
+1. Aufbau: Satz, auf den Leute stolz sind. Ein Gegenschlag, der persönlich trifft. Ausrede, kurzer Schlag, nächste Ausrede. Folg-Satz nach 10 bis 14 s. Eine belegte Zahl, die man sich vorstellen kann ("Das ist ganz Köln"). "Das ist Doppelmoral." Grund. Offene Frage mit zwei überspitzten Antworten. Loop-Satz.
+2. In den ersten 8 Sekunden nur harte Feststellungen. Keine Frage, kein Vorspann wie "Nächste Ausrede:".
+3. Klarer Gegner: eine Haltung, nie eine Gruppe. Jede Ausrede sagen echte Leute wirklich.
+4. Jede Zeile versteht man allein und beim ersten Hören. Jede Zeile wird mit der Zeile davor laut gelesen: Klingt sie wie eine Antwort auf etwas anderes, wird sie umgeschrieben.
+5. Keine persönliche Geschichte zwischen den Argumenten. Solche Szenen gehören ins Bild.
+6. Höchstens 115 Wörter, 30 bis 38 s. Der Nutzer sieht immer den ganzen Text in einer Fassung.
+
+Genaue Prüfliste: TEXT_CHECKLISTE.md.
+
+## Bild
+
+1. Jede Aussage bekommt ein eigenes großes Bild, das man ohne Ton versteht. Beispiel: "statt zu feiern" ist der Arzt im Fenster mit Partyhut und unberührtem Glas.
+2. Wichtige Figuren und Gegenstände füllen mindestens ein Drittel der Bildhöhe. Kleine Figuren werden mit der Kamera herangeholt.
+3. Im ersten Bild echte Dinge zum Thema. Keine Sinnbilder, die man erklären muss.
+4. Bilder zeigen, was in dieser Geschichte wirklich passiert, keine wörtlich genommenen Redewendungen.
+5. Ein Leitmotiv zieht sich durch und verändert sich (in #18 das Schild mit der Ausrede).
+6. Figuren stehen ruhig: eine klare Geste je Satz, 0,7 bis 1,1 s, dann hält die Pose. Alles 2D, Papier, Tusche, Grau, Rot. Rot gehört dem "du".
+7. Hände, Ärmel und Gegenstände wirken nie wie ein zusätzliches Körperteil (Fehler in #18: weiße Hosentaschen).
+
+## Übergänge
+
+1. Jeder Übergang wächst aus einem Gegenstand oder einer Handlung der Szene: Der Böller knallt, das Schild reißt und mit ihm das ganze Bild, die Kartenrückseite wird zur Hauswand, die Münze rollt durchs Bild, das Rot wächst aus dem Kalender.
+2. Verboten: harte Farbschnitte, eine leere Fläche, die geschoben wird, dieselbe Art zweimal im Video.
+3. Dauer 0,4 bis 0,6 s mit weichem Anlauf und Auslauf. Ein Knall darf schneller sein.
+4. Bewegungsunschärfe mit mindestens 16 Teilbildern (`Weichzug n={16}`). Mit 8 sieht man Treppen.
+5. Alte Schrift ist weg, bevor die neue kommt. Schrift liegt nie über laufenden Fenstern, Figuren oder Kanten.
+6. Mindestens ein Übergang in den ersten 3 Sekunden, bei dem man hängen bleibt.
+7. Zu jedem Übergang gehört ein passendes Geräusch.
+
+## Schnitt
+
+1. Stil "Wortbild": Wörter groß, genau zum gesprochenen Wort, ein Reizwort je Satz in der kursiven Serifenschrift.
+2. Höchstens 5 s je Schauplatz, Stillstand höchstens 6 Bilder.
+3. Letztes Bild gleich erstes Bild.
+
+## Pflichtprüfung vor jeder ersten Lieferung
+
+Jeder Punkt wird wirklich ausgeführt, nicht geschätzt.
+
+1. `python3 video/tools/textpruefung.py`, dann den ganzen Text einmal laut gegen die sechs Textpunkte lesen.
+2. Die Übergangsliste steht im Storyboard, bevor gezeichnet wird: Zeit, Gegenstand, woraus er wächst, Geräusch. Doppelte Arten fallen raus.
+3. `bash video/tools/uebergaenge.sh VIDEO.mp4 ZEIT ZEIT …` zeigt jeden Übergang in 12 aufeinanderfolgenden Bildern. Jeder bekommt eine Note, unter 9 von 10 wird er umgebaut.
+4. Jede Szene einmal in voller Größe ansehen. Frage: Versteht man die Aussage ohne Ton und Schrift?
+5. `video/tools/kontrolle.py` ohne Fehler.
+6. Der regisseur nimmt die fertige mp4 ab und kennt den Text vorher nicht. Unter 9 geht das Video zurück, ohne dass der Nutzer es sieht.
+7. Rückmeldet der Nutzer trotzdem etwas, wird es am selben Tag hier und in Notion zur Regel.

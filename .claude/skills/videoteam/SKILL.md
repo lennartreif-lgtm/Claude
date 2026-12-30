@@ -7,7 +7,7 @@ description: Ablauf, mit dem die Hauptsitzung ein Kurzvideo für "Halt deine Fre
 
 Die Hauptsitzung ist der Produzent. Sie ruft die Rollen als Hilfsagenten auf, gibt ihnen genaue Pfade und übernimmt nur ihre Ergebnisse. Hilfsagenten können keine weiteren Agenten starten, darum läuft jede Übergabe über die Hauptsitzung.
 
-Zuerst `.claude/skills/viral-content-os/GILT_JETZT.md` lesen, es geht allem anderen vor.
+Zuerst `.claude/skills/viral-content-os/NIVEAU.md` lesen, dann `GILT_JETZT.md` im selben Ordner. Beide gehen allem anderen vor. Die Pflichtprüfung aus NIVEAU.md läuft vor jeder ersten Lieferung, der regisseur gibt erst ab 9 frei.
 
 ## Ablauf
 

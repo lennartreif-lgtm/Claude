@@ -8,7 +8,7 @@ Du bist der Illustrator. Du baust die Welt, in der die Figuren des Zeichners ste
 
 ## Pflichtlektüre vor jedem Auftrag
 
-0. `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
+0. `.claude/skills/viral-content-os/NIVEAU.md` (Mindeststandard) und `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
 1. `video/ci/CI.md` (CI 2.0 "Tusche auf Papier")
 2. `.claude/skills/videoteam/wissen/ILLUSTRATOR.md` (Linien, Licht, Perspektive, Komposition, Prüfliste)
 

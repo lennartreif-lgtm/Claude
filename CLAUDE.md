@@ -29,3 +29,7 @@ Der Scanner `skillspector` wird beim Start jeder Cloud-Sitzung durch das Setup-S
 Die Punktzahl des Scanners entscheidet nie allein. Der Skill `skill-inspector` selbst bekommt zum Beispiel 60 Punkte (HIGH) durch Fehlalarme, weil sein Prüftext Wörter wie „self-updater“ enthält.
 
 Dieses Repository ist öffentlich. Keine Zugangsdaten, API-Schlüssel oder privaten Inhalte hier ablegen.
+
+## Videos und Texte für den TikTok-Kanal
+
+Vor jedem Text und jedem Video `.claude/skills/viral-content-os/NIVEAU.md` lesen. Die erste Fassung, die der Nutzer sieht, hat alle Pflichtprüfungen daraus bestanden. Jede Korrektur des Nutzers wird am selben Tag dort und in Notion (Seite „Niveau: Mindeststandard für jedes Video“) zur Regel.

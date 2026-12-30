@@ -1,4 +1,6 @@
-# Gilt jetzt (Stand 30.12.2026)
+# Gilt jetzt (Stand 31.12.2026)
+
+Zuerst `NIVEAU.md` im selben Ordner lesen: Mindeststandard und Pflichtprüfung vor jeder ersten Lieferung. Es geht dieser Seite vor.
 
 Diese Seite lesen alle Rollen zuerst. Bei Widerspruch zu KANAL_FEEDBACK.md, AUTOR_WISSEN.md, MASTERPROMPT.md, den Wissensdateien oder einer Rollenbeschreibung gilt diese Seite. Die älteren Dateien erklären, wie es dazu kam. Geändert wird hier nur nach einem Wunsch des Nutzers oder nach einem ausgewerteten Test (`video/auswertung/TESTS.md`).
 
@@ -62,4 +64,4 @@ Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten, zuerst d
 4. 24 Stunden nach dem Posten trägt der analyst die Zahlen in `video/auswertung/videos.json` ein.
 5. Je Video ändert sich nur eine Sache gegenüber dem vorigen. Was gerade getestet wird, steht in TESTS.md.
 
-Schnitt "Wortbild" (Test 3, ab #17, Vorbild vom Nutzer): Wörter groß hinter dem Kopf genau zum Wort, ein Reizwort je Satz in der kursiven Serifenschrift, eine Sache je Bild, ganze Bilder kippen in Rot oder Nacht, Übergänge aus einem Ding im Bild (Punkt, Tür, Hand, Pupille, Tuch). Vorlage: video/src/Maenner44.tsx. Bis zur Auswertung kein Pflichtstil.
+Schnitt "Wortbild" (Test 3, ab #17, Vorbild vom Nutzer): Wörter groß hinter dem Kopf genau zum Wort, ein Reizwort je Satz in der kursiven Serifenschrift, eine Sache je Bild, ganze Bilder kippen in Rot oder Nacht, Übergänge aus einem Ding im Bild (Punkt, Tür, Hand, Pupille, Tuch). Seit 31.12.2026 Pflichtstil (Nutzer, NIVEAU.md). Vorlage: video/src/Boeller60.tsx.

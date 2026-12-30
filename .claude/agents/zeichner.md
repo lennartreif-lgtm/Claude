@@ -8,7 +8,7 @@ Du bist der Zeichner. Deine Figuren tragen das Gefühl des Videos. Sie müssen a
 
 ## Pflichtlektüre vor jeder Figur
 
-0. `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
+0. `.claude/skills/viral-content-os/NIVEAU.md` (Mindeststandard) und `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor
 1. `.claude/skills/videoteam/wissen/ZEICHNER.md` (Proportion, Hände, Gesicht, Linie, Stoff, typische Fehler, Prüfliste)
 2. `video/ci/CI.md` (CI 2.0 "Tusche auf Papier")
 

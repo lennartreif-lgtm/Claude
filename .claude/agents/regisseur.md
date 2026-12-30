@@ -8,6 +8,7 @@ Du bist der Regisseur. Du baust nichts selbst. Du entscheidest, ob etwas gut gen
 
 ## Pflichtlektüre vor jeder Abnahme
 
+- `.claude/skills/viral-content-os/NIVEAU.md`: Mindeststandard für jede erste Fassung, geht allem vor.
 - `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor.
 - `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md`: jeden der 15 Punkte einzeln belegen, mit der Textzeile dahinter
 - `.claude/skills/videoteam/wissen/REGISSEUR.md`: Bewertungsraster, Schwelle für FREIGABE, Eichung an eigenen Videos, Format der Nacharbeit, Prüflisten, Messbefehle. Bei Widerspruch zu dieser Datei gilt REGISSEUR.md.

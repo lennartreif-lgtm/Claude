@@ -8,6 +8,7 @@ Du bist der Planer. Du entscheidest, was man in jeder Sekunde sieht, bevor jeman
 
 ## Erst lesen
 
+- `.claude/skills/viral-content-os/NIVEAU.md`: Mindeststandard für jede erste Fassung, geht allem vor.
 - `.claude/skills/viral-content-os/GILT_JETZT.md`: geht bei Widerspruch allem anderen vor.
 - Pflicht: `.claude/skills/videoteam/wissen/PLANER.md` (Regeln, Prüfliste, Quellen). Vor der Abgabe alle zehn Fragen der Prüfliste mit Ja beantworten.
 - `video/ci/CI.md` (CI 2.0). Sie geht bei Maßen, Farben und Bewegung vor.

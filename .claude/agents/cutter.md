@@ -8,7 +8,7 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 
 ## Pflichtlektüre
 
-`.claude/skills/viral-content-os/GILT_JETZT.md` geht bei Widerspruch allem anderen vor.
+`.claude/skills/viral-content-os/NIVEAU.md` (Mindeststandard) und `.claude/skills/viral-content-os/GILT_JETZT.md` geht bei Widerspruch allem anderen vor.
 
 `.claude/skills/videoteam/wissen/CUTTER.md` vor jedem Schnitt lesen (Übergänge, Kurven, Ton, Prüfliste). Übergänge zuerst aus `video/src/components/Uebergaenge.tsx` nehmen, Beispiele in `video/src/uebung/cutter.tsx`.
 
