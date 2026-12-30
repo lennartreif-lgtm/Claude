@@ -13,7 +13,7 @@ def karte(t, was, ziel=-11, pan=0.3): g(t, was, ziel, synth="klatscher", raum=0.
 g(Z.FRESSE - 0.02, "Plakette drückt die Karte platt", -6, synth="plakette", raum=0.1); schlag(Z.FRESSE, "Schlag darunter", -8)
 wusch(Z.MIT, "Plakette weg", -17, (0.2, 0.0)); g(Z.TROTZ, "Karte springt wieder auf", -13, synth="plopp", pan=0.3)
 # Chat
-wusch(Z.REIN, "in die Karte", -11, (0.4, 0.0)); g(Z.NACHR, "Handy vibriert", -9, probe="403565", start=0.22, dur=0.42, weg=0.12); g(Z.NACHR, "Nachricht von ihr", -15, synth="pling", raum=0.1); schlag(Z.NACHR, "Schlag darunter", -14, 50, 0.4)
+g(Z.REIN - 0.12, "Zündschnur zischt", -15, probe="402238", start=0.12, dur=0.42, weg=0.05, pan=0.3); g(Z.BUMM - 0.01, "Böller knallt, Übergang", -3, probe="422079", dur=1.1, weg=0.8, raum=0.12, hp=45, duck=4); schlag(Z.BUMM, "Druck darunter", -7, 40, 0.5); g(Z.NACHR, "Handy vibriert", -9, probe="403565", start=0.22, dur=0.42, weg=0.12); g(Z.NACHR, "Nachricht von ihr", -15, synth="pling", raum=0.1); schlag(Z.NACHR, "Schlag darunter", -14, 50, 0.4)
 wusch(Z.RAUS, "Kamera zurück", -21, (0.0, 0.3)); schlag(Z.FREMD, "fremdgeht", -17, 44, 0.5)
 karte(Z.KLATSCH, "Schild TRADITION aufs Handy", -8); wusch(Z.TAFEL, "Handy wird Tafel", -19, (0.4, -0.2))
 g(Z.BRUCH, "Rohrstock bricht", -6, synth="knack", raum=0.15); g(Z.BRUCH, "Karte reißt", -12, synth="riss"); schlag(Z.BRUCH, "Schlag darunter", -10, 52, 0.5)

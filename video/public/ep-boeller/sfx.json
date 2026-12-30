@@ -37,15 +37,35 @@
    "pan": 0.3
   },
   {
-   "t": 2.567,
-   "was": "in die Karte",
-   "ziel": -11,
-   "probe": "389458",
-   "pan": [
-    0.4,
-    0.0
-   ],
-   "raum": 0.2
+   "t": 2.207,
+   "was": "Zündschnur zischt",
+   "ziel": -15,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.42,
+   "weg": 0.05,
+   "pan": 0.3
+  },
+  {
+   "t": 2.657,
+   "was": "Böller knallt, Übergang",
+   "ziel": -3,
+   "probe": "422079",
+   "dur": 1.1,
+   "weg": 0.8,
+   "raum": 0.12,
+   "hp": 45,
+   "duck": 4
+  },
+  {
+   "t": 2.667,
+   "was": "Druck darunter",
+   "ziel": -7,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 40
+   }
   },
   {
    "t": 3.867,

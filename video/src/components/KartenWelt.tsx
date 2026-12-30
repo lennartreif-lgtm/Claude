@@ -4,7 +4,7 @@ import React from 'react';
 import {F} from '../theme';
 import {TU, PA, GR, HELLW, ROT} from './Figuren2D';
 import type {Rolle} from './Figuren2D';
-import {NACHT, Funke} from './BoellerWelt';
+import {NACHT, Funke, stern} from './BoellerWelt';
 import {Fig} from './Wortbuehne';
 import {cl, mix, aus, ein, io} from './Kamera';
 import {passt} from './Wortbild';
@@ -44,10 +44,17 @@ export const Feuerzeug: React.FC<{t: number; an: number; s?: number}> = ({t, an,
 /** Zwei leere Zipfel an der Hüfte, Ursprung Körpermitte auf Hüfthöhe, Figureinheiten. raus 0..1 */
 export const Futter: React.FC<{raus: number; t: number}> = ({raus, t}) => raus <= 0 ? null : <g strokeLinejoin="round">{([-1, 1] as const).map((g) => <g key={g} transform={`translate(${g * 84} 0) rotate(${n(g * (-12 - 4 * Math.sin(t * 2.2 + g)))}) scale(${n(raus)})`}><path d="M -26 0 H 26 L 34 72 C 20 92 -20 92 -34 72 Z" fill={HELLW} stroke={TU} strokeWidth={6} /><path d="M -12 22 L -16 70 M 10 20 L 14 72" stroke="#CFC6B5" strokeWidth={5} strokeLinecap="round" /></g>)}</g>;
 /** Böller am Boden: Papierrolle mit gedrehten Enden und Zündschnur, Fuß auf (0,0), Höhe 200. farbe: Körper, Schatten */
-export const Knaller: React.FC<{x: number; y: number; s?: number; t: number; funke?: boolean; rest?: boolean; dreh?: number}> = ({x, y, s = 1, t, funke = true, rest, dreh = 0}) => <g transform={`translate(${n(x)} ${n(y)}) rotate(${n(dreh)}) scale(${n3(s)})`} strokeLinejoin="round" strokeLinecap="round"><ellipse cx={0} cy={0} rx={50} ry={8} fill={TU} opacity={0.18} />
-  {!rest && <path d="M 0 -196 C 4 -236 48 -218 50 -252 C 52 -282 78 -278 86 -262" fill="none" stroke={TU} strokeWidth={8} />}
+/** Punkt auf der Zündschnur, 0 = am Böller, 1 = am Ende */
+const schnur = (u: number) => { const b = (a: number, c: number, d: number, e: number, v: number) => a * (1 - v) ** 3 + 3 * c * v * (1 - v) ** 2 + 3 * d * v * v * (1 - v) + e * v ** 3, v = u * 3; return v < 2 ? {x: b(0, 4, 48, 50, v / 2), y: b(-196, -236, -218, -252, v / 2)} : {x: b(50, 52, 78, 86, v - 2), y: b(-252, -282, -278, -262, v - 2)}; };
+/** Übergang: der Böller knallt. d = Sekunden seit dem Knall. Erst weiß mit rotem Zackenstern, dann reißt die Mitte auf und gibt die nächste Szene frei */
+export const Knall: React.FC<{d: number; x: number; y: number}> = ({d, x, y}) => { if (d < 0 || d > 0.95) return null; const f = Math.round(d * 30 * 8) / 8, loch = f < 2 ? 0 : 2500 * Math.min(1, (f - 2) / 7) ** 1.35, rot = f < 1 ? 520 : 620 + 1500 * Math.min(1, (f - 1) / 5), zu = loch < 2400;
+  return <g strokeLinejoin="round">{zu && <><path fillRule="evenodd" d={`M -60 -60 H 1140 V 1980 H -60 Z ${loch ? stern(x, y, loch * 1.12, 15, 0.7, 0.1) : ''}`} fill={HELLW} /><path fillRule="evenodd" d={`${stern(x, y, rot, 15, 0.62, 0.1)} ${loch ? stern(x, y, loch, 15, 0.7, 0.1) : ''}`} fill={ROT} stroke={TU} strokeWidth={16} />{f < 2 && <path d={stern(x, y, 0.5 * rot, 12, 0.6, 0.4)} fill={HELLW} stroke={TU} strokeWidth={12} />}</>}
+    {f >= 2 && Array.from({length: 9}, (_, i) => { const w = (i / 9) * 6.283 + 0.35, u = 1 - Math.exp(-(d - 0.06) * 6), q = 300 + 640 * u, g = (96 + 34 * (i % 3)) * Math.max(0, 1 - ((d - 0.06) / 0.72) ** 2); return g > 3 ? <g key={i} transform={`translate(${n(x + Math.cos(w) * q)} ${n(y + Math.sin(w) * q * 1.15 - 90 * u)})`} fill={i % 2 ? '#CFC6B5' : HELLW} stroke={TU} strokeWidth={8}><path d={`M ${n(-g)} ${n(g * 0.35)} C ${n(-g * 1.5)} ${n(-g * 0.35)} ${n(-g * 0.7)} ${n(-g * 0.95)} ${n(-g * 0.25)} ${n(-g * 0.62)} C 0 ${n(-g * 1.25)} ${n(g * 0.95)} ${n(-g)} ${n(g * 0.75)} ${n(-g * 0.35)} C ${n(g * 1.5)} ${n(-g * 0.2)} ${n(g * 1.2)} ${n(g * 0.75)} ${n(g * 0.5)} ${n(g * 0.55)} C ${n(g * 0.1)} ${n(g)} ${n(-g * 0.7)} ${n(g * 0.85)} ${n(-g)} ${n(g * 0.35)} Z`} /></g> : null; })}
+    {f >= 1 && Array.from({length: 16}, (_, i) => { const w = i * 2.4 + 0.4, v = 900 + 560 * ((i * 37) % 10) / 10, k = 1 - Math.exp(-d * 3.2); return <rect key={i} x={-17} y={-11} width={34 + (i % 3) * 8} height={22} rx={3} fill={i % 3 ? ROT : HELLW} stroke={TU} strokeWidth={5} transform={`translate(${n(x + Math.cos(w) * v * k * 0.62)} ${n(y + Math.sin(w) * v * k * 0.8 + 1500 * d * d)}) rotate(${n(i * 40 + d * (i % 2 ? 620 : -540))})`} />; })}</g>; };
+export const Knaller: React.FC<{x: number; y: number; s?: number; t: number; funke?: boolean; rest?: boolean; dreh?: number; ab?: number}> = ({x, y, s = 1, t, funke = true, rest, dreh = 0, ab = 0}) => <g transform={`translate(${n(x)} ${n(y)}) rotate(${n(dreh)}) scale(${n3(s)})`} strokeLinejoin="round" strokeLinecap="round"><ellipse cx={0} cy={0} rx={50} ry={8} fill={TU} opacity={0.18} />
+  {!rest && <path d="M 0 -196 C 4 -236 48 -218 50 -252 C 52 -282 78 -278 86 -262" fill="none" stroke={TU} strokeWidth={8} pathLength={1} strokeDasharray={ab > 0 ? `${(1 - ab).toFixed(3)} 2` : undefined} />}
   <path d="M -22 -2 L -30 0 H 30 L 22 -2 L 14 -22 H -14 Z M -14 -178 L -24 -200 L -8 -194 L 0 -204 L 10 -194 L 24 -200 L 14 -178 Z" fill="#E9DFCB" stroke={TU} strokeWidth={6} /><rect x={-31} y={-180} width={62} height={160} rx={9} fill={ROT} stroke={TU} strokeWidth={8} /><path d="M -31 -132 H 31 V -68 H -31 Z" fill={HELLW} stroke={TU} strokeWidth={6} /><path d="M 5 -126 L -14 -96 H 0 L -5 -74 L 15 -104 H 1 Z" fill={TU} /><path d="M -31 -158 H 31 M -31 -44 H 31" stroke="#A92C24" strokeWidth={7} />
-  {funke && !rest && <Funke x={86} y={-262} t={t} s={0.8} />}</g>;
+  {funke && !rest && <Funke {...schnur(1 - ab)} t={t} s={0.8 + 0.5 * ab} />}</g>;
 
 // ---------- 4: Plakette ----------
 export const Plakette: React.FC<{x: number; y: number; s?: number; dreh?: number}> = ({x, y, s = 1, dreh = 0}) => <g transform={`translate(${n(x)} ${n(y)}) rotate(${n(dreh)}) scale(${n3(s)})`}><rect x={-350} y={-150} width={700} height={300} rx={24} fill={TU} /><rect x={-334} y={-134} width={668} height={268} rx={14} fill="none" stroke={PA} strokeWidth={5} />
