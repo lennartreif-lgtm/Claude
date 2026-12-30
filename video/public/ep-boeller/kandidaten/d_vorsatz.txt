@@ -1,0 +1,11 @@
+[provokation] Halt deine Fresse mit „Neues Jahr, neues Ich.“
+[ertappt] Dein Vorsatz steht seit drei Jahren in derselben Notiz. Du änderst nur die Jahreszahl.
+[provokation] Gibt dein Kumpel im Februar auf, hat er keinen Willen. Gibst du auf, war viel los. Das ist Doppelmoral.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[staunen] In einer schwedischen Studie sagte nach einem Jahr mehr als die Hälfte: geschafft.
+[provokation] Und du tippst wieder nur die neue Zahl rein?
+[frage] Warum tust du das?
+[staunen] Weil Aufschreiben sich anfühlt wie Anfangen. Nur ohne Blamage.
+[provokation] Und du, der über Vorsätze lacht? Bei dir steht nicht mal eine Notiz.
+[frage] Also: Was ist schlimmer? Jedes Jahr scheitern oder nie was versuchen?
+[provokation] Und bevor du das nächste Mal sagst:

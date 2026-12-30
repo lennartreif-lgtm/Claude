@@ -1,0 +1,12 @@
+[provokation] Halt deine Fresse mit „Meine Freunde sind mir alles.“
+[ertappt] Um Mitternacht schickst du allen dasselbe „Frohes Neues“. Sogar deinem Fahrlehrer.
+[provokation] Kriegst du so eins, ist es lieblos. Schickst du es, war's lieb gemeint. Das ist Doppelmoral.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[ertappt] Nur einer kriegt keins: der alte Freund, der dir fehlt.
+[staunen] In einer Studie tippten Leute so einem eine Nachricht. Nur jeder Vierte schickte sie ab.
+[provokation] Und du schreibst lieber deinem Fahrlehrer?
+[frage] Warum tust du das?
+[staunen] Weil dein Freund vielleicht nicht antwortet. Davor hast du Angst.
+[provokation] Und du, der über Kettengrüße lästert? Von dir kam gar nichts.
+[frage] Also: Was ist schlimmer? Allen dasselbe schicken oder keinem was?
+[provokation] Und bevor du das nächste Mal sagst:

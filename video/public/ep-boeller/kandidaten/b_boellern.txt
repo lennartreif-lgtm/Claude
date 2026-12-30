@@ -1,0 +1,11 @@
+[provokation] Halt deine Fresse mit „Ich tu keinem Tier was.“
+[ertappt] An Silvester böllerst du, bis der Nachbarshund unterm Bett zittert.
+[provokation] Im Juli nennst du das Tierquälerei, an Silvester Tradition. Das ist Doppelmoral.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[staunen] Dabei hat der Hund wenigstens ein Bett. Vögel nicht. Laut Studie fliegen in der Silvesternacht tausendmal so viele wie sonst.
+[provokation] „Ich tu keinem was“, sagst du und zündest den nächsten Böller.
+[frage] Warum tust du das?
+[staunen] Weil alle knallen. Dann ist es keiner gewesen.
+[provokation] Dein Nachbar redet sich genauso raus. Sein Hund springt Kinder an: „Der tut nix.“
+[frage] Also: Was ist schlimmer? Ein Tierquäler mit Böllern oder eine Spaßbremse mit Hund?
+[provokation] Und bevor du das nächste Mal sagst:
