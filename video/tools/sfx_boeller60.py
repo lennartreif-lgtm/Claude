@@ -15,18 +15,18 @@ wusch(Z.MIT, "Plakette weg", -17, (0.2, 0.0)); g(Z.TROTZ, "Karte springt wieder 
 # Chat
 wusch(Z.REIN, "in die Karte", -11, (0.4, 0.0)); g(Z.NACHR, "Handy vibriert", -9, probe="403565", start=0.22, dur=0.42, weg=0.12); g(Z.NACHR, "Nachricht von ihr", -15, synth="pling", raum=0.1); schlag(Z.NACHR, "Schlag darunter", -14, 50, 0.4)
 wusch(Z.RAUS, "Kamera zurück", -21, (0.0, 0.3)); schlag(Z.FREMD, "fremdgeht", -17, 44, 0.5)
-karte(Z.KLATSCH, "Karte TRADITION aufs Handy", -8); wusch(Z.TAFEL, "Handy wird Tafel", -19, (0.4, -0.2))
+karte(Z.KLATSCH, "Schild TRADITION aufs Handy", -8); wusch(Z.TAFEL, "Handy wird Tafel", -19, (0.4, -0.2))
 g(Z.BRUCH, "Rohrstock bricht", -6, synth="knack", raum=0.15); g(Z.BRUCH, "Karte reißt", -12, synth="riss"); schlag(Z.BRUCH, "Schlag darunter", -10, 52, 0.5)
 # Folgen
 wusch(Z.FALL, "der Kartenhälfte nach", -13, (0.1, -0.1)); g(Z.KARTE1, "Folgen-Karte springt auf", -14, synth="plopp"); druck(Z.TIPP1, "Tippen auf Folgen"); g(Z.TIPP1 + 0.05, "gefolgt", -16, synth="pling", raum=0.15)
-karte(Z.SPASS, "Karte MACHT SPASS", -8, 0.35)
+karte(Z.SPASS, "Schild MACHT SPASS", -8, 0.35)
 # Klinik, Köln
 wusch(Z.WENDE, "Karte wendet sich", -14, (0.3, 0.0)); g(Z.LICHT, "Licht an", -8, treffer=0.714, probe="249931", start=0.68, dur=0.3, raum=0.2)
 schlag(Z.MIO, "eine Million", -8, 40, 0.9); wusch(Z.WEIT, "zwölf Fenster", -15, (0.0, 0.0))
 for i in range(6): g(Z.WEIT + 0.16 + i * 0.15, f"Licht {i + 2}", -19, treffer=0.714, probe="249931", start=0.68, dur=0.2, pan=[-0.4, 0.4, -0.2, 0.3, 0.0, -0.3][i], raum=0.3)
 wusch(Z.FLUG, "Rückflug über die Stadt", -10, (0.0, -0.4)); g(Z.FEIERN, "Rakete weit weg", -20, probe="394175", dur=1.4, weg=0.6, pan=-0.3, raum=0.3)
 schlag(Z.WELLE, "ganz Köln geht an", -9, 38, 1.1); schlag(Z.DRAUF, "scheißt drauf", -11, 46, 0.6)
-karte(Z.AUGE, "Karte ICH PASS AUF", -8, 0.35); wusch(Z.LID, "Lidschlag", -15, (0.0, 0.0))
+karte(Z.AUGE, "Schild ICH PASS AUF", -8, 0.35); wusch(Z.LID, "Lidschlag", -15, (0.0, 0.0))
 # Gehweg
 wusch(Z.ZWEITE, "jeder zweite tritt vor", -17, (-0.3, 0.3)); schlag(Z.STAND, "Schatten", -11, 44, 0.6); schlag(Z.DANEBEN, "daneben", -11, 50, 0.5)
 # Firma
@@ -43,7 +43,7 @@ g(Z.FLAMME - 0.03, "Feuerzeug", -7, synth="schalter", pan=0.35); g(Z.FLAMME + 0.
 # Schluss
 wusch(Z.HELL, "Licht füllt das Bild", -14, (0.3, -0.2)); g(Z.FELD1 + 0.12, "NOCH EINE AUSREDE?", -11, synth="stempel", pan=-0.2); g(Z.FELD2 + 0.12, "SCHEISSEGAL?", -9, synth="stempel", pan=0.2); schlag(Z.FELD2 + 0.12, "Schlag darunter", -11)
 g(Z.KARTE2, "Folgen-Karte", -17, synth="plopp"); druck(Z.TIPP2, "Tippen auf Folgen", -13)
-for i in range(4): g(Z.SAMMEL + i * 0.12 + 0.34, f"Karte {i + 1} in die Hand", -16, synth="klatscher", pan=-0.4)
+wusch(Z.SAMMEL + 0.15, "Ausreden weggewischt", -16, (0.0, 0.4)); g(Z.UEBER, "Feuerzeug in die andere Hand", -20, synth="klatscher", pan=-0.1); g(Z.ZUEND, "Feuerzeug", -13, synth="schalter", pan=-0.35)
 karte(Z.ZIEHT + 0.35, "zieht wieder NUR EINMAL", -12)
 json.dump({"echt": True, "sfx": sorted(L, key=lambda e: e["t"])}, open("public/ep-boeller/sfx.json", "w"), ensure_ascii=False, indent=1)
 print(len(L), "Geräusche")
