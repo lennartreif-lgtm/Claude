@@ -18,13 +18,13 @@ wusch(Z.RAUS, "Kamera zurück", -21, (0.0, 0.3)); schlag(Z.FREMD, "fremdgeht", -
 karte(Z.KLATSCH, "Schild TRADITION aufs Handy", -8); wusch(Z.TAFEL, "Handy wird Tafel", -19, (0.4, -0.2))
 g(Z.BRUCH, "Rohrstock bricht", -6, synth="knack", raum=0.15); g(Z.BRUCH, "Karte reißt", -12, synth="riss"); schlag(Z.BRUCH, "Schlag darunter", -10, 52, 0.5)
 # Folgen
-wusch(Z.FALL, "der Kartenhälfte nach", -13, (0.1, -0.1)); g(Z.KARTE1, "Folgen-Karte springt auf", -14, synth="plopp"); druck(Z.TIPP1, "Tippen auf Folgen"); g(Z.TIPP1 + 0.05, "gefolgt", -16, synth="pling", raum=0.15)
+g(Z.FALL, "das ganze Bild reißt", -6, synth="riss", raum=0.12); wusch(Z.FALL + 0.05, "Hälften fliegen weg", -13, (0.1, -0.1)); g(Z.KARTE1, "Folgen-Karte springt auf", -14, synth="plopp"); druck(Z.TIPP1, "Tippen auf Folgen"); g(Z.TIPP1 + 0.05, "gefolgt", -16, synth="pling", raum=0.15)
 karte(Z.SPASS, "Schild MACHT SPASS", -8, 0.35)
 # Klinik, Köln
 wusch(Z.WENDE, "Karte wendet sich", -14, (0.3, 0.0)); g(Z.LICHT, "Licht an", -8, treffer=0.714, probe="249931", start=0.68, dur=0.3, raum=0.2)
 schlag(Z.MIO, "eine Million", -8, 40, 0.9); wusch(Z.WEIT, "zwölf Fenster", -15, (0.0, 0.0))
 for i in range(6): g(Z.WEIT + 0.16 + i * 0.15, f"Licht {i + 2}", -19, treffer=0.714, probe="249931", start=0.68, dur=0.2, pan=[-0.4, 0.4, -0.2, 0.3, 0.0, -0.3][i], raum=0.3)
-wusch(Z.FLUG, "Rückflug über die Stadt", -10, (0.0, -0.4)); g(Z.FEIERN, "Rakete weit weg", -20, probe="394175", dur=1.4, weg=0.6, pan=-0.3, raum=0.3)
+wusch(Z.FENS, "Kamera zum Fenster", -14, (0.0, 0.0)); wusch(Z.FLUG, "Rückflug über die Stadt", -10, (0.0, -0.4)); g(Z.FEIERN, "Rakete weit weg", -20, probe="394175", dur=1.4, weg=0.6, pan=-0.3, raum=0.3)
 schlag(Z.WELLE, "ganz Köln geht an", -9, 38, 1.1); schlag(Z.DRAUF, "scheißt drauf", -11, 46, 0.6)
 karte(Z.AUGE, "Schild ICH PASS AUF", -8, 0.35); wusch(Z.LID, "Lidschlag", -15, (0.0, 0.0))
 # Gehweg
@@ -33,12 +33,12 @@ wusch(Z.ZWEITE, "jeder zweite tritt vor", -17, (-0.3, 0.3)); schlag(Z.STAND, "Sc
 g(Z.SIEGEL_V - 0.04, "Stempel ERLAUBT", -6, synth="stempel"); schlag(Z.SIEGEL_V, "Schlag darunter", -9)
 g(Z.MUENZE + 0.12, "Stempel wird Münze", -13, synth="pling", raum=0.1); g(Z.GELD + 0.9, "Münzen laufen", -13, synth="muenzen", args={"n": 14}, pan=0.4)
 # Kalender: zweimal derselbe Knall, gleich laut
-wusch(Z.BLATT, "Blatt fällt", -14, (0.0, 0.0))
+wusch(Z.BLATT, "Münze rollt durchs Bild", -10, (-0.6, 0.6)); schlag(Z.BLATT + 0.05, "Rollen", -10, 40, 0.6); g(Z.BLATT + 0.05, "Klirren", -14, synth="muenzen", args={"n": 6})
 for t, w, p in ((Z.KNALL1, "Juli", -0.3), (Z.KNALL2, "Silvester", 0.3)): g(t, f"Böller {w}", -5, probe="422079", dur=1.1, weg=0.7, pan=p, raum=0.12, hp=50, duck=1)
-g(Z.ASO, "ASOZIAL", -7, synth="stempel", pan=-0.3); wusch(Z.KLAPP, "Blatt klappt um", -17, (0.3, 0.3)); g(Z.TRAD, "TRADITION", -7, synth="stempel", pan=0.3)
-wusch(Z.DECK, "Bilder liegen übereinander", -15, (0.0, 0.0)); g(Z.DOPP - 0.02, "alles rot", -6, synth="plakette", raum=0.1); schlag(Z.DOPP, "Doppelmoral", -7, 42, 0.9)
+g(Z.ASO, "ASOZIAL", -7, synth="stempel", pan=-0.3); wusch(Z.KLAPP, "Kamera zum 31.12.", -14, (-0.2, 0.4)); g(Z.TRAD, "TRADITION", -7, synth="stempel", pan=0.3)
+wusch(Z.DECK, "Bilder liegen übereinander", -15, (0.0, 0.0)); wusch(Z.DOPP - 0.2, "Rot wächst", -13, (0.0, 0.0)); g(Z.DOPP - 0.02, "alles rot", -6, synth="plakette", raum=0.1); schlag(Z.DOPP, "Doppelmoral", -7, 42, 0.9)
 # Dunkel
-wusch(Z.DUNKEL, "Rot wird Pullover", -15, (0.0, 0.0)); g(Z.TASCHE, "Taschen leer", -17, probe="402238", start=0.12, dur=0.34, weg=0.15, raum=0.12); wusch(Z.NAH, "Kamera nah", -18, (0.0, 0.0))
+wusch(Z.DUNKEL, "Rot wird Pullover", -15, (0.0, 0.0)); wusch(Z.NAH, "Kamera nah", -18, (0.0, 0.0))
 g(Z.FLAMME - 0.03, "Feuerzeug", -7, synth="schalter", pan=0.35); g(Z.FLAMME + 0.02, "Flamme", -16, probe="402238", start=0.12, dur=0.4, weg=0.2, pan=0.35); schlag(Z.LEER + 0.1, "kein Argument", -11, 42, 0.8)
 # Schluss
 wusch(Z.HELL, "Licht füllt das Bild", -14, (0.3, -0.2)); g(Z.FELD1 + 0.12, "NOCH EINE AUSREDE?", -11, synth="stempel", pan=-0.2); g(Z.FELD2 + 0.12, "SCHEISSEGAL?", -9, synth="stempel", pan=0.2); schlag(Z.FELD2 + 0.12, "Schlag darunter", -11)

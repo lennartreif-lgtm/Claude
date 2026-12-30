@@ -171,7 +171,14 @@
   },
   {
    "t": 9.933,
-   "was": "der Kartenhälfte nach",
+   "was": "das ganze Bild reißt",
+   "ziel": -6,
+   "synth": "riss",
+   "raum": 0.12
+  },
+  {
+   "t": 9.983,
+   "was": "Hälften fliegen weg",
    "ziel": -13,
    "probe": "389458",
    "pan": [
@@ -234,7 +241,7 @@
    "raum": 0.2
   },
   {
-   "t": 13.487,
+   "t": 13.397,
    "was": "zwölf Fenster",
    "ziel": -15,
    "probe": "389458",
@@ -243,6 +250,17 @@
     0.0
    ],
    "raum": 0.2
+  },
+  {
+   "t": 13.557,
+   "was": "Licht 2",
+   "ziel": -19,
+   "treffer": 0.714,
+   "probe": "249931",
+   "start": 0.68,
+   "dur": 0.2,
+   "pan": -0.4,
+   "raum": 0.3
   },
   {
    "t": 13.633,
@@ -255,18 +273,7 @@
    }
   },
   {
-   "t": 13.647,
-   "was": "Licht 2",
-   "ziel": -19,
-   "treffer": 0.714,
-   "probe": "249931",
-   "start": 0.68,
-   "dur": 0.2,
-   "pan": -0.4,
-   "raum": 0.3
-  },
-  {
-   "t": 13.797,
+   "t": 13.707,
    "was": "Licht 3",
    "ziel": -19,
    "treffer": 0.714,
@@ -277,7 +284,7 @@
    "raum": 0.3
   },
   {
-   "t": 13.947,
+   "t": 13.857,
    "was": "Licht 4",
    "ziel": -19,
    "treffer": 0.714,
@@ -288,7 +295,7 @@
    "raum": 0.3
   },
   {
-   "t": 14.097,
+   "t": 14.007,
    "was": "Licht 5",
    "ziel": -19,
    "treffer": 0.714,
@@ -299,7 +306,7 @@
    "raum": 0.3
   },
   {
-   "t": 14.247,
+   "t": 14.157,
    "was": "Licht 6",
    "ziel": -19,
    "treffer": 0.714,
@@ -310,7 +317,7 @@
    "raum": 0.3
   },
   {
-   "t": 14.397,
+   "t": 14.307,
    "was": "Licht 7",
    "ziel": -19,
    "treffer": 0.714,
@@ -321,13 +328,13 @@
    "raum": 0.3
   },
   {
-   "t": 15.033,
-   "was": "Rückflug über die Stadt",
-   "ziel": -10,
+   "t": 15,
+   "was": "Kamera zum Fenster",
+   "ziel": -14,
    "probe": "389458",
    "pan": [
     0.0,
-    -0.4
+    0.0
    ],
    "raum": 0.2
   },
@@ -340,6 +347,17 @@
    "weg": 0.6,
    "pan": -0.3,
    "raum": 0.3
+  },
+  {
+   "t": 16.4,
+   "was": "Rückflug über die Stadt",
+   "ziel": -10,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    -0.4
+   ],
+   "raum": 0.2
   },
   {
    "t": 17.08,
@@ -446,14 +464,33 @@
   },
   {
    "t": 24.8,
-   "was": "Blatt fällt",
-   "ziel": -14,
+   "was": "Münze rollt durchs Bild",
+   "ziel": -10,
    "probe": "389458",
    "pan": [
-    0.0,
-    0.0
+    -0.6,
+    0.6
    ],
    "raum": 0.2
+  },
+  {
+   "t": 24.85,
+   "was": "Rollen",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 40
+   }
+  },
+  {
+   "t": 24.85,
+   "was": "Klirren",
+   "ziel": -14,
+   "synth": "muenzen",
+   "args": {
+    "n": 6
+   }
   },
   {
    "t": 25.5,
@@ -476,12 +513,12 @@
   },
   {
    "t": 27.492,
-   "was": "Blatt klappt um",
-   "ziel": -17,
+   "was": "Kamera zum 31.12.",
+   "ziel": -14,
    "probe": "389458",
    "pan": [
-    0.3,
-    0.3
+    -0.2,
+    0.4
    ],
    "raum": 0.2
   },
@@ -516,6 +553,17 @@
    "raum": 0.2
   },
   {
+   "t": 29.4,
+   "was": "Rot wächst",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
    "t": 29.58,
    "was": "alles rot",
    "ziel": -6,
@@ -542,16 +590,6 @@
     0.0
    ],
    "raum": 0.2
-  },
-  {
-   "t": 31.602,
-   "was": "Taschen leer",
-   "ziel": -17,
-   "probe": "402238",
-   "start": 0.12,
-   "dur": 0.34,
-   "weg": 0.15,
-   "raum": 0.12
   },
   {
    "t": 31.967,
