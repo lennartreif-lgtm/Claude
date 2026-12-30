@@ -96,7 +96,7 @@
   },
   {
    "t": 5.5,
-   "was": "Karte TRADITION aufs Handy",
+   "was": "Schild TRADITION aufs Handy",
    "ziel": -8,
    "synth": "klatscher",
    "raum": 0.08,
@@ -173,7 +173,7 @@
   },
   {
    "t": 10.833,
-   "was": "Karte MACHT SPASS",
+   "was": "Schild MACHT SPASS",
    "ziel": -8,
    "synth": "klatscher",
    "raum": 0.08,
@@ -330,7 +330,7 @@
   },
   {
    "t": 17.567,
-   "was": "Karte ICH PASS AUF",
+   "was": "Schild ICH PASS AUF",
    "ziel": -8,
    "synth": "klatscher",
    "raum": 0.08,
@@ -600,11 +600,22 @@
    "synth": "plopp"
   },
   {
-   "t": 36.677,
-   "was": "Karte 1 in die Hand",
-   "ziel": -16,
+   "t": 36.36,
+   "was": "Feuerzeug in die andere Hand",
+   "ziel": -20,
    "synth": "klatscher",
-   "pan": -0.4
+   "pan": -0.1
+  },
+  {
+   "t": 36.487,
+   "was": "Ausreden weggewischt",
+   "ziel": -16,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.4
+   ],
+   "raum": 0.2
   },
   {
    "t": 36.717,
@@ -618,25 +629,11 @@
    "pan": 0.0
   },
   {
-   "t": 36.797,
-   "was": "Karte 2 in die Hand",
-   "ziel": -16,
-   "synth": "klatscher",
-   "pan": -0.4
-  },
-  {
-   "t": 36.917,
-   "was": "Karte 3 in die Hand",
-   "ziel": -16,
-   "synth": "klatscher",
-   "pan": -0.4
-  },
-  {
-   "t": 37.037,
-   "was": "Karte 4 in die Hand",
-   "ziel": -16,
-   "synth": "klatscher",
-   "pan": -0.4
+   "t": 37.347,
+   "was": "Feuerzeug",
+   "ziel": -13,
+   "synth": "schalter",
+   "pan": -0.35
   },
   {
    "t": 37.417,
