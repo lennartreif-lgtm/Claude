@@ -114,20 +114,20 @@
    "raum": 0.2
   },
   {
-   "t": 8.867,
+   "t": 8.833,
    "was": "Rohrstock bricht",
    "ziel": -6,
    "synth": "knack",
    "raum": 0.15
   },
   {
-   "t": 8.867,
+   "t": 8.833,
    "was": "Karte reißt",
    "ziel": -12,
    "synth": "riss"
   },
   {
-   "t": 8.867,
+   "t": 8.833,
    "was": "Schlag darunter",
    "ziel": -10,
    "synth": "boom",
@@ -137,7 +137,7 @@
    }
   },
   {
-   "t": 9.333,
+   "t": 9.267,
    "was": "der Kartenhälfte nach",
    "ziel": -13,
    "probe": "389458",
@@ -148,13 +148,13 @@
    "raum": 0.2
   },
   {
-   "t": 9.824,
+   "t": 9.778,
    "was": "Folgen-Karte springt auf",
    "ziel": -14,
    "synth": "plopp"
   },
   {
-   "t": 10.169,
+   "t": 10.123,
    "was": "Tippen auf Folgen",
    "ziel": -10,
    "treffer": 3.12,
@@ -165,14 +165,14 @@
    "pan": 0.0
   },
   {
-   "t": 10.219,
+   "t": 10.173,
    "was": "gefolgt",
    "ziel": -16,
    "synth": "pling",
    "raum": 0.15
   },
   {
-   "t": 11.767,
+   "t": 11.7,
    "was": "Schild MACHT SPASS",
    "ziel": -8,
    "synth": "klatscher",
@@ -180,7 +180,7 @@
    "pan": 0.35
   },
   {
-   "t": 12.3,
+   "t": 12.233,
    "was": "Karte wendet sich",
    "ziel": -14,
    "probe": "389458",
@@ -191,7 +191,7 @@
    "raum": 0.2
   },
   {
-   "t": 12.767,
+   "t": 12.7,
    "was": "Licht an",
    "ziel": -8,
    "treffer": 0.714,
@@ -201,7 +201,7 @@
    "raum": 0.2
   },
   {
-   "t": 12.887,
+   "t": 12.82,
    "was": "zwölf Fenster",
    "ziel": -15,
    "probe": "389458",
@@ -212,7 +212,7 @@
    "raum": 0.2
   },
   {
-   "t": 13.033,
+   "t": 12.967,
    "was": "eine Million",
    "ziel": -8,
    "synth": "boom",
@@ -222,7 +222,7 @@
    }
   },
   {
-   "t": 13.047,
+   "t": 12.98,
    "was": "Licht 2",
    "ziel": -19,
    "treffer": 0.714,
@@ -233,7 +233,7 @@
    "raum": 0.3
   },
   {
-   "t": 13.197,
+   "t": 13.13,
    "was": "Licht 3",
    "ziel": -19,
    "treffer": 0.714,
@@ -244,7 +244,7 @@
    "raum": 0.3
   },
   {
-   "t": 13.347,
+   "t": 13.28,
    "was": "Licht 4",
    "ziel": -19,
    "treffer": 0.714,
@@ -255,7 +255,7 @@
    "raum": 0.3
   },
   {
-   "t": 13.497,
+   "t": 13.43,
    "was": "Licht 5",
    "ziel": -19,
    "treffer": 0.714,
@@ -266,7 +266,7 @@
    "raum": 0.3
   },
   {
-   "t": 13.647,
+   "t": 13.58,
    "was": "Licht 6",
    "ziel": -19,
    "treffer": 0.714,
@@ -277,7 +277,7 @@
    "raum": 0.3
   },
   {
-   "t": 13.797,
+   "t": 13.73,
    "was": "Licht 7",
    "ziel": -19,
    "treffer": 0.714,
@@ -288,7 +288,7 @@
    "raum": 0.3
   },
   {
-   "t": 14.467,
+   "t": 14.4,
    "was": "Rückflug über die Stadt",
    "ziel": -10,
    "probe": "389458",
@@ -299,7 +299,7 @@
    "raum": 0.2
   },
   {
-   "t": 15.484,
+   "t": 15.412,
    "was": "Rakete weit weg",
    "ziel": -20,
    "probe": "394175",
@@ -309,7 +309,7 @@
    "raum": 0.3
   },
   {
-   "t": 16.514,
+   "t": 16.424,
    "was": "ganz Köln geht an",
    "ziel": -9,
    "synth": "boom",
@@ -319,7 +319,7 @@
    }
   },
   {
-   "t": 17.424,
+   "t": 17.306,
    "was": "scheißt drauf",
    "ziel": -11,
    "synth": "boom",
@@ -329,7 +329,7 @@
    }
   },
   {
-   "t": 18.3,
+   "t": 18.2,
    "was": "Schild ICH PASS AUF",
    "ziel": -8,
    "synth": "klatscher",
@@ -337,7 +337,7 @@
    "pan": 0.35
   },
   {
-   "t": 18.767,
+   "t": 18.633,
    "was": "Lidschlag",
    "ziel": -15,
    "probe": "389458",
@@ -348,7 +348,7 @@
    "raum": 0.2
   },
   {
-   "t": 19.547,
+   "t": 19.421,
    "was": "jeder zweite tritt vor",
    "ziel": -17,
    "probe": "389458",
@@ -359,7 +359,7 @@
    "raum": 0.2
   },
   {
-   "t": 20.627,
+   "t": 20.501,
    "was": "Schatten",
    "ziel": -11,
    "synth": "boom",
@@ -369,7 +369,7 @@
    }
   },
   {
-   "t": 21.026,
+   "t": 20.9,
    "was": "daneben",
    "ziel": -11,
    "synth": "boom",
@@ -379,13 +379,13 @@
    }
   },
   {
-   "t": 21.86,
+   "t": 21.727,
    "was": "Stempel ERLAUBT",
    "ziel": -6,
    "synth": "stempel"
   },
   {
-   "t": 21.9,
+   "t": 21.767,
    "was": "Schlag darunter",
    "ziel": -9,
    "synth": "boom",
@@ -395,14 +395,14 @@
    }
   },
   {
-   "t": 22.536,
+   "t": 22.392,
    "was": "Stempel wird Münze",
    "ziel": -13,
    "synth": "pling",
    "raum": 0.1
   },
   {
-   "t": 23.586,
+   "t": 23.434,
    "was": "Münzen laufen",
    "ziel": -13,
    "synth": "muenzen",
@@ -412,7 +412,7 @@
    "pan": 0.4
   },
   {
-   "t": 24.3,
+   "t": 24.133,
    "was": "Blatt fällt",
    "ziel": -14,
    "probe": "389458",
@@ -423,7 +423,7 @@
    "raum": 0.2
   },
   {
-   "t": 25,
+   "t": 24.833,
    "was": "Böller Juli",
    "ziel": -5,
    "probe": "422079",
@@ -435,14 +435,14 @@
    "duck": 1
   },
   {
-   "t": 26.133,
+   "t": 25.967,
    "was": "ASOZIAL",
    "ziel": -7,
    "synth": "stempel",
    "pan": -0.3
   },
   {
-   "t": 26.996,
+   "t": 26.836,
    "was": "Blatt klappt um",
    "ziel": -17,
    "probe": "389458",
@@ -453,7 +453,7 @@
    "raum": 0.2
   },
   {
-   "t": 27.467,
+   "t": 27.333,
    "was": "Böller Silvester",
    "ziel": -5,
    "probe": "422079",
@@ -465,14 +465,14 @@
    "duck": 1
   },
   {
-   "t": 28.033,
+   "t": 27.867,
    "was": "TRADITION",
    "ziel": -7,
    "synth": "stempel",
    "pan": 0.3
   },
   {
-   "t": 28.676,
+   "t": 28.516,
    "was": "Bilder liegen übereinander",
    "ziel": -15,
    "probe": "389458",
@@ -483,14 +483,14 @@
    "raum": 0.2
   },
   {
-   "t": 29.08,
+   "t": 28.913,
    "was": "alles rot",
    "ziel": -6,
    "synth": "plakette",
    "raum": 0.1
   },
   {
-   "t": 29.1,
+   "t": 28.933,
    "was": "Doppelmoral",
    "ziel": -7,
    "synth": "boom",
@@ -500,7 +500,7 @@
    }
   },
   {
-   "t": 30.133,
+   "t": 29.9,
    "was": "Rot wird Pullover",
    "ziel": -15,
    "probe": "389458",
@@ -511,7 +511,7 @@
    "raum": 0.2
   },
   {
-   "t": 31.199,
+   "t": 30.946,
    "was": "Taschen leer",
    "ziel": -17,
    "probe": "402238",
@@ -521,7 +521,7 @@
    "raum": 0.12
   },
   {
-   "t": 31.567,
+   "t": 31.3,
    "was": "Kamera nah",
    "ziel": -18,
    "probe": "389458",
@@ -532,14 +532,14 @@
    "raum": 0.2
   },
   {
-   "t": 31.8,
+   "t": 31.547,
    "was": "Feuerzeug",
    "ziel": -7,
    "synth": "schalter",
    "pan": 0.35
   },
   {
-   "t": 31.85,
+   "t": 31.597,
    "was": "Flamme",
    "ziel": -16,
    "probe": "402238",
@@ -549,7 +549,7 @@
    "pan": 0.35
   },
   {
-   "t": 32.975,
+   "t": 32.674,
    "was": "kein Argument",
    "ziel": -11,
    "synth": "boom",
@@ -559,7 +559,7 @@
    }
   },
   {
-   "t": 33.767,
+   "t": 33.467,
    "was": "Licht füllt das Bild",
    "ziel": -14,
    "probe": "389458",
@@ -570,21 +570,21 @@
    "raum": 0.2
   },
   {
-   "t": 34.261,
+   "t": 33.942,
    "was": "NOCH EINE AUSREDE?",
    "ziel": -11,
    "synth": "stempel",
    "pan": -0.2
   },
   {
-   "t": 35.361,
+   "t": 35.042,
    "was": "SCHEISSEGAL?",
    "ziel": -9,
    "synth": "stempel",
    "pan": 0.2
   },
   {
-   "t": 35.361,
+   "t": 35.042,
    "was": "Schlag darunter",
    "ziel": -11,
    "synth": "boom",
@@ -594,20 +594,20 @@
    }
   },
   {
-   "t": 36.5,
+   "t": 36.167,
    "was": "Folgen-Karte",
    "ziel": -17,
    "synth": "plopp"
   },
   {
-   "t": 36.66,
+   "t": 36.327,
    "was": "Feuerzeug in die andere Hand",
    "ziel": -20,
    "synth": "klatscher",
    "pan": -0.1
   },
   {
-   "t": 36.777,
+   "t": 36.45,
    "was": "Ausreden weggewischt",
    "ziel": -16,
    "probe": "389458",
@@ -618,7 +618,7 @@
    "raum": 0.2
   },
   {
-   "t": 37.007,
+   "t": 36.68,
    "was": "Tippen auf Folgen",
    "ziel": -13,
    "treffer": 3.12,
@@ -629,14 +629,14 @@
    "pan": 0.0
   },
   {
-   "t": 37.647,
+   "t": 37.313,
    "was": "Feuerzeug",
    "ziel": -13,
    "synth": "schalter",
    "pan": -0.35
   },
   {
-   "t": 37.707,
+   "t": 37.38,
    "was": "zieht wieder NUR EINMAL",
    "ziel": -12,
    "synth": "klatscher",
