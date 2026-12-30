@@ -1,7 +1,7 @@
 // Paket 60 "Ich böller doch nur einmal im Jahr.", Psycho-Falle #18, neue Fassung (30.12.2026). Schnitt "Wortbild", ruhige Figuren.
 // Leitmotiv: deine Ausreden sind Spielkarten, jede wird gestochen, bis nur das Feuerzeug bleibt. Szenenplan: public/ep-boeller/storyboard_neu.md
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, interpolateColors, staticFile, useCurrentFrame} from 'remotion';
 import tl from '../public/ep-boeller/timeline.json';
 import MUNDWEG from '../public/ep-boeller/mund.json';
 import {F} from './theme';
@@ -10,16 +10,16 @@ import {Edel} from './components/Figuren2D';
 import type {Rolle, Wer} from './components/Figuren2D';
 import {Zeile, passt} from './components/Wortbild';
 import type {Wort} from './components/Wortbild';
-import {Boeller, Himmel, Stempel, stern} from './components/BoellerWelt';
+import {Himmel, Stempel, stern} from './components/BoellerWelt';
 import {Burst} from './components/SilvesterWelt';
 import type {Rakete} from './components/SilvesterWelt';
 import {Haeuser} from './components/HeimwegWelt';
-import {Ganz} from './components/WerteWelt';
+import {Ganz, Handy} from './components/WerteWelt';
 import {Rahmen, Likoer} from './components/KifferWelt';
 import {WhatsAppChat} from './components/AppEcht';
 import {AmKopf, Beleg} from './components/DoppelWelt';
 import {Weichzug} from './components/Uebergaenge';
-import {Karte, Faecher, Klappe, Feuerzeug, Futter, Wunderkerze, Plakette, Tafel, tafelLage, Pult, Klinik, ERSTES, Koeln, Muenze, Strom, Tisch} from './components/KartenWelt';
+import {Karte, Faecher, Klappe, Feuerzeug, Futter, Knaller, Plakette, Tafel, tafelLage, Pult, Klinik, ERSTES, Koeln, Muenze, Strom, Tisch} from './components/KartenWelt';
 import {Svg, Grund, Um, FigH, Fig, FolgenKarte, Korn, n1, weich, lin} from './components/Wortbuehne';
 import type {Wd} from './components/Wortbuehne';
 import {cl, mix, aus, ein, sanft, seg} from './components/Kamera';
@@ -30,8 +30,8 @@ export const BOELLER60_FRAMES = Math.round((WORDS[WORDS.length - 1].end + 0.28) 
 const LT = (BOELLER60_FRAMES - 1) / FPS, fr = (s: number) => Math.round(s * FPS) / FPS, auf = (s: number) => Math.floor(s * FPS) / FPS;
 void MUNDWEG; // der Erzähler spricht alles, die Figur hält den Mund zu
 // ---------- Zeitplan ----------
-const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 3)), TROTZ = T(0, 7) - 0.04;
-const REIN = fr(A(1) - 0.36), CHAT = REIN + 0.3, NACHR = auf(T(1, 4)), RAUS = fr(T(1, 7) - 0.06), RAUS_E = RAUS + 0.5, FREMD = auf(T(1, 8));
+const FRESSE = auf(T(0, 2)), MIT = auf(T(0, 4) - 0.05), TROTZ = T(0, 7) - 0.04;
+const REIN = fr(A(1) - 0.36), CHAT = REIN + 0.3, NACHR = auf(T(1, 4)), RAUS = fr(T(1, 7) + 0.14), RAUS_E = RAUS + 0.42, FREMD = auf(T(1, 8));
 const KLATSCH = auf(A(2) + 0.04), TAFEL = fr(T(2, 1) + 0.1), TAFEL_E = TAFEL + 0.5, SCHLAGEN = T(2, 3), BRUCH = auf(T(2, 7) + 0.12);
 const FALL = fr(A(3) - 0.3), FALL_E = FALL + 0.5, KARTE1 = T(3, 0) + 0.2, TIPP1 = T(3, 2) + 0.05, SPASS = auf(T(4, 1) - 0.06);
 const WENDE = fr(T(4, 2) - 0.22), WENDE_E = WENDE + 0.46, LICHT = auf(T(4, 3) + 0.04), MIO = auf(T(4, 4)), WEIT = LICHT + 0.12, WEIT_E = WEIT + 0.6;
@@ -53,18 +53,17 @@ const FAECHER = {l: [{t: -9, a: 'gitter' as const, dx: 42, dy: 14}]}, HOCH = {t:
 type Halt = {l?: React.ReactNode; r?: React.ReactNode};
 /** Karte in der rechten Hand, in Figureinheiten */
 const InHand: React.FC<{s: number; children: React.ReactNode; k?: number}> = ({s, k = 1, children}) => <g transform={`translate(${n1(34 * k)} ${n1(-146 * k)}) scale(${n1((k * 1000) / s) / 1000})`}>{children}</g>;
-const SCHATTEN = {filter: 'grayscale(1) brightness(0.2) contrast(1.25)'};
-const GRAU: [string, string] = [G1, G2];
-const Strasse: React.FC<{t: number; w: number}> = ({t, w}) => <><Grund c={P} /><g transform="translate(-30 0)"><Haeuser tag y={1500} /></g><Burst q={{t: -0.2, x: 850, y: 700, r: 0, c: G2}} t={-9} k={0} />{[{t: -0.22, x: 170, y: 1000, r: 120, c: '#B9AF9E'}, {t: 1.9, x: 900, y: 900, r: 130, c: '#B9AF9E'}, {t: LT - 0.22 - 38, x: 0, y: -900, r: 1}].map((q, i) => <Burst key={i} q={q as Rakete} t={w} k={i} />)}<Boeller x={842} y={1548} s={0.78} t={t} flip schnur={0.3} funke={false} farbe={GRAU} /></>;
+const SCHATTEN = {filter: 'grayscale(1) contrast(0.32) brightness(1.42)'};
+const Strasse: React.FC<{t: number; w: number}> = ({t, w}) => <><Grund c={P} /><g transform="translate(-30 0)"><Haeuser tag y={1500} /></g><Burst q={{t: -0.2, x: 850, y: 700, r: 0, c: G2}} t={-9} k={0} />{[{t: -0.22, x: 170, y: 1000, r: 120, c: '#B9AF9E'}, {t: 1.9, x: 900, y: 900, r: 130, c: '#B9AF9E'}, {t: LT - 0.22 - 38, x: 0, y: -900, r: 1}].map((q, i) => <Burst key={i} q={q as Rakete} t={w} k={i} />)}<Knaller x={800} y={1604} s={0.94} t={t} /></>;
 
 // ---------- 0: Straße, die Karte ----------
 const DU0: Rolle = {k: 2, ...FAECHER, r: [HOCH, {t: 0.02, a: 'schildHoch', dx: 26, dy: 4, d: 0.35}, {t: FRESSE, a: 'schildHoch', dx: 14, dy: 40, d: 0.12}, {t: MIT + 0.05, a: 'schildHoch', dx: 14, dy: 4, d: 0.6}], x: [[-9, 0.5], [FRESSE, 0.65, 0.12], [T(0, 5), 0, 0.5]], y: [[-9, 0], [FRESSE, -0.7, 0.12], [MIT + 0.1, 0, 0.5]], duck: [[-9, 0], [FRESSE, 26, 0.12], [MIT + 0.05, 0, 0.5]], miene: [[-9, 'stolz'], [FRESSE, 'ertappt', 0.1], [T(0, 5) - 0.1, 'stolz', 0.4]]};
-const plattBei = (t: number) => t < FRESSE ? 0 : t < TROTZ ? seg(t, FRESSE, FRESSE + 0.1, lin) : Math.max(0, 1 - aus((t - TROTZ) / 0.34) * 1.05) * (1 + 0.1 * Math.sin((t - TROTZ) * 30) * Math.exp(-(t - TROTZ) * 9));
+const plattBei = (t: number) => t < FRESSE ? 0 : t < MIT ? seg(t, FRESSE, FRESSE + 0.1, lin) : t < TROTZ ? mix(1, 0.3, aus((t - MIT) / 0.24)) + 0.06 * Math.sin((t - MIT) * 26) * Math.exp(-(t - MIT) * 7) : 0.3 * (1 - aus((t - TROTZ) / 0.3));
 const kamera0 = (t: number) => mix(1, 1.2, seg(t, MIT, MIT + 0.55, weich)) * (1 + 0.035 * seg(t, MIT + 0.5, REIN + 0.4, lin));
 const Szene0: React.FC<{t: number}> = ({t}) => { const z = kamera0(t), u = seg(t, REIN, CHAT, ein), fall = seg(t, FRESSE - 0.1, FRESSE + 0.03, ein), hoch = seg(t, MIT, MIT + 0.24, ein), b = REIN + 0.02;
   return <Svg><Um p={[720, 1300]} z={z}><Strasse t={t} w={t} /><FigH wer="du" o={DU0} t={t} x={X} y={Y} s={S} halt={{l: <Faecher zahl={4} />, r: <InHand s={S}><Karte art="einmal" platt={plattBei(t)} leer={seg(t, REIN, REIN + 0.12, lin)} /></InHand>}} /></Um>
-    {t < MIT && <Texte t={t} c={K} z={[[712, 776, [['MIT', -9], ['„ICH', -9], ['BÖLLER', -9], ['DOCH', -9]], FRESSE - 0.12]]} />}
-    {hoch < 1 && <Plakette x={mix(490, 640, fall)} y={mix(446, 1128, fall) - 1700 * hoch} s={mix(1, 0.84, fall)} dreh={-4 * fall * (1 - hoch) + 7 * Math.exp(-Math.max(0, t - FRESSE) * 9) * Math.sin((t - FRESSE) * 40) * (t > FRESSE ? 1 : 0)} />}
+    {t < MIT && <Texte t={t} c={K} z={[[712, 776, [['MIT', -9], ['„ICH', -9], ['BÖLLER', -9], ['DOCH', -9]], MIT - 0.08]]} />}
+    {hoch < 1 && <Plakette x={mix(490, 650, fall) + 1100 * hoch} y={mix(446, 1196, fall) - 700 * hoch} s={mix(1, 0.84, fall)} dreh={-4 * fall * (1 - hoch) + 40 * hoch + 7 * Math.exp(-Math.max(0, t - FRESSE) * 9) * Math.sin((t - FRESSE) * 40) * (t > FRESSE ? 1 : 0)} />}
     <Texte t={t} c={K} z={[[345, 330, [['„ICH', T(0, 4) + 0.04]], b], [590, 690, [['böller', T(0, 5), 's', R]], b], [740, 380, [['DOCH', T(0, 6)]], T(0, 9) + 0.9]]} />
     {u > 0 && (() => { const m = [mix(720 + (KM[0] + 14 - 720) * z, 540, u), mix(1300 + (KM[1] - 1300) * z, 960, u)], w = mix(330 * z, 2300, u), h = mix(470 * z, 3300, u); return <rect x={n1(m[0] - w / 2)} y={n1(m[1] - h / 2)} width={n1(w)} height={n1(h)} rx={n1(34 * z * (1 - u))} fill="#FBF9F4" />; })()}</Svg>; };
 
@@ -72,18 +71,17 @@ const Szene0: React.FC<{t: number}> = ({t}) => { const z = kamera0(t), u = seg(t
 const HM: [number, number] = [728, 1096];
 const DU1: Rolle = {k: 2, ...FAECHER, r: [HOCH, {t: KLATSCH + 0.1, a: 'ruhe', d: 0.7}], x: [[-9, 0.75], [KLATSCH, 0.8, 0.4]], y: [[-9, -0.35]], miene: [[-9, 'grinst'], [FREMD + 0.06, 'ertappt', 0.28]]};
 const handyLage = (t: number) => { const a = seg(t, CHAT, CHAT + 0.42, aus), u = seg(t, RAUS, RAUS_E, weich); return {x: mix(490, HM[0], u), y: mix(1470, HM[1], u), s: mix(mix(1.75, 1, a) * (1 + 0.03 * seg(t, CHAT + 0.4, RAUS, lin)), 0.5, u)}; };
-const Szene1: React.FC<{t: number}> = ({t}) => { const h = handyLage(t), u = seg(t, RAUS, RAUS_E, weich), da = t >= NACHR, b = T(1, 7) - 0.12, tz = Math.min(1.9, h.s / 0.5), aus1 = t >= KLATSCH;
-  return <><Svg><Grund c={SAND} />{t > RAUS && <Um p={HM} q={[h.x, h.y]} z={tz}><FigH wer="du" o={DU1} t={t} x={X} y={Y} s={S} halt={{l: <Faecher zahl={t < KLATSCH - 0.22 ? 4 : 4 - seg(t, KLATSCH - 0.22, KLATSCH - 0.04, lin)} />}} /></Um>}</Svg>
-    <div style={{display: t >= TAFEL ? 'none' : undefined, position: 'absolute', left: 130, top: 810, width: 720, height: 1320, borderRadius: 84, background: K, transform: `translate(${n1(h.x - 490)}px, ${n1(h.y - 1470)}px) scale(${h.s.toFixed(4)}) rotate(${n1(3 * u)}deg)`}}><div style={{position: 'absolute', inset: 18, borderRadius: 68, overflow: 'hidden', background: '#2F332C'}}>{!aus1 && <WhatsAppChat w={684} h={1284} name="Schatz" avatar="aylin" status={!da && t > T(1, 2) - 0.1 ? 'schreibt' : 'online'} uhr="03:12" datum="" gross namePt={25} insel={false} nachrichten={[{von: 'ich', text: 'Wo warst du gestern?', zeit: '03:09', gelesen: true}, {von: 'du', text: 'War doch nur einmal im Jahr.', zeit: '03:12', pop: t - NACHR > 1 ? undefined : t - NACHR}]} />}</div></div>
+const Szene1: React.FC<{t: number}> = ({t}) => { const h = handyLage(t), u = seg(t, RAUS, RAUS_E, weich), da = t >= NACHR, b = RAUS + 0.06, tz = Math.min(1.9, h.s / 0.5), aus1 = t >= KLATSCH;
+  return <><Svg><Grund c={interpolateColors(t, [TAFEL, TAFEL + 0.28], [SAND, WAND])} />{t > RAUS && <g transform={`translate(0 ${n1(980 * ein((t - TAFEL) / 0.3))})`}><Um p={HM} q={[h.x, h.y]} z={tz}><FigH wer="du" o={DU1} t={t} x={X} y={Y} s={S} halt={{l: <Faecher zahl={t < KLATSCH - 0.22 ? 4 : 4 - seg(t, KLATSCH - 0.22, KLATSCH - 0.04, lin)} />}} /></Um></g>}</Svg>
+    <div style={{display: t >= TAFEL ? 'none' : undefined, position: 'absolute', left: 130, top: 810, width: 720, height: 1320, borderRadius: 84, background: K, transform: `translate(${n1(h.x - 490)}px, ${n1(h.y - 1470)}px) scale(${h.s.toFixed(4)}) rotate(${n1(3 * u)}deg)`}}><div style={{position: 'absolute', inset: 18, borderRadius: 68, overflow: 'hidden', background: '#2F332C'}}>{!aus1 && <WhatsAppChat w={684} h={1284} name="Schatz" avatar="aylin" status={!da && t > T(1, 2) - 0.1 ? 'schreibt' : 'online'} uhr="03:12" datum="" gross namePt={25} insel={false} versatz={-230} nachrichten={[{von: 'ich', text: 'Wo warst du gestern?', zeit: '03:09', gelesen: true}, {von: 'du', text: 'War doch nur einmal im Jahr.', zeit: '03:12', pop: t - NACHR > 1 ? undefined : t - NACHR}]} />}</div></div>
     <Svg><Texte t={t} c={K} z={[[390, 776, [['UND', T(1, 0) + 0.04], ['WENN', T(1, 1)], ['DEINE', T(1, 2)]], b], [630, 776, [['Freundin', T(1, 3), 's', R]], b], [560, 780, [['fremdgeht?', FREMD, 's', R]], KLATSCH + 0.1]]} />
       {t >= KLATSCH - 0.2 && <KarteT t={t} />}</Svg></>; };
 /** Die Karte TRADITION fliegt aus dem Fächer auf das Handy und wandert mit der Tafel */
 const KarteT: React.FC<{t: number}> = ({t}) => { const v = seg(t, KLATSCH - 0.2, KLATSCH, ein), u = seg(t, TAFEL, TAFEL_E, weich), k = t > KLATSCH ? 0.09 * Math.exp(-(t - KLATSCH) * 12) * Math.cos((t - KLATSCH) * 34) : 0, r = t < BRUCH ? 0 : aus((t - BRUCH) / 0.16); return <Karte art="tradition" x={mix(mix(230, HM[0], v), 490, u)} y={mix(mix(1500, HM[1], v), 1030, u)} s={mix(mix(0.36, 0.84, v), 0.76, u) * (1 + k)} dreh={mix(mix(-26, -4, v), 2, u)} riss={r} />; };
 
 // ---------- 2: Schulzimmer ----------
-const Szene2: React.FC<{t: number; teil?: 'oben'}> = ({t, teil}) => { const u = seg(t, TAFEL, TAFEL_E, weich), l = tafelLage(u, {x: HM[0], y: HM[1], b: 324, h: 624}), v = seg(t, TAFEL + 0.04, TAFEL_E + 0.04, sanft), z = 1 + 0.09 * seg(t, SCHLAGEN - 0.1, BRUCH, weich), bw = mix(l.h, 1500, v), bh = mix(l.b, 2600, v), r = t < BRUCH ? 0 : aus((t - BRUCH) / 0.16), b = T(2, 4) - 0.06;
-  return <Svg><defs><clipPath id="sz2"><rect x={n1(mix(HM[0], 540, v) - bw / 2)} y={n1(mix(HM[1], 960, v) - bh / 2)} width={n1(bw)} height={n1(bh)} /></clipPath></defs>
-    <Um p={[540, 1300]} z={z}><g clipPath={u < 1 ? 'url(#sz2)' : undefined}><rect x={-100} y={-100} width={1280} height={2120} fill={WAND} /><path d="M 0 1290 H 1080" stroke="#CFC6B5" strokeWidth={14} /><g transform={`translate(0 ${n1(700 * (1 - aus(cl((t - TAFEL - 0.12) / 0.45))))})`}><Pult rollt={seg(t, SCHLAGEN, SCHLAGEN + 0.5, aus)} bruch={r} /></g></g><Tafel {...l} u={u} />
+const Szene2: React.FC<{t: number; teil?: 'oben'}> = ({t, teil}) => { const u = seg(t, TAFEL, TAFEL_E, weich), l = tafelLage(u, {x: HM[0], y: HM[1], b: 324, h: 624}), z = 1 + 0.09 * seg(t, SCHLAGEN - 0.1, BRUCH, weich), r = t < BRUCH ? 0 : aus((t - BRUCH) / 0.16), b = T(2, 4) - 0.14;
+  return <Svg><Um p={[540, 1300]} z={z}>{t >= TAFEL + 0.29 && <g><rect x={-100} y={-100} width={1280} height={2120} fill={WAND} /><path d="M 0 1290 H 1080" stroke="#CFC6B5" strokeWidth={14} /><g transform={`translate(0 ${n1(700 * (1 - aus(cl((t - TAFEL - 0.29) / 0.36))))})`}><Pult rollt={seg(t, SCHLAGEN, SCHLAGEN + 0.5, aus)} bruch={r} /></g></g>}<Tafel {...l} u={u} />
       {u >= 1 && <g stroke="#6B7064" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.8}><path d="M 110 890 h 120 M 110 940 h 86 M 850 1150 h 110 M 850 900 l 40 40 l 60 -70" /></g>}
       {teil ? r >= 0 && <Karte art="tradition" x={490} y={1030} s={0.76} dreh={2} riss={1} teil="oben" /> : <KarteT t={t} />}</Um>
     <Texte t={t} c={K} z={[[370, 560, [['KINDER', T(2, 2)]], b], [630, 776, [['schlagen', T(2, 3), 's', R]], b], [400, 776, [['WAR', T(2, 4)], ['AUCH', T(2, 5)], ['MAL', T(2, 6)]], FALL], [660, 776, [['Tradition.', T(2, 7), 's', R]], FALL]]} /></Svg>; };
@@ -91,24 +89,23 @@ const Szene2: React.FC<{t: number; teil?: 'oben'}> = ({t, teil}) => { const u = 
 // ---------- 3: Gesicht, Folgen ----------
 const X3 = 400, Y3 = 2110, S3 = 1.78, K3: [number, number] = [n1(400 + (150 + 14 + 34) * 1.78), n1(2110 - (452 - 4 + 146) * 1.78)];
 const DU3: Rolle = {k: 5, ...FAECHER, r: [{t: -9, a: 'ruhe'}, {t: SPASS - 0.42, a: 'schildHoch', dx: 14, dy: 4, d: 0.42}], x: [[-9, 0.5], [FALL_E + 0.1, 0, 0.5], [SPASS - 0.3, 0.3, 0.5]], y: [[-9, -0.9], [FALL_E - 0.1, 0.6, 0.5], [FALL_E + 0.4, 0, 0.4], [T(3, 2) - 0.1, -0.5, 0.4], [T(3, 5), 0, 0.4]], blink: [T(3, 5) + 0.05], miene: [[-9, 'ertappt'], [T(3, 1), 'genervt', 0.4], [T(3, 5), 'ertappt', 0.2], [SPASS - 0.35, 'lacht', 0.35]]};
-const Szene3: React.FC<{t: number}> = ({t}) => { const b = T(3, 2) - 0.04, b2 = SPASS - 0.2, um = seg(t, WENDE, WENDE + 0.3, weich); return <Svg><Grund c={P} /><Um p={[490, 1500]} z={1 + 0.04 * seg(t, FALL_E, WENDE, lin)}><FigH wer="du" o={DU3} t={t} x={X3} y={Y3} s={S3} halt={{l: <Faecher zahl={t < SPASS - 0.3 ? 3 : 3 - seg(t, SPASS - 0.3, SPASS - 0.1, lin)} />}} /></Um>
+const Szene3: React.FC<{t: number}> = ({t}) => { const b = T(3, 2) - 0.14, b2 = SPASS - 0.2, um = seg(t, WENDE, WENDE + 0.3, weich); return <Svg><Grund c={P} /><Um p={[490, 1500]} z={1 + 0.04 * seg(t, FALL_E, WENDE, lin)}><FigH wer="du" o={DU3} t={t} x={X3} y={Y3} s={S3} halt={{l: <Faecher zahl={t < SPASS - 0.3 ? 3 : 3 - seg(t, SPASS - 0.3, SPASS - 0.1, lin)} />}} /></Um>
     <FolgenKarte t={t} an={KARTE1} tipp={TIPP1} weg={SPASS - 0.08} y={985} />
     <Texte t={t} c={K} z={[[470, 760, [['Folg', T(3, 0) + 0.04, 's', R], ['mir,', T(3, 1), 's', R]], b], [340, 700, [['WENN', T(3, 2)], ['DU', T(3, 3)], ['DIE', T(3, 4)]], b2], [560, 776, [['Wahrheit', T(3, 5), 's', R]], b2], [740, 776, [['VERTRÄGST.', T(3, 6)]], b2]]} />
     {t >= SPASS - 0.24 && <Karte art="spass" x={mix(260, K3[0], seg(t, SPASS - 0.24, SPASS, ein))} y={mix(1500, K3[1], seg(t, SPASS - 0.24, SPASS, ein))} s={mix(0.45, 1, seg(t, SPASS - 0.24, SPASS, ein)) * (1 + 0.07 * (t > SPASS ? Math.exp(-(t - SPASS) * 11) * Math.cos((t - SPASS) * 32) : 0))} dreh={mix(-24, 0, seg(t, SPASS - 0.24, SPASS, ein))} um={um} />}</Svg>; };
 
 // ---------- 4a: Klinik ----------
-const ZK = 480 / 212;
-const zahlBei = (t: number) => t < MIO - 0.14 ? '1' : t < MIO ? '1.000' : '1.000.000';
-const Szene4: React.FC<{t: number}> = ({t}) => { const v = seg(t, WEIT, WEIT_E, weich), z = mix(ZK, 1, v) * (1 + 0.03 * seg(t, WEIT_E, FLUG, lin)), s = zahlBei(t), dt = t - (t < MIO - 0.14 ? LICHT : t < MIO ? MIO - 0.14 : MIO), gr = Math.min(190, passt(s, 'g', 790)), b = FLUG + 0.04;
+const ZK = 480 / 200;
+const Szene4: React.FC<{t: number}> = ({t}) => { const v = seg(t, WEIT, WEIT_E, weich), z = mix(ZK, 1, v) * (1 + 0.03 * seg(t, WEIT_E, FLUG, lin)), s = '1.000.000', dt = t - MIO, gr = Math.min(190, passt(s, 'g', 790)), b = FLUG + 0.04;
   return <Svg><Um p={ERSTES} q={[mix(K3[0], ERSTES[0], v), mix(K3[1], ERSTES[1], v)]} z={z}><Klinik t={t} erst={LICHT} ab={WEIT + 0.1} /></Um>
-    {t >= LICHT && t < b && <><text x={490} y={450} textAnchor="middle" fontFamily={F.sans} fontWeight={850} fontSize={n1(gr * (1 + 0.16 * Math.exp(-Math.max(0, dt) * 14)))} letterSpacing={-gr * 0.045} fill={P}>{s}</text></>}
-    <Texte t={t} c={P} z={[[285, 200, [['RUND', T(4, 2) + 0.2]], b], [585, 660, [['LEUTE', T(4, 5)], ['helfen', T(4, 6), 's', '#F2E7C9']], b], [708, 520, [['UND', T(4, 7)], ['retten', T(4, 8), 's', '#F2E7C9']], b]]} /></Svg>; };
+    {t >= MIO && t < b && <><text x={490} y={450} textAnchor="middle" fontFamily={F.sans} fontWeight={850} fontSize={n1(gr * (1 + 0.16 * Math.exp(-Math.max(0, dt) * 14)))} letterSpacing={-gr * 0.045} fill={P}>{s}</text></>}
+    <Texte t={t} c={P} z={[[285, 200, [['RUND', MIO]], b], [585, 660, [['LEUTE', T(4, 5)], ['helfen', T(4, 6), 's', '#F2E7C9']], b], [708, 520, [['UND', T(4, 7)], ['retten', T(4, 8), 's', '#F2E7C9']], b]]} /></Svg>; };
 const Quelle: React.FC<{t: number}> = ({t}) => t > T(4, 11) + 0.05 ? null : <><Beleg y={756} dt={t - T(4, 5) - 0.1} c="#CFC6B5">19 % im Gesundheits- und Sozialwesen, ab 14 Uhr</Beleg><Beleg y={794} dt={t - T(4, 5) - 0.1} c="#CFC6B5">WSI 2025, Destatis 2026, eigene Hochrechnung</Beleg></>;
 
 // ---------- 4b: Köln ----------
 const HP: [number, number] = [170, 1160], HZ = 0.115;
 const DU5: Rolle = {k: 3, ...FAECHER, r: [{t: -9, a: 'ruhe'}, {t: DRAUF - 0.05, a: 'schulterz', dx: -20, d: 0.45}, {t: AUGE - 0.42, a: 'schildHoch', dx: 14, dy: 4, d: 0.42}], x: [[-9, -0.55], [DRAUF - 0.1, 0.1, 0.4], [AUGE - 0.3, 0.4, 0.4]], y: [[-9, 0.9], [DRAUF - 0.1, 0, 0.4]], miene: [[-9, 'ruhig'], [DRAUF - 0.05, 'grinst', 0.35], [AUGE - 0.2, 'stolz', 0.3]]};
-const Szene5: React.FC<{t: number}> = ({t}) => { const v = seg(t, FLUG, FLUG_E, weich), z = Math.exp(mix(Math.log(1 / HZ), 0, v)) * (1 + 0.03 * seg(t, FLUG_E, LID_Z, lin)), k = aus((t - KOMMT) / 0.55), b1 = T(4, 14) - 0.08, b2 = KOMMT + 0.02, b3 = AUGE - 0.14;
+const Szene5: React.FC<{t: number}> = ({t}) => { const v = seg(t, FLUG, FLUG_E, weich), z = Math.exp(mix(Math.log(1 / HZ), 0, v)) * (1 + 0.03 * seg(t, FLUG_E, LID_Z, lin)), k = aus((t - KOMMT) / 0.55), b1 = T(4, 14) - 0.14, b2 = KOMMT - 0.04, b3 = AUGE - 0.14;
   const x = mix(-420, 330, k), kf = seg(t, AUGE - 0.24, AUGE, ein), kx = 330 + (150 + 14 + 34) * 1.5, ky = Y - (452 - 4 + 146) * 1.5;
   return <Svg><Grund c={'#1B1916'} /><Um p={HP} q={[mix(ERSTES[0], HP[0], v), mix(ERSTES[1], HP[1], v)]} z={z}><Himmel t={t} r={[{t: FEIERN, x: 330, y: 1000, r: 120, c: '#CFC6B5'}, {t: FEIERN + 0.35, x: 905, y: 930, r: 90, c: '#8E877C'}]} /><Koeln t={t} welle={seg(t, WELLE, WELLE + 0.7, aus)} wagen={seg(t, FLUG_E, AUGE, lin)} />
       <g transform={`translate(${HP[0]} ${HP[1]}) scale(${HZ}) translate(${-ERSTES[0]} ${-ERSTES[1]})`}><Klinik t={t} erst={LICHT} ab={WEIT + 0.1} himmel={false} /></g></Um>
@@ -117,26 +114,26 @@ const Szene5: React.FC<{t: number}> = ({t}) => { const v = seg(t, FLUG, FLUG_E, 
       [430, 560, [['DAS', T(4, 14)], ['IST', T(4, 15)]], b2], [700, 780, [['ganz', T(4, 16), 's', '#F2E7C9'], ['Köln.', T(4, 17), 's', '#F2E7C9']], b2], [400, 600, [['UND', T(4, 18) + 0.06], ['DU', T(4, 19), 'g', ROTH]], b3], [640, 790, [['scheißt', DRAUF, 's', ROTH], ['drauf.', T(4, 21), 's', ROTH]], b3]]} /></Svg>; };
 
 // ---------- 5: Gehweg ----------
-const REIHE: [Wer, Rolle['miene']][] = [['kumpel', [[-9, 'sorge']]], ['schatz', [[-9, 'traurig']]], ['nachbar', [[-9, 'ernst']]], ['tante', [[-9, 'traurig']]], ['gastA', [[-9, 'genervt']]], ['leon', [[-9, 'sorge']]]];
-const Szene6: React.FC<{t: number}> = ({t}) => { const vor = seg(t, ZWEITE, ZWEITE + 0.55, aus), dun = t >= STAND, b1 = T(5, 6) - 0.05, b2 = STAND - 0.06, H = 640, s = H / 1180;
+const REIHE: [Wer, Rolle['miene']][] = [['kumpel', [[-9, 'sorge']]], ['gastC', [[-9, 'traurig']]], ['nachbar', [[-9, 'ernst']]], ['tante', [[-9, 'traurig']]], ['gastA', [[-9, 'genervt']]], ['bruder', [[-9, 'sorge']]]];
+const Szene6: React.FC<{t: number}> = ({t}) => { const vor = seg(t, ZWEITE, ZWEITE + 0.55, aus), dun = t >= STAND, b1 = T(5, 6) - 0.14, b2 = STAND - 0.14, H = 640, s = H / 1180;
   const mann = (i: number) => { const [wer, miene] = REIHE[i], g = i % 2 === 1, x = 150 + i * 136, f = 1560 + (g ? 46 * vor : 0), o: Rolle = {k: i, l: [{t: -9, a: 'seite'}], r: i === 1 ? [{t: -9, a: 'tuete', dx: 6}] : i === 3 ? [{t: -9, a: 'tuete', dx: 6}] : [{t: -9, a: 'seite'}], x: [[-9, i < 3 ? 0.3 : -0.3], [DANEBEN, 0, 0.4]], miene, y: [[-9, 0.2], [ZWEITE + 0.1, -0.1, 0.4]]}, h = H * (g ? 1 + 0.06 * vor : 1), ss = h / 1180;
-    return <g key={i} style={!g && dun ? {...SCHATTEN, opacity: 1} : undefined}><ellipse cx={x} cy={f + 4} rx={78} ry={11} fill={K} opacity={0.14} /><Ganz wer={wer} o={o} t={t} x={x} fuss={f} h={h} hose={['#5A5348', '#6E675C', '#4A443B'][i % 3]} halt={{r: i === 1 ? <Wunderkerze t={t} /> : i === 3 ? <Likoer /> : undefined}} /><AmKopf wer={wer} o={o} t={t} x={x} y={f - 680 * ss} s={ss} gesicht><g transform={`translate(${i % 3 === 0 ? 34 : -34} -2)`}><Klappe b={56} band={i % 3 === 0 ? [-118, -46, 46, -22] : [-46, -22, 118, -46]} /></g></AmKopf></g>; };
+    return <g key={i} style={!g && dun ? SCHATTEN : undefined}><ellipse cx={x} cy={f + 4} rx={78} ry={11} fill={K} opacity={0.14} /><Ganz wer={wer} o={o} t={t} x={x} fuss={f} h={h} hose={['#5A5348', '#6E675C', '#4A443B'][i % 3]} halt={{r: i === 1 ? <Likoer /> : i === 3 ? <Handy dreh={8} /> : undefined}} /><AmKopf wer={wer} o={o} t={t} x={x} y={f - 680 * ss} s={ss} gesicht><g transform={`translate(${i % 3 === 0 ? 34 : -34} -2)`}><Klappe b={56} band={i % 3 === 0 ? [-118, -46, 46, -22] : [-46, -22, 118, -46]} /></g></AmKopf></g>; };
   void s;
   return <Svg><Grund c={P} /><g opacity={0.55}><Haeuser tag dx={120} y={1500} /></g><rect y={1500} width={1080} height={500} fill="#CFC6B5" /><path d="M 0 1640 H 1080" stroke={G1} strokeWidth={8} /><Um p={[490, 1300]} z={1 + 0.045 * seg(t, LID_Z, SIEGEL, lin)}>{[0, 2, 4, 1, 3, 5].map(mann)}</Um>
     <Texte t={t} c={K} z={[[350, 740, [['ETWA', T(5, 3) + 0.06], ['JEDER', T(5, 4)]], b1], [620, 760, [['zweite', T(5, 5), 's', R]], b1], [400, 560, [['AUGEN-', T(5, 6)]], b2], [570, 776, [['VERLETZTE', T(5, 6) + 0.22]], b2], [380, 776, [['STAND', T(5, 7)], ['NUR', T(5, 8)]], SIEGEL], [650, 776, [['daneben.', DANEBEN, 's', R]], SIEGEL]]} />
     <Beleg y={782} dt={t - T(5, 5) - 0.2}>Augenkliniken Deutschland und Niederlande, 2008–2023</Beleg></Svg>; };
 
 // ---------- 6: Firma ----------
-const X7 = 262, S7 = 1.34, K7: [number, number] = [n1(262 + (150 + 20 + 34) * 1.34), n1(2010 - (452 - 4 + 146) * 1.34)], SG: [number, number] = [K7[0], K7[1] - 84 * 0.86], CH: [number, number] = [780, 1478];
+const X7 = 196, S7 = 1.34, K7: [number, number] = [n1(196 + (150 + 20 + 34) * 1.34), n1(2010 - (452 - 4 + 146) * 1.34)], SG: [number, number] = [K7[0], K7[1] - 84 * 0.86], CH: [number, number] = [780, 1478];
 const DU7: Rolle = {k: 2, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'schildHoch', dx: 14, dy: 4}, {t: GELD + 0.1, a: 'tuete', dy: 60, d: 0.7}, {t: DIR - 0.05, a: 'offen', dy: 20, d: 0.45}], x: [[-9, 0.4], [GELD, 0.85, 0.5], [DIR, 0.2, 0.4]], y: [[-9, 0], [GELD + 0.2, 0.5, 0.5], [DIR, 0.6, 0.4]], miene: [[-9, 'stolz'], [GELD + 0.15, 'ertappt', 0.3], [DIR, 'sorge', 0.3]]};
 const CHEF: Rolle = {k: 4, l: [{t: -9, a: 'ruhe'}], r: [{t: -9, a: 'ruhe'}], x: [[-9, -0.7], [T(6, 5), -0.3, 0.5]], y: [[-9, 0.1]], miene: [[-9, 'ruhig'], [GELD + 0.05, 'grinst', 0.4], [T(6, 5), 'lacht', 0.5]]};
-const Szene7: React.FC<{t: number}> = ({t}) => { const kf = seg(t, GELD + 0.12, GELD + 0.62, ein), kipp = seg(t, MUENZE, MUENZE + 0.3, weich), f = seg(t, MUENZE + 0.24, GELD + 0.36, lin), an = t >= GELD + 0.36, b = T(6, 5) - 0.05;
+const Szene7: React.FC<{t: number}> = ({t}) => { const kf = seg(t, GELD + 0.12, GELD + 0.62, ein), kipp = seg(t, MUENZE, MUENZE + 0.3, weich), f = seg(t, MUENZE + 0.24, GELD + 0.36, lin), an = t >= GELD + 0.36, b = T(6, 5) - 0.14;
   return <Svg><Grund c={SAND} /><rect y={1640} width={1080} height={400} fill="#CFC6B5" /><Um p={[540, 1400]} z={1 + 0.04 * seg(t, SIEGEL_E, BLATT, lin)}>
     <g transform="translate(782 985) scale(.76)"><rect x={-150} y={-52} width={300} height={104} rx={12} fill={K} /><text y={26} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={74} letterSpacing={2} fill={P}>FIRMA</text></g>
     <Fig wer="lehrer" o={CHEF} t={t} x={780} y={1726} s={1.24} /><Tisch x={780} y={1500} b={520} />
     <FigH wer="du" o={DU7} t={t} x={X7} y={2010} s={S7} />
     {kf < 1 && <Karte art="erlaubt" x={K7[0] - 40 * kf} y={K7[1] + 1100 * kf} s={0.86} dreh={34 * kf} />}
-    <Strom t={t} ab={GELD + 0.3} a={[370, 1720]} b={CH} hoch={95} />
+    <Strom t={t} ab={GELD + 0.3} a={[300, 1870]} b={CH} hoch={60} />
     {t >= MUENZE && !an && <Muenze x={mix(SG[0], CH[0], f)} y={mix(SG[1], CH[1] + 12, f) - 4 * 60 * f * (1 - f)} r={mix(94 * 0.86, 37, f)} kipp={kipp} dreh={360 * f} />}</Um>
     <Texte t={t} c={K} z={[[330, 360, [['UND', T(6, 2) + 0.1]], b], [560, 776, [['geldgeile', T(6, 3), 's', R]], b], [735, 640, [['FIRMEN', T(6, 4)]], b], [400, 776, [['VERDIENEN', T(6, 5)]], BLATT + 0.1], [700, 700, [['an', T(6, 6), 's', R], ['dir.', T(6, 7), 's', R]], BLATT + 0.1]]} /></Svg>; };
 
@@ -144,19 +141,19 @@ const Szene7: React.FC<{t: number}> = ({t}) => { const kf = seg(t, GELD + 0.12, 
 const FB = 372, FH = 640, FY = 1180, SO: [number, number] = [392, 968];
 const Bild: React.FC<{x: number; t: number; knall: number; nacht: boolean; wer: Wer}> = ({x, t, knall, nacht, wer}) => { const d = t - knall, o: Rolle = {k: 2, l: [{t: -9, a: 'seite'}, {t: 0.12, a: 'hoch', dy: 90, d: 0.4}], r: [{t: -9, a: 'seite'}, {t: 0.12, a: 'hoch', dy: 90, d: 0.4}], x: [[-9, 0.5], [0.1, 0, 0.3]], miene: [[-9, 'froh'], [0.05, 'lacht', 0.2]]};
   return <Rahmen x={x} y={FY} b={FB} h={FH} hg={nacht ? '#2B2822' : '#F6EBD0'} rand={14}>{nacht && <><Himmel t={t} r={[{t: knall + 0.1, x: x + 96, y: 990, r: 70, c: '#DDD3C2'}]} />{[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={x - 150 + i * 73} cy={930 + ((i * 47) % 90)} r={4} fill="#CFC6B5" />)}</>}<rect x={x - 200} y={1420} width={400} height={100} fill={nacht ? '#4A443B' : '#CFC9A8'} /><path d={`M ${x - 200} 1420 H ${x + 200}`} stroke={K} strokeWidth={6} />
-    <Ganz wer={wer} o={o} t={d} x={x - 44} fuss={1452} h={450} /><Boeller x={x + 128} y={1462} s={0.36} t={t} schnur={0.05} funke={false} farbe={GRAU} schnurC={nacht ? P : K} />{d > 0 && d < 0.5 && <path d={stern(x + 128, 1410, 26 + 90 * aus(d / 0.18), 12, 0.6, 0.2)} fill={P} stroke={K} strokeWidth={7} opacity={1 - seg(d, 0.3, 0.5, lin)} />}</Rahmen>; };
+    <Ganz wer={wer} o={o} t={d} x={x - 44} fuss={1452} h={450} /><Knaller x={x + 122} y={1470} s={0.46} t={t} rest={d > 0} />{d > 0 && d < 0.5 && <path d={stern(x + 128, 1410, 26 + 90 * aus(d / 0.18), 12, 0.6, 0.2)} fill={P} stroke={K} strokeWidth={7} opacity={1 - seg(d, 0.3, 0.5, lin)} />}</Rahmen>; };
 const Kopf: React.FC<{x: number; s: string}> = ({x, s}) => <g><rect x={x - 130} y={806} width={260} height={74} rx={12} fill={K} /><text x={x} y={862} textAnchor="middle" fontFamily={F.sans} fontWeight={800} fontSize={58} letterSpacing={-1} fill={P}>{s}</text></g>;
-const Szene8: React.FC<{t: number}> = ({t}) => { const u = seg(t, DECK, DECK + 0.34, weich), xl = mix(280, 490, u), xr = mix(700, 490, u), k = seg(t, KLAPP, KLAPP + 0.36, weich), b1 = T(7, 4) - 0.05, b2 = KLAPP - 0.02, b3 = T(7, 9) - 0.1, b4 = DECK;
+const Szene8: React.FC<{t: number}> = ({t}) => { const u = seg(t, DECK, DECK + 0.34, weich), xl = mix(280, 490, u), xr = mix(700, 490, u), k = seg(t, KLAPP, KLAPP + 0.36, weich), b1 = T(7, 4) - 0.14, b2 = KLAPP - 0.12, b3 = T(7, 9) - 0.14, b4 = DECK - 0.12;
   return <Svg><Grund c={P} /><Um p={[490, 1180]} z={1 + 0.04 * seg(t, BLATT_E, DOPP, lin)}>
-    <g><Bild x={xl} t={t} knall={KNALL1} nacht={false} wer="duGrau" />{<Muenze x={xl - 280 + SO[0]} y={SO[1]} r={46} dreh={0} />}<Kopf x={xl} s="JULI" /></g>
-    <g transform={`translate(${n1(xr)} 0) scale(${Math.max(0.02, Math.abs(Math.cos(Math.PI * k))).toFixed(3)} 1) translate(${n1(-xr)} 0)`}>{k < 0.5 ? <Rahmen x={xr} y={FY} b={FB} h={FH} hg="#CFC6B5" rand={14}><path d={`M ${xr - 190} 860 L ${xr + 190} 1500 M ${xr + 190} 860 L ${xr - 190} 1500`} stroke="#B9AF9E" strokeWidth={10} /></Rahmen> : <><Bild x={xr} t={t} knall={KNALL2} nacht wer="du" /><Kopf x={xr} s="31.12." /></>}</g>
+    <g><Bild x={xl} t={t} knall={KNALL1} nacht={false} wer="duGrau" /><g transform={`translate(${n1(xl - 280 + SO[0])} ${SO[1]})`} stroke={K} strokeWidth={6} strokeLinecap="round">{Array.from({length: 10}, (_, i) => { const w = i * 0.6283 + t * 0.25, q = 50 + 20 * aus((t - BLATT_E) / 0.3); return <path key={i} d={`M ${n1(50 * Math.cos(w))} ${n1(50 * Math.sin(w))} L ${n1(q * Math.cos(w))} ${n1(q * Math.sin(w))}`} stroke="#C99A3A" strokeWidth={9} />; })}<circle r={38} fill="#F2C75C" /></g><Kopf x={xl} s="JULI" /></g>
+    <g transform={`translate(${n1(xr)} 0) scale(${Math.max(0.02, Math.abs(Math.cos(Math.PI * k))).toFixed(3)} 1) translate(${n1(-xr)} 0)`}>{k < 0.5 ? <><Rahmen x={xr} y={FY} b={FB} h={FH} hg="#3B352D" rand={14}><path d={`M ${xr - 60} 1130 V 1090 A 60 60 0 0 1 ${xr + 60} 1090 V 1130`} fill="none" stroke="#8E877C" strokeWidth={20} /><rect x={xr - 88} y={1126} width={176} height={140} rx={18} fill="#8E877C" stroke={K} strokeWidth={8} /><path d={`M ${xr} 1180 v 36`} stroke={K} strokeWidth={18} strokeLinecap="round" /></Rahmen><Kopf x={xr} s="31.12." /></> : <><Bild x={xr} t={t} knall={KNALL2} nacht wer="du" /><Kopf x={xr} s="31.12." /></>}</g>
     <Stempel x={xl} y={1330} dt={t - ASO} text="ASOZIAL" gr={72} b={350} c={K} /><Stempel x={xr} y={mix(1330, 1330, u)} dt={t - TRAD} text="TRADITION" gr={64} b={372} /></Um>
     <Texte t={t} c={K} z={[[330, 776, [['BÖLLERT', T(7, 0) + 0.06], ['EINER', T(7, 1)]], b1], [590, 776, [['im', T(7, 2), 's'], ['Juli,', T(7, 3), 's']], b1], [560, 560, [['IST', T(7, 4)], ['ER', T(7, 5)]], b2], [360, 776, [['BÖLLERST', T(7, 7)]], b3], [670, 420, [['du,', T(7, 8), 's', R]], b3], [560, 560, [['IST', T(7, 9)], ['ES', T(7, 10)]], b4], [560, 700, [['DAS', T(7, 12)], ['IST', T(7, 13)]], DOPP - 0.08]]} /></Svg>; };
 
 // ---------- 8, 9: Rot, Dunkel ----------
 const FU = 1540, HG = 780, SG9 = HG / 1180, HUEFTE = FU - 680 * SG9;
 const DU9: Rolle = {k: 2, l: [{t: -9, a: 'vorn', dx: -20, dy: -10}, {t: TASCHE - 0.05, a: 'seite', dx: -8, d: 0.45}, {t: LEER, a: 'offen', dy: -120, dx: -8, d: 0.55}, {t: HELL + 9, a: 'seite'}], r: [{t: -9, a: 'seite'}, {t: TASCHE - 0.05, a: 'seite', dx: 8, dy: -10, d: 0.4}, {t: T(9, 3) - 0.18, a: 'krugRaus', dy: -70, d: 0.5}], x: [[-9, 0], [T(8, 2), -0.35, 0.5], [T(9, 2), 0.6, 0.5], [LEER + 0.1, -0.6, 0.5]], y: [[-9, 0], [T(8, 2), 0.9, 0.5], [T(9, 2), 0, 0.5], [LEER + 0.1, 0.1, 0.5]], miene: [[-9, 'ernst'], [T(8, 2), 'ertappt', 0.35], [T(9, 3) + 0.1, 'stolz', 0.4], [LEER + 0.15, 'ertappt', 0.35]]};
-const Szene9: React.FC<{t: number}> = ({t}) => { const u = seg(t, DUNKEL, DUNKEL_E, sanft), v = seg(t, NAH, NAH_E, weich), z = mix(1, 2.2, v) * (1 + 0.04 * seg(t, NAH_E, HELL, lin)), kopf: [number, number] = [490, HUEFTE - 372 * SG9], an = aus((t - FLAMME) / 0.18), b1 = TASCHE - 0.06, b2 = T(9, 5) - 0.05;
+const Szene9: React.FC<{t: number}> = ({t}) => { const u = seg(t, DUNKEL, DUNKEL_E, sanft), v = seg(t, NAH, NAH_E, weich), z = mix(1, 2.2, v) * (1 + 0.04 * seg(t, NAH_E, HELL, lin)), kopf: [number, number] = [490, HUEFTE - 372 * SG9], an = aus((t - FLAMME) / 0.18), b1 = TASCHE - 0.14, b2 = T(9, 5) - 0.14;
   return <Svg><Grund c={TIEF} /><Um p={kopf} q={[mix(490, 480, v), mix(kopf[1], 1380, v)]} z={z}><circle cx={490} cy={1180} r={520} fill="#4A443B" /><ellipse cx={490} cy={FU + 6} rx={150} ry={16} fill={K} opacity={0.4} />{an > 0 && <circle cx={640} cy={930} r={n1(210 * an + 6 * Math.sin(t * 7))} fill="#F2E7C9" opacity={0.2} />}
       <Ganz wer="du" o={DU9} t={t} x={490} fuss={FU} h={HG} hose="#6E675C" halt={{r: t > T(9, 3) - 0.3 ? <Feuerzeug t={t} an={an} /> : undefined}} /><g transform={`translate(490 ${n1(HUEFTE + 42 * SG9)}) scale(${(SG9 * 1.3).toFixed(3)})`}><Futter raus={aus((t - TASCHE) / 0.35)} t={t} /></g></Um>
     <Texte t={t} c={P} z={[[370, 776, [['WARUM', T(8, 0) + 0.1], ['TUST', T(8, 1)]], b1], [650, 740, [['du', T(8, 2), 's', ROTH], ['das?', T(8, 3), 's', ROTH]], b1], [350, 776, [['WEIL', T(9, 0)], ['DU', T(9, 1)], ['EIN', T(9, 2)]], b2], [580, 776, [['Feuerzeug', T(9, 3), 's', ROTH]], b2], [740, 380, [['HAST.', T(9, 4)]], b2], [370, 700, [['UND', T(9, 5)], ['KEIN', T(9, 6)]], HELL + 0.1], [640, 776, [['Argument.', T(9, 7), 's', ROTH]], HELL + 0.1]]} />
@@ -176,7 +173,7 @@ const Szene11: React.FC<{t: number}> = ({t}) => { const w = t - LT, da = WEGE.fi
     <FigH wer="du" o={DU11} t={t} w={w} x={X} y={Y} s={S} halt={{l: t > SAMMEL + 0.3 ? <Faecher zahl={da} /> : undefined, r: zieh > 0 ? <InHand s={S} k={mix(0.3, 1, zieh)}><Karte art="einmal" dreh={-20 * (1 - zieh)} /></InHand> : fz ? <Feuerzeug t={t} an={0} s={1 - seg(t, ENDE + 0.1, ENDE + 0.3, ein)} /> : undefined}} />
     {karten(true)}</Um>
     <Tafelfeld t={t} an={FELD1} weg={ENDE} seite={-1} y={300} hell a="NOCH EINE" b="Ausrede?" /><Tafelfeld t={t} an={FELD2} weg={ENDE} seite={1} y={600} hell={false} a="EINFACH" b="scheißegal?" />
-    <Texte t={t} c={K} z={[[370, 700, [['UND', T(11, 0) + 0.04], ['BEVOR', T(11, 1)], ['DU', T(11, 2)]], HEIM], [494, 230, [['DAS', T(11, 3)]], HEIM], [680, 776, [['nächste', T(11, 4), 's', R], ['Mal', T(11, 5), 's', R]], HEIM], [810, 400, [['SAGST:', T(11, 6)]], HEIM + 0.06]]} />
+    <Texte t={t} c={K} z={[[370, 700, [['UND', T(11, 0) + 0.1], ['BEVOR', T(11, 1)], ['DU', T(11, 2)]], HEIM], [494, 230, [['DAS', T(11, 3)]], HEIM], [680, 776, [['nächste', T(11, 4), 's', R], ['Mal', T(11, 5), 's', R]], HEIM], [810, 400, [['SAGST:', T(11, 6)]], HEIM + 0.06]]} />
     <FolgenKarte t={t} an={KARTE2} tipp={TIPP2} weg={ZIEHT + 0.1} y={985} />
     {t > HEIM && <><Plakette x={490} y={446 - 700 * (1 - aus((t - HEIM - 0.02) / 0.34))} />{<Texte t={t} c={K} z={[[712, 776, [['MIT', h], ['„ICH', h], ['BÖLLER', h], ['DOCH', h]], 99]]} />}</>}</Svg>; };
 
@@ -185,7 +182,7 @@ const Lider: React.FC<{u: number}> = ({u}) => { const o = mix(-260, 1000, u), k 
 const Welt: React.FC = () => { const t = useCurrentFrame() / FPS;
   if (t < CHAT) return <Szene0 t={t} />;
   if (t < TAFEL) return <Szene1 t={t} />;
-  if (t < TAFEL_E + 0.06) return <><Szene1 t={t} /><AbsoluteFill><Szene2 t={t} /></AbsoluteFill></>;
+  if (t < TAFEL + 0.31) return <><Szene1 t={t} /><AbsoluteFill><Szene2 t={t} /></AbsoluteFill></>;
   if (t < FALL) return <Szene2 t={t} />;
   if (t < WENDE + 0.15) { const u = seg(t, FALL, FALL_E, weich), f = seg(t, FALL, FALL_E + 0.35, lin); return <>{u < 1 && <AbsoluteFill style={{transform: `translateY(${n1(-1920 * u)}px)`}}><Szene2 t={t} teil="oben" /></AbsoluteFill>}<AbsoluteFill style={{transform: u < 1 ? `translateY(${n1(1920 * (1 - u))}px)` : undefined}}><Szene3 t={t} /></AbsoluteFill>{f < 1 && <Svg><Karte art="tradition" x={485 + 130 * Math.sin(f * 7)} y={1006 + 1200 * f ** 1.7} s={0.83} dreh={2 + 46 * Math.sin(f * 6.5)} riss={1} teil="unten" /></Svg>}</>; }
   if (t < FLUG) { const u = seg(t, WENDE + 0.18, WENDE_E, sanft), b = 170 + 1000 * u, h = 240 + 1300 * u; return <>{u < 1 && <Szene3 t={t} />}<AbsoluteFill style={{clipPath: u < 1 ? `inset(${n1(Math.max(0, K3[1] - h))}px ${n1(Math.max(0, 1080 - K3[0] - b))}px ${n1(Math.max(0, 1920 - K3[1] - h))}px ${n1(Math.max(0, K3[0] - b))}px)` : undefined, display: u > 0 ? undefined : 'none'}}><Szene4 t={t} /></AbsoluteFill>{u >= 1 && <Svg><Quelle t={t} /></Svg>}</>; }

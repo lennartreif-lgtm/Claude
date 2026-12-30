@@ -4,7 +4,7 @@ import React from 'react';
 import {F} from '../theme';
 import {TU, PA, GR, HELLW, ROT} from './Figuren2D';
 import type {Rolle} from './Figuren2D';
-import {NACHT} from './BoellerWelt';
+import {NACHT, Funke} from './BoellerWelt';
 import {Fig} from './Wortbuehne';
 import {cl, mix, aus, ein, io} from './Kamera';
 import {passt} from './Wortbild';
@@ -45,8 +45,11 @@ export const Feuerzeug: React.FC<{t: number; an: number; s?: number}> = ({t, an,
   <rect x={-20} y={-40} width={40} height={84} rx={8} fill="#8E877C" stroke={TU} strokeWidth={6} /><rect x={-20} y={-66} width={40} height={28} rx={4} fill="#CFC6B5" stroke={TU} strokeWidth={6} /><circle cx={11} cy={-68} r={9} fill={GR} stroke={TU} strokeWidth={5} /><path d="M -9 -24 V 26" stroke="#B9AF9E" strokeWidth={5} /></g>; };
 /** Zwei leere Zipfel an der Hüfte, Ursprung Körpermitte auf Hüfthöhe, Figureinheiten. raus 0..1 */
 export const Futter: React.FC<{raus: number; t: number}> = ({raus, t}) => raus <= 0 ? null : <g strokeLinejoin="round">{([-1, 1] as const).map((g) => <g key={g} transform={`translate(${g * 84} 0) rotate(${n(g * (-12 - 4 * Math.sin(t * 2.2 + g)))}) scale(${n(raus)})`}><path d="M -26 0 H 26 L 34 72 C 20 92 -20 92 -34 72 Z" fill={HELLW} stroke={TU} strokeWidth={6} /><path d="M -12 22 L -16 70 M 10 20 L 14 72" stroke="#CFC6B5" strokeWidth={5} strokeLinecap="round" /></g>)}</g>;
-/** Ursprung Faust */
-export const Wunderkerze: React.FC<{t: number}> = ({t}) => { const k = Math.floor(t * 10); return <g strokeLinecap="round"><path d="M 0 20 V -150" stroke={GR} strokeWidth={7} /><path d="M 0 -60 V -150" stroke={TU} strokeWidth={11} /><g transform="translate(0 -152)">{Array.from({length: 10}, (_, i) => { const w = (i / 10) * 6.283 + zf(k * 3.1 + i) * 0.5, l = 40 + 44 * zf(k + i * 5.7); return <path key={i} d={`M ${n(Math.cos(w) * 18)} ${n(Math.sin(w) * 18)} L ${n(Math.cos(w) * l)} ${n(Math.sin(w) * l)}`} stroke={i % 2 ? GR : TU} strokeWidth={7} />; })}<circle r={12} fill={HELLW} stroke={TU} strokeWidth={6} /></g></g>; };
+/** Böller am Boden: Papierrolle mit gedrehten Enden und Zündschnur, Fuß auf (0,0), Höhe 200. farbe: Körper, Schatten */
+export const Knaller: React.FC<{x: number; y: number; s?: number; t: number; funke?: boolean; rest?: boolean; dreh?: number}> = ({x, y, s = 1, t, funke = true, rest, dreh = 0}) => <g transform={`translate(${n(x)} ${n(y)}) rotate(${n(dreh)}) scale(${n3(s)})`} strokeLinejoin="round" strokeLinecap="round"><ellipse cx={0} cy={0} rx={50} ry={8} fill={TU} opacity={0.18} />
+  {!rest && <path d="M 0 -196 C 4 -236 48 -218 50 -252 C 52 -282 78 -278 86 -262" fill="none" stroke={TU} strokeWidth={8} />}
+  <path d="M -22 -2 L -30 0 H 30 L 22 -2 L 14 -22 H -14 Z M -14 -178 L -24 -200 L -8 -194 L 0 -204 L 10 -194 L 24 -200 L 14 -178 Z" fill="#E9DFCB" stroke={TU} strokeWidth={6} /><rect x={-31} y={-180} width={62} height={160} rx={9} fill={ROT} stroke={TU} strokeWidth={8} /><path d="M -31 -132 H 31 V -68 H -31 Z" fill={HELLW} stroke={TU} strokeWidth={6} /><path d="M 5 -126 L -14 -96 H 0 L -5 -74 L 15 -104 H 1 Z" fill={TU} /><path d="M -31 -158 H 31 M -31 -44 H 31" stroke="#A92C24" strokeWidth={7} />
+  {funke && !rest && <Funke x={86} y={-262} t={t} s={0.8} />}</g>;
 
 // ---------- 4: Plakette ----------
 export const Plakette: React.FC<{x: number; y: number; s?: number; dreh?: number}> = ({x, y, s = 1, dreh = 0}) => <g transform={`translate(${n(x)} ${n(y)}) rotate(${n(dreh)}) scale(${n3(s)})`}><rect x={-350} y={-150} width={700} height={300} rx={24} fill={TU} /><rect x={-334} y={-134} width={668} height={268} rx={14} fill="none" stroke={PA} strokeWidth={5} />
@@ -62,14 +65,14 @@ export const Pult: React.FC<{rollt: number; bruch: number}> = ({rollt, bruch}) =
     {bruch > 0 && bruch < 1 && Array.from({length: 7}, (_, i) => { const w = -2.6 + i * 0.35, l = 60 + 110 * bruch; return <path key={i} d={`M ${n(540 + Math.cos(w) * l)} ${n(-20 + Math.sin(w) * l)} l ${n(Math.cos(w) * 34)} ${n(Math.sin(w) * 34)}`} stroke={TU} strokeWidth={7} />; })}</g></g>;
 
 // ---------- 6: Klinikwand ----------
-export const FX = [205, 395, 585, 775], FY = [946, 1196, 1446], FB = 150, FH = 212;
+export const FX = [205, 395, 585, 775], FY = [1006, 1240, 1474], FB = 150, FH = 200;
 const LEUTE = ['schatz', 'arzt', 'tante', 'bruder', 'fremd', 'arzt', 'gastC', 'schatz', 'tante', 'prof', 'fremd', 'bruder'] as const;
 /** Reihenfolge, in der das Licht angeht. Fenster 5 (Reihe 2, Spalte 2) ist das erste */
 const FOLGE = [4, 1, 6, 3, 2, 0, 5, 7, 8, 9, 10, 11];
 export const ERSTES: [number, number] = [FX[1], FY[1]];
 /** Klinik bei Nacht: Wand ab y 800. an(i): Zeit, zu der Fenster i Licht hat */
 export const Klinik: React.FC<{t: number; erst: number; ab: number; schritt?: number; himmel?: boolean}> = ({t, erst, ab, schritt = 0.075, himmel = true}) => <g strokeLinejoin="round">{himmel && <rect x={-600} y={-600} width={2300} height={3000} fill={NACHT} />}
-  <rect x={70} y={822} width={840} height={1500} fill="#3B352D" stroke="#5F584C" strokeWidth={8} /><rect x={50} y={804} width={880} height={28} rx={6} fill="#5A5348" />
+  <rect x={70} y={822} width={840} height={1500} fill="#3B352D" stroke="#5F584C" strokeWidth={8} /><rect x={50} y={804} width={880} height={28} rx={6} fill="#5A5348" />{t > ab + 0.36 && <g transform={`translate(490 850) scale(${n(mix(0.6, 1, aus(cl((t - ab - 0.36) / 0.2))))}) translate(-490 -850)`}><rect x={225} y={812} width={530} height={76} rx={12} fill="#F2E7C9" stroke={TU} strokeWidth={6} /><text x={490} y={869} textAnchor="middle" fontFamily={F.sans} fontWeight={850} fontSize={56} letterSpacing={1} fill={TU}>NOTAUFNAHME</text></g>}
   {FY.flatMap((y, r) => FX.map((x, c) => { const i = r * 4 + c, z = i === 5 ? erst : ab + FOLGE[i] * schritt, l = cl((t - z) / 0.06), wer = LEUTE[i], gest: Rolle = {k: i, l: [{t: -9, a: i % 3 === 1 ? 'gitter' : 'ruhe'}], r: [{t: -9, a: 'ruhe'}, {t: z + 0.2, a: i % 3 === 0 ? 'greift' : i % 3 === 1 ? 'vorn' : 'offen', d: 0.9}], x: [[-9, c < 2 ? 0.5 : -0.5], [z + 0.5, 0, 0.7]], y: [[-9, 0.4]], miene: [[-9, i % 4 === 2 ? 'muede' : 'ernst']]}, id = 'fe' + i;
     return <g key={i}><clipPath id={id}><rect x={x - FB / 2} y={y - FH / 2} width={FB} height={FH} /></clipPath><rect x={x - FB / 2} y={y - FH / 2} width={FB} height={FH} fill={l > 0 ? '#F2E7C9' : '#26231E'} />{l > 0 && <g clipPath={`url(#${id})`}><rect x={x - FB / 2} y={y + 34} width={FB} height={80} fill="#DCCFAE" />{i % 3 === 0 && <g stroke={TU} strokeWidth={4} fill="none"><path d={`M ${x + 50} ${y + 110} V ${y - 72} h -20`} /><rect x={x + 20} y={y - 72} width={20} height={34} rx={5} fill={HELLW} /></g>}<Fig wer={wer} o={gest} t={t} x={x - (i % 3 === 0 ? 18 : 0)} y={y + 118} s={0.31} />{i % 3 === 1 && <g transform={`translate(${x - 22} ${y + 52}) rotate(-6)`}><rect x={-17} y={-22} width={34} height={44} rx={3} fill={HELLW} stroke={TU} strokeWidth={3.5} /><path d="M -9 -8 H 9 M -9 2 H 9" stroke={GR} strokeWidth={3} /></g>}</g>}
       <rect x={x - FB / 2} y={y - FH / 2} width={FB} height={FH} fill="none" stroke="#8E877C" strokeWidth={8} /></g>; }))}</g>;
