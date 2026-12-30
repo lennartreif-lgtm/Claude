@@ -59,3 +59,6 @@ Rekord: 667 Hunde am 31.12.2022 und 1.1.2023, normal 88 am Tag (TASSO, 04.01.202
 - Berliner Zahl entfällt.
 - Neue Fassung: "Rund eine Million Leute helfen und retten an Silvester, statt zu feiern. Das ist ganz Köln." Köln 1.025.523 Einwohner am 31.12.2025 (Wikipedia, 30.12.2026 gelesen), Hochrechnung 1,07 Mio. Die Zahl nie den Böllern zuschreiben.
 - Mama-Szene vom Nutzer abgelehnt (30.12.): nur Ausrede und Gegenargument, keine persönliche Geschichte dazwischen. "Ich pass auf" mit der Augen-Studie ist wieder drin.
+
+## Im Bild weggelassen (30.12.2026)
+192 Mio. Euro Umsatz (VPI): Die Mitteilung auf presseportal.de war aus der Sitzung nicht zu öffnen. Im Video laufen nur Münzen, keine Zahl.

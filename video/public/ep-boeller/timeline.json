@@ -1,799 +1,896 @@
 {
- "duration": 35.466,
+ "duration": 38.015145833333335,
  "platzhalter": false,
  "words": [
   {
    "text": "Halt",
    "start": 0.0,
-   "end": 0.24,
+   "end": 0.28,
    "line": 0
   },
   {
    "text": "deine",
-   "start": 0.24,
-   "end": 0.46,
+   "start": 0.28,
+   "end": 0.42,
    "line": 0
   },
   {
    "text": "Fresse",
-   "start": 0.46,
-   "end": 0.84,
+   "start": 0.42,
+   "end": 0.82,
    "line": 0
   },
   {
    "text": "mit",
-   "start": 0.84,
-   "end": 1.0,
+   "start": 0.82,
+   "end": 1.04,
    "line": 0
   },
   {
    "text": "„Ich",
-   "start": 1.16,
-   "end": 1.378,
+   "start": 0.996,
+   "end": 1.276,
    "line": 0
   },
   {
-   "text": "tu",
-   "start": 1.378,
-   "end": 1.578,
+   "text": "böller",
+   "start": 1.276,
+   "end": 1.576,
    "line": 0
   },
   {
-   "text": "keinem",
-   "start": 1.578,
-   "end": 1.998,
+   "text": "doch",
+   "start": 1.576,
+   "end": 1.716,
    "line": 0
   },
   {
-   "text": "Tier",
-   "start": 1.998,
-   "end": 2.198,
+   "text": "nur",
+   "start": 1.716,
+   "end": 1.876,
    "line": 0
   },
   {
-   "text": "was.“",
-   "start": 2.198,
-   "end": 2.518,
+   "text": "einmal",
+   "start": 1.876,
+   "end": 2.176,
    "line": 0
   },
   {
-   "text": "Doch.",
-   "start": 2.798,
-   "end": 3.178,
+   "text": "im",
+   "start": 2.176,
+   "end": 2.396,
+   "line": 0
+  },
+  {
+   "text": "Jahr.“",
+   "start": 2.396,
+   "end": 2.616,
+   "line": 0
+  },
+  {
+   "text": "Und",
+   "start": 2.925,
+   "end": 3.006,
    "line": 1
   },
   {
-   "text": "Du",
-   "start": 3.438,
-   "end": 3.678,
+   "text": "wenn",
+   "start": 3.006,
+   "end": 3.126,
    "line": 1
   },
   {
-   "text": "böllerst.",
-   "start": 3.678,
-   "end": 4.158,
+   "text": "deine",
+   "start": 3.126,
+   "end": 3.326,
    "line": 1
   },
   {
-   "text": "Silvester,",
-   "start": 4.634,
-   "end": 5.098,
+   "text": "Freundin",
+   "start": 3.326,
+   "end": 3.726,
+   "line": 1
+  },
+  {
+   "text": "nur",
+   "start": 3.726,
+   "end": 3.866,
+   "line": 1
+  },
+  {
+   "text": "einmal",
+   "start": 3.866,
+   "end": 4.146,
+   "line": 1
+  },
+  {
+   "text": "im",
+   "start": 4.146,
+   "end": 4.306,
+   "line": 1
+  },
+  {
+   "text": "Jahr",
+   "start": 4.306,
+   "end": 4.486,
+   "line": 1
+  },
+  {
+   "text": "fremdgeht?",
+   "start": 4.721,
+   "end": 5.097,
+   "line": 1
+  },
+  {
+   "text": "„Ist",
+   "start": 5.473,
+   "end": 5.595,
    "line": 2
   },
   {
-   "text": "kurz",
-   "start": 5.073,
-   "end": 5.393,
+   "text": "Tradition.“",
+   "start": 5.595,
+   "end": 6.175,
    "line": 2
   },
   {
-   "text": "nach",
-   "start": 5.393,
-   "end": 5.573,
+   "text": "Kinder",
+   "start": 6.378,
+   "end": 6.524,
    "line": 2
   },
   {
-   "text": "zwölf.",
-   "start": 5.573,
-   "end": 5.913,
+   "text": "schlagen",
+   "start": 6.605,
+   "end": 6.93,
    "line": 2
   },
   {
-   "text": "Du",
-   "start": 6.113,
-   "end": 6.413,
+   "text": "war",
+   "start": 7.215,
+   "end": 7.395,
    "line": 2
   },
   {
-   "text": "zündest",
-   "start": 6.413,
-   "end": 6.833,
+   "text": "auch",
+   "start": 7.395,
+   "end": 7.555,
    "line": 2
   },
   {
-   "text": "einen",
-   "start": 6.833,
-   "end": 7.073,
+   "text": "mal",
+   "start": 7.555,
+   "end": 7.715,
    "line": 2
   },
   {
-   "text": "an",
-   "start": 7.073,
-   "end": 7.373,
+   "text": "Tradition.",
+   "start": 7.715,
+   "end": 8.235,
    "line": 2
   },
   {
-   "text": "und",
-   "start": 7.373,
-   "end": 7.613,
-   "line": 2
-  },
-  {
-   "text": "lachst.",
-   "start": 7.613,
-   "end": 8.013,
-   "line": 2
-  },
-  {
-   "text": "Drinnen",
-   "start": 8.54,
-   "end": 8.828,
+   "text": "Folg",
+   "start": 8.614,
+   "end": 8.869,
    "line": 3
   },
   {
-   "text": "zittert",
-   "start": 8.828,
-   "end": 9.208,
+   "text": "mir,",
+   "start": 8.869,
+   "end": 9.069,
    "line": 3
   },
   {
-   "text": "ein",
-   "start": 9.208,
-   "end": 9.348,
+   "text": "wenn",
+   "start": 9.109,
+   "end": 9.309,
    "line": 3
   },
   {
-   "text": "Hund",
-   "start": 9.348,
-   "end": 9.568,
+   "text": "du",
+   "start": 9.309,
+   "end": 9.389,
    "line": 3
   },
   {
-   "text": "unterm",
-   "start": 9.568,
-   "end": 9.848,
+   "text": "die",
+   "start": 9.389,
+   "end": 9.509,
    "line": 3
   },
   {
-   "text": "Tisch.",
-   "start": 9.848,
-   "end": 10.128,
+   "text": "Wahrheit",
+   "start": 9.509,
+   "end": 9.849,
    "line": 3
   },
   {
-   "text": "Deiner",
-   "start": 10.388,
-   "end": 10.848,
+   "text": "verträgst.",
+   "start": 9.849,
+   "end": 10.349,
    "line": 3
   },
   {
-   "text": "oder",
-   "start": 10.848,
-   "end": 11.088,
-   "line": 3
-  },
-  {
-   "text": "der",
-   "start": 11.088,
-   "end": 11.288,
-   "line": 3
-  },
-  {
-   "text": "vom",
-   "start": 11.288,
-   "end": 11.468,
-   "line": 3
-  },
-  {
-   "text": "Nachbarn.",
-   "start": 11.468,
-   "end": 11.888,
-   "line": 3
-  },
-  {
-   "text": "Ehrlich:",
-   "start": 12.511,
-   "end": 12.788,
+   "text": "„Macht",
+   "start": 10.614,
+   "end": 10.894,
    "line": 4
   },
   {
-   "text": "Würdest",
-   "start": 13.068,
-   "end": 13.508,
+   "text": "Spaß.“",
+   "start": 10.894,
+   "end": 11.214,
+   "line": 4
+  },
+  {
+   "text": "Rund",
+   "start": 11.614,
+   "end": 11.834,
+   "line": 4
+  },
+  {
+   "text": "eine",
+   "start": 11.834,
+   "end": 12.154,
+   "line": 4
+  },
+  {
+   "text": "Million",
+   "start": 12.154,
+   "end": 12.414,
+   "line": 4
+  },
+  {
+   "text": "Leute",
+   "start": 12.414,
+   "end": 12.734,
+   "line": 4
+  },
+  {
+   "text": "helfen",
+   "start": 12.734,
+   "end": 13.054,
+   "line": 4
+  },
+  {
+   "text": "und",
+   "start": 13.054,
+   "end": 13.274,
+   "line": 4
+  },
+  {
+   "text": "retten",
+   "start": 13.274,
+   "end": 13.514,
+   "line": 4
+  },
+  {
+   "text": "an",
+   "start": 13.514,
+   "end": 13.674,
+   "line": 4
+  },
+  {
+   "text": "Silvester,",
+   "start": 13.674,
+   "end": 14.114,
+   "line": 4
+  },
+  {
+   "text": "statt",
+   "start": 14.174,
+   "end": 14.394,
+   "line": 4
+  },
+  {
+   "text": "zu",
+   "start": 14.394,
+   "end": 14.574,
+   "line": 4
+  },
+  {
+   "text": "feiern.",
+   "start": 14.574,
+   "end": 14.894,
+   "line": 4
+  },
+  {
+   "text": "Das",
+   "start": 15.034,
+   "end": 15.394,
+   "line": 4
+  },
+  {
+   "text": "ist",
+   "start": 15.394,
+   "end": 15.514,
+   "line": 4
+  },
+  {
+   "text": "ganz",
+   "start": 15.514,
+   "end": 15.714,
+   "line": 4
+  },
+  {
+   "text": "Köln.",
+   "start": 15.714,
+   "end": 16.114,
+   "line": 4
+  },
+  {
+   "text": "Und",
+   "start": 16.194,
+   "end": 16.514,
    "line": 4
   },
   {
    "text": "du",
-   "start": 13.508,
-   "end": 13.608,
+   "start": 16.514,
+   "end": 16.634,
    "line": 4
   },
   {
-   "text": "das",
-   "start": 13.608,
-   "end": 13.768,
+   "text": "scheißt",
+   "start": 16.634,
+   "end": 16.954,
    "line": 4
   },
   {
-   "text": "Böllern",
-   "start": 13.768,
-   "end": 14.068,
+   "text": "drauf.",
+   "start": 16.954,
+   "end": 17.213,
    "line": 4
   },
   {
-   "text": "verbieten?",
-   "start": 14.068,
-   "end": 14.468,
-   "line": 4
-  },
-  {
-   "text": "Ja",
-   "start": 14.728,
-   "end": 15.088,
-   "line": 4
-  },
-  {
-   "text": "oder",
-   "start": 15.088,
-   "end": 15.404,
-   "line": 4
-  },
-  {
-   "text": "nein.",
-   "start": 15.404,
-   "end": 15.684,
-   "line": 4
-  },
-  {
-   "text": "Du",
-   "start": 16.489,
-   "end": 16.56,
+   "text": "„Ich",
+   "start": 17.592,
+   "end": 17.707,
    "line": 5
   },
   {
-   "text": "sagst:",
-   "start": 16.56,
-   "end": 16.92,
+   "text": "pass",
+   "start": 17.707,
+   "end": 17.907,
    "line": 5
   },
   {
-   "text": "„Ist",
-   "start": 17.04,
-   "end": 17.18,
+   "text": "auf.“",
+   "start": 17.907,
+   "end": 18.207,
    "line": 5
   },
   {
-   "text": "doch",
-   "start": 17.18,
-   "end": 17.32,
+   "text": "Etwa",
+   "start": 18.407,
+   "end": 18.667,
+   "line": 5
+  },
+  {
+   "text": "jeder",
+   "start": 18.667,
+   "end": 18.867,
+   "line": 5
+  },
+  {
+   "text": "zweite",
+   "start": 18.867,
+   "end": 19.207,
+   "line": 5
+  },
+  {
+   "text": "Augenverletzte",
+   "start": 19.207,
+   "end": 19.887,
+   "line": 5
+  },
+  {
+   "text": "stand",
+   "start": 19.887,
+   "end": 20.106,
    "line": 5
   },
   {
    "text": "nur",
-   "start": 17.32,
-   "end": 17.46,
+   "start": 20.106,
+   "end": 20.286,
    "line": 5
   },
   {
-   "text": "einmal",
-   "start": 17.46,
-   "end": 17.84,
+   "text": "daneben.",
+   "start": 20.286,
+   "end": 20.646,
    "line": 5
   },
   {
-   "text": "im",
-   "start": 17.84,
-   "end": 18.08,
-   "line": 5
-  },
-  {
-   "text": "Jahr.“",
-   "start": 18.08,
-   "end": 18.3,
-   "line": 5
-  },
-  {
-   "text": "Der",
-   "start": 18.033,
-   "end": 18.553,
-   "line": 5
-  },
-  {
-   "text": "Hund",
-   "start": 18.553,
-   "end": 18.733,
-   "line": 5
-  },
-  {
-   "text": "weiß",
-   "start": 18.733,
-   "end": 18.973,
-   "line": 5
-  },
-  {
-   "text": "das",
-   "start": 18.973,
-   "end": 19.133,
-   "line": 5
-  },
-  {
-   "text": "nicht.",
-   "start": 19.133,
-   "end": 19.353,
-   "line": 5
-  },
-  {
-   "text": "Knallt",
-   "start": 19.911,
-   "end": 20.308,
+   "text": "„Ist",
+   "start": 20.912,
+   "end": 21.132,
    "line": 6
+  },
+  {
+   "text": "erlaubt.“",
+   "start": 21.132,
+   "end": 21.612,
+   "line": 6
+  },
+  {
+   "text": "Und",
+   "start": 21.691,
+   "end": 22.051,
+   "line": 6
+  },
+  {
+   "text": "geldgeile",
+   "start": 22.051,
+   "end": 22.571,
+   "line": 6
+  },
+  {
+   "text": "Firmen",
+   "start": 22.571,
+   "end": 22.891,
+   "line": 6
+  },
+  {
+   "text": "verdienen",
+   "start": 22.891,
+   "end": 23.272,
+   "line": 6
+  },
+  {
+   "text": "an",
+   "start": 23.272,
+   "end": 23.432,
+   "line": 6
+  },
+  {
+   "text": "dir.",
+   "start": 23.432,
+   "end": 23.632,
+   "line": 6
+  },
+  {
+   "text": "Böllert",
+   "start": 24.008,
+   "end": 24.354,
+   "line": 7
   },
   {
    "text": "einer",
-   "start": 20.308,
-   "end": 20.608,
-   "line": 6
+   "start": 24.354,
+   "end": 24.595,
+   "line": 7
   },
   {
    "text": "im",
-   "start": 20.608,
-   "end": 20.788,
-   "line": 6
+   "start": 24.595,
+   "end": 24.755,
+   "line": 7
   },
   {
-   "text": "Juli",
-   "start": 20.788,
-   "end": 21.128,
-   "line": 6
+   "text": "Juli,",
+   "start": 24.755,
+   "end": 25.135,
+   "line": 7
   },
   {
-   "text": "neben",
-   "start": 21.128,
-   "end": 21.368,
-   "line": 6
+   "text": "ist",
+   "start": 25.206,
+   "end": 25.406,
+   "line": 7
   },
   {
-   "text": "einem",
-   "start": 21.368,
-   "end": 21.608,
-   "line": 6
+   "text": "er",
+   "start": 25.406,
+   "end": 25.546,
+   "line": 7
   },
   {
-   "text": "Hund,",
-   "start": 21.608,
-   "end": 21.888,
-   "line": 6
+   "text": "asozial.",
+   "start": 25.546,
+   "end": 26.146,
+   "line": 7
   },
   {
-   "text": "nennst",
-   "start": 21.964,
-   "end": 22.244,
-   "line": 6
+   "text": "Böllerst",
+   "start": 26.406,
+   "end": 26.886,
+   "line": 7
   },
   {
-   "text": "du",
-   "start": 22.244,
-   "end": 22.344,
-   "line": 6
+   "text": "du,",
+   "start": 26.886,
+   "end": 27.026,
+   "line": 7
   },
   {
-   "text": "ihn",
-   "start": 22.344,
-   "end": 22.464,
-   "line": 6
-  },
-  {
-   "text": "Tierquäler.",
-   "start": 22.464,
-   "end": 23.044,
-   "line": 6
-  },
-  {
-   "text": "An",
-   "start": 23.304,
-   "end": 23.464,
-   "line": 6
-  },
-  {
-   "text": "Silvester",
-   "start": 23.464,
-   "end": 23.844,
-   "line": 6
-  },
-  {
-   "text": "nennst",
-   "start": 23.844,
-   "end": 24.064,
-   "line": 6
-  },
-  {
-   "text": "du",
-   "start": 24.064,
-   "end": 24.144,
-   "line": 6
+   "text": "ist",
+   "start": 27.186,
+   "end": 27.286,
+   "line": 7
   },
   {
    "text": "es",
-   "start": 24.144,
-   "end": 24.244,
-   "line": 6
+   "start": 27.286,
+   "end": 27.446,
+   "line": 7
   },
   {
    "text": "Tradition.",
-   "start": 24.244,
-   "end": 24.684,
-   "line": 6
-  },
-  {
-   "text": "Du",
-   "start": 25.201,
-   "end": 25.269,
+   "start": 27.446,
+   "end": 27.906,
    "line": 7
   },
   {
-   "text": "machst",
-   "start": 25.269,
-   "end": 25.469,
+   "text": "Das",
+   "start": 28.086,
+   "end": 28.386,
    "line": 7
   },
   {
-   "text": "trotzdem",
-   "start": 25.469,
-   "end": 25.849,
+   "text": "ist",
+   "start": 28.386,
+   "end": 28.526,
    "line": 7
   },
   {
-   "text": "mit,",
-   "start": 25.849,
-   "end": 26.049,
+   "text": "Doppelmoral.",
+   "start": 28.526,
+   "end": 29.086,
    "line": 7
   },
   {
-   "text": "weil",
-   "start": 26.106,
-   "end": 26.266,
-   "line": 7
+   "text": "Warum",
+   "start": 29.652,
+   "end": 29.944,
+   "line": 8
+  },
+  {
+   "text": "tust",
+   "start": 29.944,
+   "end": 30.264,
+   "line": 8
   },
   {
    "text": "du",
-   "start": 26.266,
-   "end": 26.386,
-   "line": 7
-  },
-  {
-   "text": "Angst",
-   "start": 26.386,
-   "end": 26.646,
-   "line": 7
-  },
-  {
-   "text": "hast,",
-   "start": 26.646,
-   "end": 26.846,
-   "line": 7
-  },
-  {
-   "text": "was",
-   "start": 26.926,
-   "end": 27.066,
-   "line": 7
-  },
-  {
-   "text": "zu",
-   "start": 27.066,
-   "end": 27.186,
-   "line": 7
-  },
-  {
-   "text": "verpassen.",
-   "start": 27.186,
-   "end": 27.586,
-   "line": 7
-  },
-  {
-   "text": "Deine",
-   "start": 28.15,
-   "end": 28.36,
+   "start": 30.264,
+   "end": 30.344,
    "line": 8
   },
   {
-   "text": "Angst",
-   "start": 28.36,
-   "end": 28.64,
+   "text": "das?",
+   "start": 30.344,
+   "end": 30.524,
    "line": 8
   },
   {
-   "text": "gewinnt.",
-   "start": 28.64,
-   "end": 29.02,
-   "line": 8
-  },
-  {
-   "text": "Gegen",
-   "start": 29.28,
-   "end": 29.52,
-   "line": 8
-  },
-  {
-   "text": "seine.",
-   "start": 29.52,
-   "end": 29.88,
-   "line": 8
-  },
-  {
-   "text": "Folg",
-   "start": 31.235,
-   "end": 31.528,
-   "line": 9
-  },
-  {
-   "text": "mir.",
-   "start": 31.528,
-   "end": 31.708,
-   "line": 9
-  },
-  {
-   "text": "Morgen",
-   "start": 31.968,
-   "end": 32.408,
-   "line": 9
-  },
-  {
-   "text": "bist",
-   "start": 32.408,
-   "end": 32.608,
+   "text": "Weil",
+   "start": 30.769,
+   "end": 31.02,
    "line": 9
   },
   {
    "text": "du",
-   "start": 32.608,
-   "end": 32.708,
+   "start": 31.02,
+   "end": 31.12,
    "line": 9
   },
   {
-   "text": "wieder",
-   "start": 32.708,
-   "end": 32.888,
+   "text": "ein",
+   "start": 31.12,
+   "end": 31.28,
    "line": 9
   },
   {
-   "text": "dran.",
-   "start": 32.888,
-   "end": 33.108,
+   "text": "Feuerzeug",
+   "start": 31.28,
+   "end": 31.8,
+   "line": 9
+  },
+  {
+   "text": "hast.",
+   "start": 31.8,
+   "end": 32.1,
    "line": 9
   },
   {
    "text": "Und",
-   "start": 33.537,
-   "end": 33.621,
+   "start": 32.24,
+   "end": 32.62,
+   "line": 9
+  },
+  {
+   "text": "kein",
+   "start": 32.62,
+   "end": 32.88,
+   "line": 9
+  },
+  {
+   "text": "Argument.",
+   "start": 32.88,
+   "end": 33.32,
+   "line": 9
+  },
+  {
+   "text": "Noch",
+   "start": 33.706,
+   "end": 33.926,
    "line": 10
+  },
+  {
+   "text": "eine",
+   "start": 33.926,
+   "end": 34.186,
+   "line": 10
+  },
+  {
+   "text": "Ausrede",
+   "start": 34.186,
+   "end": 34.826,
+   "line": 10
+  },
+  {
+   "text": "oder",
+   "start": 34.826,
+   "end": 34.946,
+   "line": 10
+  },
+  {
+   "text": "einfach",
+   "start": 34.946,
+   "end": 35.306,
+   "line": 10
+  },
+  {
+   "text": "scheißegal?",
+   "start": 35.306,
+   "end": 35.806,
+   "line": 10
+  },
+  {
+   "text": "Und",
+   "start": 36.213,
+   "end": 36.337,
+   "line": 11
   },
   {
    "text": "bevor",
-   "start": 33.621,
-   "end": 33.881,
-   "line": 10
+   "start": 36.337,
+   "end": 36.577,
+   "line": 11
   },
   {
    "text": "du",
-   "start": 33.881,
-   "end": 34.021,
-   "line": 10
+   "start": 36.577,
+   "end": 36.717,
+   "line": 11
   },
   {
    "text": "das",
-   "start": 34.021,
-   "end": 34.201,
-   "line": 10
+   "start": 36.717,
+   "end": 36.877,
+   "line": 11
   },
   {
    "text": "nächste",
-   "start": 34.201,
-   "end": 34.481,
-   "line": 10
+   "start": 36.877,
+   "end": 37.117,
+   "line": 11
   },
   {
    "text": "Mal",
-   "start": 34.481,
-   "end": 34.681,
-   "line": 10
+   "start": 37.117,
+   "end": 37.317,
+   "line": 11
   },
   {
    "text": "sagst:",
-   "start": 34.681,
-   "end": 35.061,
-   "line": 10
+   "start": 37.317,
+   "end": 37.717,
+   "line": 11
   }
  ],
  "segs": [
   {
    "art": "provokation",
-   "text": "Halt deine Fresse mit „Ich tu keinem Tier was.“",
+   "text": "Halt deine Fresse mit „Ich böller doch nur einmal im Jahr.“",
    "start": 0.0,
-   "end": 2.518
+   "end": 2.616
   },
   {
    "art": "provokation",
-   "text": "Doch. Du böllerst.",
-   "start": 2.798,
-   "end": 4.158
-  },
-  {
-   "art": "ertappt",
-   "text": "Silvester, kurz nach zwölf. Du zündest einen an und lachst.",
-   "start": 4.634,
-   "end": 8.013
-  },
-  {
-   "art": "ertappt",
-   "text": "Drinnen zittert ein Hund unterm Tisch. Deiner oder der vom Nachbarn.",
-   "start": 8.54,
-   "end": 11.888
-  },
-  {
-   "art": "frage",
-   "text": "Ehrlich: Würdest du das Böllern verbieten? Ja oder nein.",
-   "start": 12.511,
-   "end": 15.684
+   "text": "Und wenn deine Freundin nur einmal im Jahr fremdgeht?",
+   "start": 2.925,
+   "end": 5.097
   },
   {
    "art": "provokation",
-   "text": "Du sagst: „Ist doch nur einmal im Jahr.“ Der Hund weiß das nicht.",
-   "start": 16.489,
-   "end": 19.353
+   "text": "„Ist Tradition.“ Kinder schlagen war auch mal Tradition.",
+   "start": 5.473,
+   "end": 8.235
   },
   {
    "art": "provokation",
-   "text": "Knallt einer im Juli neben einem Hund, nennst du ihn Tierquäler. An Silvester nennst du es Tradition.",
-   "start": 19.911,
-   "end": 24.684
+   "text": "Folg mir, wenn du die Wahrheit verträgst.",
+   "start": 8.614,
+   "end": 10.349
   },
   {
    "art": "staunen",
-   "text": "Du machst trotzdem mit, weil du Angst hast, was zu verpassen.",
-   "start": 25.201,
-   "end": 27.586
+   "text": "„Macht Spaß.“ Rund eine Million Leute helfen und retten an Silvester, statt zu feiern. Das ist ganz Köln. Und du scheißt drauf.",
+   "start": 10.614,
+   "end": 17.213
+  },
+  {
+   "art": "staunen",
+   "text": "„Ich pass auf.“ Etwa jeder zweite Augenverletzte stand nur daneben.",
+   "start": 17.592,
+   "end": 20.646
   },
   {
    "art": "provokation",
-   "text": "Deine Angst gewinnt. Gegen seine.",
-   "start": 28.15,
-   "end": 29.88
+   "text": "„Ist erlaubt.“ Und geldgeile Firmen verdienen an dir.",
+   "start": 20.912,
+   "end": 23.632
   },
   {
    "art": "provokation",
-   "text": "Folg mir. Morgen bist du wieder dran.",
-   "start": 31.235,
-   "end": 33.108
+   "text": "Böllert einer im Juli, ist er asozial. Böllerst du, ist es Tradition. Das ist Doppelmoral.",
+   "start": 24.008,
+   "end": 29.086
+  },
+  {
+   "art": "frage",
+   "text": "Warum tust du das?",
+   "start": 29.652,
+   "end": 30.524
+  },
+  {
+   "art": "staunen",
+   "text": "Weil du ein Feuerzeug hast. Und kein Argument.",
+   "start": 30.769,
+   "end": 33.32
+  },
+  {
+   "art": "frage",
+   "text": "Noch eine Ausrede oder einfach scheißegal?",
+   "start": 33.706,
+   "end": 35.806
   },
   {
    "art": "provokation",
    "text": "Und bevor du das nächste Mal sagst:",
-   "start": 33.537,
-   "end": 35.061
+   "start": 36.213,
+   "end": 37.717
   }
  ],
  "ev": {
-  "end": 35.466,
+  "end": 38.015145833333335,
   "halt0": 0.0,
-  "deine0": 0.24,
-  "fresse0": 0.46,
-  "mit0": 0.84,
-  "ich0": 1.16,
-  "tu0": 1.378,
-  "keinem0": 1.578,
-  "tier0": 1.998,
-  "was0": 2.198,
-  "doch1": 2.798,
-  "du1": 3.438,
-  "boellerst1": 3.678,
-  "silvester2": 4.634,
-  "kurz2": 5.073,
-  "nach2": 5.393,
-  "zwoelf2": 5.573,
-  "du2": 6.113,
-  "zuendest2": 6.413,
-  "einen2": 6.833,
-  "an2": 7.073,
-  "und2": 7.373,
-  "lachst2": 7.613,
-  "drinnen3": 8.54,
-  "zittert3": 8.828,
-  "ein3": 9.208,
-  "hund3": 9.348,
-  "unterm3": 9.568,
-  "tisch3": 9.848,
-  "deiner3": 10.388,
-  "oder3": 10.848,
-  "der3": 11.088,
-  "vom3": 11.288,
-  "nachbarn3": 11.468,
-  "ehrlich4": 12.511,
-  "wuerdest4": 13.068,
-  "du4": 13.508,
-  "das4": 13.608,
-  "boellern4": 13.768,
-  "verbieten4": 14.068,
-  "ja4": 14.728,
-  "oder4": 15.088,
-  "nein4": 15.404,
-  "du5": 16.489,
-  "sagst5": 16.56,
-  "ist5": 17.04,
-  "doch5": 17.18,
-  "nur5": 17.32,
-  "einmal5": 17.46,
-  "im5": 17.84,
-  "jahr5": 18.08,
-  "der5": 18.033,
-  "hund5": 18.553,
-  "weiss5": 18.733,
-  "das5": 18.973,
-  "nicht5": 19.133,
-  "knallt6": 19.911,
-  "einer6": 20.308,
-  "im6": 20.608,
-  "juli6": 20.788,
-  "neben6": 21.128,
-  "einem6": 21.368,
-  "hund6": 21.608,
-  "nennst6": 21.964,
-  "du6": 22.244,
-  "ihn6": 22.344,
-  "tierquaeler6": 22.464,
-  "an6": 23.304,
-  "silvester6": 23.464,
-  "es6": 24.144,
-  "tradition6": 24.244,
-  "du7": 25.201,
-  "machst7": 25.269,
-  "trotzdem7": 25.469,
-  "mit7": 25.849,
-  "weil7": 26.106,
-  "angst7": 26.386,
-  "hast7": 26.646,
-  "was7": 26.926,
-  "zu7": 27.066,
-  "verpassen7": 27.186,
-  "deine8": 28.15,
-  "angst8": 28.36,
-  "gewinnt8": 28.64,
-  "gegen8": 29.28,
-  "seine8": 29.52,
-  "folg9": 31.235,
-  "mir9": 31.528,
-  "morgen9": 31.968,
-  "bist9": 32.408,
-  "du9": 32.608,
-  "wieder9": 32.708,
-  "dran9": 32.888,
-  "und10": 33.537,
-  "bevor10": 33.621,
-  "du10": 33.881,
-  "das10": 34.021,
-  "naechste10": 34.201,
-  "mal10": 34.481,
-  "sagst10": 34.681,
+  "deine0": 0.28,
+  "fresse0": 0.42,
+  "mit0": 0.82,
+  "ich0": 0.996,
+  "boeller0": 1.276,
+  "doch0": 1.576,
+  "nur0": 1.716,
+  "einmal0": 1.876,
+  "im0": 2.176,
+  "jahr0": 2.396,
+  "und1": 3.0,
+  "wenn1": 3.081,
+  "deine1": 3.201,
+  "freundin1": 3.401,
+  "nur1": 3.801,
+  "einmal1": 3.941,
+  "im1": 4.221,
+  "jahr1": 4.381,
+  "fremdgeht1": 4.796,
+  "ist2": 5.623,
+  "tradition2": 5.745,
+  "kinder2": 6.528,
+  "schlagen2": 6.935,
+  "war2": 7.545,
+  "auch2": 7.725,
+  "mal2": 7.885,
+  "folg3": 9.019,
+  "mir3": 9.274,
+  "wenn3": 9.514,
+  "du3": 9.714,
+  "die3": 9.794,
+  "wahrheit3": 9.914,
+  "vertraegst3": 10.254,
+  "macht4": 11.094,
+  "spass4": 11.374,
+  "rund4": 11.894,
+  "eine4": 12.114,
+  "million4": 12.434,
+  "leute4": 12.694,
+  "helfen4": 13.014,
+  "und4": 13.334,
+  "retten4": 13.554,
+  "an4": 13.794,
+  "silvester4": 13.954,
+  "statt4": 14.454,
+  "zu4": 14.674,
+  "feiern4": 14.854,
+  "das4": 15.394,
+  "ist4": 15.754,
+  "ganz4": 15.874,
+  "koeln4": 16.074,
+  "du4": 16.874,
+  "scheisst4": 16.994,
+  "drauf4": 17.314,
+  "ich5": 18.027,
+  "pass5": 18.142,
+  "auf5": 18.342,
+  "etwa5": 18.842,
+  "jeder5": 19.102,
+  "zweite5": 19.302,
+  "augenverletzte5": 19.642,
+  "stand5": 20.322,
+  "nur5": 20.541,
+  "daneben5": 20.721,
+  "ist6": 21.422,
+  "erlaubt6": 21.642,
+  "und6": 22.201,
+  "geldgeile6": 22.561,
+  "firmen6": 23.081,
+  "verdienen6": 23.401,
+  "an6": 23.782,
+  "dir6": 23.942,
+  "boellert7": 24.593,
+  "einer7": 24.939,
+  "im7": 25.18,
+  "juli7": 25.34,
+  "ist7": 25.791,
+  "er7": 25.991,
+  "asozial7": 26.131,
+  "boellerst7": 26.991,
+  "du7": 27.471,
+  "es7": 27.871,
+  "tradition7": 28.031,
+  "das7": 28.671,
+  "doppelmoral7": 29.111,
+  "warum8": 30.337,
+  "tust8": 30.629,
+  "du8": 30.949,
+  "das8": 31.029,
+  "weil9": 31.529,
+  "du9": 31.78,
+  "ein9": 31.88,
+  "feuerzeug9": 32.04,
+  "hast9": 32.56,
+  "und9": 33.0,
+  "kein9": 33.38,
+  "argument9": 33.64,
+  "noch10": 34.541,
+  "eine10": 34.761,
+  "ausrede10": 35.021,
+  "oder10": 35.661,
+  "einfach10": 35.781,
+  "scheissegal10": 36.141,
+  "und11": 37.123,
+  "bevor11": 37.247,
+  "du11": 37.487,
+  "das11": 37.627,
+  "naechste11": 37.787,
+  "mal11": 38.027,
+  "sagst11": 38.227,
   "z0": 0.0,
-  "z1": 2.798,
-  "z2": 4.634,
-  "z3": 8.54,
-  "z4": 12.511,
-  "z5": 16.489,
-  "z6": 19.911,
-  "z7": 25.201,
-  "z8": 28.15,
-  "z9": 31.235,
-  "z10": 33.537
+  "z1": 3.0,
+  "z2": 5.623,
+  "z3": 9.019,
+  "z4": 11.094,
+  "z5": 18.027,
+  "z6": 21.422,
+  "z7": 24.593,
+  "z8": 30.337,
+  "z9": 31.529,
+  "z10": 34.541,
+  "z11": 37.123
  }
 }

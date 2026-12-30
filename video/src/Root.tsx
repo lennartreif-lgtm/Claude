@@ -56,6 +56,7 @@ import {Story1, Story2, Story3, Story4} from './Story';
 import {CIBoard} from './CIBoard';
 import {Maenner44, CoverMaenner, MAENNER_FRAMES} from './Maenner44';
 import {Werte50, CoverWerte, WERTE_FRAMES} from './Werte50';
+import {Boeller60, CoverBoeller60, BOELLER60_FRAMES} from './Boeller60';
 import {Boeller45, CoverBoeller, BOELLER_FRAMES} from './Boeller45';
 import {Drogen43, CoverDrogen, DROGEN_FRAMES} from './Drogen43';
 import {SilvesterTafel} from './SilvesterTafel';
@@ -79,6 +80,8 @@ export const Root: React.FC = () => (
       <Composition id="CoverDrogen" component={CoverDrogen} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="SilvesterTafel" component={SilvesterTafel} durationInFrames={4} fps={FPS} width={W} height={H} />
       <Composition id="Treu42" component={Treu42} durationInFrames={TREU_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="Boeller60" component={Boeller60} durationInFrames={BOELLER60_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="CoverBoeller60" component={CoverBoeller60} durationInFrames={1} fps={FPS} width={W} height={H} />
       <Composition id="Drogen49" component={Drogen49} durationInFrames={DROGEN49_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="Drogen49Joint" component={Drogen49Joint} durationInFrames={DROGEN49_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="CoverDrogen49" component={CoverDrogen49} durationInFrames={1} fps={FPS} width={W} height={H} />

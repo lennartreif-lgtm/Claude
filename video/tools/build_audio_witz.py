@@ -233,7 +233,7 @@ else:
                 continue
             t = (a0 + st) / SR
             prev = [w["text"] for w in ws if w["start"] < t][-1:]
-            if prev and prev[0][-1] in ".?!:":
+            if prev and prev[0].rstrip("“”«\"")[-1:] in tuple(".?!:"):
                 continue
             keep = int(0.07 * SR)
             kurz.append((a0 + st + keep // 2, (en - st) - keep))
