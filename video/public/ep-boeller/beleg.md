@@ -57,5 +57,5 @@ Rekord: 667 Hunde am 31.12.2022 und 1.1.2023, normal 88 am Tag (TASSO, 04.01.202
 - Bild: "19 % im Gesundheits- und Sozialwesen, Silvester ab 14 Uhr. WSI 2025, Destatis 2026, eigene Hochrechnung".
 - Reserve: 63 % der Krankenhäuser planen zusätzliches Pflegepersonal für die Notaufnahme, 81 % für ein Verbot (DKI-Blitzumfrage November 2026, 92 Häuser, Original gelesen).
 - Berliner Zahl entfällt.
-- Neue Fassung: "Rund eine Million Leute helfen und pflegen an Silvester. Das ist ganz Köln." Köln 1.025.523 Einwohner am 31.12.2025 (Wikipedia, 30.12.2026 gelesen), Hochrechnung 1,07 Mio. Die Zahl nie den Böllern zuschreiben.
-- "Mama operiert dein Böller-Opfer" ist eine Szene, keine Zahl. Augen-Studie (rund die Hälfte Unbeteiligte) dazu klein ins Bild.
+- Neue Fassung: "Rund eine Million Leute helfen und retten an Silvester, statt zu feiern. Das ist ganz Köln." Köln 1.025.523 Einwohner am 31.12.2025 (Wikipedia, 30.12.2026 gelesen), Hochrechnung 1,07 Mio. Die Zahl nie den Böllern zuschreiben.
+- Mama-Szene vom Nutzer abgelehnt (30.12.): nur Ausrede und Gegenargument, keine persönliche Geschichte dazwischen. "Ich pass auf" mit der Augen-Studie ist wieder drin.
