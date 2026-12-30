@@ -1,12 +1,12 @@
-[provokation] Halt deine Fresse mit „Ist doch nur einmal im Jahr.“
-[provokation] Pinkelt dir einer einmal im Jahr vor die Tür: auch okay?
+[provokation] Halt deine Fresse mit „Ich böller doch nur einmal im Jahr.“
+[provokation] Dann pinkel ich dir auch nur einmal im Jahr vor die Tür.
 [provokation] „Ist aber Tradition.“ Kinder schlagen war auch mal Tradition.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[staunen] „Macht doch Spaß.“ Ja, dir. Letzten Jahreswechsel sind fast vierhundert Hunde weggelaufen.
-[provokation] „Ich pass doch auf.“ Worauf? Dass es leise knallt?
+[staunen] „Macht doch Spaß.“ Ja, dir. Der Notaufnahme nicht. In Berlin arbeiten über fünftausend Retter und Polizisten, statt zu feiern.
+[staunen] „Ich pass doch auf.“ Etwa jeder zweite Augenverletzte stand nur daneben.
 [provokation] „Ist doch erlaubt.“ Fremdgehen auch.
-[provokation] Knallt einer im Juli, nennst du ihn asozial. An Silvester bist du es selbst. Das ist Doppelmoral.
+[provokation] Böllert einer im Juli, ist er asozial. An Silvester bist du es. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du ein Feuerzeug hast. Und kein Argument.
-[frage] Also: Hast du noch eine Ausrede oder ist es dir einfach egal?
+[frage] Also: Noch eine Ausrede oder einfach scheißegal?
 [provokation] Und bevor du das nächste Mal sagst:
