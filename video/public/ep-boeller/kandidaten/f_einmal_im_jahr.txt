@@ -1,0 +1,11 @@
+[provokation] Halt deine Fresse mit „Ist doch nur einmal im Jahr.“
+[ertappt] Mitten in der Nacht böllerst du unter fremden Fenstern. Und lachst als Einziger.
+[provokation] Saugt Mama einmal um zehn vor deiner Tür, rastest du aus. Das ist Doppelmoral.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[staunen] Letzten Jahreswechsel sind fast vierhundert Hunde weggelaufen. Die fanden's auch nicht witzig.
+[provokation] Und du heulst wegen einem Staubsauger und böllerst weiter?
+[frage] Warum tust du das?
+[staunen] Weil sich sonst keiner nach dir umdreht. Nur einmal im Jahr.
+[provokation] Und du, Moralapostel? Einmal im Jahr liebst du Tiere. Um Mitternacht filmst du das Feuerwerk für deine Story.
+[frage] Also: Was ist schlimmer? Ein Böller-Idiot oder ein Moralapostel?
+[provokation] Und bevor du das nächste Mal sagst:
