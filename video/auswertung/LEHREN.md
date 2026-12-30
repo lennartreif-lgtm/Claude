@@ -63,3 +63,5 @@ Kommentarkurve, Screenshot vom 30.12.2026, 00:36 Uhr, aus der Grafik abgelesen (
 ## Aus der Abnahme von #18 (30.12.2026, regisseur)
 
 Schätzung vor dem Posten: Abschluss 8 bis 13 %, größter Verlust in Sekunde 1 bis 2. Für das nächste Video: den Widerspruch als Bild in die ersten 3 s legen, mit Bildwechsel bis 1,5 s. Kleine Figuren größer zeigen. Mehr Abstand zwischen Textzeilen und Quellenangaben.
+
+Rückmeldung des Nutzers zu #18: Die Spielkarten in der Hand wirkten komisch. Im ersten Bild hält die Figur echte Dinge zum Thema (hier Feuerzeug und Kalenderblatt), keine Sinnbilder, die man erklären muss.
