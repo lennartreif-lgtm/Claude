@@ -65,3 +65,11 @@ Kommentarkurve, Screenshot vom 30.12.2026, 00:36 Uhr, aus der Grafik abgelesen (
 Schätzung vor dem Posten: Abschluss 8 bis 13 %, größter Verlust in Sekunde 1 bis 2. Für das nächste Video: den Widerspruch als Bild in die ersten 3 s legen, mit Bildwechsel bis 1,5 s. Kleine Figuren größer zeigen. Mehr Abstand zwischen Textzeilen und Quellenangaben.
 
 Rückmeldung des Nutzers zu #18: Die Spielkarten in der Hand wirkten komisch. Im ersten Bild hält die Figur echte Dinge zum Thema (hier Feuerzeug und Kalenderblatt), keine Sinnbilder, die man erklären muss.
+
+## Tägliche Auswertung, 30.12.2026, 13:10 Uhr
+
+Kanal 428 Follower (+11 seit 0:30 Uhr). #16 nach 0,8 h: 216 Aufrufe, 28 Likes, 4 Kommentare, 4 geteilt. Zu klein für ein Urteil. #20 nach 21,3 h: 756 Aufrufe (+46 seit Mitternacht), 10 Kommentare. #19 nach 48,3 h: 920. #15 nach 72,7 h: 44.300 (+1.700), 27,1 geteilt je 1.000. #17 von hier nicht lesbar.
+
+1. #20 kommt bis 24 h nicht mehr auf 2.000 Aufrufe. Nach der Regel rückt #21 (Likes) vom 01.01. weg, dafür „Ich bin immer ehrlich.“.
+2. #19 und #20 (langer Einstieg, Angriff nur auf Frauen) sind stehen geblieben. #16 hat den kurzen Einstieg und den frühen Folg-Satz: Liegt es morgen deutlich über 900 Aufrufen, spricht das für den Einstieg als Ursache, ein Beweis ist es bei einem Video nicht.
+3. #15 wird stark geteilt und kaum kommentiert (1,3 je 1.000). Der nächste Text braucht beides: eine Lage, die man jemandem schickt, und eine Frage, bei der man Stellung nimmt.
