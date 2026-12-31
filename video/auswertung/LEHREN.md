@@ -75,3 +75,7 @@ Kanal 428 Follower (+11 seit 0:30 Uhr). #16 nach 0,8 h: 216 Aufrufe, 28 Likes, 4
 3. #15 wird stark geteilt und kaum kommentiert (1,3 je 1.000). Der nächste Text braucht beides: eine Lage, die man jemandem schickt, und eine Frage, bei der man Stellung nimmt.
 
 Rückmeldung des Nutzers zu #18, Fassung 8: "Baue noch cleanere motion Übergänge und visualisiere das besser". Daraus für alle nächsten Videos: Jeder Übergang wächst aus einem Gegenstand der Szene (Böller knallt, Schild reißt und mit ihm das Bild, Münze rollt durchs Bild, Rot wächst aus dem Kalender), nie eine leere Fläche schieben und kein harter Farbschnitt. Unschärfe mit 16 Teilbildern (Weichzug n={16}), 8 zeigen Treppen. Schrift nie über laufende Fenster oder Figuren legen, alte Schrift ist weg, bevor die neue kommt. Jede Aussage bekommt ein eigenes großes Bild (statt zu feiern: Arzt, Partyhut, unberührtes Glas).
+
+## YouTube-Schnittstelle (31.12.2026)
+`python3 tools/youtube.py streit|kommentare|video` läuft, der Schlüssel liegt als Netzwerk-Geheimnis auf der Umgebung Default. Vor jedem Text: Thema suchen, Videos mit viel Streit nehmen, die Kommentare mit den meisten Likes lesen, die häufigste Ausrede in den Text setzen.
+Kommentare je 1.000 Aufrufe (Videos über 20.000 Aufrufe): Trinkgeld 23 bis 24 (2 Videos, gleiche Aufmachung), Schwarzfahren 9 bis 14, Krankmelden 9 bis 13, Zuspätkommen 1,3, 50/50 unter 1. Lange Videos mit älterem Publikum, nicht direkt auf TikTok übertragbar.
