@@ -5,3 +5,4 @@ Zeile 10 ist eigener Gedanke, keine Quelle ins Bild. Szenen sind eigene Ideen, d
 
 Nachtrag 31.12.2026, Neufassung: Kurzfassung der Studie über Suchauszug von neuroscience.ox.ac.uk und psy.ox.ac.uk bestätigt ("the cost of romance is the loss of nearly 2 members", 540 Befragte). Fünf und vier: Dunbar 2010, British Science Festival, laut Psychology Today, Irish Examiner, Time ("only four inner circle friends on average instead of five", der Partner zählt mit). Volltext nicht gelesen. "Enge Leute" heißt Freunde und Familie. Kleingedrucktes: "Durchschnitt, Freunde und Familie, Dunbar, 540 Befragte". Bildregel: fünf Stühle, einer verschwindet, auf einem sitzt der Schatz.
 Regisseur zur Neufassung: 8 von 10, drei Änderungen verlangt, alle drei übernommen.
+Fassung 3 (31.12.2026): Einstieg „Für meine Freunde würd ich sterben.“ „Aussortiert“ gestrichen, weil die Studie keinen Verlauf zeigt; „Da fehlen zwei“ nennt nur den Unterschied.
