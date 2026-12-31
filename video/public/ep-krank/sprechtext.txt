@@ -1,0 +1,11 @@
+[provokation] Halt deine Fresse mit „Ich bin morgen krank.“
+[provokation] Dir fehlt nichts außer Bock.
+[provokation] „Mein Chef schenkt mir auch nichts.“ Den triffst du damit nicht. Deine Arbeit macht deine Kollegin.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[provokation] „Ich hab genug Überstunden.“ Dann nimm frei, statt zu lügen.
+[staunen] Sechs von zehn Beschäftigten haben sich schon krankgemeldet, obwohl sie arbeiten konnten. Mehr Leute, als in ganz Holland wohnen.
+[provokation] Macht deine Kollegin blau, ist sie faul. Machst du blau, hast du's verdient. Das ist Doppelmoral.
+[frage] Warum tust du das?
+[ertappt] Weil „Ich bin krank“ leichter ist als „Ich hab keinen Bock.“
+[frage] Also: Wer ist schlimmer? Der Faule oder der Trottel, der einspringt?
+[provokation] Und bevor du das nächste Mal sagst:
