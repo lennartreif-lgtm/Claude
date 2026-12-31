@@ -1,0 +1,4 @@
+# Belege „Meine Freunde kommen zuerst“ (31.12.2026)
+Zeile 7: Burton-Chellew und Dunbar 2015, Romance and reproduction are socially costly, Evolutionary Behavioral Sciences 9, 229 bis 241, doi 10.1037/ebs0000046. 540 Befragte, Internetstichprobe. Vergebene haben kleinere Netze enger Leute; rechnet man den Partner als neues Mitglied ein, fehlen fast zwei. Abstract nur über Suchauszug gelesen (ox.ac.uk gesperrt).
+Grenze: Vergleich zwischen Singles und Vergebenen, kein Verlauf. Es fehlen Freunde und Familie, deshalb „enge Vertraute“, nie „zwei Freunde“. Vor dem Bau am Abstract oder Volltext bestätigen, sonst Zeile streichen. Kleingedruckt: „Durchschnitt, ohne Partner gezählt, 540 Befragte, 2015“.
+Zeile 10 ist eigener Gedanke, keine Quelle ins Bild. Szenen sind eigene Ideen, die Spitze „nur gebraucht, wenn sonst keiner da ist“ steht sinngemäß in YouTube-Kommentaren.
