@@ -34,10 +34,10 @@ schlag(a(8,2)+.28,'moral',-8,50,.6)
 for i in range(3): g(a(3,5)+.12+.2*i,f'Staffel {i+1}',-15,synth='plopp',pan=(-.3,0,.3)[i])
 # Warum, Pause
 leise(T['pullover']+.05,'Kamera zurück',-12,(0.,0.)); leise(T['balken']+.08,'Kordeln werden Balken',-12); g(E['balken']-.08,'Pause',-10,synth='schalter')
-for i in (0,1): g(a(10,7)+.02+.12*i,f'Herz {i+1}',-15,synth='plopp',pan=(-.4,.4)[i])
+for i in (0,1): g(a(10,6+i)+.02,f'Herz {i+1}',-15,synth='plopp',pan=(-.4,.4)[i])
 wusch(T['tueren']+.05,'Fenster gehen auf',-13,(-.1,.1))
 for i in (0,1): g(f.SI+.02*i,f'Blaulicht {i+1} rastet ein',-9,synth='klatscher',raum=.08,pan=(-.3,.3)[i])
 schlag(a(11,5)+.1,'Notdienst',-9,46,.7)
 # wieder Kneipe
-L0=T['lichtkegel']; leise(L0+.05,'Lampe kommt herunter',-14,(.3,.4)); tick(L0+.37*D['lichtkegel'],'Lampe an',-8,.3); stimmen(L0+.5*D['lichtkegel'],f.GES,'Kneipe',-23,9.); schlag(a(12,8)+.02,'wir',-9,46,.6); glas(a(12,9)-.05,-10); leise(a(13,0)-.05,'Platz wird frei',-19)
+L0=T['platz']; leise(L0+.08,'Freunde rücken an ihren Platz',-13,(-.3,.3)); g(L0+.55*D['platz'],'Tresen steht',-12,synth='klatscher',raum=.1); wusch(L0+.3,'er und sie kommen dazu',-14,(-.6,-.1)); stimmen(L0+.5*D['platz'],f.GES,'Kneipe',-23,9.); schlag(a(12,8)+.02,'wir',-9,46,.6); glas(a(12,9)-.05,-10); leise(a(13,0)-.05,'Platz wird frei',-19)
 json.dump({'echt':True,'sfx':sorted(L,key=lambda q:q['t'])},open(V/'public/ep-freunde/sfx.json','w'),ensure_ascii=False,indent=1); print(len(L),'Geräusche')

@@ -7,7 +7,7 @@
    "ziel": -23,
    "probe": "266191",
    "start": 1.0,
-   "dur": 4.518,
+   "dur": 4.298,
    "auf": 0.12,
    "weg": 0.35,
    "lp": 2600,
@@ -83,7 +83,7 @@
    "pan": -0.4
   },
   {
-   "t": 3.978,
+   "t": 3.758,
    "was": "Wand kippt",
    "ziel": -12,
    "probe": "402238",
@@ -94,14 +94,14 @@
    "raum": 0.15
   },
   {
-   "t": 4.578,
+   "t": 4.246,
    "was": "Freunde schlagen als Pappe auf",
    "ziel": -5,
    "synth": "plakette",
    "raum": 0.15
   },
   {
-   "t": 4.578,
+   "t": 4.246,
    "was": "Schlag darunter",
    "ziel": -7,
    "synth": "boom",
@@ -111,14 +111,14 @@
    }
   },
   {
-   "t": 4.738,
+   "t": 4.318,
    "was": "Herz",
    "ziel": -16,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 5.103,
+   "t": 5.203,
    "was": "Herz zerfließt",
    "ziel": -13,
    "probe": "402238",
@@ -248,7 +248,7 @@
    "pan": -0.3
   },
   {
-   "t": 12.595,
+   "t": 12.725,
    "was": "erste Falte",
    "ziel": -8,
    "probe": "344644",
@@ -258,7 +258,7 @@
    "pan": -0.1
   },
   {
-   "t": 12.925,
+   "t": 13.055,
    "was": "zweite Falte",
    "ziel": -8,
    "probe": "344644",
@@ -268,7 +268,7 @@
    "pan": 0.1
   },
   {
-   "t": 13.155,
+   "t": 13.285,
    "was": "dreht sich",
    "ziel": -14,
    "probe": "402238",
@@ -279,7 +279,7 @@
    "raum": 0.15
   },
   {
-   "t": 13.445,
+   "t": 13.425,
    "was": "liegt in der Hand",
    "ziel": -12,
    "synth": "klatscher",
@@ -510,14 +510,14 @@
    "synth": "schalter"
   },
   {
-   "t": 32.606,
+   "t": 32.346,
    "was": "Herz 1",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.4
   },
   {
-   "t": 32.726,
+   "t": 32.606,
    "was": "Herz 2",
    "ziel": -15,
    "synth": "plopp",
@@ -561,25 +561,26 @@
    "pan": 0.3
   },
   {
-   "t": 35.693,
-   "was": "Lampe kommt herunter",
-   "ziel": -14,
+   "t": 35.723,
+   "was": "Freunde rücken an ihren Platz",
+   "ziel": -13,
    "probe": "402238",
    "pan": [
-    0.3,
-    0.4
+    -0.3,
+    0.3
    ],
    "raum": 0.15
   },
   {
-   "t": 35.995,
-   "was": "Lampe an",
-   "ziel": -8,
-   "treffer": 0.714,
-   "probe": "249931",
-   "start": 0.68,
-   "dur": 0.2,
-   "pan": 0.3
+   "t": 35.943,
+   "was": "er und sie kommen dazu",
+   "ziel": -14,
+   "probe": "389458",
+   "pan": [
+    -0.6,
+    -0.1
+   ],
+   "raum": 0.2
   },
   {
    "t": 36.118,
@@ -593,6 +594,13 @@
    "lp": 2600,
    "bett": true,
    "breit": true
+  },
+  {
+   "t": 36.166,
+   "was": "Tresen steht",
+   "ziel": -12,
+   "synth": "klatscher",
+   "raum": 0.1
   },
   {
    "t": 39.011,

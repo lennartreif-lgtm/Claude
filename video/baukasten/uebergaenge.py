@@ -61,15 +61,15 @@ def muenze(c,u,alt,neu,x=540,y=1000,name='muenze'):
     p=sk.Path(); p.addOval(sk.Rect.MakeLTRB(cx-r*max(.03,abs(sx)),cy-r,cx+r*max(.03,abs(sx)),cy+r)); _schatten(c,p,0,18,24,.35)
     if sx>0: ding(c,name,cx,cy,r/192,0,1,max(.03,sx)) 
     else: c.save(); c.clipPath(p,doAntiAlias=True); c.translate(cx,cy); z=_deckt(cx,cy,r,r); c.scale(z*mix(max(.03,-sx),1,g),z); c.translate(-W/2,-H/2); neu(c); c.restore(); _rand(c,p,mix(26,14,g))
-def schwapp(c,u,alt,neu,farbe=R,t=0.,schaum=True):
+def schwapp(c,u,alt,neu,farbe=R,t=0.,schaum=True,hoch=False):
     """Flüssigkeit steigt durchs Bild, darunter kommt die neue Szene hoch"""
-    q=sanft(u); oben=mix(H+120,-760,q); unten=oben+mix(260,620,math.sin(math.pi*q)); alt(c)
+    q=sanft(u); oben=mix(H+170,-1500,q) if hoch else mix(H+120,-760,q); unten=oben+(mix(300,1300,math.sin(math.pi*q)) if hoch else mix(260,620,math.sin(math.pi*q))); alt(c)
     def welle(y,a,ph):
         p=sk.Path(); p.moveTo(-20,H+900); p.lineTo(-20,y)
         for x in range(-20,W+41,20): p.lineTo(x,y+a*math.sin(x/170+ph)+a*.45*math.sin(x/71-ph*1.7))
         p.lineTo(W+20,H+900); p.close(); return p
     o=welle(oben,34,u*8+t*3); 
-    if schaum: s=welle(oben-46,30,u*8+t*3+.5); c.drawPath(s,pt(HELL)); _rand(c,s,10)
+    if schaum: s=welle(oben-(120 if hoch else 46),30,u*8+t*3+.5); c.drawPath(s,pt(HELL)); _rand(c,s,10)
     c.drawPath(o,pt(farbe)); _rand(c,o,10); rg=random.Random(4)
     for i in range(16): c.drawCircle(rg.uniform(40,1040),oben+90+((i*97)%440)*(unten-oben-120)/440-60*math.sin(u*5+i),rg.uniform(7,20),pt(misch(farbe,HELL,.45),6))
     if unten<H+100: n=welle(unten,30,-u*7); _in(c,n,neu); _rand(c,n,10)
@@ -157,7 +157,7 @@ def bleibt(c,u,alt,neu,gegenstand,x=540,y=1100,richtung=-1):
     X=(richtung*b*q)+(W if richtung<0 else -60); c.drawRect(sk.Rect.MakeXYWH(X,0,60,H),pt(K))
     gegenstand(c,u)
 # ---------- Zweite Reihe (31.12.2026): Verwandlungen statt Wischer ----------
-def kulisse(c,u,alt,neu,vorn=None,auge=1250,f=1700):
+def kulisse(c,u,alt,neu,vorn=None,auge=1250,f=1700,staub=True):
     """Die Welt war nur eine Pappwand: Sie kippt nach hinten um und liegt am Boden. vorn(c) (die Person) bleibt einfach stehen"""
     if u<=0: alt(c); return vorn and vorn(c)
     a=seg(u,0,.56); th=math.pi/2*(a**2.6); h=u-.56
@@ -169,7 +169,7 @@ def kulisse(c,u,alt,neu,vorn=None,auge=1250,f=1700):
         m=sk.Matrix(); m.setPolyToPoly([sk.Point(0,0),sk.Point(W,0),sk.Point(W,H),sk.Point(0,H)],q); c.save(); c.concat(m); r=sk.Path(); r.addRect(sk.Rect.MakeWH(W,H))
         if a>.02: _schatten(c,r,0,0,30,.5*min(1,a*4))
         alt(c); c.drawRect(sk.Rect.MakeWH(W,H),pt(K,Alphaf=.0)); g=pt(K); g.setAlphaf(.30*math.sin(th)); c.drawRect(sk.Rect.MakeWH(W,H),g); a>.02 and c.drawPath(r,pt(K,16)); c.restore()
-        if h>0:
+        if h>0 and staub:
             rg=random.Random(2); d=h/.44
             for i in range(14):
                 sd=1 if i%2 else -1; x=W/2+sd*(300+rg.uniform(0,170)+260*aus(d)); y=q[0].y()+rg.uniform(-10,60)-90*aus(d)*rg.random(); rr=rg.uniform(14,40)*math.sin(math.pi*cl(d))
@@ -212,7 +212,7 @@ def durch(c,d,malen):
     c.saveLayer(None,None); malen(c); q=sk.Paint(BlendMode=sk.BlendMode.kDstIn); i=sk.Image.fromarray(_alpha(d),colorType=sk.kRGBA_8888_ColorType,alphaType=sk.kPremul_AlphaType); c.drawImageRect(i,sk.Rect.MakeWH(W,H),sk.SamplingOptions(sk.CubicResampler.Mitchell()),q); c.restore()
 class verwandlung:
     """Ein Gegenstand wird zu Tusche, fließt in eine neue Form und ist dann ein anderer Gegenstand. a(c), b(c) malen die Gegenstände"""
-    def __init__(s,a,b): s.a,s.b=a,b; s.fa,s.fb=feld(maske(a)),feld(maske(b)); y,x=np.nonzero(s.fb<0); s.m=(float(x.mean()*2),float(y.mean()*2)); s.r=float(np.hypot(x*2-s.m[0],y*2-s.m[1]).max())+20
+    def __init__(s,a,b,von=K): s.von=von; s.a,s.b=a,b; s.fa,s.fb=feld(maske(a)),feld(maske(b)); y,x=np.nonzero(s.fb<0); s.m=(float(x.mean()*2),float(y.mean()*2)); s.r=float(np.hypot(x*2-s.m[0],y*2-s.m[1]).max())+20
     def __call__(s,c,u,alt,neu):
         """alt, neu: die Szenen ohne die beiden Gegenstände"""
         alt(c); g=sanft(seg(u,.15,.75))
@@ -222,8 +222,9 @@ class verwandlung:
         if u>=1: return s.b(c)
         d=(s.fa*(1-w)+s.fb*w).astype(np.float32); q=math.sin(math.pi*w)
         if q>.02: d=cv2.GaussianBlur(d,(0,0),.5+44*q**.7,borderType=cv2.BORDER_REPLICATE)-34*q  # Tusche fließt rund, ohne Ecken
-        if k<1: c.saveLayerAlpha(None,round(255*k)); _tinte(c,d,K); c.restore()
-        else: _tinte(c,d,K)
+        col=misch(s.von,K,sanft(seg(w,.5,.97)))
+        if k<1: c.saveLayerAlpha(None,round(255*k)); _tinte(c,d,col); c.restore()
+        else: _tinte(c,d,col)
         if o>0: p=sk.Path(); p.addCircle(*s.m,s.r*o); _in(c,p,s.b)
 def blase(c,u,alt,neu,rect,rad=60,inhalt=None,farbe=R):
     """Die Sprechblase wächst, bis sie selbst die neue Szene ist. rect: sk.Rect der Blase in alt, neu hat dieselbe Grundfarbe"""
@@ -231,9 +232,9 @@ def blase(c,u,alt,neu,rect,rad=60,inhalt=None,farbe=R):
     q=weich(u); x,y=rect.centerX(),rect.centerY(); v=.035*math.sin(math.pi*seg(u,0,.3)); z=1+.5*q
     c.save(); c.translate(x,y); c.scale(z,z); c.translate(-x,-y); alt(c); c.restore()
     r=sk.Rect.MakeLTRB(mix(rect.left(),-30,q)+v*rect.width(),mix(rect.top(),-30,q)+v*rect.width(),mix(rect.right(),W+30,q)-v*rect.width(),mix(rect.bottom(),H+30,q)-v*rect.width()); p=sk.Path(); p.addRoundRect(r,mix(rad,40,q),mix(rad,40,q)); _schatten(c,p,0,16,30,.3*min(1,u*6)); c.drawPath(p,pt(farbe))
-    if q>.0: c.save(); c.clipPath(p,doAntiAlias=True); c.saveLayerAlpha(None,round(255*seg(q,.12,.6))); neu(c); c.restore(); c.restore()
-    if inhalt and u<.5:
-        c.save(); c.translate(r.centerX(),r.centerY()); k=1+.9*q; c.scale(k,k); c.translate(-x,-y); c.saveLayerAlpha(None,round(255*(1-sanft(seg(u,.12,.42))))); inhalt(c); c.restore(); c.restore()
+    if q>.0: c.save(); c.clipPath(p,doAntiAlias=True); c.saveLayerAlpha(None,round(255*seg(q,.06,.2))); neu(c); c.restore(); c.restore()
+    if inhalt and u<.3:
+        c.save(); c.translate(r.centerX(),r.centerY()); k=1+.9*q; c.scale(k,k); c.translate(-x,-y); c.saveLayerAlpha(None,round(255*(1-sanft(seg(u,.02,.26))))); inhalt(c); c.restore(); c.restore()
 class strich:
     """Die Bodenlinie löst sich, zeichnet mit einem Strich die Umrisse der nächsten Szene, dann wächst die Farbe aus der Zeichnung heraus"""
     def __init__(s,ding,boden=1500):
@@ -254,7 +255,7 @@ def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
     if u<=0: return alt(c)
     neu(c); a,b,e=weich(seg(u,0,.36)),weich(seg(u,.28,.62)),weich(seg(u,.52,1)); X,Y,hh,dr=ziel
     # Karte: 540 x 960, zuerst links oben in der gefalteten Szene, dann im Ziel
-    s=mix(mix(1,.84,sanft(seg(u,0,.3))),hh/960,e); cx=mix(mix(W/2,W/4,b),W/4,e); cy=mix(mix(H/2,H/4,a),H/4,e); px,py=mix(W/2,X,e),mix(H/2,Y,e)-120*math.sin(math.pi*e); fl=math.cos(math.pi*e)
+    s=mix(mix(1,.84,sanft(seg(u,0,.3))),hh/960,e); cx=mix(mix(W/2,W/4,b),W/4,e); cy=mix(mix(H/2,H/4,a),H/4,e); px,py=mix(W/2,X,e),mix(H/2,Y,e)-370*math.sin(math.pi*seg(u,.06,.8))**.8; fl=math.cos(math.pi*e)
     c.save(); c.translate(px,py); c.rotate(dr*e+6*math.sin(math.pi*seg(u,.1,.6))); c.scale(s*(1 if e<=0 else max(.02,abs(fl))),s); c.translate(-cx,-cy)
     def tafel(l,t,r,bb,sx,sy,ax,ay,f,schatt):
         c.save(); c.translate(ax,ay); m=sk.Matrix(); c.scale(sx,sy); c.translate(-ax,-ay); p=sk.Path(); p.addRect(sk.Rect.MakeLTRB(l,t,r,bb)); f(p)
@@ -284,7 +285,7 @@ def hinein(c,u,alt,neu,ziel,inhalt):
     if q<.98: c.save(); c.translate(cx,cy); c.rotate(-dr*q); c.scale(g,g); c.translate(-x,-y); alt(c); c.restore()
     c.save(); c.translate(cx,cy); c.rotate(dr*(1-q)); c.scale(z,z); c.translate(-W/2,-H/2); r=mix(0,70,q); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(-r,-r,W+r,H+r),150,150); q0=sk.Path(); b=mix(44,-62,q); e=mix(112,60,q); q0.addRoundRect(sk.Rect.MakeLTRB(b,b,W-b,H-b),e,e)
     c.drawPath(p,pt(K)); w=weich(seg(u,.12,.8))
-    def beide(k): k.save(); k.translate(0,-H*w); inhalt(k); k.restore(); k.save(); k.translate(0,H*(1-w)); neu(k); k.restore()
+    def beide(k): k.save(); k.translate(0,-H*w); k.clipRect(sk.Rect.MakeWH(W,H)); inhalt(k); k.restore(); k.save(); k.translate(0,H*(1-w)); k.clipRect(sk.Rect.MakeWH(W,H)); neu(k); k.restore()
     _in(c,q0,beide); i=1-seg(u,.5,.75)
     if i>0: g=pt(K); g.setAlphaf(i); c.drawRoundRect(sk.Rect.MakeXYWH(W/2-130,84,260,56),28,28,g)
     c.restore()
@@ -314,12 +315,12 @@ def balken(c,u,alt,neu,kordeln,ziele,farbe=R):
     """Zwei Kordeln am Pullover werden die zwei Balken eines Pausezeichens. kordeln, ziele: je zwei sk.Rect"""
     if u<=0: return alt(c)
     if u>=1: return neu(c)
-    q=weich(u); m=((kordeln[0].centerX()+kordeln[1].centerX())/2,(kordeln[0].centerY()+kordeln[1].centerY())/2); t=((ziele[0].centerX()+ziele[1].centerX())/2,(ziele[0].centerY()+ziele[1].centerY())/2); g=_loglin(1,ziele[0].height()/kordeln[0].height(),q); cx,cy=mix(m[0],t[0],q),mix(m[1],t[1],q)
-    c.save(); c.translate(cx,cy); c.scale(g*(1+.6*q),g*(1+.6*q)); c.translate(-m[0],-m[1]); alt(c); c.restore()
-    f=seg(u,.38,.72)
-    if f>0: a=pt(farbe); a.setAlphaf(sanft(f)); c.drawRect(sk.Rect.MakeWH(W,H),a)
+    q=weich(u); m=((kordeln[0].centerX()+kordeln[1].centerX())/2,(kordeln[0].centerY()+kordeln[1].centerY())/2); t=((ziele[0].centerX()+ziele[1].centerX())/2,(ziele[0].centerY()+ziele[1].centerY())/2); g=_loglin(1,ziele[0].height()/kordeln[0].height(),q); v=q*min(1,.62+.76*q); cx,cy=mix(m[0],t[0],v),mix(m[1],t[1],v)
+    c.save(); c.translate(cx,cy); c.scale(g,g); c.translate(-m[0],-m[1]); alt(c); [c.drawRoundRect(sk.Rect.MakeLTRB(k.left()-13,k.top()-10,k.right()+13,k.bottom()+20),20,20,pt(farbe)) for k in kordeln]; c.restore()  # die Kordeln selbst werden zu Balken
+    f=ein(seg(u,.28,.8))
+    if f>0: c.drawCircle(cx,cy,1650*f,pt(farbe))  # der Stoff wächst, bis er das Bild füllt
     for k,z in zip(kordeln,ziele):
-        x,y=cx+(k.centerX()-m[0])*g,cy; b=mix(k.width()*g,z.width(),q); h=k.height()*g; x=mix(x,z.centerX(),q); r=sk.Rect.MakeLTRB(x-b/2,y-h/2,x+b/2,y+h/2); e=mix(b/2,44,q); a=seg(u,.02,.2); l=pt(HELL); l.setAlphaf(a); c.drawRoundRect(r,e,e,l); l=pt(K,mix(5,14,q)); l.setAlphaf(a); c.drawRoundRect(r,e,e,l)
+        x,y=cx+(k.centerX()-m[0])*g,cy; b=mix(k.width()*g,z.width(),aus(q)); h=k.height()*g; x=mix(x,z.centerX(),q); r=sk.Rect.MakeLTRB(x-b/2,y-h/2,x+b/2,y+h/2); e=mix(b/2,44,q); a=1; l=pt(HELL); l.setAlphaf(a); c.drawRoundRect(r,e,e,l); l=pt(K,mix(5,14,q)); l.setAlphaf(a); c.drawRoundRect(r,e,e,l)
     if u>.72: c.saveLayerAlpha(None,round(255*sanft(seg(u,.72,1)))); neu(c); c.restore()
 def tueren(c,u,alt,innen,rects):
     """Zwei Fenster gehen auf wie Schiebetüren und werden zusammen das ganze Bild. innen(c,i) malt, was in Fenster i steht"""
