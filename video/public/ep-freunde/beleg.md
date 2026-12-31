@@ -8,3 +8,4 @@ Regisseur zur Neufassung: 8 von 10, drei Änderungen verlangt, alle drei überno
 Fassung 3 (31.12.2026): Einstieg „Für meine Freunde würd ich sterben.“ „Aussortiert“ gestrichen, weil die Studie keinen Verlauf zeigt; „Da fehlen zwei“ nennt nur den Unterschied.
 Fassung 4 (31.12.2026, vom Nutzer freigegeben mit "dann darfst du bauen"): Freitag in Zeile 2, im Chat und im Relativierungssatz.
 Fassung 5 (31.12.2026): autor und regisseur, alle vier Änderungen des regisseurs übernommen (8 von 10 vorher, 9 mit den Änderungen angekündigt). Freigabe des Nutzers offen, bis dahin kein Videobau.
+Fassung 6 (31.12.2026): Satz 2 "Kaum küsst dich jemand, sind wir dir scheißegal." vom Nutzer mit "Yes" bestätigt. Betonung auf "wir". Erst Stimmproben zur Auswahl, danach Aufnahme und Bau.
