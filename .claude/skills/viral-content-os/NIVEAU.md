@@ -47,6 +47,12 @@ Ergänzung 31.12.2026 (Ideen aus der Durchsicht von lemomo-ai/lemo-opuscar @439b
 - Übergänge kommen aus unserem Material Papier und Tusche: falten, abreißen, umblättern, einschneiden, Tintenfleck, der sich zur nächsten Szene öffnet.
 - Was abfällt, kommt wieder: Papierschnipsel oder Tintentropfen aus einer Szene tauchen später als etwas anderes auf.
 - Der stärkste Übergang liegt auf der härtesten Zeile.
+- Blickpunkt: Vor jedem Übergang die Stelle markieren, auf die der Zuschauer im letzten klaren Bild schaut. Das Wichtige der nächsten Szene steht an derselben Stelle, oder ein Gegenstand führt den Blick sichtbar dorthin.
+- Zwei-Sekunden-Probe: Film nach 2 s anhalten. Erkennt ein Fremder nur am Bild, worum es geht? Sonst neuer Anfang.
+- Schrift spielt mit: Mindestens zweimal je Video tut ein Wort etwas in der Szene (fällt um, wird weggeschnipst, macht einem Gegenstand Platz). Einmal je Zeile, auf dem stärksten Verb.
+- Nach dem Aufprall 0,25 s Ruhe an der Stelle, die man lesen soll. Nebensachen dürfen am Rand noch auslaufen.
+
+Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch hier kein Code übernommen.
 
 ## Schnitt
 
