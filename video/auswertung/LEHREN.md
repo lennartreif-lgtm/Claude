@@ -79,3 +79,11 @@ Rückmeldung des Nutzers zu #18, Fassung 8: "Baue noch cleanere motion Übergän
 ## YouTube-Schnittstelle (31.12.2026)
 `python3 tools/youtube.py streit|kommentare|video` läuft, der Schlüssel liegt als Netzwerk-Geheimnis auf der Umgebung Default. Vor jedem Text: Thema suchen, Videos mit viel Streit nehmen, die Kommentare mit den meisten Likes lesen, die häufigste Ausrede in den Text setzen.
 Kommentare je 1.000 Aufrufe (Videos über 20.000 Aufrufe): Trinkgeld 23 bis 24 (2 Videos, gleiche Aufmachung), Schwarzfahren 9 bis 14, Krankmelden 9 bis 13, Zuspätkommen 1,3, 50/50 unter 1. Lange Videos mit älterem Publikum, nicht direkt auf TikTok übertragbar.
+
+## Tägliche Auswertung, 31.12.2026, 13:10 Uhr
+
+Kanal 470 Follower (+42 in 24 h). #16 nach 24,8 h: 4.428 Aufrufe, je 1.000: 146 Likes, 4,3 Kommentare (19 Stück), 27,6 geteilt (122 Stück). #20 nach 45,3 h: 816. #19 nach 72,3 h: 983. #15 nach 96,7 h: 47.100, 1,2 Kommentare, 27,1 geteilt. #17 nicht lesbar, #18 in der öffentlichen Liste noch nicht zu sehen.
+
+1. #16 hat nach einem Tag fünf- bis sechsmal so viele Aufrufe wie #20 (756 nach 21 h) und #19 (920 nach 48 h), aber nur ein Siebtel von #15 und #17 nach derselben Zeit (31.400, 30.700). Der kurze Einstieg passt dazu, bewiesen ist er nicht, weil auch das Thema anders ist.
+2. #16 wird so oft geteilt wie #15 (27,6 und 27,1 je 1.000). Kommentare 4,3 statt 1,2 je 1.000, das Ziel 8 ist verfehlt. 19 Kommentare sind wenig, der Unterschied kann noch schwanken. Frage mit zwei überspitzten Antworten beibehalten.
+3. Für #21: In Satz 2 sofort das "du" treffen und eine Lage zeigen, bei der man jemanden markiert. Beides steht im freigegebenen Text.
