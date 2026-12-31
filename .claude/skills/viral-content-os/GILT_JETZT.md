@@ -22,6 +22,7 @@ Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten, zuerst d
   3. Zeigt "das" in "Warum tust du das?" auf genau diese eine Handlung?
   4. Beantwortet die Erklärung genau diese Frage, so dass man sie einem Freund in einem Satz nacherzählen kann?
   5. Fragt die Schlussfrage nach derselben Handlung, und widerspricht die Handlung dem Satz aus Zeile 1?
+- Seit 31.12.2026 geht vor (NIVEAU.md, Text 3b): ein Verhalten richtig roasten, am Ende ein kurzer Satz zum Relativieren. Zwei gleich große Lager sind keine Pflicht mehr, Punkt 1 bis 4 unten gelten nur noch als Hilfe. Pflicht bleibt: Die Getroffenen müssen sich verteidigen wollen, und jemand muss es ihnen schicken wollen.
 - Zwei Lager zuerst (Nutzer, 26.12.2026: "du musst von Anfang an klar entscheiden, welche zwei Lager wie kommentieren könnten ... nur so darf ein Text rausgehen, dass ... zwei Kommentare eigentlich sicher sind von zwei Lagern"). Reihenfolge ist Pflicht:
   1. Vor der ersten Zeile festlegen: Wer ist Lager A, wer Lager B, und welchen Satz schreibt jedes wörtlich darunter (höchstens acht Wörter, mit "ich", "mich", "mein" oder "du"). Beide Lager müssen groß sein und sich gegenseitig antworten wollen.
   2. Für jedes Lager genau eine Zeile im Text nennen, die diesen Kommentar auslöst. Fehlt die Zeile, wird der Text umgeschrieben.

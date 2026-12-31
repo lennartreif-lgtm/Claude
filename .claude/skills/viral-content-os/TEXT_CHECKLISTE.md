@@ -28,6 +28,7 @@ Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. D
 ## Angriff
 5. Dieselbe Sache zweimal: Du machst sie, er macht sie, zwei verschiedene Urteile. Danach wörtlich "Das ist Doppelmoral."
 6. Die Ausrede der Person kommt vor und wird gegen sie gedreht.
+7a. Seit 31.12.2026 statt 7, 8b und 11e: ein Verhalten durchgehend roasten, das andere Lager bekommt keine Zeile. Relativiert wird mit einem kurzen Satz direkt vor dem Loop. Siehe NIVEAU.md, Text 3b.
 7. Zwei Lager mit wörtlichem Kommentar und der Zeile, die ihn auslöst. Beide können ihn stolz schreiben.
 8. Angesprochen wird "du" mit seinem Handeln, nie eine ganze Gruppe.
 8b. Hart angreifen, einmal kurz relativieren: ein Satz zeigt, dass es dem anderen genauso geht oder für beide gilt ("Ihm auch.", "Die Angst hat er auch.", "Und Männer nicht ohne Frauen."). Der Satz nimmt den Vorwurf nie zurück, und danach kommt noch eine Behauptung, der man widersprechen will.
