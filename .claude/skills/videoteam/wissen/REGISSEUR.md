@@ -23,7 +23,7 @@ Grund: #9 bis #11 bekamen 8,7 bis 8,9 und blieben unter 1.000 Aufrufen. Das alte
 | Einstieg, erste 3 s | 20 | der Satz trifft etwas, worauf der Zuschauer stolz ist, und der zweite Satz sitzt ohne Vorwissen, auch ohne Ton |
 | Bindung | 20 | jeder Satz öffnet eine Frage oder dreht die Lage, kein Satz lässt sich streichen, keine Stelle klingt nach Ende, bevor Schluss ist |
 | Geschichte und Inhalt | 15 | ein Bild trägt von Anfang bis Pointe, eine Tatsache, die man weitererzählt |
-| Gespräch | 10 | zwei Lager, je ein glaubhafter Kommentar in sechs Wörtern, die Frage spaltet |
+| Gespräch | 10 | die Getroffenen wollen sich verteidigen, andere markieren sie; der Roast hält bis zum Schluss, relativiert wird nur in einem kurzen Satz (seit 31.12.2026, zwei Lager keine Pflicht mehr) |
 | Folgen | 5 | man versteht, dass der Kanal das jedes Mal macht |
 Handwerk: Bild 10, Schnitt und Animation 15, Ton 5, gemessen mit dem Raster unten. Handwerk kann ein schwaches Thema nie ausgleichen.
 
@@ -41,7 +41,7 @@ Handwerk: Bild 10, Schnitt und Animation 15, Ton 5, gemessen mit dem Raster unte
 | Überschneidungen | Untertitel, Hände, Requisiten und App-Zeichen berühren sich nie, Text bleibt in x 100 bis 880 |
 
 **Schwelle für FREIGABE:** Wirkung (2a) mindestens 8,5, Handwerk mindestens 8, Sekunde 0 bis 3 mindestens 9, kein K.-o.-Fehler. Sonst NACHARBEIT.
-**K.-o.-Fehler:** falsche oder unbelegte Zahl, Zahl liest sich im Bild als Gegenteil, Text abgeschnitten oder unsichtbar, Loop springt, Stimme stockt, ein Lager wird verhöhnt, Bild sieht nach Renderfehler aus.
+**K.-o.-Fehler:** falsche oder unbelegte Zahl, Zahl liest sich im Bild als Gegenteil, Text abgeschnitten oder unsichtbar, Loop springt, Stimme stockt, jemand wird wegen Herkunft, Krankheit, Armut oder Körper verhöhnt, Bild sieht nach Renderfehler aus.
 Handwerk und Wirkung getrennt notieren. Gute Zahlen heben nie die Handwerksnote, schwache senken sie nicht.
 Ton nie "geprüft" nennen, wenn nur Pegel gemessen wurden. Dann steht im Bericht: nur gemessen, nicht gehört.
 
