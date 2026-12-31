@@ -129,6 +129,9 @@ def profil(c,t):
         else: c.drawRoundRect(r,70,70,pt(K,9)); c.drawPath(GF.path,pt(K)); u=aus(d/.3); p=sk.Path(); p.moveTo(745,1135); p.lineTo(780,1172); p.lineTo(845,1092); m=sk.PathMeasure(p,False); s=sk.Path(); m.getSegment(0,m.getLength()*u,s,True); c.drawPath(s,pt(R,20))
     if -.25<d<.45: f=pt(K); f.setAlphaf(.22*(1-seg(d,.05,.45))); c.drawCircle(600,1160,70+(130*aus(d/.4) if d>0 else 0),f)
     for i in range(6): x,y=205+(i%3)*335,1540+(i//3)*330; c.drawRoundRect(sk.Rect.MakeXYWH(x-150,y-140,300,300),18,18,pt((SAND,0xFFCFC6B5,SAND,0xFFCFC6B5,SAND,0xFFCFC6B5)[i]))
+def aufdruck(c):
+    """Das gefaltete Blatt trägt schon das Kanalzeichen, aus ihm wird das Profil"""
+    c.save(); c.scale(.5,.5); c.drawCircle(540,760,300,pt(K)); c.translate(540,760); c.scale(1.3,1.3); c.translate(-540,-520); [c.drawPath(q.path,pt(f)) for q,f in zip(KL,(HELL,0xFFE4574B))]; c.restore()
 FT=[(w('FOLG MIR',600,190),K,a(4,0)+.15),(w('wenn du die',340,290,PF,110),K,a(4,2)),(w('Wahrheit',460,380,PF,125),R,a(4,5)),(w('VERTRÄGST.',330,468),K,a(4,6)-.25)]
 def folg(c,t,handy=True):
     raum(c,SAND); pers(c,'folg',t); satz(c,t,FT,T['hinein']); handy and ue.telefon(c,*ZIEL,lambda k:profil(k,t))
@@ -175,8 +178,8 @@ def nacht(c,t):
     satz(c,t,N,a(7,10)-.2); satz(c,t,N2,T['ausschlag']-.05)
 # ---------- 11 Doppelmoral ----------
 M1=[(w('DAS IST',460,560),P,a(8,0)),(w('Doppel-',760,800,PF),HELL,a(8,2)+.08,1),(w('moral.',720,1060,PF),HELL,a(8,2)+.26,1)]
-def doppel(c,t):
-    c.clear(R); z=1+.05*seg(t,E['ausschlag'],E['pullover']); c.save(); c.translate(490,830); c.scale(z,z); c.translate(-490,-830); satz(c,t,M1); c.restore()
+def moral(c,t,weg=99.): z=1+.05*seg(t,E['ausschlag'],E['pullover']); c.save(); c.translate(490,830); c.scale(z,z); c.translate(-490,-830); satz(c,t,M1,weg); c.restore()
+def doppel(c,t): c.clear(R); moral(c,t)
 def nurrot(c): c.clear(R)
 # ---------- 12 Warum ----------
 Q1=[(w('WARUM',620,280),K,a(9,0)+.05),(w('tust du das?',760,450,PF),R,a(9,1)+.05)]
@@ -253,12 +256,12 @@ def alles(c,t):
             if n=='verwandlung': v=V_(n,lambda:ue.verwandlung(herzding,lambda k:tel(k,0),R)); v.b=lambda k:tel(k,t); return v(c,u,A_(lambda k:liebe_ohne(k,t)),lambda k:raum(k,SAND))
             if n=='blase': return ue.blase(c,u,lambda k:(raum(k,SAND),tel(k,t,u<.02)),N_(lambda k:gefragt(k,t)),BR,66*TS,lambda k:zubild(k,antwort))
             if n=='strich': return V_(n,lambda:ue.strich(lambda k:paar(k,E[n])))(c,u,A_(lambda k:gefragt(k,t)),N_(lambda k:stress(k,t))) or fragend(c,t)
-            if n=='falten': return ue.falten(c,u,A_(lambda k:stress(k,t)),N_(lambda k:folg(k,t,False)),ZIEL,lambda k:ue.telefon_flach(k,lambda q:profil(q,t)))
+            if n=='falten': return ue.falten(c,u,A_(lambda k:stress(k,t)),N_(lambda k:folg(k,t,False)),ZIEL,lambda k:ue.telefon_flach(k,lambda q:profil(q,t)),druck=aufdruck)
             if n=='hinein': return ue.hinein(c,u,lambda k:folg(k,t,False),lambda k:enge(k,t),ZIEL,lambda k:profil(k,t))
             if n=='kreise': return ue.kreise(c,u,A_(lambda k:enge(k,t)),N_(lambda k:wir(k,t)),LEER,KR)
             if n=='riss': return ue.riss(c,u,A_(lambda k:wir(k,t)),N_(lambda k:nacht(k,t)))
             if n=='ausschlag': return ue.ausschlag(c,u,A_(lambda k:nacht(k,t)),N_(lambda k:doppel(k,t)),ausschlaege(t))
-            if n=='pullover': return ue.pullover(c,u,nurrot,lambda k:warum(k,t,False),400,1640) or satz(c,t,M1,T[n]-.01) or satz(c,t,Q1,T['balken']-.05)
+            if n=='pullover': return ue.pullover(c,u,nurrot,lambda k:warum(k,t,False),400,1640) or moral(c,t,T[n]-.01) or satz(c,t,Q1,T['balken']-.05)
             if n=='balken': return ue.balken(c,u,lambda k:warum(k,t),N_(lambda k:pause(k,t,True)),KORD,BK)
             if n=='tueren': return ue.tueren(c,u,lambda k:pause(k,t,True),lambda k,i,q:innen(k,i,q,t),BK) or satz(c,t,U1)
             if n=='platz': return platz(c,t,u)

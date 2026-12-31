@@ -246,12 +246,12 @@ class strich:
         if u<=0: return alt(c)
         if u>=1: return neu(c)
         alt(c); z=mix(0,s.l,sanft(seg(u,0,.6))); a=mix(0,s.l,sanft(seg(u,.12,.60))*.42); a=min(a,s.l*.42); q=sk.Path(); s.m.getSegment(min(a,z),z,q,True)
-        i=sanft(seg(u,.46,.76)); o=ein(seg(u,.68,1)); f=np.maximum(s.f,mix(H+20,s.o-20,i)-s.y)
+        i=sanft(seg(u,.42,.69)); o=ein(seg(u,.69,1)); f=np.maximum(s.f,mix(H+20,s.o-20,i)-s.y)
         if o>0: f=np.minimum(f,(s.f*(1-min(1,o*9))+s.g*min(1,o*9))-2300*o)
         if i>0: durch(c,f,neu)
         if u<.8: g=pt(farbe if o<=0 else K,mix(6,11,min(1,u*8))); g.setAlphaf(1-seg(u,.7,.8)); c.drawPath(q,g)
-def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
-    """Die ganze Szene wird zweimal gefaltet und ist am Ende das Handy (oder der Brief) in der nächsten. ziel=(x,y,hoehe,drehung), karte(c) malt es in 1080 x 1920"""
+def falten(c,u,alt,neu,ziel,karte,rueck=HELL,druck=lambda c:None):
+    """Die ganze Szene wird zweimal gefaltet und ist am Ende das Handy (oder der Brief) in der nächsten. ziel=(x,y,hoehe,drehung), karte(c) malt es in 1080 x 1920. druck(c): Aufdruck auf der Rückseite, 540 x 960"""
     if u<=0: return alt(c)
     neu(c); a,b,e=weich(seg(u,0,.36)),weich(seg(u,.28,.62)),weich(seg(u,.52,1)); X,Y,hh,dr=ziel
     # Karte: 540 x 960, zuerst links oben in der gefalteten Szene, dann im Ziel
@@ -262,15 +262,18 @@ def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
         if schatt>0: g=pt(K); g.setAlphaf(schatt); c.drawPath(p,g)
         c.drawPath(p,pt(K,9)); c.restore()
     szene=lambda p:_in(c,p,alt); papier=lambda p:c.drawPath(p,pt(rueck))
+    def bedruckt(sx=1,sy=1):
+        def f(p): papier(p); c.save(); c.translate(W*(sx<0),H*(sy<0)); c.scale(sx,sy); druck(c); c.restore()
+        return f
     if b<1 and e<.5:
         voll=sk.Path(); voll.addRect(sk.Rect.MakeLTRB(0,0,W*(1-min(.5,b)),H/2 if a>.5 else mix(H,H/2,a*2))); _schatten(c,voll,0,24,40,.45*min(1,u*8))
     if a<1:
         tafel(0,0,W,H/2,1,1,0,0,szene,0); k=math.cos(math.pi*a)
-        tafel(0,H/2,W,H,1,k if abs(k)>.004 else .004,0,H/2,szene if k>0 else papier,.28*math.sin(math.pi*a))
+        tafel(0,H/2,W,H,1,k if abs(k)>.004 else .004,0,H/2,szene if k>0 else bedruckt(1,-1),.28*math.sin(math.pi*a))
     elif b<1:
-        tafel(0,0,W/2,H/2,1,1,0,0,papier,0); k=math.cos(math.pi*b); tafel(W/2,0,W,H/2,k if abs(k)>.004 else .004,1,W/2,0,papier,.28*math.sin(math.pi*b))
+        tafel(0,0,W/2,H/2,1,1,0,0,bedruckt(),0); k=math.cos(math.pi*b); tafel(W/2,0,W,H/2,k if abs(k)>.004 else .004,1,W/2,0,papier if k>0 else bedruckt(-1,1),.28*math.sin(math.pi*b))
     elif fl>0:
-        p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(0,0,W/2,H/2),43*e*2,43*e*2); _schatten(c,p,0,20,34,.4); c.drawPath(p,pt(rueck)); c.drawPath(p,pt(K,9)); c.drawLine(W/4-90,H/4,W/4+90,H/4,pt(SAND,8))
+        p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(0,0,W/2,H/2),43*e*2,43*e*2); _schatten(c,p,0,20,34,.4); c.drawPath(p,pt(rueck)); druck(c); c.drawPath(p,pt(K,9))
     if fl<=0: c.scale(.5,.5); karte(c)
     c.restore()
 def telefon(c,x,y,h,dreh,inhalt):
