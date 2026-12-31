@@ -54,7 +54,7 @@ Ergänzung 31.12.2026 (Ideen aus der Durchsicht von lemomo-ai/lemo-opuscar @439b
 
 Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch hier kein Code übernommen.
 
-- Baukasten zuerst (Nutzer, 31.12.2026): Vor jedem Bau `video/baukasten/README.md` lesen und fertige Übergänge, Schriftbewegungen, Personen und Gegenstände nutzen. Drei bis fünf Übergänge je Video, jeder nur einmal. "Bleib trotzdem beim gleichen CI, also übertreib jetzt nicht mit zu vielen Sachen ... dass es weiterhin sehr clean bleibt." Also Papier, Tusche, Grau, Rot, keine bunten Hintergründe, vorne bewegt sich immer nur eine Sache deutlich.
+- Baukasten zuerst (Nutzer, 31.12.2026): Vor jedem Bau `video/baukasten/README.md` lesen und fertige Übergänge, Schriftbewegungen, Personen und Gegenstände nutzen. Jeder Szenenwechsel ist ein Übergang aus dem Bild heraus (Nutzer, 31.12.2026: „deutlich mehr, deutlich kreativer und cleaner“), jeder nur einmal je Video. "Bleib trotzdem beim gleichen CI, also übertreib jetzt nicht mit zu vielen Sachen ... dass es weiterhin sehr clean bleibt." Also Papier, Tusche, Grau, Rot, keine bunten Hintergründe, vorne bewegt sich immer nur eine Sache deutlich.
 
 ## Stimme
 
@@ -68,6 +68,10 @@ Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch 
 3. Letztes Bild gleich erstes Bild.
 
 - Wörter setzen sich an ihrem Platz auf und fliegen nie über andere Wörter (31.12.2026, Übergangsprüfung #21).
+- Übergänge am fertigen Film prüfen (zwei Regie-Runden bei #21, von 8,0 auf 8,8). In keinem Bild dürfen vorkommen: zwei Gesichter übereinander (die Miene wechselt in der Figur selbst, nie durch Überblenden), ein Gegenstand doppelt, Schrift über neuen Linien, eine Figur mit Schnittkante, ein Gegenstand, der in einem einzigen Bild fertig dasteht.
+- Was im Übergang gezeigt wird, lebt weiter: Nachrichten ploppen sichtbar auf, statt nach dem Übergang fertig dazustehen. Leere Flächen im Übergang tragen etwas aus der Geschichte.
+- Kommen dieselben Personen in der nächsten Szene vor, bleiben sie im Bild stehen und wandern an ihren Platz.
+- Eine Handlung, die man nur ahnt, bekommt ein eindeutiges Zeichen (Kuss: Lippenabdruck auf der Wange).
 - Das letzte Wort einer Szene bleibt mindestens 0,35 s stehen, bevor der Übergang beginnt. Reicht die Sprechpause nicht, wird die Pause bis 0,2 s verlängert, das Sprechtempo bleibt gleich.
 - Bei Filmen mit 60 Bildern je Sekunde wird jeder Übergang über seine ganze Dauer geprüft, mit mindestens 12 Bildern.
 - "Ich erwarte, dass jeder Übergang so smooth und attraktiv wie möglich durchgeschaut wird und wir es danach nicht nochmal korrigieren müssen" (Nutzer, 31.12.2026).
