@@ -41,6 +41,13 @@ Genaue Prüfliste: TEXT_CHECKLISTE.md.
 6. Mindestens ein Übergang in den ersten 3 Sekunden, bei dem man hängen bleibt.
 7. Zu jedem Übergang gehört ein passendes Geräusch.
 
+Ergänzung 31.12.2026 (Ideen aus der Durchsicht von lemomo-ai/lemo-opuscar @439b98a, nur die Gedanken, kein Code übernommen):
+
+- Mindestens zweimal je Video führt der Ton den Übergang: Das Geräusch der nächsten Szene beginnt 3 bis 6 Bilder vor dem Bild, oder das der alten läuft über den Schnitt.
+- Übergänge kommen aus unserem Material Papier und Tusche: falten, abreißen, umblättern, einschneiden, Tintenfleck, der sich zur nächsten Szene öffnet.
+- Was abfällt, kommt wieder: Papierschnipsel oder Tintentropfen aus einer Szene tauchen später als etwas anderes auf.
+- Der stärkste Übergang liegt auf der härtesten Zeile.
+
 ## Schnitt
 
 1. Stil "Wortbild": Wörter groß, genau zum gesprochenen Wort, ein Reizwort je Satz in der kursiven Serifenschrift.
