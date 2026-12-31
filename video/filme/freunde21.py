@@ -7,8 +7,8 @@ from ci import *; import uebergaenge as ue, schriftbewegung as mo
 EP=Path(os.environ.get('EP',V/'public/ep-freunde')); TL=json.load(open(EP/'timeline.json')); GES=round(TL['duration']*60)/60; Z={}
 for q in TL['words']: Z.setdefault(q['line'],[]).append((q['start'],q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
-D={**ue.DAUER,'kulisse':1.,'verwandlung':.75,'strich':1.25,'falten':1.1,'balken':.85,'pullover':.62,'lichtkegel':.95}
-T=dict(kulisse=a(1,7)-.54,verwandlung=a(2,0)-.455,blase=max(e(2,2)-.05,a(2,3)-.12),strich=e(2,8)+.1,falten=a(4,0)-.75,hinein=a(5,0)-.6,kreise=a(6,2)-.4,riss=a(7,3)+.25,ausschlag=a(8,0)-.3,pullover=a(9,0)-.5,balken=a(10,0)-.28,tueren=a(11,0)-.5,lichtkegel=a(12,0)-.62)
+D={**ue.DAUER,'schwapp':.8,'kulisse':1.,'verwandlung':.75,'strich':1.25,'falten':1.1,'balken':.85,'pullover':.62,'lichtkegel':.95}
+T=dict(schwapp=a(0,9)+.1,kulisse=a(1,7)-.54,verwandlung=a(2,0)-.455,blase=max(e(2,2)-.05,a(2,3)-.12),strich=e(2,8)+.1,falten=a(4,0)-.75,hinein=a(5,0)-.6,kreise=a(6,2)-.4,riss=a(7,3)+.25,ausschlag=a(8,0)-.3,pullover=a(9,0)-.5,balken=a(10,0)-.28,tueren=a(11,0)-.5,lichtkegel=a(12,0)-.62)
 E={k:v+D[k] for k,v in T.items()}; BODEN=1500; NACHT=0xFF2C2824
 def raum(c,f):
     c.clear(f); c.drawRect(sk.Rect.MakeXYWH(0,BODEN,W,H-BODEN),pt({P:0xFFE6DECF,SAND:0xFFCFC6B5,R:0xFFB52F26,NACHT:0xFF211E1A}[f])); c.drawLine(-9,BODEN,W+9,BODEN,pt(P if f in(R,NACHT) else K,6 if f in(R,NACHT) else 8))
@@ -56,10 +56,10 @@ A=[(w('HALT DEINE',720,270),K,-.05),(w('Fresse',760,480,PF,330),R,a(0,2),1)]
 A2=[(w('FÜR MEINE FREUNDE',760,250),K,a(0,4)),(w('würd ich',420,370,PF),K,a(0,7)),(w('sterben',680,520,PF,300),R,a(0,9)+.12,1)]
 LX,LY=940,600
 def theke(c): c.drawRect(sk.Rect.MakeXYWH(-20,1690,W+40,400),pt(0xFFA79F92)); c.drawRect(sk.Rect.MakeXYWH(-20,1690,W+40,46),pt(0xFFCFC6B5)); c.drawLine(-20,1690,W+20,1690,pt(K,9)); c.drawLine(-20,1738,W+20,1738,pt(K,7))
-def kneipe(c,t):
-    raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim1',t); pers(c,'ben1',t); theke(c); satz(c,t,A,a(0,3)); satz(c,t,A2,a(1,0)-.16); satz(c,t,B,a(1,4)-.2)
+def kneipe(c,t,neu=0):
+    raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim1',t); pers(c,'ben1',t); theke(c); neu or satz(c,t,A,a(0,3)); neu or satz(c,t,A2); neu and satz(c,t,B,a(1,4)-.2)
 def du(c,t): pers(c,'du1',t)
-def schatz(c,t): c.save(); c.translate(-420*(1-aus((t-a(1,0)+.3)/.5)),0); pers(c,'schatz1',t); c.restore()
+def schatz(c,t): pers(c,'schatz1',t)
 B=[(w('KAUM',420,240),K,a(1,0)+.02),(w('küsst',500,390,PF,200),R,KU),(w('DICH JEMAND,',660,570),K,a(1,2))]
 C=[(w('SIND',230,235),K,a(1,4)-.02),(w('wir',290,385,PF,240),R,a(1,5)+.05,1),(w('DIR',180,555),K,a(1,6)),(w('scheißegal.',790,715,PF),R,a(1,7)+.03,1)]
 # ---------- 2 Die Freunde fallen um, das Paar bleibt stehen ----------
@@ -71,7 +71,7 @@ def kuss(c,t):
     for k in range(3):
         d=t-KU-.12-.14*k
         if 0<d<1.1: ding(c,'herz',300+(-90,75,0)[k]+12*math.sin(d*3+k),1075-(150,190,250)[k]*d,.32*aus(d/.3),8*math.sin(d*3+k),1-seg(d,.7,1.05))
-def paar1(c,t,x=0): du(c,t); t>a(1,0)-.35 and schatz(c,t); kuss(c,t)
+def paar1(c,t,x=1): du(c,t); x and schatz(c,t); kuss(c,t)
 def liebe(c,t,vorn=True):
     raum(c,SAND); herzding(c,t); g=ein((t-V0)/.45)*900
     if vorn: c.save(); c.translate(-g,0); paar1(c,t); c.restore()
@@ -211,7 +211,8 @@ def alles(c,t):
         if t<T[n]: break
         if t<E[n]:
             u=(t-T[n])/D[n]; A_=lambda f:ebene(f,'a'); N_=lambda f:ebene(f,'n')
-            if n=='kulisse': ue.kulisse(c,u,A_(lambda k:kneipe(k,t)),N_(lambda k:liebe(k,t,False)),ebene(lambda k:paar1(k,t),'d')); return satz(c,t,C,V0)
+            if n=='schwapp': return ue.schwapp(c,u,A_(lambda k:(kneipe(k,t),paar1(k,t,0))),N_(lambda k:(kneipe(k,t,1),paar1(k,t))),0xFFE0A437,t)
+            if n=='kulisse': ue.kulisse(c,u,A_(lambda k:kneipe(k,t,1)),N_(lambda k:liebe(k,t,False)),ebene(lambda k:paar1(k,t),'d')); return satz(c,t,C,V0)
             if n=='verwandlung': return V_(n,lambda:ue.verwandlung(herzding,lambda k:tel(k,0)))(c,u,A_(lambda k:liebe_ohne(k,t)),lambda k:raum(k,SAND))
             if n=='blase': return ue.blase(c,u,lambda k:(raum(k,SAND),tel(k,t,u<.02)),N_(lambda k:gefragt(k,t)),BR,66*TS,lambda k:zubild(k,antwort))
             if n=='strich': return V_(n,lambda:ue.strich(lambda k:paar(k,E[n])))(c,u,A_(lambda k:gefragt(k,t)),N_(lambda k:stress(k,t)))
@@ -224,7 +225,7 @@ def alles(c,t):
             if n=='balken': return ue.balken(c,u,lambda k:warum(k,t),N_(lambda k:pause(k,t)),KORD,BK)
             if n=='tueren': return ue.tueren(c,u,lambda k:pause(k,t,True),lambda k,i,q:innen(k,i,q,t),BK) or satz(c,t,U1)
             if n=='lichtkegel': return ue.lichtkegel(c,u,A_(lambda k:notdienst(k,t)),N_(lambda k:ende(k,t)),LX,LY)
-    S=(('kulisse',lambda:(kneipe(c,t),paar1(c,t))),('verwandlung',lambda:liebe(c,t)),('blase',lambda:(raum(c,SAND),tel(c,t))),('strich',lambda:gefragt(c,t)),('falten',lambda:stress(c,t)),('hinein',lambda:folg(c,t)),('kreise',lambda:enge(c,t)),('riss',lambda:wir(c,t)),('ausschlag',lambda:nacht(c,t)),('pullover',lambda:doppel(c,t)),('balken',lambda:warum(c,t)),('tueren',lambda:pause(c,t)),('lichtkegel',lambda:notdienst(c,t)))
+    S=(('schwapp',lambda:(kneipe(c,t),paar1(c,t,0))),('kulisse',lambda:(kneipe(c,t,1),paar1(c,t))),('verwandlung',lambda:liebe(c,t)),('blase',lambda:(raum(c,SAND),tel(c,t))),('strich',lambda:gefragt(c,t)),('falten',lambda:stress(c,t)),('hinein',lambda:folg(c,t)),('kreise',lambda:enge(c,t)),('riss',lambda:wir(c,t)),('ausschlag',lambda:nacht(c,t)),('pullover',lambda:doppel(c,t)),('balken',lambda:warum(c,t)),('tueren',lambda:pause(c,t)),('lichtkegel',lambda:notdienst(c,t)))
     for n,f in S:
         if t<T[n]: return f()
     ende(c,t)

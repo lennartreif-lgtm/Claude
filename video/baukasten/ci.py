@@ -20,7 +20,7 @@ def wort(txt,size,x,y,al=.5,f=IT): return lt.shape(f,txt,tracking=-.02 if f==IT 
 def passt(txt,breite,x,y,al=.5,f=IT,mx=999):
     """Wort auf eine Breite setzen, höchstens mx groß"""
     l,_,r,_=wort(txt,100,x,y,al,f).ink; return wort(txt,min(mx,100*breite/(r-l)),x,y,al,f)
-@functools.lru_cache(600)
+@functools.lru_cache(60)
 def png(f):
     a=cv2.imread(str(HIER/'ebenen'/f),-1)
     if a is None: raise FileNotFoundError(f'{f} fehlt, zuerst: bash baukasten/ebenen.sh')

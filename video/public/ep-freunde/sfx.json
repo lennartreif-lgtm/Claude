@@ -35,6 +35,47 @@
    "raum": 0.12
   },
   {
+   "t": 2.429,
+   "was": "Bier schwappt durchs Bild",
+   "ziel": -10,
+   "probe": "389458",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 2.579,
+   "was": "Bier schwappt",
+   "ziel": -15,
+   "synth": "tropfen",
+   "args": {
+    "f0": 520
+   },
+   "pan": -0.3
+  },
+  {
+   "t": 2.799,
+   "was": "Bier schwappt",
+   "ziel": -15,
+   "synth": "tropfen",
+   "args": {
+    "f0": 660
+   },
+   "pan": 0.2
+  },
+  {
+   "t": 2.999,
+   "was": "Bier schwappt",
+   "ziel": -15,
+   "synth": "tropfen",
+   "args": {
+    "f0": 820
+   },
+   "pan": 0.3
+  },
+  {
    "t": 3.358,
    "was": "Kuss",
    "ziel": -13,

@@ -46,5 +46,12 @@ Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutl
 | blase | Sprechblase wächst und ist die nächste Szene | ein Satz und seine Folge |
 | strich | Bodenlinie zeichnet die nächste Szene mit einem Strich, dann füllt sie sich | Ausrede wird sichtbar |
 | falten | Szene wird zweimal gefaltet und ist das Handy in der Hand | Rückblick |
+| hinein | Kamera fährt ins Handy, der Bildschirm ist die nächste Szene | Zahl, Profil, Chat |
+| kreise | Leere Kreise wachsen und werden zur nächsten Szene | wer fehlt |
+| ausschlag | Ausschläge der Sprachnachricht wachsen, bis das Bild voll ist | Wut, Urteil |
+| pullover | Das volle Rot war der Pullover, die Kamera fährt zurück | vom Urteil zur Person |
+| balken | Zwei Kordeln werden die Balken eines Pausezeichens | Pause, Warteschleife |
+| tueren | Zwei Fenster wachsen, bis sie das Bild füllen | aus dem Zeichen zu den Leuten |
+| lichtkegel | Eine Lampe kommt herunter, ihr Licht öffnet die neue Szene | Versöhnung, Schluss |
 
 Zum schnellen Rendern Szenen mit `ebene(f, name)` einfrieren, außer bei `buchstabe` (starke Vergrößerung).

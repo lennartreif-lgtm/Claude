@@ -13,6 +13,7 @@ def tick(t,was,ziel=-15,pan=0.): g(t,was,ziel,treffer=.714,probe='249931',start=
 glas=lambda t,z=-12: g(t,'Gläser stoßen an',z,probe='404477',dur=.8,weg=.4,pan=.2,raum=.12)
 # Kneipe, die Wand fällt
 stimmen(0,T['kulisse']+.5,'Kneipe',-23,1.); schlag(a(0,2),'Fresse',-9); glas(a(0,9)+.12)
+W0=T['schwapp']; wusch(W0+.05,'Bier schwappt durchs Bild',-10,(-.2,.2)); [g(W0+z,'Bier schwappt',-15,synth='tropfen',args={'f0':h},pan=p) for z,h,p in ((.2,520,-.3),(.42,660,.2),(.62,820,.3))]
 g(a(1,1)+.1,'Kuss',-13,synth='plopp',pan=-.4)
 K0=T['kulisse']; leise(K0-.04,'Wand kippt',-12,(.4,.1)); g(K0+.56*D['kulisse'],'Freunde schlagen als Pappe auf',-5,synth='plakette',raum=.15); schlag(K0+.56*D['kulisse'],'Schlag darunter',-7,40,.9); g(E['kulisse']-.28,'Herz',-16,synth='plopp',pan=.3)
 # Chat

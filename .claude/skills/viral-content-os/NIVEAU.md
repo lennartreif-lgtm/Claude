@@ -67,6 +67,11 @@ Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch 
 2. Höchstens 5 s je Schauplatz, Stillstand höchstens 6 Bilder.
 3. Letztes Bild gleich erstes Bild.
 
+- Wörter setzen sich an ihrem Platz auf und fliegen nie über andere Wörter (31.12.2026, Übergangsprüfung #21).
+- Das letzte Wort einer Szene bleibt mindestens 0,35 s stehen, bevor der Übergang beginnt. Reicht die Sprechpause nicht, wird die Pause bis 0,2 s verlängert, das Sprechtempo bleibt gleich.
+- Bei Filmen mit 60 Bildern je Sekunde wird jeder Übergang über seine ganze Dauer geprüft, mit mindestens 12 Bildern.
+- "Ich erwarte, dass jeder Übergang so smooth und attraktiv wie möglich durchgeschaut wird und wir es danach nicht nochmal korrigieren müssen" (Nutzer, 31.12.2026).
+
 ## Pflichtprüfung vor jeder ersten Lieferung
 
 Jeder Punkt wird wirklich ausgeführt, nicht geschätzt.
