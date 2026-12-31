@@ -2,7 +2,7 @@
 
 Fertige Teile für unsere Videos, alles im festen CI: Papier, Tusche, Grau, Rot, Inter Tight und Playfair kursiv. Vorgabe des Nutzers (31.12.2026): "Bleib trotzdem beim gleichen CI, also übertreib jetzt nicht mit zu vielen Sachen. Wichtig ist vor allem mir, dass es weiterhin sehr clean bleibt, dass die Motion, die Übergänge, wie zum Beispiel mit der Zündschnur sowas, schön gestaltet ist."
 
-Regel für den Einsatz: je Video drei bis fünf Übergänge, jeder nur einmal, passend zum Gegenstand der Szene. Keine bunten Hintergründe.
+Regel für den Einsatz: jeder Szenenwechsel ist ein Übergang aus dem Bild heraus, jeder nur einmal je Video, passend zum Gegenstand der Szene. Keine bunten Hintergründe.
 
 Start: `bash baukasten/einrichten.sh ORDNER`, dann `bash baukasten/ebenen.sh`, Musterfilm mit `bash baukasten/film.sh ORDNER/bin/python out/baukasten.mp4`. Prüfbild: `demo.py bogen ZIEL.png ZEIT ...`.
 
@@ -45,7 +45,7 @@ Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutl
 | verwandlung | Gegenstand wird zu Tusche und fließt in einen anderen | aus A wird B |
 | blase | Sprechblase wächst und ist die nächste Szene | ein Satz und seine Folge |
 | strich | Bodenlinie zeichnet die nächste Szene mit einem Strich, dann füllt sie sich | Ausrede wird sichtbar |
-| falten | Szene wird zweimal gefaltet und ist das Handy in der Hand | Rückblick |
+| falten | Szene wird zweimal gefaltet und ist das Handy in der Hand, druck(c) bemalt die Rückseite des Blatts | Rückblick |
 | hinein | Kamera fährt ins Handy, der Bildschirm ist die nächste Szene | Zahl, Profil, Chat |
 | kreise | Leere Kreise wachsen und werden zur nächsten Szene | wer fehlt |
 | ausschlag | Ausschläge der Sprachnachricht wachsen, bis das Bild voll ist | Wut, Urteil |
