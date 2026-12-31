@@ -255,7 +255,7 @@ def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
     if u<=0: return alt(c)
     neu(c); a,b,e=weich(seg(u,0,.36)),weich(seg(u,.28,.62)),weich(seg(u,.52,1)); X,Y,hh,dr=ziel
     # Karte: 540 x 960, zuerst links oben in der gefalteten Szene, dann im Ziel
-    s=mix(mix(1,.84,sanft(seg(u,0,.3))),hh/960,e); cx=mix(mix(W/2,W/4,b),W/4,e); cy=mix(mix(H/2,H/4,a),H/4,e); px,py=mix(W/2,X,e),mix(H/2,Y,e)-370*math.sin(math.pi*seg(u,.06,.8))**.8; fl=math.cos(math.pi*e)
+    s=mix(mix(1,.84,sanft(seg(u,0,.3))),hh/960,e); cx=mix(mix(W/2,W/4,b),W/4,e); cy=mix(mix(H/2,H/4,a),H/4,e); px,py=mix(W/2,X,e),mix(H/2,Y,e)-430*math.sin(math.pi*seg(u,.06,.84))**.7; fl=math.cos(math.pi*e)
     c.save(); c.translate(px,py); c.rotate(dr*e+6*math.sin(math.pi*seg(u,.1,.6))); c.scale(s*(1 if e<=0 else max(.02,abs(fl))),s); c.translate(-cx,-cy)
     def tafel(l,t,r,bb,sx,sy,ax,ay,f,schatt):
         c.save(); c.translate(ax,ay); m=sk.Matrix(); c.scale(sx,sy); c.translate(-ax,-ay); p=sk.Path(); p.addRect(sk.Rect.MakeLTRB(l,t,r,bb)); f(p)
@@ -310,7 +310,7 @@ def pullover(c,u,alt,neu,x,y,z=8.5,farbe=R):
     if u<=0: return alt(c)
     q=aus(seg(u,.04,1))*.35+weich(seg(u,.04,1))*.65; s=_loglin(z,1,q); cx,cy=mix(W/2,x,q),mix(H/2,y,q)
     c.save(); c.translate(cx,cy); c.scale(s,s); c.translate(-x,-y); neu(c); c.restore()
-    if u<.16: g=pt(farbe); g.setAlphaf(1-seg(u,.04,.16)); c.drawRect(sk.Rect.MakeWH(W,H),g)
+    if u<.34: g=pt(farbe); g.setAlphaf(1-seg(u,.2,.34)); c.drawRect(sk.Rect.MakeWH(W,H),g)
 def balken(c,u,alt,neu,kordeln,ziele,farbe=R):
     """Zwei Kordeln am Pullover werden die zwei Balken eines Pausezeichens. kordeln, ziele: je zwei sk.Rect"""
     if u<=0: return alt(c)
@@ -319,9 +319,9 @@ def balken(c,u,alt,neu,kordeln,ziele,farbe=R):
     c.save(); c.translate(cx,cy); c.scale(g,g); c.translate(-m[0],-m[1]); alt(c); [c.drawRoundRect(sk.Rect.MakeLTRB(k.left()-13,k.top()-10,k.right()+13,k.bottom()+20),20,20,pt(farbe)) for k in kordeln]; c.restore()  # die Kordeln selbst werden zu Balken
     f=ein(seg(u,.28,.8))
     if f>0: c.drawCircle(cx,cy,1650*f,pt(farbe))  # der Stoff wächst, bis er das Bild füllt
-    for k,z in zip(kordeln,ziele):
-        x,y=cx+(k.centerX()-m[0])*g,cy; b=mix(k.width()*g,z.width(),aus(q)); h=k.height()*g; x=mix(x,z.centerX(),q); r=sk.Rect.MakeLTRB(x-b/2,y-h/2,x+b/2,y+h/2); e=mix(b/2,44,q); a=1; l=pt(HELL); l.setAlphaf(a); c.drawRoundRect(r,e,e,l); l=pt(K,mix(5,14,q)); l.setAlphaf(a); c.drawRoundRect(r,e,e,l)
     if u>.72: c.saveLayerAlpha(None,round(255*sanft(seg(u,.72,1)))); neu(c); c.restore()
+    for k,z in zip(kordeln,ziele):
+        x,y=cx+(k.centerX()-m[0])*g,cy; b=mix(k.width()*g,z.width(),aus(q)); h=k.height()*g; x=mix(x,z.centerX(),q); r=sk.Rect.MakeLTRB(x-b/2,y-h/2,x+b/2,y+h/2); e=mix(b/2,44,q); a=1; l=pt(misch(HELL,P,seg(u,.7,1))); l.setAlphaf(a); c.drawRoundRect(r,e,e,l); l=pt(K,mix(5,14,q)); l.setAlphaf(a); c.drawRoundRect(r,e,e,l)
 def tueren(c,u,alt,innen,rects):
     """Zwei Fenster gehen auf wie Schiebetüren und werden zusammen das ganze Bild. innen(c,i) malt, was in Fenster i steht"""
     alt(c); q=weich(u); z=(sk.Rect.MakeLTRB(-20,-20,W/2,H+20),sk.Rect.MakeLTRB(W/2,-20,W+20,H+20))

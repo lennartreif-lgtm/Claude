@@ -17,7 +17,7 @@ W0=T['schwapp']; wusch(W0+.05,'Bier schwappt durchs Bild',-10,(-.2,.2)); [g(W0+z
 g(a(1,1)+.1,'Kuss',-13,synth='plopp',pan=-.4)
 K0=T['kulisse']; leise(K0-.04,'Wand kippt',-12,(.4,.1)); g(K0+.56*D['kulisse'],'Freunde schlagen als Pappe auf',-5,synth='plakette',raum=.15); schlag(K0+.56*D['kulisse'],'Schlag darunter',-7,40,.9); g(E['kulisse']-.28,'Herz',-16,synth='plopp',pan=.3)
 # Chat
-V0=T['verwandlung']; leise(V0+.08,'Herz zerfließt',-13); g(E['verwandlung']-.12,'Handy steht da',-14,synth='plopp'); g(a(2,0)-.1,'Antwort kommt',-13,synth='plopp',pan=.2)
+V0=T['verwandlung']; leise(V0+.08,'Herz zerfließt',-13); g(E['verwandlung']-.12,'Frage kommt',-14,synth='plopp'); g(E['verwandlung']+.02,'Antwort kommt',-13,synth='plopp',pan=.2)
 B0=T['blase']; wusch(B0+.02,'Blase wächst',-11,(.2,0.)); schlag(a(2,5)+.07,'dich',-8,46,.6); schlag(a(2,8)+.07,'euch',-10,50,.5)
 S0=T['strich']; wusch(S0-.08,'euch wird weggeschnippt',-13,(0.,.7)); g(S0,'Strich zeichnet',-9,probe='46629',start=0.,dur=.42,weg=.05,pan=[.5,-.4]); g(S0+.4,'Strich zeichnet weiter',-10,probe='46629',start=.1,dur=.38,weg=.08,pan=[-.4,.3]); schlag(a(3,3)+.06,'Stress',-12,50,.5); g(a(3,9)-.02,'Schweißtropfen',-16,synth='plopp',pan=-.3)
 # Folgen, Kreise

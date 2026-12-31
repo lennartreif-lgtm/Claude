@@ -35,7 +35,7 @@
    "raum": 0.12
   },
   {
-   "t": 2.429,
+   "t": 2.529,
    "was": "Bier schwappt durchs Bild",
    "ziel": -10,
    "probe": "389458",
@@ -46,7 +46,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.579,
+   "t": 2.679,
    "was": "Bier schwappt",
    "ziel": -15,
    "synth": "tropfen",
@@ -56,7 +56,7 @@
    "pan": -0.3
   },
   {
-   "t": 2.799,
+   "t": 2.899,
    "was": "Bier schwappt",
    "ziel": -15,
    "synth": "tropfen",
@@ -66,7 +66,7 @@
    "pan": 0.2
   },
   {
-   "t": 2.999,
+   "t": 3.099,
    "was": "Bier schwappt",
    "ziel": -15,
    "synth": "tropfen",
@@ -118,7 +118,7 @@
    "pan": 0.3
   },
   {
-   "t": 5.203,
+   "t": 5.083,
    "was": "Herz zerfließt",
    "ziel": -13,
    "probe": "402238",
@@ -129,17 +129,17 @@
    "raum": 0.15
   },
   {
-   "t": 5.378,
+   "t": 5.533,
+   "was": "Frage kommt",
+   "ziel": -14,
+   "synth": "plopp"
+  },
+  {
+   "t": 5.673,
    "was": "Antwort kommt",
    "ziel": -13,
    "synth": "plopp",
    "pan": 0.2
-  },
-  {
-   "t": 5.653,
-   "was": "Handy steht da",
-   "ziel": -14,
-   "synth": "plopp"
   },
   {
    "t": 6.457,
@@ -248,7 +248,7 @@
    "pan": -0.3
   },
   {
-   "t": 12.725,
+   "t": 12.795,
    "was": "erste Falte",
    "ziel": -8,
    "probe": "344644",
@@ -258,7 +258,7 @@
    "pan": -0.1
   },
   {
-   "t": 13.055,
+   "t": 13.125,
    "was": "zweite Falte",
    "ziel": -8,
    "probe": "344644",
@@ -268,7 +268,15 @@
    "pan": 0.1
   },
   {
-   "t": 13.285,
+   "t": 13.345,
+   "was": "liegt in der Hand",
+   "ziel": -12,
+   "synth": "klatscher",
+   "raum": 0.08,
+   "pan": 0.3
+  },
+  {
+   "t": 13.355,
    "was": "dreht sich",
    "ziel": -14,
    "probe": "402238",
@@ -277,14 +285,6 @@
     0.2
    ],
    "raum": 0.15
-  },
-  {
-   "t": 13.425,
-   "was": "liegt in der Hand",
-   "ziel": -12,
-   "synth": "klatscher",
-   "raum": 0.08,
-   "pan": 0.3
   },
   {
    "t": 13.715,
@@ -385,7 +385,7 @@
    }
   },
   {
-   "t": 20.48,
+   "t": 20.6,
    "was": "Löcher werden Welt",
    "ziel": -11,
    "probe": "402238",
