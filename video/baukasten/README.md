@@ -15,11 +15,7 @@ Start: `bash baukasten/einrichten.sh ORDNER`, dann `bash baukasten/ebenen.sh`, M
 | personen.json | Personen mit Pose und Gegenstand, 28 Typen und alle Posen aus Figuren2D.tsx nutzbar |
 | ../src/components/Utensilien.tsx | 39 Gegenstände |
 | demo.py | Musterfilm, zugleich Vorlage für ein neues Video |
-| fremd/cinetic | vier geprüfte Dateien, siehe SOURCE.txt |
-
-## Was gilt
-
-Nutzer, 31.12.2026: "Alles was du nicht in den Vorschlägen brauchst vergisst du einfach wieder." In Gebrauch sind nur `bleibt` (leerer Stuhl), `handy` und `riss` für "Meine Freunde kommen zuerst", dazu `zuendschnur`, die er ausdrücklich gelobt hat. Alles andere hier liegt still: nicht einplanen und nicht von selbst vorschlagen. Braucht ein späteres freigegebenes Thema ein Teil daraus, darf es dafür geholt werden.
+| fremd/cinetic | zwei geprüfte Dateien (Schrift setzen, Tinte), siehe SOURCE.txt |
 
 ## Übergänge
 

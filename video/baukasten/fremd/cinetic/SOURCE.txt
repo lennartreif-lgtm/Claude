@@ -1,6 +1,6 @@
 Quelle: https://github.com/Leonxlnx/cinetic, Ordner skills/cinetic-studio/scripts
 Commit: 07e41b240ad41e3831732b2257e491882b6c4ef3
 Lizenz: MIT (LICENSE)
-Übernommen am 31.12.2026: lettering.py, kinetic.py, fx.py, motion.py, unverändert
+Übernommen am 31.12.2026: lettering.py, kinetic.py, unverändert. fx.py und motion.py am selben Tag wieder entfernt, weil nicht gebraucht (Wunsch des Nutzers)
 Prüfung mit skill-inspector: skillspector 0 von 100, LOW, SAFE, keine Funde. Kein Netz, keine Programmaufrufe. Geschrieben wird nur in lettering.specimen (Schriftmuster als PNG), das wir nicht nutzen.
-Urteil: APPROVE für diese vier Dateien. Der Rest von Cinetic (32 von 100, CAUTION) ist nicht übernommen.
+Urteil: APPROVE für diese Dateien. Der Rest von Cinetic (32 von 100, CAUTION) ist nicht übernommen.

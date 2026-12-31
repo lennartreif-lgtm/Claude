@@ -1,7 +1,7 @@
 """Übergänge. Jeder wächst aus einem Gegenstand. Aufruf: NAME(c, u, alt, neu, ...), u läuft gleichmäßig von 0 bis 1, alt(c) und neu(c) malen die Szenen.
 Die Kurven sitzen in den Übergängen. Bei u 0 steht genau alt, bei u 1 genau neu. Empfohlene Dauer steht in DAUER."""
 from ci import *
-DAUER=dict(zuendschnur=1.5,handy=.65,wischkarte=.7,muenze=.85,schwapp=.9,rauch=.8,riss=.7,schere=1.,blatt=.8,buchstabe=.7,tinte=.8,bleibt=.6)
+DAUER=dict(zuendschnur=1.5,handy=.65,wischkarte=.7,muenze=.85,schwapp=.9,rauch=.8,riss=.7,schere=1.,blatt=.8,buchstabe=.7,tinte=.8,bleibt=.6,kulisse=1.05,zeiger=1.1,verwandlung=.95,blase=.65,strich=1.35,falten=1.25)
 def _in(c,p,f):
     c.save(); c.clipPath(p,doAntiAlias=True); f(c); c.restore()
 def _schatten(c,p,x=0,y=10,s=18,a=.35): c.save(); c.translate(x,y); c.drawPath(p,sk.Paint(AntiAlias=True,Color4f=sk.Color4f(.1,.09,.08,a),MaskFilter=sk.MaskFilter.MakeBlur(sk.kNormal_BlurStyle,s))); c.restore()
@@ -156,4 +156,123 @@ def bleibt(c,u,alt,neu,gegenstand,x=540,y=1100,richtung=-1):
         if abs(X)<W: c.save(); c.translate(X,0); c.clipRect(sk.Rect.MakeWH(W,H),doAntiAlias=True); f(c); c.restore()
     X=(richtung*b*q)+(W if richtung<0 else -60); c.drawRect(sk.Rect.MakeXYWH(X,0,60,H),pt(K))
     gegenstand(c,u)
-ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt)}
+# ---------- Zweite Reihe (31.12.2026): Verwandlungen statt Wischer ----------
+def kulisse(c,u,alt,neu,vorn=None,auge=1250,f=1700):
+    """Die Welt war nur eine Pappwand: Sie kippt nach hinten um und liegt am Boden. vorn(c) (die Person) bleibt einfach stehen"""
+    if u<=0: alt(c); return vorn and vorn(c)
+    a=seg(u,0,.56); th=math.pi/2*(a**2.6); h=u-.56
+    if h>0: th-=.085*abs(math.sin(h*21))*math.exp(-h*13)
+    py=H+900*ein(seg(u,.7,1)); neu(c); q=[]
+    for x,y in ((0,0),(W,0),(W,H),(0,H)):
+        z=(H-y)*math.sin(th); k=f/(f+z); q.append(sk.Point(W/2+(x-W/2)*k,auge+(py-(H-y)*math.cos(th)-auge)*k))
+    if u<1:
+        m=sk.Matrix(); m.setPolyToPoly([sk.Point(0,0),sk.Point(W,0),sk.Point(W,H),sk.Point(0,H)],q); c.save(); c.concat(m); r=sk.Path(); r.addRect(sk.Rect.MakeWH(W,H))
+        if a>.02: _schatten(c,r,0,0,30,.5*min(1,a*4))
+        alt(c); c.drawRect(sk.Rect.MakeWH(W,H),pt(K,Alphaf=.0)); g=pt(K); g.setAlphaf(.30*math.sin(th)); c.drawRect(sk.Rect.MakeWH(W,H),g); a>.02 and c.drawPath(r,pt(K,16)); c.restore()
+        if h>0:
+            rg=random.Random(2); d=h/.44
+            for i in range(14):
+                sd=1 if i%2 else -1; x=W/2+sd*(300+rg.uniform(0,170)+260*aus(d)); y=q[0].y()+rg.uniform(-10,60)-90*aus(d)*rg.random(); rr=rg.uniform(14,40)*math.sin(math.pi*cl(d))
+                if rr>1: c.drawCircle(x,y,rr,pt(HELL)); c.drawCircle(x,y,rr,pt(K,6))
+    if vorn:
+        s=1-.035*feder(h,34,11) if h>0 else 1; c.save(); c.translate(W/2,H); c.scale(2-s,s); c.translate(-W/2,-H); vorn(c); c.restore()
+def uhr(c,x,y,r,std=0.,mi=0.,al=1.,lang=0.):
+    """Wanduhr. std und mi in Grad"""
+    if al<=.01: return
+    c.save(); c.translate(x,y); c.scale(al,al); c.drawCircle(0,0,r,pt(HELL)); c.drawCircle(0,0,r,pt(K,12))
+    for k in range(12): c.save(); c.rotate(k*30); c.drawLine(0,-r*.84,0,-r*(.72 if k%3 else .64),pt(K,7)); c.restore()
+    c.save(); c.rotate(std); c.drawLine(0,12,0,-r*.42,pt(K,15)); c.restore(); c.save(); c.rotate(mi); c.drawLine(0,20,0,-r*.68,pt(K,11)); c.restore(); c.drawCircle(0,0,15,pt(R)); c.drawCircle(0,0,15,pt(K,6)); c.restore()
+def zeiger(c,u,alt,neu,x,y,r):
+    """Der Zeiger der Uhr wird so lang wie das Bild und fegt einmal herum, hinter ihm ist es später"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    g=weich(seg(u,0,.2)); w=360*sanft(seg(u,.13,.86)); e=weich(seg(u,.82,1)); l=mix(r*.68,2300,g)*(1-e); alt(c)
+    if w>0:
+        p=sk.Path()
+        if w<359.9: p.moveTo(x,y); p.arcTo(sk.Rect.MakeLTRB(x-2500,y-2500,x+2500,y+2500),-90,w,False); p.close()
+        else: p.addRect(sk.Rect.MakeWH(W,H))
+        _in(c,p,neu)
+    for a in ((0,w) if w>1 else (0,)):
+        c.save(); c.translate(x,y); c.rotate(a); c.drawLine(0,0,0,-l,pt(K,mix(11,16,g))); c.restore()
+    uhr(c,x,y,r,30*w/360-60,w,1-e)
+def maske(malen):
+    """Deckung einer Ebene als Feld in halber Größe"""
+    o=sk.Surface(W//2,H//2); k=o.getCanvas(); k.scale(.5,.5); malen(k); return o.toarray(colorType=sk.kRGBA_8888_ColorType)[...,3]
+def feld(m):
+    """Abstand zur Kante, innen negativ, in Bildpunkten"""
+    b=(m>127).astype(np.uint8); return (cv2.distanceTransform(1-b,cv2.DIST_L2,5)-cv2.distanceTransform(b,cv2.DIST_L2,5)).astype(np.float32)*2
+def _alpha(d,kante=2.4):
+    a=np.clip(.5-d/kante,0,1)*255; z=np.zeros((*a.shape,4),np.uint8); z[...,3]=a; return z
+def _tinte(c,d,col):
+    z=_alpha(d); al=z[...,3].astype(np.uint16)
+    for k,v in enumerate((16,8,0)): z[...,k]=((col>>v)&255)*al//255
+    c.drawImageRect(sk.Image.fromarray(z,colorType=sk.kRGBA_8888_ColorType,alphaType=sk.kPremul_AlphaType),sk.Rect.MakeWH(W,H),sk.SamplingOptions(sk.CubicResampler.Mitchell()))
+def durch(c,d,malen):
+    """malen nur dort zeigen, wo das Abstandsfeld negativ ist"""
+    c.saveLayer(None,None); malen(c); q=sk.Paint(BlendMode=sk.BlendMode.kDstIn); i=sk.Image.fromarray(_alpha(d),colorType=sk.kRGBA_8888_ColorType,alphaType=sk.kPremul_AlphaType); c.drawImageRect(i,sk.Rect.MakeWH(W,H),sk.SamplingOptions(sk.CubicResampler.Mitchell()),q); c.restore()
+class verwandlung:
+    """Ein Gegenstand wird zu Tusche, fließt in eine neue Form und ist dann ein anderer Gegenstand. a(c), b(c) malen die Gegenstände"""
+    def __init__(s,a,b): s.a,s.b=a,b; s.fa,s.fb=feld(maske(a)),feld(maske(b)); y,x=np.nonzero(s.fb<0); s.m=(float(x.mean()*2),float(y.mean()*2)); s.r=float(np.hypot(x*2-s.m[0],y*2-s.m[1]).max())+20
+    def __call__(s,c,u,alt,neu):
+        """alt, neu: die Szenen ohne die beiden Gegenstände"""
+        alt(c); g=sanft(seg(u,.15,.75))
+        if g>0: c.saveLayerAlpha(None,round(255*g)); neu(c); c.restore()
+        k=sanft(seg(u,0,.2)); w=weich(seg(u,.16,.74)); o=weich(seg(u,.66,1))
+        if u<.2: s.a(c)
+        if u>=1: return s.b(c)
+        d=s.fa*(1-w)+s.fb*w-26*math.sin(math.pi*w)
+        if k<1: c.saveLayerAlpha(None,round(255*k)); _tinte(c,d,K); c.restore()
+        else: _tinte(c,d,K)
+        if o>0: p=sk.Path(); p.addCircle(*s.m,s.r*o); _in(c,p,s.b)
+def blase(c,u,alt,neu,rect,rad=60,inhalt=None,farbe=R):
+    """Die Sprechblase wächst, bis sie selbst die neue Szene ist. rect: sk.Rect der Blase in alt, neu hat dieselbe Grundfarbe"""
+    if u>=1: return neu(c)
+    q=weich(u); x,y=rect.centerX(),rect.centerY(); v=.035*math.sin(math.pi*seg(u,0,.3)); z=1+.5*q
+    c.save(); c.translate(x,y); c.scale(z,z); c.translate(-x,-y); alt(c); c.restore()
+    r=sk.Rect.MakeLTRB(mix(rect.left(),-30,q)+v*rect.width(),mix(rect.top(),-30,q)+v*rect.width(),mix(rect.right(),W+30,q)-v*rect.width(),mix(rect.bottom(),H+30,q)-v*rect.width()); p=sk.Path(); p.addRoundRect(r,mix(rad,40,q),mix(rad,40,q)); _schatten(c,p,0,16,30,.3*min(1,u*6)); c.drawPath(p,pt(farbe))
+    if q>.0: c.save(); c.clipPath(p,doAntiAlias=True); c.saveLayerAlpha(None,round(255*seg(q,.12,.6))); neu(c); c.restore(); c.restore()
+    if inhalt and u<.5:
+        c.save(); c.translate(r.centerX(),r.centerY()); k=1+.9*q; c.scale(k,k); c.translate(-x,-y); c.saveLayerAlpha(None,round(255*(1-sanft(seg(u,.12,.42))))); inhalt(c); c.restore(); c.restore()
+class strich:
+    """Die Bodenlinie löst sich, zeichnet mit einem Strich die Umrisse der nächsten Szene, dann wächst die Farbe aus der Zeichnung heraus"""
+    def __init__(s,ding,boden=1500):
+        m=maske(ding); s.f=feld(m); s.t=float(s.f.min()); k=max(cv2.findContours((m>127).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len)[:,0,:].astype(np.float32)*2
+        k=k[k[:,1]<H-6]; n=len(k); j=int(np.argmax(np.hypot(*(np.roll(k,1,0)-k).T))); k=np.roll(k,-j,0); w=np.ones(15)/15; e=np.pad(k,((7,7),(0,0)),'edge'); k=np.stack([np.convolve(e[:,i],w,'valid') for i in (0,1)],1)[::5]
+        if k[0][0]<k[-1][0]: k=k[::-1]
+        p=sk.Path(); p.moveTo(-40,boden); p.lineTo(W-160,boden); p.cubicTo(W+130,boden,W+120,H-30,*map(float,k[0])); [p.lineTo(float(a),float(b)) for a,b in k[1:]]; s.p=p; s.m=sk.PathMeasure(p,False); s.l=s.m.getLength()
+    def __call__(s,c,u,alt,neu,farbe=P):
+        if u<=0: return alt(c)
+        if u>=1: return neu(c)
+        alt(c); z=mix(0,s.l,sanft(seg(u,0,.6))); a=mix(0,s.l,sanft(seg(u,.12,.60))*.42); a=min(a,s.l*.42); q=sk.Path(); s.m.getSegment(min(a,z),z,q,True)
+        i=seg(u,.52,.76); o=ein(seg(u,.68,1)); d=mix(s.t,0,sanft(i)) if o<=0 else 2300*o
+        if i>0: durch(c,s.f-d,neu)
+        if u<.8: g=pt(farbe if o<=0 else K,mix(6,11,min(1,u*8))); g.setAlphaf(1-seg(u,.7,.8)); c.drawPath(q,g)
+def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
+    """Die ganze Szene wird zweimal gefaltet und ist am Ende das Handy (oder der Brief) in der nächsten. ziel=(x,y,hoehe,drehung), karte(c) malt es in 1080 x 1920"""
+    if u<=0: return alt(c)
+    neu(c); a,b,e=weich(seg(u,0,.36)),weich(seg(u,.28,.62)),weich(seg(u,.52,1)); X,Y,hh,dr=ziel
+    # Karte: 540 x 960, zuerst links oben in der gefalteten Szene, dann im Ziel
+    s=mix(mix(1,.84,sanft(seg(u,0,.3))),hh/960,e); cx=mix(mix(W/2,W/4,b),W/4,e); cy=mix(mix(H/2,H/4,a),H/4,e); px,py=mix(W/2,X,e),mix(H/2,Y,e)-120*math.sin(math.pi*e); fl=math.cos(math.pi*e)
+    c.save(); c.translate(px,py); c.rotate(dr*e+6*math.sin(math.pi*seg(u,.1,.6))); c.scale(s*(1 if e<=0 else max(.02,abs(fl))),s); c.translate(-cx,-cy)
+    def tafel(l,t,r,bb,sx,sy,ax,ay,f,schatt):
+        c.save(); c.translate(ax,ay); m=sk.Matrix(); c.scale(sx,sy); c.translate(-ax,-ay); p=sk.Path(); p.addRect(sk.Rect.MakeLTRB(l,t,r,bb)); f(p)
+        if schatt>0: g=pt(K); g.setAlphaf(schatt); c.drawPath(p,g)
+        c.drawPath(p,pt(K,9)); c.restore()
+    szene=lambda p:_in(c,p,alt); papier=lambda p:c.drawPath(p,pt(rueck))
+    if b<1 and e<.5:
+        voll=sk.Path(); voll.addRect(sk.Rect.MakeLTRB(0,0,W,H/2 if a>.5 else mix(H,H/2,a*2))); _schatten(c,voll,0,24,40,.45*min(1,u*8))
+    if a<1:
+        tafel(0,0,W,H/2,1,1,0,0,szene,0); k=math.cos(math.pi*a)
+        tafel(0,H/2,W,H,1,k if abs(k)>.004 else .004,0,H/2,szene if k>0 else papier,.28*math.sin(math.pi*a))
+    elif b<1:
+        tafel(0,0,W/2,H/2,1,1,0,0,papier,0); k=math.cos(math.pi*b); tafel(W/2,0,W,H/2,k if abs(k)>.004 else .004,1,W/2,0,papier,.28*math.sin(math.pi*b))
+    elif fl>0:
+        p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(0,0,W/2,H/2),43*e*2,43*e*2); _schatten(c,p,0,20,34,.4); c.drawPath(p,pt(rueck)); c.drawPath(p,pt(K,9)); c.drawLine(W/4-90,H/4,W/4+90,H/4,pt(SAND,8))
+    if fl<=0: c.scale(.5,.5); karte(c)
+    c.restore()
+def telefon(c,x,y,h,dreh,inhalt):
+    """Handy mit Inhalt, inhalt(c) malt in 1080 x 1920"""
+    c.save(); c.translate(x,y); c.rotate(dreh); s=h/H; c.scale(s,s); c.translate(-W/2,-H/2); telefon_flach(c,inhalt); c.restore()
+def telefon_flach(c,inhalt):
+    p=sk.Path(); p.addRoundRect(sk.Rect.MakeWH(W,H),150,150); c.drawPath(p,pt(K)); q=sk.Path(); q.addRoundRect(sk.Rect.MakeLTRB(44,44,W-44,H-44),112,112); _in(c,q,inhalt); c.drawRoundRect(sk.Rect.MakeXYWH(W/2-130,84,260,56),28,28,pt(K))
+ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten)}

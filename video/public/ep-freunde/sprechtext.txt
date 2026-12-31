@@ -1,13 +1,13 @@
-[provokation] Halt deine Fresse mit „Meine Freunde kommen zuerst.“
-[provokation] Drei Wochen verliebt, und keiner hat dich mehr gesehen.
-[provokation] „Wir schauen mal.“ Ich hab dich gefragt, nicht euch.
-[provokation] „Ich hab grad voll viel Stress.“ Klar. Kuscheln ist anstrengend.
-[provokation] Folg mir, wenn du die Wahrheit verträgst.
-[ertappt] Kommst du mal mit, tippst du den ganzen Abend: „Vermiss dich.“
-[staunen] Vergebene haben fast zwei enge Vertraute weniger als Singles.
-[ertappt] Bist du glücklich, stören deine Freunde. Ist Schluss, kriegen sie nachts acht Minuten Sprachnachricht. Das ist Doppelmoral.
-[frage] Warum tust du das?
-[ertappt] Weil du nicht allein sein kannst.
-[frage] Sind das Freunde oder dein Notdienst?
-[ertappt] Meldest du dich immer? Dann bist du nicht gemeint.
-[provokation] Und bevor du das nächste Mal sagst:
+Halt deine Fresse mit „Meine Freunde kommen zuerst.“
+Drei Wochen verliebt, und wir kennen dich nur noch aus deiner Story.
+„Wir schauen mal.“ Ich hab dich gefragt, nicht euch.
+„Ich hab grad so viel Stress.“ Klar. Kuscheln ist anstrengend.
+Folg mir, wenn du die Wahrheit verträgst.
+Singles haben im Schnitt fünf enge Leute. Vergebene vier, und einer davon ist ihr Schatz.
+Aber wehe, es ist Schluss. Dann kriegen wir nachts acht Minuten Sprachnachricht.
+Das ist Doppelmoral.
+Warum tust du das?
+Weil wir für dich nur die Pause zwischen zwei Beziehungen sind.
+Hast du Freunde oder nur einen Notdienst?
+Meldest du dich auch verliebt? Dann bist du nicht gemeint.
+Und bevor du das nächste Mal sagst:
