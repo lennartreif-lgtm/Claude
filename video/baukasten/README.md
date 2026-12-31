@@ -17,6 +17,10 @@ Start: `bash baukasten/einrichten.sh ORDNER`, dann `bash baukasten/ebenen.sh`, M
 | demo.py | Musterfilm, zugleich Vorlage für ein neues Video |
 | fremd/cinetic | vier geprüfte Dateien, siehe SOURCE.txt |
 
+## Was gilt
+
+Nutzer, 31.12.2026: "Alles was du nicht in den Vorschlägen brauchst vergisst du einfach wieder." In Gebrauch sind nur `bleibt` (leerer Stuhl), `handy` und `riss` für "Meine Freunde kommen zuerst", dazu `zuendschnur`, die er ausdrücklich gelobt hat. Alles andere hier liegt still: nicht einplanen und nicht von selbst vorschlagen. Braucht ein späteres freigegebenes Thema ein Teil daraus, darf es dafür geholt werden.
+
 ## Übergänge
 
 | Name | Was passiert | Passt zu |
