@@ -5,8 +5,9 @@ Der Nutzer hat am 31.12.2026 gesagt: Themen merken, morgen weiter.
 ## Offen, Entscheidung des Nutzers
 
 1. Video für den 01.01., 12:15 Uhr: Vorschlag „Meine Freunde kommen zuerst“ (`public/ep-freunde/`, Text fertig, regisseur 9 unter der Bedingung, dass die Zahl hält). „Ich bin morgen krank.“ (`public/ep-krank/`) dann am ersten Arbeitstag. Für keinen der beiden Texte gibt es eine Freigabe zum Bau.
-2. Testfilm: 5 bis 10 s vom Anfang des Böller-Videos (`out/boeller18_v9.mp4`, `src/Boeller60.tsx`), gleiche Stimme, neu gebaut mit Cinetic, damit der Nutzer den Stil beurteilen kann. Noch nichts gebaut.
-   Prüfung Leonxlnx/cinetic @07e41b2, Ordner skills/cinetic-studio: skillspector 32 von 100, MEDIUM, CAUTION, 35 Funde, keiner HIGH oder CRITICAL. 33 davon sind Programmaufrufe, soweit gesehen ffmpeg und ffprobe. Der Quelltext ist nur nach heiklen Stellen durchsucht, nicht ganz gelesen. Nichts ausgeführt. Bei CAUTION braucht es vor dem Einsatz das Ja des Nutzers. Zusätzlich nötig: skia-python, uharfbuzz.
+2. Testfilm: gebaut am 31.12., 6,6 s, 60 Bilder je Sekunde, `out/testfilm_cinetic.mp4` (nicht im Repo). Urteil des Nutzers steht aus. Leitidee: „NUR EINMAL IM JAHR“ bleibt stehen, während die Welt darum wechselt (Straße, Knall, Rot, Chat, Handy).
+   Bau: Figuren als durchsichtige Bilder aus Remotion (`src/versuch/index.tsx`), Schrift und Übergänge in Python (`src/versuch/film.py`, `lauf.sh`) mit den Modulen lettering, kinetic, fx, stage von Leonxlnx/cinetic @07e41b2 (MIT). Der Code von Cinetic liegt nicht im Repo, sondern muss in den Scratchpad geklont werden. Pakete: numpy, scipy, opencv-python-headless, skia-python, uharfbuzz, dazu libegl1 und libgl1.
+   Prüfung: skillspector 32 von 100, CAUTION, kein Fund HIGH oder CRITICAL. In lettering, kinetic, fx kein Netz, kein Programmaufruf, kein Schreiben ohne Auftrag; stage ruft nur ffmpeg und ffprobe. Der Nutzer hat den Testfilm danach verlangt. Für dauerhafte Übernahme noch einmal fragen.
 
 ## Themen in meiner Reihenfolge
 
