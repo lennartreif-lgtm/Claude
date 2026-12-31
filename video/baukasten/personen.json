@@ -1,0 +1,12 @@
+{
+ "kellner": {"wer":"gastA","rolle":{"miene":[[-9,"stolz"],[0.5,"genervt"]],"l":[{"t":-9,"a":"ruhe"}],"r":[{"t":-9,"a":"schildHoch"}],"x":[[0.4,-0.5]]},"rechts":"tablett","sr":0.85,"dr":[0,-46,0]},
+ "gym": {"wer":"du","rolle":{"miene":[[-9,"stolz"],[0.6,"grinst"]],"l":[{"t":-9,"a":"ruhe"}],"r":[{"t":-9,"a":"glas"},{"t":0.15,"a":"hebt","d":0.8,"dx":100,"dy":50}]},"rechts":"hantel","sr":0.6,"dr":[0,0,0]},
+ "vape": {"wer":"kumpel","rolle":{"miene":[[-9,"ruhig"],[0.5,"zu"]],"r":[{"t":-9,"a":"glas"},{"t":0.1,"a":"isst","d":0.7}]},"rechts":"vape","sr":0.45,"dr":[0,-50,-20]},
+ "geizig": {"wer":"gastB","rolle":{"miene":[[-9,"ernst"],[0.5,"empoert"]],"l":[{"t":-9,"a":"ruhe"}],"r":[{"t":-9,"a":"glas"},{"t":0.1,"a":"schild","d":0.8,"dx":40,"dy":60}]},"rechts":"bon","sr":0.8,"dr":[10,-128,6]},
+ "freundin": {"wer":"sie","rolle":{"miene":[[-9,"froh"],[0.5,"lacht"]],"l":[{"t":-9,"a":"ruhe"}],"r":[{"t":-9,"a":"prost"}]},"rechts":"cocktail","sr":0.7,"dr":[0,-78,0]},
+ "stammtisch": {"wer":"ben","rolle":{"miene":[[-9,"froh"],[0.5,"sorge"]],"r":[{"t":-9,"a":"glas"},{"t":0.1,"a":"prost","d":0.8}]},"rechts":"bier","sr":0.8,"dr":[-60,0,0]},
+ "laestert": {"wer":"tante","rolle":{"miene":[[-9,"grinst"],[0.5,"lacht"]],"r":[{"t":-9,"a":"ruhe"},{"t":0.1,"a":"mund","d":0.7}],"x":[[0.4,0.6]]}},
+ "warten": {"wer":"finn","rolle":{"miene":[[-9,"traurig"],[0.5,"sorge"]],"r":[{"t":-9,"a":"wasser"}],"y":[[0.4,0.5]]},"rechts":"wecker","sr":0.62,"dr":[0,-112,0],"x":460},
+ "zeigt": {"wer":"sie","rolle":{"miene":[[-9,"ruhig"],[0.4,"empoert"]],"l":[{"t":-9,"a":"ruhe"}],"r":[{"t":-9,"a":"schildHoch"}],"x":[[0.3,0.6]]},"x":430},
+ "zuendet": {"wer":"du","rolle":{"miene":[[-9,"grinst"],[0.9,"angst"]],"l":[{"t":-9,"a":"ruhe"}],"r":[{"t":-9,"a":"schildHoch"}],"y":[[0.9,-0.6]],"x":[[0.3,0.5]]},"rechts":"boeller","sr":0.62,"dr":[0,-84,0]}
+}

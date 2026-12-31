@@ -8,3 +8,5 @@ public/ep-groesse/clip/
 public/ep-groesse/*.png
 public/**/film.mp4
 public/**/strich.mp4
+baukasten/ebenen
+__pycache__

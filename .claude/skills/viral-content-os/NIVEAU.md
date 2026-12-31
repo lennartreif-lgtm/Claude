@@ -54,6 +54,8 @@ Ergänzung 31.12.2026 (Ideen aus der Durchsicht von lemomo-ai/lemo-opuscar @439b
 
 Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch hier kein Code übernommen.
 
+- Baukasten zuerst (Nutzer, 31.12.2026): Vor jedem Bau `video/baukasten/README.md` lesen und fertige Übergänge, Schriftbewegungen, Personen und Gegenstände nutzen. Drei bis fünf Übergänge je Video, jeder nur einmal. "Bleib trotzdem beim gleichen CI, also übertreib jetzt nicht mit zu vielen Sachen ... dass es weiterhin sehr clean bleibt." Also Papier, Tusche, Grau, Rot, keine bunten Hintergründe, vorne bewegt sich immer nur eine Sache deutlich.
+
 ## Schnitt
 
 1. Stil "Wortbild": Wörter groß, genau zum gesprochenen Wort, ein Reizwort je Satz in der kursiven Serifenschrift.
