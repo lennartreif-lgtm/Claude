@@ -7,18 +7,22 @@ from ci import *; import uebergaenge as ue, schriftbewegung as mo
 EP=Path(os.environ.get('EP',V/'public/ep-freunde')); TL=json.load(open(EP/'timeline.json')); GES=round(TL['duration']*60)/60; Z={}
 for q in TL['words']: Z.setdefault(q['line'],[]).append((q['start'],q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
-D={**ue.DAUER,'kulisse':1.,'zeiger':1.05,'verwandlung':.9,'strich':1.25,'falten':1.1,'balken':.85}
-T=dict(kulisse=e(0,9)+.05,zeiger=max(a(1,4)-.35,e(0,9)+1.25),verwandlung=a(2,0)-.72,blase=max(e(2,2)-.05,a(2,3)-.45),strich=e(2,8)-.05,falten=a(4,0)-.75,hinein=a(5,0)-.6,kreise=a(6,2)-.45,riss=a(7,3)+.25,ausschlag=a(8,0)-.3,pullover=a(9,0)-.55,balken=a(10,0)-.35,tueren=a(11,0)-.5,lichtkegel=a(12,0)-.7)
+D={**ue.DAUER,'kulisse':1.,'verwandlung':.75,'strich':1.25,'falten':1.1,'balken':.85,'pullover':.62,'lichtkegel':.95}
+T=dict(kulisse=a(1,7)-.54,verwandlung=a(2,0)-.455,blase=max(e(2,2)-.05,a(2,3)-.12),strich=e(2,8)+.1,falten=a(4,0)-.75,hinein=a(5,0)-.6,kreise=a(6,2)-.4,riss=a(7,3)+.25,ausschlag=a(8,0)-.3,pullover=a(9,0)-.5,balken=a(10,0)-.28,tueren=a(11,0)-.5,lichtkegel=a(12,0)-.62)
 E={k:v+D[k] for k,v in T.items()}; BODEN=1500; NACHT=0xFF2C2824
 def raum(c,f):
     c.clear(f); c.drawRect(sk.Rect.MakeXYWH(0,BODEN,W,H-BODEN),pt({P:0xFFE6DECF,SAND:0xFFCFC6B5,R:0xFFB52F26,NACHT:0xFF211E1A}[f])); c.drawLine(-9,BODEN,W+9,BODEN,pt(P if f in(R,NACHT) else K,6 if f in(R,NACHT) else 8))
 w=lambda s,b,y,f=IT,mx=250: passt(s,b,490,y,f=f,mx=mx)
+def wucht(c,run,col,d,vor=.1):
+    """Wort setzt mit Druck auf seinem Platz auf und fliegt dabei nicht über andere Wörter"""
+    if d<-vor: return
+    u=aus(seg(d,-vor,.04)); s=mix(1.32,1,u); k=.07*math.exp(-d*13)*math.cos(d*42) if d>0 else 0; b=run.path.getBounds(); x,y=b.centerX(),b.bottom(); q=pt(col); q.setAlphaf(sanft(seg(d,-vor,0))); c.save(); c.translate(x,y); c.scale(s*(1+k),s*(1-k)); c.translate(-x,-y); c.drawPath(run.path,q); c.restore()
 def satz(c,t,teile,weg=99.):
     """teile: (Wort, Farbe, Zeit, Art). weg: ab dann steigt der Satz aus dem Bild"""
     o=(t-weg)/.17
     if o>=1: return
     if o>0: c.saveLayerAlpha(None,round(255*(1-sanft(o)))); c.translate(0,-70*ein(o))
-    for r,f,s,*art in teile: (mo.einschlag if art else mo.pop)(c,r,f,t-s+(0 if art else .06))
+    for r,f,s,*art in teile: (wucht if art else mo.pop)(c,r,f,t-s+(0 if art else .06))
     if o>0: c.restore()
 P_={}; pers=lambda c,n,t: person(c,'x_'+n,t-P_[n]['ab'])
 # ---------- Personen ----------
@@ -26,13 +30,11 @@ def fig(n,wer,px,py,ps,von,bis,**k):
     d=dict(wer=wer,x=px,y=py,s=ps,ab=round(von,3),dauer=round(bis-von+.1,3),rolle={q:v for q,v in k.items() if q not in('links','rechts','sl','sr','dl','dr')}); d.update({q:k[q] for q in k if q not in d['rolle']})
     P_[n]=d
 bier=dict(rechts='bier',sr=.72,dr=[-54,0,0]); G_=lambda t,z:[{'t':-9,'a':'glas'},{'t':t,'a':z,'d':.8}]
-K0,Z0,V0=T['kulisse'],T['zeiger'],T['verwandlung']
-fig('du1','du',330,1910,1.62,0,E['zeiger'],miene=[[-9,'lacht'],[a(0,4)-.15,'stolz',.25],[e(0,9)+.12,'ertappt',.25],[a(1,1)-.1,'weich'],[a(1,1)+.5,'froh']],r=[{'t':-9,'a':'ruhe'},{'t':a(0,7)-.1,'a':'herz','d':.6},{'t':K0+.75,'a':'ruhe','d':.7}],x=[[K0+.6,.6]],roll=[[K0+.9,3]])
-fig('ben1','ben',690,1800,1.3,0,E['kulisse'],miene=[[-9,'lacht'],[a(0,4),'froh'],[a(0,9),'lacht']],r=[{'t':-9,'a':'glas'},{'t':a(0,9)-.3,'a':'prost','d':.7}],**bier)
-fig('tim1','tim',960,1760,1.2,0,E['kulisse'],miene=[[-9,'froh'],[a(0,8),'grinst']],x=[[a(0,5),-.5]])
-fig('schatz1','schatz',765,1910,1.52,K0+.4,E['zeiger'],miene=[[-9,'weich'],[a(1,1)-.05,'zu'],[a(1,1)+.5,'froh']],roll=[[a(1,1)-.1,-9,.35],[a(1,1)+.55,-4]],x=[[a(1,1)-.1,-.8]])
-fig('ben2','ben',205,1880,1.28,Z0,E['verwandlung'],miene=[[-9,'ernst'],[a(1,7),'traurig']],x=[[a(1,7),.5]],y=[[a(1,7),.4]])
-fig('tim2','tim',800,1880,1.28,Z0,E['verwandlung'],miene=[[-9,'ernst'],[a(1,7)+.1,'genervt']],x=[[a(1,7)+.1,-.5]],y=[[a(1,7),.4]])
+K0,V0,KU=T['kulisse'],T['verwandlung'],a(1,1)
+fig('du1','du',400,1910,1.62,0,E['verwandlung'],miene=[[-9,'lacht'],[a(0,4)-.15,'stolz',.25],[a(1,0),'froh',.3],[KU,'ertappt',.2],[KU+.35,'weich',.3]],r=[{'t':-9,'a':'ruhe'},{'t':a(0,7)-.1,'a':'herz','d':.6},{'t':a(1,0)-.05,'a':'ruhe','d':.6}],x=[[-9,.3],[a(1,0)-.1,-.6,.4]],roll=[[KU-.1,-4]])
+fig('schatz1','schatz',165,1900,1.5,a(1,0)-.35,E['verwandlung'],miene=[[-9,'froh'],[KU-.08,'zu',.15],[KU+.45,'weich',.3]],roll=[[-9,0],[KU-.22,11,.3],[KU+.5,5,.5]],x=[[-9,.8]])
+fig('ben1','ben',735,1800,1.3,0,E['kulisse'],miene=[[-9,'lacht'],[a(0,4),'froh'],[a(0,9),'lacht'],[KU+.05,'ernst',.25],[a(1,5)-.1,'traurig',.25]],r=[{'t':-9,'a':'glas'},{'t':a(0,9)-.3,'a':'prost','d':.7},{'t':a(1,0),'a':'glas','d':.7}],x=[[-9,-.4]],**bier)
+fig('tim1','tim',975,1760,1.2,0,E['kulisse'],miene=[[-9,'froh'],[a(0,8),'grinst'],[KU+.15,'genervt',.25]],x=[[-9,-.5]])
 fig('frag','ben',490,1910,1.75,T['blase'],E['strich'],miene=[[-9,'ernst'],[a(2,5)-.1,'empoert']],r=[{'t':-9,'a':'ruhe'},{'t':a(2,5)-.45,'a':'finger','d':.6}])
 fig('paar1','du',330,1910,1.6,T['strich'],E['falten'],miene=[[-9,'zu'],[a(3,9)-.1,'muedefroh',.3]],roll=[[-9,7],[a(3,7),9]],biegen=[[-9,2.2]])
 fig('paar2','schatz',620,1910,1.5,T['strich'],E['falten'],miene=[[-9,'zu']],roll=[[-9,-7],[a(3,7),-9]],biegen=[[-9,-2.2]])
@@ -45,34 +47,36 @@ fig('warum','du',490,1910,1.75,T['pullover'],E['balken'],miene=[[-9,'stolz'],[a(
 fig('ben4','ben',270,1900,1.42,T['balken'],E['lichtkegel'],miene=[[-9,'ernst'],[a(10,7),'traurig'],[a(11,2),'ernst'],[a(11,5)+.1,'genervt',.25]])
 fig('tim4','tim',720,1900,1.42,T['balken'],E['lichtkegel'],miene=[[-9,'ernst'],[a(10,7)+.1,'sorge'],[a(11,5)+.15,'muede',.25]])
 L0=T['lichtkegel']; s13=a(13,0)
-fig('du5','du',330,1910,1.62,L0,GES,miene=[[-9,'lacht'],[a(12,5),'froh'],[s13+.2,'lacht']],r=[{'t':-9,'a':'ruhe'}])
-fig('ben5','ben',690,1800,1.3,L0,GES,miene=[[-9,'froh'],[a(12,5),'lacht']],r=[{'t':-9,'a':'glas'},{'t':a(12,8)-.3,'a':'prost','d':.7},{'t':s13+.1,'a':'glas','d':.7}],**bier)
-fig('tim5','tim',960,1760,1.2,L0,GES,miene=[[-9,'froh']])
-fig('schatz5','schatz',535,1820,1.25,L0,s13+1.,miene=[[-9,'froh'],[a(12,5),'lacht'],[a(12,8),'froh']],roll=[[a(12,2),4]])
+fig('du5','du',400,1910,1.62,L0,GES,miene=[[-9,'lacht'],[a(12,5),'froh'],[s13+.2,'lacht']],r=[{'t':-9,'a':'ruhe'}],x=[[-9,.3]])
+fig('ben5','ben',735,1800,1.3,L0,GES,miene=[[-9,'froh'],[a(12,5),'lacht']],r=[{'t':-9,'a':'glas'},{'t':a(12,8)-.3,'a':'prost','d':.7},{'t':s13+.1,'a':'glas','d':.7}],x=[[-9,-.4]],**bier)
+fig('tim5','tim',975,1760,1.2,L0,GES,miene=[[-9,'froh']],x=[[-9,-.5]])
+fig('schatz5','schatz',165,1900,1.5,L0,s13+1.,miene=[[-9,'froh'],[a(12,5),'lacht'],[a(12,8),'froh']],roll=[[a(12,2),4]])
 # ---------- 1 Kneipe ----------
 A=[(w('HALT DEINE',720,270),K,-.05),(w('Fresse',760,480,PF,330),R,a(0,2),1)]
 A2=[(w('FÜR MEINE FREUNDE',760,250),K,a(0,4)),(w('würd ich',420,370,PF),K,a(0,7)),(w('sterben',680,520,PF,300),R,a(0,9)+.12,1)]
 LX,LY=940,600
 def theke(c): c.drawRect(sk.Rect.MakeXYWH(-20,1690,W+40,400),pt(0xFFA79F92)); c.drawRect(sk.Rect.MakeXYWH(-20,1690,W+40,46),pt(0xFFCFC6B5)); c.drawLine(-20,1690,W+20,1690,pt(K,9)); c.drawLine(-20,1738,W+20,1738,pt(K,7))
 def kneipe(c,t):
-    raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim1',t); pers(c,'ben1',t); theke(c); satz(c,t,A,a(0,3)); satz(c,t,A2)
+    raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim1',t); pers(c,'ben1',t); theke(c); satz(c,t,A,a(0,3)); satz(c,t,A2,a(1,0)-.16); satz(c,t,B,a(1,4)-.2)
 def du(c,t): pers(c,'du1',t)
-def schatz(c,t): c.save(); c.translate(720*(1-aus((t-K0-.55)/.6)),0); pers(c,'schatz1',t); c.restore()
-# ---------- 2 vergeben ----------
-UX,UY,UR=490,720,120; B=[(w('KAUM',400,250),K,a(1,0)+.05),(w('küsst',480,385,PF,200),R,a(1,1)),(w('DICH JEMAND,',620,500),K,a(1,2))]
-def liebe(c,t,vorn=True):
-    raum(c,SAND); satz(c,t,B); ue.uhr(c,UX,UY,UR,-60,0); vorn and schatz(c,t)
+def schatz(c,t): c.save(); c.translate(-420*(1-aus((t-a(1,0)+.3)/.5)),0); pers(c,'schatz1',t); c.restore()
+B=[(w('KAUM',420,240),K,a(1,0)+.02),(w('küsst',500,390,PF,200),R,KU),(w('DICH JEMAND,',660,570),K,a(1,2))]
+C=[(w('SIND',230,235),K,a(1,4)-.02),(w('wir',290,385,PF,240),R,a(1,5)+.05,1),(w('DIR',180,555),K,a(1,6)),(w('scheißegal.',790,715,PF),R,a(1,7)+.03,1)]
+# ---------- 2 Die Freunde fallen um, das Paar bleibt stehen ----------
+HZ=(745,1010,1.25)
+def herzding(c,t=None):
+    d=9 if t is None else t-E['kulisse']+.3
+    if d>0: z=aus(d/.3)*(1+.06*feder(d,20,5)*(t is not None)); ding(c,'herz',HZ[0],HZ[1],HZ[2]*z)
+def kuss(c,t):
     for k in range(3):
-        d=t-a(1,1)-.2-.18*k
-        if d>0: z=.10*aus(d/.4); ding(c,'herz',545+(-60,70,10)[k]+14*math.sin(d*3+k),1130-150*d,z*2.2,8*math.sin(d*3+k),1-seg(d,.9,1.5))
-    if vorn: du(c,t)
-# ---------- 3 Freitag, leerer Stuhl ----------
-C=[(w('SIND',300,250),K,a(1,4)),(w('wir',330,410,PF,280),R,a(1,5),1),(w('DIR',230,540),K,a(1,6)),(w('scheißegal.',780,690,PF),R,a(1,7),1)]
-def stuhl(c): ding(c,'stuhl',500,1330,1.42)
-def freitag(c,t,mit=True):
-    raum(c,P); g=ein((t-V0)/.5)*620
-    for n,s in (('ben2',-1),('tim2',1)): c.save(); c.translate(s*g,0); pers(c,n,t); c.restore()
-    satz(c,t,C,V0); mit and stuhl(c)
+        d=t-KU-.12-.14*k
+        if 0<d<1.1: ding(c,'herz',300+(-90,75,0)[k]+12*math.sin(d*3+k),1075-(150,190,250)[k]*d,.32*aus(d/.3),8*math.sin(d*3+k),1-seg(d,.7,1.05))
+def paar1(c,t,x=0): du(c,t); t>a(1,0)-.35 and schatz(c,t); kuss(c,t)
+def liebe(c,t,vorn=True):
+    raum(c,SAND); herzding(c,t); g=ein((t-V0)/.45)*900
+    if vorn: c.save(); c.translate(-g,0); paar1(c,t); c.restore()
+    vorn and satz(c,t,C,V0)
+def liebe_ohne(c,t): raum(c,SAND); g=ein((t-V0)/.45)*900; c.save(); c.translate(-g,0); paar1(c,t); c.restore(); satz(c,t,C,V0)
 # ---------- 4 Chat ----------
 TX,TY,TH=490,900,1420; TS=TH/H; BL=sk.Rect.MakeLTRB(250,1010,990,1330); ANT=wort('Wir',170,300,1105,0,PF),wort('schauen mal.',92,300,1238,0); FR=wort('Kommst du',92,140,610,0),wort('am Freitag?',92,140,730,0); BEN=wort('Ben',76,260,240,0)
 def antwort(c): [c.drawPath(r.path,pt(HELL)) for r in ANT]
@@ -94,11 +98,17 @@ def _rr(c,l,o,r,u,q,f): z=sk.Rect.MakeLTRB(l,o,r,u); c.drawRoundRect(z,q,q,pt(f)
 def paar(c,t): _rr(c,60,1290,920,1990,90,G); pers(c,'paar2',t); pers(c,'paar1',t); [_rr(c,l,1560,l+170,2000,70,0xFFA79F92) for l in (-10,820)]
 S1=[(w('ICH HAB GRAD',700,290),K,a(3,1)),(w('Stress.',660,470,PF,300),R,a(3,3)+.05,1)]; S0=[(w('KLAR.',420,330),K,a(3,4))]; S2=[(w('DREI STAFFELN',760,260),K,a(3,5)),(w('kuscheln',620,410,PF),R,a(3,7)),(w('IST SCHWERSTARBEIT',780,540),K,a(3,8))]
 def tropfen(c,x,y,z): p=sk.Path(); p.moveTo(x,y-34*z); p.cubicTo(x+8*z,y-12*z,x+22*z,y+2*z,x+22*z,y+16*z); p.cubicTo(x+22*z,y+44*z,x-22*z,y+44*z,x-22*z,y+16*z); p.cubicTo(x-22*z,y+2*z,x-8*z,y-12*z,x,y-34*z); c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,6))
+ST=[wort(x,84,210+280*i,775) for i,x in enumerate(('S1','S2','S3'))]
+def staffeln(c,t):
+    for i,q in enumerate(ST):
+        d=t-a(3,5)-.1-.2*i; o=ein((t-T['falten']+.02)/.2)
+        if d<=0 or o>=1: continue
+        x=210+280*i; z=aus(d/.28)*(1+.06*feder(d,24,8))*(1-o); c.save(); c.translate(x,775); c.scale(z,z); c.translate(-x,-775); b=sk.Rect.MakeLTRB(x-120,690,x+120,860); c.drawRoundRect(b,26,26,pt(HELL)); m=aus((d-.22)/.34); c.save(); e_=sk.Path(); e_.addRoundRect(b,26,26); c.clipPath(e_,doAntiAlias=True); c.drawRect(sk.Rect.MakeLTRB(x-120,838,x-120+240*m,860),pt(R)); c.restore(); c.drawRoundRect(b,26,26,pt(K,10)); c.drawPath(q.path,pt(K)); c.restore()
 def stress(c,t):
-    raum(c,P); paar(c,t); satz(c,t,S1,a(3,4)-.12); satz(c,t,S0,a(3,5)-.12); satz(c,t,S2,T['falten']); d=t-a(3,9)-.1
+    raum(c,P); paar(c,t); satz(c,t,S1,a(3,4)-.19); satz(c,t,S0,a(3,5)-.12); satz(c,t,S2,T['falten']); staffeln(c,t); d=t-a(3,9)-.1
     if d>0: tropfen(c,205,1150+120*ein(d/1.1),aus(d/.3))
 # ---------- 7 Folgen ----------
-ZIEL=(655,885,790,6); KL=wort('Halt deine',74,540,470),wort('Fresse',150,540,580,f=PF); NAME=passt('@haltdeinefresse.psyche',820,540,860); FO,GF=wort('Folgen',130,540,1135),wort('Gefolgt',120,480,1135); TIPP=a(4,1)+.25
+ZIEL=(665,915,790,6); KL=wort('Halt deine',74,540,470),wort('Fresse',150,540,580,f=PF); NAME=passt('@haltdeinefresse.psyche',820,540,860); FO,GF=wort('Folgen',130,540,1135),wort('Gefolgt',120,480,1135); TIPP=a(4,1)+.25
 def profil(c,t):
     c.clear(P); c.drawCircle(540,520,230,pt(K)); [c.drawPath(r.path,pt(f)) for r,f in zip(KL,(HELL,0xFFE4574B))]; c.drawPath(NAME.path,pt(K)); d=t-TIPP; z=1-.07*math.exp(-max(0,d)*9)*(d>-.03)
     with um(c,540,1135,z):
@@ -107,7 +117,7 @@ def profil(c,t):
         else: c.drawRoundRect(r,70,70,pt(K,9)); c.drawPath(GF.path,pt(K)); u=aus(d/.3); p=sk.Path(); p.moveTo(745,1135); p.lineTo(780,1172); p.lineTo(845,1092); m=sk.PathMeasure(p,False); s=sk.Path(); m.getSegment(0,m.getLength()*u,s,True); c.drawPath(s,pt(R,20))
     if -.25<d<.45: f=pt(K); f.setAlphaf(.22*(1-seg(d,.05,.45))); c.drawCircle(600,1160,70+(130*aus(d/.4) if d>0 else 0),f)
     for i in range(6): x,y=205+(i%3)*335,1540+(i//3)*330; c.drawRoundRect(sk.Rect.MakeXYWH(x-150,y-140,300,300),18,18,pt((SAND,0xFFCFC6B5,SAND,0xFFCFC6B5,SAND,0xFFCFC6B5)[i]))
-FT=[(w('FOLG MIR',600,220),K,a(4,0)+.1),(w('wenn du die',360,330,PF,120),K,a(4,2)),(w('Wahrheit',560,430,PF,150),R,a(4,5))]
+FT=[(w('FOLG MIR',600,190),K,a(4,0)+.1),(w('wenn du die',340,290,PF,110),K,a(4,2)),(w('Wahrheit',480,385,PF,130),R,a(4,5)),]
 def folg(c,t,handy=True):
     raum(c,SAND); pers(c,'folg',t); satz(c,t,FT,T['hinein']); handy and ue.telefon(c,*ZIEL,lambda k:profil(k,t))
 # ---------- 8 fünf enge Leute ----------
@@ -125,7 +135,7 @@ def leerkreis(c,x,y,z=1.,t=0): c.save(); c.translate(x,y); c.rotate(t*14); c.dra
 def enge(c,t):
     c.clear(P); al=1-.72*sanft((t-a(6,0))/.35); v=a(5,9)-.1
     for i,(n,x,y) in enumerate(KP):
-        s=E['hinein']-.35+.09*i; d=t-s; z=aus(d/.3)*(1+.05*feder(d,24,8)) if d>0 else 0; y+=5*math.sin(t*2.1+i)
+        s=T['hinein']+.2+.07*i; d=t-s; z=aus(d/.3)*(1+.05*feder(d,24,8)) if d>0 else 0; y+=5*math.sin(t*2.1+i)
         if i<3: portrait(c,n,x,y,z,0,al,t+i*.4)
         else:
             k=(t-v-.08*(i-3))/.42
@@ -152,14 +162,9 @@ def nacht(c,t):
         c.restore()
     satz(c,t,N,a(7,10)-.14); satz(c,t,N2,T['ausschlag']-.05)
 # ---------- 11 Doppelmoral ----------
-M1=[(w('DAS IST',420,250),P,a(8,0)),(w('Doppelmoral',780,420,PF),HELL,a(8,2)+.1,1)]
-KA=[('WIR FÜR DICH','8 Minuten',760,K),('DU FÜR UNS','0 Minuten',1130,R)]; KA=[(wort(x,64,490,y-95),passt(z,620,490,y+45,f=PF,mx=170),y,f) for x,z,y,f in KA]
+M1=[(w('DAS IST',460,560),P,a(8,0)),(w('Doppel-',760,800,PF),HELL,a(8,2)+.08,1),(w('moral.',720,1060,PF),HELL,a(8,2)+.26,1)]
 def doppel(c,t):
-    c.clear(R); o=ein((t-T['pullover']+.2)/.24); satz(c,t,M1,T['pullover']-.2)
-    for i,(l,z,y,f) in enumerate(KA):
-        d=t-a(8,2)-.28-.24*i; q=aus(d/.32)
-        if d<=0 or o>=1: continue
-        c.save(); c.translate((-1 if i==0 else 1)*(1000*(1-q)+1100*o),0); r=sk.Rect.MakeLTRB(110,y-160,870,y+155); p=sk.Path(); p.addRoundRect(r,40,40); c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,12)); c.drawPath(l.path,pt(K)); c.drawPath(z.path,pt(f)); c.restore()
+    c.clear(R); z=1+.05*seg(t,E['ausschlag'],E['pullover']); c.save(); c.translate(490,830); c.scale(z,z); c.translate(-490,-830); satz(c,t,M1); c.restore()
 def nurrot(c): c.clear(R)
 # ---------- 12 Warum ----------
 Q1=[(w('WARUM',620,280),K,a(9,0)+.05),(w('tust du das?',760,450,PF),R,a(9,1)+.05)]
@@ -167,7 +172,7 @@ def warum(c,t,text=True): raum(c,P); pers(c,'warum',t); text and satz(c,t,Q1,T['
 KORD=[sk.Rect.MakeLTRB(*q) for q in ((441,1548,455,1640),(525,1548,539,1640))]
 # ---------- 13 Pause ----------
 BK=[sk.Rect.MakeLTRB(260,700,460,1440),sk.Rect.MakeLTRB(520,700,720,1440)]; MI=(360,620)
-O1=[(w('WIR SIND NUR DEIN',700,250),P,a(10,1)),(w('Pausenprogramm.',800,420,PF),HELL,a(10,4)+.05,1)]
+O1=[(w('WEIL WIR NUR DEIN',740,250),P,a(10,0)+.05),(w('Pausenprogramm.',800,420,PF),HELL,a(10,4)+.05,1)]
 def innen(c,i,q,t): c.save(); raum(c,P); c.translate((MI[i]-(270,720)[i])*(1-q),-70*(1-q)); pers(c,('ben4','tim4')[i],t); c.restore()
 def herz(c,x,y,z,dr=0):
     if z<=0: return
@@ -181,20 +186,21 @@ def pause(c,t,offen=False):
 # ---------- 14 Notdienst ----------
 U1=[(w('FREUNDE',600,240),K,a(11,2)),(w('oder',230,365,PF),K,a(11,3)),(w('NOTDIENST?',760,510),R,a(11,5)+.08,1)]; SI=a(11,5)+.12; KOPF=((270,1166),(720,1166))
 def sirene(c,x,y,t):
-    y=y-900*(1-ein(seg(t,SI-.3,SI))) if t<SI else y+16*feder(t-SI,34,10); q=sk.Path(); q.moveTo(x-52,y); q.lineTo(x-52,y-52); q.arcTo(sk.Rect.MakeLTRB(x-52,y-112,x+52,y-8),180,180,False); q.lineTo(x+52,y); q.close(); c.drawPath(q,pt(R)); c.drawPath(q,pt(K,11)); v=math.sin(t*9); c.drawOval(sk.Rect.MakeXYWH(x-14+24*v-9,y-78,26,40),pt(HELL)); _rr(c,x-74,y-6,x+74,y+26,12,0xFF8E877C)
-def strahl(c,x,y,t):
-    d=t-SI
+    d_=t-SI+.14; z_=aus(d_/.24)*(1+.1*feder(d_,26,8)); c.save(); c.translate(x,y+26); c.scale(z_,z_); c.translate(-x,-y-26); q=sk.Path(); q.moveTo(x-52,y); q.lineTo(x-52,y-52); q.arcTo(sk.Rect.MakeLTRB(x-52,y-112,x+52,y-8),180,180,False); q.lineTo(x+52,y); q.close(); c.drawPath(q,pt(R)); c.drawPath(q,pt(K,11)); v=math.sin(t*9); c.drawOval(sk.Rect.MakeXYWH(x-14+24*v-9,y-78,26,40),pt(HELL)); _rr(c,x-74,y-6,x+74,y+26,12,0xFF8E877C); c.restore()
+def strahl(c,x,y,t,ph=0):
+    d=t-SI-.04
     if d<=0: return
     for s in (0,math.pi):
-        w_=t*4.2+s; p=sk.Path(); p.moveTo(x,y); [p.lineTo(x+2400*math.cos(w_+k),y+2400*math.sin(w_+k)) for k in (-.2,-.1,0,.1,.2)]; p.close(); g=pt(R); g.setAlphaf(.17*seg(d,0,.2)); c.drawPath(p,g)
+        w_=t*4.2+ph+s; p=sk.Path(); p.moveTo(x,y); [p.lineTo(x+620*math.cos(w_+k),y+620*math.sin(w_+k)) for k in (-.3,-.15,0,.15,.3)]; p.close(); g=pt(R); al=round(120*seg(d,0,.25)*(1-seg(t,L0+.42,L0+.62))); rr=R&0xFFFFFF; g.setShader(sk.GradientShader.MakeRadial((x,y),470,[(al<<24)|rr,((al//2)<<24)|rr,rr],[0,.55,1])); p.close(); c.drawPath(p,g)
 def notdienst(c,t):
-    raum(c,P); [strahl(c,x,y-60,t+.35*i) for i,(x,y) in enumerate(KOPF)]; g=6*feder(t-SI,34,10); c.save(); c.translate(0,g); pers(c,'ben4',t); pers(c,'tim4',t); c.restore(); t>SI-.3 and [sirene(c,x,y+(0,-8)[i],t) for i,(x,y) in enumerate(KOPF)]; satz(c,t,U1,L0)
+    raum(c,P); [strahl(c,x,y-60,t,1.5*i) for i,(x,y) in enumerate(KOPF)]; g=6*feder(t-SI,34,10); c.save(); c.translate(0,g); pers(c,'ben4',t); pers(c,'tim4',t); c.restore(); t>SI-.13 and [sirene(c,x,y+(0,-8)[i],t) for i,(x,y) in enumerate(KOPF)]; satz(c,t,U1,L0)
 # ---------- 15 wieder Kneipe ----------
-X1=[(w('VERGEBEN UND',720,250),K,a(12,0)),(w('trotzdem',620,400,PF),R,a(12,2)),(w('NOCH DA?',480,530),K,a(12,3))]; X2=[(w('FÜR DICH WÜRDEN',760,250),K,a(12,5)),(w('wir',330,420,PF,280),R,a(12,8),1),(w('STERBEN.',560,560),K,a(12,9))]; X3=[(w('DAS NÄCHSTE MAL',760,270),K,a(13,3)),(w('sagst',480,430,PF,240),R,a(13,6))]
+X1=[(w('VERGEBEN UND',720,250),K,a(12,0)),(w('trotzdem',620,400,PF),R,a(12,2)),(w('NOCH DA?',480,530),K,a(12,3))]; X2=[(w('FÜR DICH WÜRDEN',760,250),K,a(12,5)),(w('wir',310,400,PF,250),R,a(12,8),1),(w('STERBEN.',560,600),K,a(12,9))]; X3=[(w('DAS NÄCHSTE MAL',760,270),K,a(13,3)),(w('sagst',480,430,PF,240),R,a(13,6))]
 def ende(c,t):
     raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim5',t); pers(c,'ben5',t); o=ein((t-s13-.05)/.5)
-    if o<1: c.save(); c.translate(0,800*o); pers(c,'schatz5',t); c.restore()
-    theke(c); satz(c,t,X1,a(12,5)-.15); satz(c,t,X2,s13-.05); satz(c,t,X3,GES-.2); pers(c,'du5',t)
+    theke(c); satz(c,t,X1,a(12,5)-.15); satz(c,t,X2,s13-.05); satz(c,t,X3,GES-.2)
+    if o<1: c.save(); c.translate(-460*o,0); pers(c,'schatz5',t); c.restore()
+    pers(c,'du5',t)
 _v={}
 def V_(n,f):
     if n not in _v: _v[n]=f()
@@ -205,9 +211,8 @@ def alles(c,t):
         if t<T[n]: break
         if t<E[n]:
             u=(t-T[n])/D[n]; A_=lambda f:ebene(f,'a'); N_=lambda f:ebene(f,'n')
-            if n=='kulisse': return ue.kulisse(c,u,A_(lambda k:kneipe(k,t)),N_(lambda k:liebe(k,t,False)),ebene(lambda k:(schatz(k,t),du(k,t)),'d'))
-            if n=='zeiger': return ue.zeiger(c,u,A_(lambda k:liebe(k,t)),N_(lambda k:freitag(k,t)),UX,UY,UR)
-            if n=='verwandlung': return V_(n,lambda:ue.verwandlung(stuhl,lambda k:tel(k,0)))(c,u,A_(lambda k:freitag(k,t,False)),lambda k:raum(k,SAND)) or (u>.66 and None)
+            if n=='kulisse': ue.kulisse(c,u,A_(lambda k:kneipe(k,t)),N_(lambda k:liebe(k,t,False)),ebene(lambda k:paar1(k,t),'d')); return satz(c,t,C,V0)
+            if n=='verwandlung': return V_(n,lambda:ue.verwandlung(herzding,lambda k:tel(k,0)))(c,u,A_(lambda k:liebe_ohne(k,t)),lambda k:raum(k,SAND))
             if n=='blase': return ue.blase(c,u,lambda k:(raum(k,SAND),tel(k,t,u<.02)),N_(lambda k:gefragt(k,t)),BR,66*TS,lambda k:zubild(k,antwort))
             if n=='strich': return V_(n,lambda:ue.strich(lambda k:paar(k,E[n])))(c,u,A_(lambda k:gefragt(k,t)),N_(lambda k:stress(k,t)))
             if n=='falten': return ue.falten(c,u,A_(lambda k:stress(k,t)),N_(lambda k:folg(k,t,False)),ZIEL,lambda k:ue.telefon_flach(k,lambda q:profil(q,t)))
@@ -215,11 +220,11 @@ def alles(c,t):
             if n=='kreise': return ue.kreise(c,u,A_(lambda k:enge(k,t)),N_(lambda k:wir(k,t)),LEER,KR)
             if n=='riss': return ue.riss(c,u,A_(lambda k:wir(k,t)),N_(lambda k:nacht(k,t)))
             if n=='ausschlag': return ue.ausschlag(c,u,A_(lambda k:nacht(k,t)),N_(lambda k:doppel(k,t)),ausschlaege(t))
-            if n=='pullover': return ue.pullover(c,u,nurrot,lambda k:warum(k,t,False),490,1790) or satz(c,t,Q1,T['balken']-.05)
+            if n=='pullover': return ue.pullover(c,u,nurrot,lambda k:warum(k,t,False),400,1640) or satz(c,t,Q1,T['balken']-.05)
             if n=='balken': return ue.balken(c,u,lambda k:warum(k,t),N_(lambda k:pause(k,t)),KORD,BK)
             if n=='tueren': return ue.tueren(c,u,lambda k:pause(k,t,True),lambda k,i,q:innen(k,i,q,t),BK) or satz(c,t,U1)
             if n=='lichtkegel': return ue.lichtkegel(c,u,A_(lambda k:notdienst(k,t)),N_(lambda k:ende(k,t)),LX,LY)
-    S=(('kulisse',lambda:(kneipe(c,t),du(c,t))),('zeiger',lambda:liebe(c,t)),('verwandlung',lambda:freitag(c,t)),('blase',lambda:(raum(c,SAND),tel(c,t))),('strich',lambda:gefragt(c,t)),('falten',lambda:stress(c,t)),('hinein',lambda:folg(c,t)),('kreise',lambda:enge(c,t)),('riss',lambda:wir(c,t)),('ausschlag',lambda:nacht(c,t)),('pullover',lambda:doppel(c,t)),('balken',lambda:warum(c,t)),('tueren',lambda:pause(c,t)),('lichtkegel',lambda:notdienst(c,t)))
+    S=(('kulisse',lambda:(kneipe(c,t),paar1(c,t))),('verwandlung',lambda:liebe(c,t)),('blase',lambda:(raum(c,SAND),tel(c,t))),('strich',lambda:gefragt(c,t)),('falten',lambda:stress(c,t)),('hinein',lambda:folg(c,t)),('kreise',lambda:enge(c,t)),('riss',lambda:wir(c,t)),('ausschlag',lambda:nacht(c,t)),('pullover',lambda:doppel(c,t)),('balken',lambda:warum(c,t)),('tueren',lambda:pause(c,t)),('lichtkegel',lambda:notdienst(c,t)))
     for n,f in S:
         if t<T[n]: return f()
     ende(c,t)

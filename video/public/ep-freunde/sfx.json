@@ -1,0 +1,577 @@
+{
+ "echt": true,
+ "sfx": [
+  {
+   "t": 0,
+   "was": "Kneipe",
+   "ziel": -23,
+   "probe": "266191",
+   "start": 1.0,
+   "dur": 4.518,
+   "auf": 0.12,
+   "weg": 0.35,
+   "lp": 2600,
+   "bett": true,
+   "breit": true
+  },
+  {
+   "t": 0.441,
+   "was": "Fresse",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 2.399,
+   "was": "Gläser stoßen an",
+   "ziel": -12,
+   "probe": "404477",
+   "dur": 0.8,
+   "weg": 0.4,
+   "pan": 0.2,
+   "raum": 0.12
+  },
+  {
+   "t": 3.358,
+   "was": "Kuss",
+   "ziel": -13,
+   "synth": "plopp",
+   "pan": -0.4
+  },
+  {
+   "t": 3.978,
+   "was": "Wand kippt",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.4,
+    0.1
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 4.578,
+   "was": "Freunde schlagen als Pappe auf",
+   "ziel": -5,
+   "synth": "plakette",
+   "raum": 0.15
+  },
+  {
+   "t": 4.578,
+   "was": "Schlag darunter",
+   "ziel": -7,
+   "synth": "boom",
+   "args": {
+    "dur": 0.9,
+    "f0": 40
+   }
+  },
+  {
+   "t": 4.738,
+   "was": "Herz",
+   "ziel": -16,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 5.103,
+   "was": "Herz zerfließt",
+   "ziel": -13,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 5.378,
+   "was": "Antwort kommt",
+   "ziel": -13,
+   "synth": "plopp",
+   "pan": 0.2
+  },
+  {
+   "t": 5.653,
+   "was": "Handy steht da",
+   "ziel": -14,
+   "synth": "plopp"
+  },
+  {
+   "t": 6.457,
+   "was": "Blase wächst",
+   "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    0.2,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 7.026,
+   "was": "dich",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 8.157,
+   "was": "euch",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 50
+   }
+  },
+  {
+   "t": 8.487,
+   "was": "Strich zeichnet",
+   "ziel": -9,
+   "probe": "46629",
+   "start": 0.0,
+   "dur": 0.42,
+   "weg": 0.05,
+   "pan": [
+    0.5,
+    -0.4
+   ]
+  },
+  {
+   "t": 8.887,
+   "was": "Strich zeichnet weiter",
+   "ziel": -10,
+   "probe": "46629",
+   "start": 0.1,
+   "dur": 0.38,
+   "weg": 0.08,
+   "pan": [
+    -0.4,
+    0.3
+   ]
+  },
+  {
+   "t": 9.58,
+   "was": "Stress",
+   "ziel": -12,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 50
+   }
+  },
+  {
+   "t": 10.942,
+   "was": "Staffel 1",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 11.142,
+   "was": "Staffel 2",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 11.342,
+   "was": "Staffel 3",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 12.102,
+   "was": "Schweißtropfen",
+   "ziel": -16,
+   "synth": "plopp",
+   "pan": -0.3
+  },
+  {
+   "t": 12.595,
+   "was": "erste Falte",
+   "ziel": -8,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": -0.1
+  },
+  {
+   "t": 12.925,
+   "was": "zweite Falte",
+   "ziel": -8,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.1
+  },
+  {
+   "t": 13.155,
+   "was": "dreht sich",
+   "ziel": -14,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 13.445,
+   "was": "liegt in der Hand",
+   "ziel": -12,
+   "synth": "klatscher",
+   "raum": 0.08,
+   "pan": 0.3
+  },
+  {
+   "t": 13.715,
+   "was": "Tippen auf Folgen",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": 0.2
+  },
+  {
+   "t": 13.815,
+   "was": "gefolgt",
+   "ziel": -16,
+   "synth": "pling",
+   "raum": 0.1
+  },
+  {
+   "t": 14.789,
+   "was": "Kamera ins Handy",
+   "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 14.979,
+   "was": "Person 1",
+   "ziel": -20,
+   "synth": "plopp",
+   "pan": -0.4
+  },
+  {
+   "t": 15.049,
+   "was": "Person 2",
+   "ziel": -20,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 15.119,
+   "was": "Person 3",
+   "ziel": -20,
+   "synth": "plopp",
+   "pan": 0.4
+  },
+  {
+   "t": 15.189,
+   "was": "Person 4",
+   "ziel": -20,
+   "synth": "plopp",
+   "pan": -0.2
+  },
+  {
+   "t": 15.259,
+   "was": "Person 5",
+   "ziel": -20,
+   "synth": "plopp",
+   "pan": 0.2
+  },
+  {
+   "t": 18.437,
+   "was": "zwei fallen heraus",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 18.697,
+   "was": "leer",
+   "ziel": -15,
+   "synth": "klatscher",
+   "pan": 0.0
+  },
+  {
+   "t": 19.126,
+   "was": "Schatz kommt dazu",
+   "ziel": -13,
+   "synth": "plopp"
+  },
+  {
+   "t": 20.23,
+   "was": "fehlen",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 44
+   }
+  },
+  {
+   "t": 20.48,
+   "was": "Löcher werden Welt",
+   "ziel": -11,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 21.709,
+   "was": "wir",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 23.319,
+   "was": "Bild reißt",
+   "ziel": -5,
+   "synth": "riss",
+   "raum": 0.12
+  },
+  {
+   "t": 23.369,
+   "was": "Hälften fliegen weg",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0.1,
+    -0.1
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 23.548,
+   "was": "Handy vibriert",
+   "ziel": -14,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.32,
+   "weg": 0.08,
+   "pan": 0.1
+  },
+  {
+   "t": 25.588,
+   "was": "Handy vibriert noch mal",
+   "ziel": -14,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.32,
+   "weg": 0.08,
+   "pan": -0.1
+  },
+  {
+   "t": 27.181,
+   "was": "Ausschläge füllen das Bild",
+   "ziel": -9,
+   "probe": "389458",
+   "pan": [
+    -0.5,
+    0.5
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 28.034,
+   "was": "Doppelmoral",
+   "ziel": -6,
+   "synth": "plakette",
+   "raum": 0.1
+  },
+  {
+   "t": 28.054,
+   "was": "Schlag darunter",
+   "ziel": -7,
+   "synth": "boom",
+   "args": {
+    "dur": 0.9,
+    "f0": 42
+   }
+  },
+  {
+   "t": 28.234,
+   "was": "moral",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 50
+   }
+  },
+  {
+   "t": 28.664,
+   "was": "Kamera zurück",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 30.038,
+   "was": "Kordeln werden Balken",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 30.728,
+   "was": "Pause",
+   "ziel": -10,
+   "synth": "schalter"
+  },
+  {
+   "t": 32.606,
+   "was": "Herz 1",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": -0.4
+  },
+  {
+   "t": 32.726,
+   "was": "Herz 2",
+   "ziel": -15,
+   "synth": "plopp",
+   "pan": 0.4
+  },
+  {
+   "t": 33.264,
+   "was": "Fenster gehen auf",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    -0.1,
+    0.1
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 35.175,
+   "was": "Notdienst",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 35.195,
+   "was": "Blaulicht 1 rastet ein",
+   "ziel": -9,
+   "synth": "klatscher",
+   "raum": 0.08,
+   "pan": -0.3
+  },
+  {
+   "t": 35.215,
+   "was": "Blaulicht 2 rastet ein",
+   "ziel": -9,
+   "synth": "klatscher",
+   "raum": 0.08,
+   "pan": 0.3
+  },
+  {
+   "t": 35.693,
+   "was": "Lampe kommt herunter",
+   "ziel": -14,
+   "probe": "402238",
+   "pan": [
+    0.3,
+    0.4
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 35.995,
+   "was": "Lampe an",
+   "ziel": -8,
+   "treffer": 0.714,
+   "probe": "249931",
+   "start": 0.68,
+   "dur": 0.2,
+   "pan": 0.3
+  },
+  {
+   "t": 36.118,
+   "was": "Kneipe",
+   "ziel": -23,
+   "probe": "266191",
+   "start": 9.0,
+   "dur": 5.765,
+   "auf": 0.12,
+   "weg": 0.35,
+   "lp": 2600,
+   "bett": true,
+   "breit": true
+  },
+  {
+   "t": 39.011,
+   "was": "wir",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 39.181,
+   "was": "Gläser stoßen an",
+   "ziel": -10,
+   "probe": "404477",
+   "dur": 0.8,
+   "weg": 0.4,
+   "pan": 0.2,
+   "raum": 0.12
+  },
+  {
+   "t": 39.859,
+   "was": "Platz wird frei",
+   "ziel": -19,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  }
+ ]
+}

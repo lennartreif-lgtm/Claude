@@ -13,23 +13,24 @@ def tick(t,was,ziel=-15,pan=0.): g(t,was,ziel,treffer=.714,probe='249931',start=
 glas=lambda t,z=-12: g(t,'Gläser stoßen an',z,probe='404477',dur=.8,weg=.4,pan=.2,raum=.12)
 # Kneipe, die Wand fällt
 stimmen(0,T['kulisse']+.5,'Kneipe',-23,1.); schlag(a(0,2),'Fresse',-9); glas(a(0,9)+.12)
-K0=T['kulisse']; leise(K0-.06,'Wand kippt',-13); g(K0+.56*D['kulisse'],'Pappwand schlägt auf',-6,synth='plakette',raum=.15); schlag(K0+.56*D['kulisse'],'Schlag darunter',-9,40,.8); g(a(1,1)+.12,'Kuss',-15,synth='plopp',pan=.1)
-Z0=T['zeiger']; tick(Z0,'Uhr',-12); wusch(Z0+.16,'Zeiger fegt herum',-10,(-.5,.5)); tick(E['zeiger']-.06,'Zeiger rastet ein',-12); schlag(a(1,5)+.02,'wir',-10,50,.5); schlag(a(1,7)+.03,'scheißegal',-8,42,.8)
+g(a(1,1)+.1,'Kuss',-13,synth='plopp',pan=-.4)
+K0=T['kulisse']; leise(K0-.04,'Wand kippt',-12,(.4,.1)); g(K0+.56*D['kulisse'],'Freunde schlagen als Pappe auf',-5,synth='plakette',raum=.15); schlag(K0+.56*D['kulisse'],'Schlag darunter',-7,40,.9); g(E['kulisse']-.28,'Herz',-16,synth='plopp',pan=.3)
 # Chat
-V0=T['verwandlung']; leise(V0+.1,'Stuhl zerfließt',-13); g(E['verwandlung']-.12,'Handy steht da',-14,synth='plopp'); g(a(2,0)-.1,'Antwort kommt',-13,synth='plopp',pan=.2)
+V0=T['verwandlung']; leise(V0+.08,'Herz zerfließt',-13); g(E['verwandlung']-.12,'Handy steht da',-14,synth='plopp'); g(a(2,0)-.1,'Antwort kommt',-13,synth='plopp',pan=.2)
 B0=T['blase']; wusch(B0+.02,'Blase wächst',-11,(.2,0.)); schlag(a(2,5)+.07,'dich',-8,46,.6); schlag(a(2,8)+.07,'euch',-10,50,.5)
 S0=T['strich']; g(S0,'Strich zeichnet',-9,probe='46629',start=0.,dur=.42,weg=.05,pan=[.5,-.4]); g(S0+.4,'Strich zeichnet weiter',-10,probe='46629',start=.1,dur=.38,weg=.08,pan=[-.4,.3]); schlag(a(3,3)+.06,'Stress',-12,50,.5); g(a(3,9)-.02,'Schweißtropfen',-16,synth='plopp',pan=-.3)
 # Folgen, Kreise
 F0=T['falten']; papier(F0+.22,'erste Falte',-8,-.1); papier(F0+.55,'zweite Falte',-8,.1); leise(F0+.78,'dreht sich',-14); g(E['falten']-.03,'liegt in der Hand',-12,synth='klatscher',raum=.08,pan=.3)
 g(f.TIPP,'Tippen auf Folgen',-9,treffer=3.12,probe='428634',start=3.05,dur=.22,hp=200,pan=.2); g(f.TIPP+.1,'gefolgt',-16,synth='pling',raum=.1)
 H0=T['hinein']; wusch(H0+.05,'Kamera ins Handy',-11,(0.,0.))
-for i in range(5): g(E['hinein']-.33+.09*i,f'Person {i+1}',-20,synth='plopp',pan=[-.4,0,.4,-.2,.2][i])
+for i in range(5): g(T['hinein']+.24+.07*i,f'Person {i+1}',-20,synth='plopp',pan=[-.4,0,.4,-.2,.2][i])
 v=a(5,9)-.1; leise(v+.1,'zwei fallen heraus',-12,(-.2,.2)); g(v+.36,'leer',-15,synth='klatscher',pan=0.); g(a(5,11)-.03,'Schatz kommt dazu',-13,synth='plopp'); schlag(a(6,1)+.05,'fehlen',-10,44,.7)
 Q0=T['kreise']; leise(Q0+.08,'Löcher werden Welt',-11); schlag(a(6,3)+.1,'wir',-8,42,.8)
 # Riss, Nacht
 R0=T['riss']; g(R0,'Bild reißt',-5,synth='riss',raum=.12); wusch(R0+.05,'Hälften fliegen weg',-13,(.1,-.1)); g(a(7,4)-.12,'Handy vibriert',-14,probe='403565',start=.1,dur=.32,weg=.08,pan=.1); g(a(7,10)-.12,'Handy vibriert noch mal',-14,probe='403565',start=.1,dur=.32,weg=.08,pan=-.1)
 A0=T['ausschlag']; wusch(A0+.02,'Ausschläge füllen das Bild',-9,(-.5,.5)); g(a(8,2)+.08,'Doppelmoral',-6,synth='plakette',raum=.1); schlag(a(8,2)+.1,'Schlag darunter',-7,42,.9)
-for i in (0,1): g(a(8,2)+.36+.24*i,f'Karte {i+1}',-11,synth='klatscher',raum=.08,pan=(-.3,.3)[i])
+schlag(a(8,2)+.28,'moral',-8,50,.6)
+for i in range(3): g(a(3,5)+.12+.2*i,f'Staffel {i+1}',-15,synth='plopp',pan=(-.3,0,.3)[i])
 # Warum, Pause
 leise(T['pullover']+.05,'Kamera zurück',-12,(0.,0.)); leise(T['balken']+.08,'Kordeln werden Balken',-12); g(E['balken']-.08,'Pause',-10,synth='schalter')
 for i in (0,1): g(a(10,7)+.02+.12*i,f'Herz {i+1}',-15,synth='plopp',pan=(-.4,.4)[i])
