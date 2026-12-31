@@ -9,7 +9,7 @@ film, ordner = sys.argv[1], sys.argv[2]; schlecht = []
 def sag(name, wert, gut): print(f"{'ok    ' if gut else 'FEHLER'} {name}: {wert}"); schlecht.append(name) if not gut else None
 i = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", film], capture_output=True, text=True, check=True).stdout)
 v = next(s for s in i["streams"] if s["codec_type"] == "video"); sek = float(i["format"]["duration"])
-sag("Format", f"{v['width']}x{v['height']}, {v['r_frame_rate']}, {v.get('color_space')}", (v["width"], v["height"], v["r_frame_rate"], v.get("color_space")) == (1080, 1920, "30/1", "bt709"))
+sag("Format", f"{v['width']}x{v['height']}, {v['r_frame_rate']}, {v.get('color_space')}", (v["width"], v["height"], v.get("color_space")) == (1080, 1920, "bt709") and v["r_frame_rate"] in ("30/1", "60/1")); BPS = int(v["r_frame_rate"].split("/")[0])
 sag("Länge", f"{sek:.2f} s", sek <= 38)
 f = subprocess.run(["ffmpeg", "-v", "error", "-i", film, "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True); sag("Dekodieren", f.stderr.decode()[:200] or "fehlerfrei", not f.stderr)
 a = np.frombuffer(f.stdout, np.uint8).reshape(-1, 480, 270, 3); d = np.array([np.abs(a[k + 1].astype(np.int16) - a[k]).mean() / 2.55 for k in range(len(a) - 1)])
@@ -18,8 +18,8 @@ m = l = e = 0
 for k, x in enumerate(d):
     l = l + 1 if x < 0.02 else 0
     if l > m: m, e = l, k
-sag("Längster Stillstand", f"{m} Bilder bei {e / 30:.1f} s", m <= 6)
-print("       Größte Bildwechsel:", ", ".join(f"{k / 30:.2f} s ({d[k]:.0f} %)" for k in np.argsort(-d)[:6]))
+sag("Längster Stillstand", f"{m} Bilder bei {e / BPS:.1f} s", m <= BPS // 5)
+print("       Größte Bildwechsel:", ", ".join(f"{k / BPS:.2f} s ({d[k]:.0f} %)" for k in np.argsort(-d)[:6]))
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", film, "-af", "ebur128=peak=true", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
 I, P = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)[-1])
 sag("Lautheit", f"{I} LUFS, Spitze {P} dBTP", abs(I + 14) <= 0.5 and P <= -1)

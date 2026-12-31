@@ -220,7 +220,8 @@ class verwandlung:
         k=sanft(seg(u,0,.2)); w=weich(seg(u,.16,.74)); o=weich(seg(u,.66,1))
         if u<.2: s.a(c)
         if u>=1: return s.b(c)
-        d=s.fa*(1-w)+s.fb*w-26*math.sin(math.pi*w)
+        d=(s.fa*(1-w)+s.fb*w).astype(np.float32); q=math.sin(math.pi*w)
+        if q>.02: d=cv2.GaussianBlur(d,(0,0),.5+44*q**.7,borderType=cv2.BORDER_REPLICATE)-34*q  # Tusche fließt rund, ohne Ecken
         if k<1: c.saveLayerAlpha(None,round(255*k)); _tinte(c,d,K); c.restore()
         else: _tinte(c,d,K)
         if o>0: p=sk.Path(); p.addCircle(*s.m,s.r*o); _in(c,p,s.b)

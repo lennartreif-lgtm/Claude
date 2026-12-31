@@ -173,6 +173,17 @@
    }
   },
   {
+   "t": 8.407,
+   "was": "euch wird weggeschnippt",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.7
+   ],
+   "raum": 0.2
+  },
+  {
    "t": 8.487,
    "was": "Strich zeichnet",
    "ziel": -9,

@@ -57,7 +57,7 @@ A2=[(w('FÜR MEINE FREUNDE',760,250),K,a(0,4)),(w('würd ich',420,370,PF),K,a(0,
 LX,LY=940,600
 def theke(c): c.drawRect(sk.Rect.MakeXYWH(-20,1690,W+40,400),pt(0xFFA79F92)); c.drawRect(sk.Rect.MakeXYWH(-20,1690,W+40,46),pt(0xFFCFC6B5)); c.drawLine(-20,1690,W+20,1690,pt(K,9)); c.drawLine(-20,1738,W+20,1738,pt(K,7))
 def kneipe(c,t,neu=0):
-    raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim1',t); pers(c,'ben1',t); theke(c); neu or satz(c,t,A,a(0,3)); neu or satz(c,t,A2); neu and satz(c,t,B,a(1,4)-.2)
+    raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim1',t); pers(c,'ben1',t); theke(c); neu or satz(c,t,A,a(0,3)); neu or satz(c,t,A2); neu and satz(c,t,B,a(1,4)-.25)
 def du(c,t): pers(c,'du1',t)
 def schatz(c,t): pers(c,'schatz1',t)
 B=[(w('KAUM',420,240),K,a(1,0)+.02),(w('küsst',500,390,PF,200),R,KU),(w('DICH JEMAND,',660,570),K,a(1,2))]
@@ -73,10 +73,10 @@ def kuss(c,t):
         if 0<d<1.1: ding(c,'herz',300+(-90,75,0)[k]+12*math.sin(d*3+k),1075-(150,190,250)[k]*d,.32*aus(d/.3),8*math.sin(d*3+k),1-seg(d,.7,1.05))
 def paar1(c,t,x=1): du(c,t); x and schatz(c,t); kuss(c,t)
 def liebe(c,t,vorn=True):
-    raum(c,SAND); herzding(c,t); g=ein((t-V0)/.45)*900
+    raum(c,SAND); herzding(c,t); g=ein((t-V0+.06)/.27)*900
     if vorn: c.save(); c.translate(-g,0); paar1(c,t); c.restore()
     vorn and satz(c,t,C,V0)
-def liebe_ohne(c,t): raum(c,SAND); g=ein((t-V0)/.45)*900; c.save(); c.translate(-g,0); paar1(c,t); c.restore(); satz(c,t,C,V0)
+def liebe_ohne(c,t): raum(c,SAND); g=ein((t-V0+.06)/.27)*900; c.save(); c.translate(-g,0); paar1(c,t); c.restore(); satz(c,t,C,V0)
 # ---------- 4 Chat ----------
 TX,TY,TH=490,900,1420; TS=TH/H; BL=sk.Rect.MakeLTRB(250,1010,990,1330); ANT=wort('Wir',170,300,1105,0,PF),wort('schauen mal.',92,300,1238,0); FR=wort('Kommst du',92,140,610,0),wort('am Freitag?',92,140,730,0); BEN=wort('Ben',76,260,240,0)
 def antwort(c): [c.drawPath(r.path,pt(HELL)) for r in ANT]
@@ -92,7 +92,12 @@ def zubild(c,f): c.save(); c.translate(TX,TY); c.scale(TS,TS); c.translate(-W/2,
 _p=lambda x,y:(TX+(x-W/2)*TS,TY+(y-H/2)*TS); BR=sk.Rect.MakeLTRB(*_p(BL.left(),BL.top()),*_p(BL.right(),BL.bottom()))
 # ---------- 5 gefragt ----------
 F=[(w('ICH HAB',420,270),P,a(2,3)),(w('dich',520,450,PF,330),HELL,a(2,5)+.05,1),(w('GEFRAGT',620,660),P,a(2,6))]; F2=[(w('NICHT',520,330),P,a(2,7)+.02),(w('euch',560,550,PF,330),HELL,a(2,8)+.05,1)]
-def gefragt(c,t): raum(c,R); o=ein((t-T['strich'])/.45); c.save(); c.translate(0,900*o); pers(c,'frag',t); c.restore(); satz(c,t,F,a(2,7)-.14); satz(c,t,F2,T['strich'])
+def euch(c,t):
+    d=t-T['strich']+.1  # das Wort wird aus dem Bild geschnippt
+    if d<=0: return satz(c,t,F2[1:])
+    q=d/.3
+    if q<1: b=F2[1][0].path.getBounds(); c.save(); c.translate(b.centerX()+1050*q*q+60*q,b.bottom()+70*q*q); c.rotate(38*q*q); c.translate(-b.centerX(),-b.bottom()); c.drawPath(F2[1][0].path,pt(HELL)); c.restore()
+def gefragt(c,t): raum(c,R); o=ein((t-T['strich'])/.45); c.save(); c.translate(0,900*o); pers(c,'frag',t); c.restore(); satz(c,t,F,a(2,7)-.14); satz(c,t,F2[:1],T['strich']); euch(c,t)
 # ---------- 6 Sofa ----------
 def _rr(c,l,o,r,u,q,f): z=sk.Rect.MakeLTRB(l,o,r,u); c.drawRoundRect(z,q,q,pt(f)); c.drawRoundRect(z,q,q,pt(K,12))
 def paar(c,t): _rr(c,60,1290,920,1990,90,G); pers(c,'paar2',t); pers(c,'paar1',t); [_rr(c,l,1560,l+170,2000,70,0xFFA79F92) for l in (-10,820)]
