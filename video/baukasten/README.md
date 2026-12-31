@@ -34,4 +34,17 @@ Start: `bash baukasten/einrichten.sh ORDNER`, dann `bash baukasten/ebenen.sh`, M
 | tinte | Tropfen wird zum Fleck, darin die neue Szene | Grund, ernster Teil |
 | bleibt | Gegenstand steht, die Welt dahinter wechselt | leerer Stuhl, Leitmotiv |
 
+## Verwandlungen (zweite Reihe, zuerst nehmen)
+
+Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutlich kreativer und cleanere Sachen passieren". Darum hier: Ein Gegenstand der Szene wird selbst zur nächsten Szene, und die Verwandlung erzählt die Zeile mit. Vorlage: `freunde.py`.
+
+| Name | Was passiert | Erzählt |
+|---|---|---|
+| kulisse | Die Welt kippt als Pappwand um, die Person bleibt stehen | etwas war nur Fassade |
+| zeiger | Der Uhrzeiger wird so lang wie das Bild und fegt herum | Zeit vergeht |
+| verwandlung | Gegenstand wird zu Tusche und fließt in einen anderen | aus A wird B |
+| blase | Sprechblase wächst und ist die nächste Szene | ein Satz und seine Folge |
+| strich | Bodenlinie zeichnet die nächste Szene mit einem Strich, dann füllt sie sich | Ausrede wird sichtbar |
+| falten | Szene wird zweimal gefaltet und ist das Handy in der Hand | Rückblick |
+
 Zum schnellen Rendern Szenen mit `ebene(f, name)` einfrieren, außer bei `buchstabe` (starke Vergrößerung).

@@ -236,7 +236,7 @@ def blase(c,u,alt,neu,rect,rad=60,inhalt=None,farbe=R):
 class strich:
     """Die Bodenlinie löst sich, zeichnet mit einem Strich die Umrisse der nächsten Szene, dann wächst die Farbe aus der Zeichnung heraus"""
     def __init__(s,ding,boden=1500):
-        m=maske(ding); s.f=feld(m); s.t=float(s.f.min()); k=max(cv2.findContours((m>127).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len)[:,0,:].astype(np.float32)*2
+        m=maske(ding); s.f=feld(m); s.g=cv2.GaussianBlur(s.f,(0,0),26); s.y=np.repeat((np.arange(H//2,dtype=np.float32)*2)[:,None],W//2,1); s.o=float(s.y[s.f<0].min()); k=max(cv2.findContours((m>127).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len)[:,0,:].astype(np.float32)*2
         k=k[k[:,1]<H-6]; n=len(k); j=int(np.argmax(np.hypot(*(np.roll(k,1,0)-k).T))); k=np.roll(k,-j,0); w=np.ones(15)/15; e=np.pad(k,((7,7),(0,0)),'edge'); k=np.stack([np.convolve(e[:,i],w,'valid') for i in (0,1)],1)[::5]
         if k[0][0]<k[-1][0]: k=k[::-1]
         p=sk.Path(); p.moveTo(-40,boden); p.lineTo(W-160,boden); p.cubicTo(W+130,boden,W+120,H-30,*map(float,k[0])); [p.lineTo(float(a),float(b)) for a,b in k[1:]]; s.p=p; s.m=sk.PathMeasure(p,False); s.l=s.m.getLength()
@@ -244,8 +244,9 @@ class strich:
         if u<=0: return alt(c)
         if u>=1: return neu(c)
         alt(c); z=mix(0,s.l,sanft(seg(u,0,.6))); a=mix(0,s.l,sanft(seg(u,.12,.60))*.42); a=min(a,s.l*.42); q=sk.Path(); s.m.getSegment(min(a,z),z,q,True)
-        i=seg(u,.52,.76); o=ein(seg(u,.68,1)); d=mix(s.t,0,sanft(i)) if o<=0 else 2300*o
-        if i>0: durch(c,s.f-d,neu)
+        i=sanft(seg(u,.46,.76)); o=ein(seg(u,.68,1)); f=np.maximum(s.f,mix(H+20,s.o-20,i)-s.y)
+        if o>0: f=np.minimum(f,(s.f*(1-min(1,o*9))+s.g*min(1,o*9))-2300*o)
+        if i>0: durch(c,f,neu)
         if u<.8: g=pt(farbe if o<=0 else K,mix(6,11,min(1,u*8))); g.setAlphaf(1-seg(u,.7,.8)); c.drawPath(q,g)
 def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
     """Die ganze Szene wird zweimal gefaltet und ist am Ende das Handy (oder der Brief) in der nächsten. ziel=(x,y,hoehe,drehung), karte(c) malt es in 1080 x 1920"""
@@ -260,7 +261,7 @@ def falten(c,u,alt,neu,ziel,karte,rueck=HELL):
         c.drawPath(p,pt(K,9)); c.restore()
     szene=lambda p:_in(c,p,alt); papier=lambda p:c.drawPath(p,pt(rueck))
     if b<1 and e<.5:
-        voll=sk.Path(); voll.addRect(sk.Rect.MakeLTRB(0,0,W,H/2 if a>.5 else mix(H,H/2,a*2))); _schatten(c,voll,0,24,40,.45*min(1,u*8))
+        voll=sk.Path(); voll.addRect(sk.Rect.MakeLTRB(0,0,W*(1-min(.5,b)),H/2 if a>.5 else mix(H,H/2,a*2))); _schatten(c,voll,0,24,40,.45*min(1,u*8))
     if a<1:
         tafel(0,0,W,H/2,1,1,0,0,szene,0); k=math.cos(math.pi*a)
         tafel(0,H/2,W,H,1,k if abs(k)>.004 else .004,0,H/2,szene if k>0 else papier,.28*math.sin(math.pi*a))
