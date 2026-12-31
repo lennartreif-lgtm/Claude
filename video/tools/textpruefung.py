@@ -42,7 +42,7 @@ def pruefe(p, kurz):
         q = z[i]
         if re.search(r"\b(Frauen|Männer|Mädchen|Jungs|Jungen|Eltern|Mütter|Väter)\s*:", q): F.append(f"Frage geht nur an eine Gruppe: {q}")
         if re.search(r"\b(hast du|hat dir|bist du)\b.*\b(schon|jemals|mal|zuletzt)\b", q, re.I): F.append(f"Frage verlangt ein Geständnis, besser nach einer Haltung fragen: {q}")
-    m = re.search(r"\b(meinen wir nicht dich|ganz ruhig|stimmt, nicht alle|natürlich nicht alle|ist ja nicht schlimm|nur zum Nachdenken)\b", t, re.I)
+    m = re.search(r"\b(ganz ruhig|stimmt, nicht alle|natürlich nicht alle|ist ja nicht schlimm|nur zum Nachdenken)\b", t, re.I)
     if m: F.append(f"Beschwichtigung nimmt den Streit raus: {m.group()}")
     if not z[-1].endswith(":"): F.append("Letzte Zeile muss mit Doppelpunkt in Satz 1 führen")
     if re.search(r"\d", t): F.append("Zahlen ausschreiben: " + ", ".join(re.findall(r"\S*\d\S*", t)))

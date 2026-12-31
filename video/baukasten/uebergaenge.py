@@ -1,7 +1,7 @@
 """Übergänge. Jeder wächst aus einem Gegenstand. Aufruf: NAME(c, u, alt, neu, ...), u läuft gleichmäßig von 0 bis 1, alt(c) und neu(c) malen die Szenen.
 Die Kurven sitzen in den Übergängen. Bei u 0 steht genau alt, bei u 1 genau neu. Empfohlene Dauer steht in DAUER."""
 from ci import *
-DAUER=dict(zuendschnur=1.5,handy=.65,wischkarte=.7,muenze=.85,schwapp=.9,rauch=.8,riss=.7,schere=1.,blatt=.8,buchstabe=.7,tinte=.8,bleibt=.6,kulisse=1.05,zeiger=1.1,verwandlung=.95,blase=.65,strich=1.35,falten=1.25)
+DAUER=dict(zuendschnur=1.5,handy=.65,wischkarte=.7,muenze=.85,schwapp=.9,rauch=.8,riss=.7,schere=1.,blatt=.8,buchstabe=.7,tinte=.8,bleibt=.6,kulisse=1.05,zeiger=1.1,verwandlung=.95,blase=.65,strich=1.35,falten=1.25,hinein=.9,kreise=.75,ausschlag=.7,pullover=.8,balken=.95,tueren=.8,lichtkegel=1.05)
 def _in(c,p,f):
     c.save(); c.clipPath(p,doAntiAlias=True); f(c); c.restore()
 def _schatten(c,p,x=0,y=10,s=18,a=.35): c.save(); c.translate(x,y); c.drawPath(p,sk.Paint(AntiAlias=True,Color4f=sk.Color4f(.1,.09,.08,a),MaskFilter=sk.MaskFilter.MakeBlur(sk.kNormal_BlurStyle,s))); c.restore()
@@ -276,4 +276,64 @@ def telefon(c,x,y,h,dreh,inhalt):
     c.save(); c.translate(x,y); c.rotate(dreh); s=h/H; c.scale(s,s); c.translate(-W/2,-H/2); telefon_flach(c,inhalt); c.restore()
 def telefon_flach(c,inhalt):
     p=sk.Path(); p.addRoundRect(sk.Rect.MakeWH(W,H),150,150); c.drawPath(p,pt(K)); q=sk.Path(); q.addRoundRect(sk.Rect.MakeLTRB(44,44,W-44,H-44),112,112); _in(c,q,inhalt); c.drawRoundRect(sk.Rect.MakeXYWH(W/2-130,84,260,56),28,28,pt(K))
-ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten)}
+def _loglin(a,b,u): return a*(b/a)**u
+def hinein(c,u,alt,neu,ziel,inhalt):
+    """Kamera fährt ins Handy, sein Bildschirm wird die nächste Szene. alt malt die Szene ohne Handy, ziel=(x,y,hoehe,drehung), inhalt(c) ist der alte Bildschirm, er wird nach oben weggewischt"""
+    q=weich(u); x,y,h,dr=ziel; z=_loglin(h/H,1,q); cx,cy=mix(x,W/2,q),mix(y,H/2,q); g=z*H/h
+    if q<.98: c.save(); c.translate(cx,cy); c.rotate(-dr*q); c.scale(g,g); c.translate(-x,-y); alt(c); c.restore()
+    c.save(); c.translate(cx,cy); c.rotate(dr*(1-q)); c.scale(z,z); c.translate(-W/2,-H/2); r=mix(0,70,q); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(-r,-r,W+r,H+r),150,150); q0=sk.Path(); b=mix(44,-62,q); e=mix(112,60,q); q0.addRoundRect(sk.Rect.MakeLTRB(b,b,W-b,H-b),e,e)
+    c.drawPath(p,pt(K)); w=weich(seg(u,.12,.8))
+    def beide(k): k.save(); k.translate(0,-H*w); inhalt(k); k.restore(); k.save(); k.translate(0,H*(1-w)); neu(k); k.restore()
+    _in(c,q0,beide); i=1-seg(u,.5,.75)
+    if i>0: g=pt(K); g.setAlphaf(i); c.drawRoundRect(sk.Rect.MakeXYWH(W/2-130,84,260,56),28,28,g)
+    c.restore()
+def kreise(c,u,alt,neu,stellen,r):
+    """Leere Kreise wachsen zusammen, in ihnen steht die neue Szene. stellen: [(x,y), ...]"""
+    if u>=1: return neu(c)
+    alt(c)
+    if u<=0: return
+    q=ein(seg(u,.12,1))**.8; a=.10*math.sin(math.pi*seg(u,0,.2)); R_=r*(1-a)+1750*q; p=sk.Path()
+    for i,(x,y) in enumerate(stellen): k=sk.Path(); k.addCircle(x,y,R_); p=sk.Op(p,k,sk.kUnion_PathOp) if i else k
+    _in(c,p,neu); g=pt(K,12); g.setAlphaf(1-seg(u,.75,1)); c.drawPath(p,g)
+def ausschlag(c,u,alt,neu,balken,farbe=R):
+    """Die Ausschläge einer Sprachnachricht wachsen aus der Blase, bis sie das ganze Bild füllen. balken: [(x,y,halbe Höhe,breite), ...]"""
+    if u>=1: return neu(c)
+    alt(c); n=len(balken)
+    if u<=0: return
+    for i,(x,y,h,b) in enumerate(balken):
+        v=abs(i/(n-1)-.5)*2*.22; q=weich(seg(u,v,v+.62)); d=weich(seg(u,.42,.95)); X=mix(x,W*(i+.5)/n,q); B=mix(b,W/n+12,d); hh=h*(1+.25*math.sin(math.pi*seg(u,0,.2)))+(H*1.1)*q**1.6; c.drawRoundRect(sk.Rect.MakeLTRB(X-B/2,y-hh,X+B/2,y+hh),B/2*(1-d),B/2*(1-d),pt(farbe))
+    if u>.9: c.saveLayerAlpha(None,round(255*seg(u,.9,1))); neu(c); c.restore()
+def pullover(c,u,alt,neu,x,y,z=8.5,farbe=R):
+    """Das Rot des ganzen Bildes war nur der Pullover: Die Kamera fährt zurück, bis die Person dasteht. x, y: Stelle auf dem Stoff"""
+    if u<=0: return alt(c)
+    q=aus(seg(u,.04,1))*.35+weich(seg(u,.04,1))*.65; s=_loglin(z,1,q); cx,cy=mix(W/2,x,q),mix(H/2,y,q)
+    c.save(); c.translate(cx,cy); c.scale(s,s); c.translate(-x,-y); neu(c); c.restore()
+    if u<.16: g=pt(farbe); g.setAlphaf(1-seg(u,.04,.16)); c.drawRect(sk.Rect.MakeWH(W,H),g)
+def balken(c,u,alt,neu,kordeln,ziele,farbe=R):
+    """Zwei Kordeln am Pullover werden die zwei Balken eines Pausezeichens. kordeln, ziele: je zwei sk.Rect"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    q=weich(u); m=((kordeln[0].centerX()+kordeln[1].centerX())/2,(kordeln[0].centerY()+kordeln[1].centerY())/2); t=((ziele[0].centerX()+ziele[1].centerX())/2,(ziele[0].centerY()+ziele[1].centerY())/2); g=_loglin(1,ziele[0].height()/kordeln[0].height(),q); cx,cy=mix(m[0],t[0],q),mix(m[1],t[1],q)
+    c.save(); c.translate(cx,cy); c.scale(g*(1+.6*q),g*(1+.6*q)); c.translate(-m[0],-m[1]); alt(c); c.restore()
+    f=seg(u,.38,.72)
+    if f>0: a=pt(farbe); a.setAlphaf(sanft(f)); c.drawRect(sk.Rect.MakeWH(W,H),a)
+    for k,z in zip(kordeln,ziele):
+        x,y=cx+(k.centerX()-m[0])*g,cy; b=mix(k.width()*g,z.width(),q); h=k.height()*g; x=mix(x,z.centerX(),q); r=sk.Rect.MakeLTRB(x-b/2,y-h/2,x+b/2,y+h/2); e=mix(b/2,44,q); a=seg(u,.02,.2); l=pt(HELL); l.setAlphaf(a); c.drawRoundRect(r,e,e,l); l=pt(K,mix(5,14,q)); l.setAlphaf(a); c.drawRoundRect(r,e,e,l)
+    if u>.72: c.saveLayerAlpha(None,round(255*sanft(seg(u,.72,1)))); neu(c); c.restore()
+def tueren(c,u,alt,innen,rects):
+    """Zwei Fenster gehen auf wie Schiebetüren und werden zusammen das ganze Bild. innen(c,i) malt, was in Fenster i steht"""
+    alt(c); q=weich(u); z=(sk.Rect.MakeLTRB(-20,-20,W/2,H+20),sk.Rect.MakeLTRB(W/2,-20,W+20,H+20))
+    for i,(r,e) in enumerate(zip(rects,z)):
+        n=sk.Rect.MakeLTRB(*(mix(a,b,q) for a,b in zip((r.left(),r.top(),r.right(),r.bottom()),(e.left(),e.top(),e.right(),e.bottom())))); p=sk.Path(); p.addRoundRect(n,44*(1-q),44*(1-q)); _in(c,p,lambda k:innen(k,i,q)); g=pt(K,14); g.setAlphaf(1-seg(u,.7,1)); c.drawPath(p,g)
+def lampe(c,x,y,an=1.):
+    c.drawLine(x,-1000,x,y,pt(K,7)); p=sk.Path(); p.moveTo(x-34,y); p.lineTo(x+34,y); p.lineTo(x+92,y+92); p.lineTo(x-92,y+92); p.close(); c.drawCircle(x,y+98,26,pt(HELL)); c.drawCircle(x,y+98,26,pt(K,7)); c.drawPath(p,pt(K))
+def lichtkegel(c,u,alt,neu,x,y,lx=0):
+    """Eine Lampe kommt herunter, geht an, und ihr Licht öffnet sich über das ganze Bild. x, y: Lampe, die auch in neu genau dort hängt"""
+    if u>=1: return neu(c)
+    alt(c); q=aus(seg(u,0,.38)); Y=y-900*(1-q)-10*feder(seg(u,.3,1)*.8,22,7); w=.30*aus(seg(u,.36,.46))+(math.pi-.30)*ein(seg(u,.5,1))**.75
+    if w>0:
+        p=sk.Path(); L=2600; o=y+92; p.moveTo(x-84,o); n=40
+        for i in range(n+1): a=math.pi/2+w-2*w*i/n; p.lineTo(x+(84 if i>n/2 else -84)*(1-seg(u,.8,1))+L*math.cos(a),o+L*math.sin(a))
+        p.lineTo(x+84,o); p.close(); _in(c,p,neu)
+    lampe(c,x,Y)
+ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel)}
