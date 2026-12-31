@@ -203,13 +203,17 @@ def notdienst(c,t):
 X1=[(w('VERGEBEN UND',720,250),K,a(12,0)),(w('trotzdem',620,400,PF),R,a(12,2)),(w('NOCH DA?',480,530),K,a(12,3))]; X2=[(w('FÜR DICH WÜRDEN',760,250),K,a(12,5)),(w('wir',310,400,PF,250),R,a(12,8),1),(w('STERBEN.',560,600),K,a(12,9))]; X3=[(w('DAS NÄCHSTE MAL',760,270),K,a(13,3)),(w('sagst',480,430,PF,240),R,a(13,6))]
 def ende(c,t):
     raum(c,P); ue.lampe(c,LX,LY); pers(c,'tim5',t); pers(c,'ben5',t); o=ein((t-s13-.05)/.5)
-    theke(c); satz(c,t,X1,a(12,5)-.15); satz(c,t,X2,s13-.05); satz(c,t,X3,GES-.2)
+    theke(c); satz(c,t,X1,a(12,5)-.15); satz(c,t,X2,s13-.05); satz(c,t,X3,GES-.31); satz(c,t,[(A[0][0],A[0][1],GES+A[0][2])])
     if o<1: c.save(); c.translate(-460*o,0); pers(c,'schatz5',t); c.restore()
     pers(c,'du5',t)
 _v={}
 def V_(n,f):
     if n not in _v: _v[n]=f()
     return _v[n]
+def fahrt(c,t,v,b,f):
+    """Kamera atmet je Szene kaum merklich, an beiden Enden steht sie genau auf Anfang, damit der Übergang passt"""
+    p=max(0,min(1,(t-v)/(b-v))); d=min(.026,.011*(b-v)); z=1+d*math.sin(math.pi*p); m=300*d
+    c.save(); c.translate(540+m*math.sin(2*math.pi*p),960); c.scale(z,z); c.translate(-540,-960); f(); c.restore()
 def alles(c,t):
     t=min(max(t,0),GES)
     for n in T:
@@ -231,9 +235,11 @@ def alles(c,t):
             if n=='tueren': return ue.tueren(c,u,lambda k:pause(k,t,True),lambda k,i,q:innen(k,i,q,t),BK) or satz(c,t,U1)
             if n=='lichtkegel': return ue.lichtkegel(c,u,A_(lambda k:notdienst(k,t)),N_(lambda k:ende(k,t)),LX,LY)
     S=(('schwapp',lambda:(kneipe(c,t),paar1(c,t,0))),('kulisse',lambda:(kneipe(c,t,1),paar1(c,t))),('verwandlung',lambda:liebe(c,t)),('blase',lambda:(raum(c,SAND),tel(c,t))),('strich',lambda:gefragt(c,t)),('falten',lambda:stress(c,t)),('hinein',lambda:folg(c,t)),('kreise',lambda:enge(c,t)),('riss',lambda:wir(c,t)),('ausschlag',lambda:nacht(c,t)),('pullover',lambda:doppel(c,t)),('balken',lambda:warum(c,t)),('tueren',lambda:pause(c,t)),('lichtkegel',lambda:notdienst(c,t)))
+    v=0
     for n,f in S:
-        if t<T[n]: return f()
-    ende(c,t)
+        if t<T[n]: return fahrt(c,t,v,T[n],f)
+        v=E[n]
+    fahrt(c,t,v,GES,lambda:ende(c,t))
 proben=lambda t:20 if any(T[n]-.01<t<E[n]+.01 for n in T) else 6
 if __name__=='__main__':
     q=sys.argv
