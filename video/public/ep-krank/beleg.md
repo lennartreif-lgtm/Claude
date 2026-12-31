@@ -6,4 +6,4 @@ Weitere Zahlen derselben Umfrage: unter 30 Jahren (400 Befragte) 79 % (11, 34, 3
 Grenze: arbeitsfähig heißt nicht gesund. „Blau“, „faul“ und „kein Bock“ stehen nur im Vorwurf an „du“, nie als Ergebnis der Umfrage. Gründe laut Seite 43: Arbeit zu viel 31, kleine Beschwerden vorbeugen 31, keine Motivation 29 %.
 Zeile 9 ist eigener Gedanke, keine Quelle ins Bild.
 
-Zeile 5 (31.12., YouTube-Auswertung): Aus 1.122 gelesenen Kommentaren unter vier Videos zum Krankmelden ist „zu viel Arbeit, zu wenig Leute“ die Ausrede mit den meisten Likes (1.439, 1.342, 1.157, 778). „Überstunden“ kam einmal vor, deshalb getauscht. „für drei“ und „für sechs“ sind Redensarten, keine Statistik.
+Zeile 5 (31.12., YouTube-Auswertung): Aus 1.122 gelesenen Kommentaren unter vier Videos zum Krankmelden ist „zu viel Arbeit, zu wenig Leute“ die Ausrede mit den meisten Likes (1.439, 1.342, 1.157, 778). „Überstunden“ kam einmal vor, deshalb getauscht. „für drei“ und „fehlen drei“ sind Redensarten, keine Statistik.
