@@ -54,3 +54,5 @@ Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. D
 2. autor schreibt zwei Fassungen, der regisseur wählt eine und prüft alle 15 Punkte.
 3. Ein zweiter, frischer regisseur liest den Text einmal ohne Vorwissen und erzählt ihn in einem Satz nach. Gelingt das nicht, geht er zurück.
 4. Der Nutzer bekommt einen Text, fertig und vollständig. Ziel: höchstens eine Änderungsrunde. Jede Änderung von ihm wird am selben Tag ein Punkt dieser Liste oder schärft einen vorhandenen.
+
+- Schluss (Nutzer, 31.12.2026, zu #18): Nach der Erklärung ein letzter persönlicher Angriff, der an eine Person vom Anfang anknüpft (Freundin aus Satz zwei, am Ende die Blumen für sie). Er darf die Schlussfrage ersetzen, dann steht die Frage im angepinnten Kommentar.

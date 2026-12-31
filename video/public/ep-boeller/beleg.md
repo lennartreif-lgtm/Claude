@@ -62,3 +62,5 @@ Rekord: 667 Hunde am 31.12.2022 und 1.1.2023, normal 88 am Tag (TASSO, 04.01.202
 
 ## Im Bild weggelassen (30.12.2026)
 192 Mio. Euro Umsatz (VPI): Die Mitteilung auf presseportal.de war aus der Sitzung nicht zu öffnen. Im Video laufen nur Münzen, keine Zahl.
+
+31.12.2026, Fassung 10: Schlussfrage „Noch eine Ausrede oder einfach scheißegal?“ auf Wunsch des Nutzers ersetzt durch „Dann verballer halt dein Scheißgeld, statt deiner Freundin mal Blumen zu kaufen.“ (seine Worte: "dann gibt ein Scheißgeld lieber für dumme Sachen aus ... und dann auf die persönliche Ebene zu gehen"). Bild: Böller knallt, Fünfziger fliegen heraus, der Strauß in der Hand ist nur gestrichelt.

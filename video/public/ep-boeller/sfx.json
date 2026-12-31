@@ -641,21 +641,29 @@
    "raum": 0.2
   },
   {
-   "t": 34.598,
-   "was": "NOCH EINE AUSREDE?",
-   "ziel": -11,
-   "synth": "stempel",
-   "pan": -0.2
+   "t": 34.233,
+   "was": "Zündschnur zischt",
+   "ziel": -16,
+   "probe": "402238",
+   "start": 0.12,
+   "dur": 0.5,
+   "weg": 0.05,
+   "pan": 0.3
   },
   {
-   "t": 35.698,
-   "was": "SCHEISSEGAL?",
-   "ziel": -9,
-   "synth": "stempel",
-   "pan": 0.2
+   "t": 34.733,
+   "was": "Böller verballert das Geld",
+   "ziel": -5,
+   "probe": "422079",
+   "dur": 1.1,
+   "weg": 0.7,
+   "pan": 0.3,
+   "raum": 0.12,
+   "hp": 50,
+   "duck": 1
   },
   {
-   "t": 35.698,
+   "t": 34.733,
    "was": "Schlag darunter",
    "ziel": -11,
    "synth": "boom",
@@ -665,20 +673,45 @@
    }
   },
   {
-   "t": 36.833,
+   "t": 34.983,
+   "was": "Scheine segeln",
+   "ziel": -18,
+   "probe": "389458",
+   "pan": [
+    0.3,
+    -0.3
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 36.794,
+   "was": "der Strauß, den es nicht gibt",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": 0.3
+  },
+  {
+   "t": 37.9,
    "was": "Folgen-Karte",
    "ziel": -17,
    "synth": "plopp"
   },
   {
-   "t": 36.993,
+   "t": 38.05,
+   "was": "neuer Böller",
+   "ziel": -15,
+   "synth": "klatscher",
+   "pan": 0.3
+  },
+  {
+   "t": 38.06,
    "was": "Feuerzeug in die andere Hand",
    "ziel": -20,
    "synth": "klatscher",
    "pan": -0.1
   },
   {
-   "t": 37.106,
+   "t": 38.189,
    "was": "Ausreden weggewischt",
    "ziel": -16,
    "probe": "389458",
@@ -689,7 +722,7 @@
    "raum": 0.2
   },
   {
-   "t": 37.336,
+   "t": 38.419,
    "was": "Tippen auf Folgen",
    "ziel": -13,
    "treffer": 3.12,
@@ -700,14 +733,14 @@
    "pan": 0.0
   },
   {
-   "t": 37.947,
+   "t": 39.047,
    "was": "Feuerzeug",
    "ziel": -13,
    "synth": "schalter",
    "pan": -0.35
   },
   {
-   "t": 38.036,
+   "t": 39.119,
    "was": "zieht wieder NUR EINMAL",
    "ziel": -12,
    "synth": "klatscher",
