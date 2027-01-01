@@ -1,6 +1,6 @@
 [provokation] Halt deine Fresse mit „Bekommst du noch, Bruder.“
 [provokation] Das sagst du seit August.
-[provokation] Wenn du dir was leihst, gib es von selbst zurück. Sonst bist du menschlich pleite.
+[provokation] Wenn du dir was leihst, gib es von selbst zurück. Sonst ist dein Charakter im Dispo.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Nimm im Laden was mit und sag: „Bekommst du noch, Bruder.“ Dann kommt die Polizei.
 [provokation] Bei mir machst du genau das. Und wenn ich nachfrage, bin ich geizig.
