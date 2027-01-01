@@ -2,6 +2,25 @@
 
 Zusammengezogen aus allen Rückmeldungen des Nutzers. Der autor füllt sie vor der Abgabe aus, der regisseur prüft jeden Punkt einzeln und schreibt die Textzeile dahinter, die ihn erfüllt. Fehlt ein Punkt, sieht der Nutzer den Text nicht.
 
+## Erfolgsprobe: was die großen Videos gemeinsam haben (ab 01.01.2027, vor allem anderen prüfen)
+
+Nutzer, 01.01.2027: "wichtig ist ja, dass du die Erkenntnis aus den großen Videos hast, warum die viral gegangen sind, und dass du das auf die zukünftigen Videos überträgst."
+
+Textvergleich von zwölf Videos. Alle vier über 45.000 Aufrufe (#8 Tiere, #15 Fremdgehen, #17 Nicht alle Männer, #18 Böller) erfüllen die ersten drei Punkte zusammen, kein kleines tut das. Muss erfüllt sein, zu jedem Punkt die Textzeile nennen:
+
+1. Ein kurzer Satz, den Leute stolz über sich sagen, höchstens sieben Wörter, steht wörtlich in Zeile 1. (#19 und #20 hatten ihn nicht.)
+2. Jemand anderes hat den Schaden, und man sieht ihn: das Schwein, der Partner, der "Ich lieb dich" schreibt, die Freundin, die zitternd heimkommt, der Verletzte daneben. (#9, #10 und #16 schaden im Text vor allem einem selbst oder niemandem.)
+3. Der Angriff hält bis kurz vor Schluss. Kein Mitleid mit dem Täter in der Mitte. (#10 "Weil du dich unsichtbar fühlst", #11 "vermisst du plötzlich alles".)
+
+Soll erfüllt sein, unterscheidet aber nicht so sauber:
+
+4. Darüber wird schon gestritten, bevor das Video läuft. Je weniger das stimmt, desto größer muss der Schaden aus Punkt 2 sein.
+5. Partner oder Freundin kommt vor (#15, #17, #18).
+6. Der Geschädigte kann es jemandem schicken: "das bist du".
+
+Messwerte danach: Schnitt mindestens 17 s, geteilt über 17 je 1.000 (#15, #17, #18).
+Grenze: nachträglich aus wenigen Videos gelesen, also eine begründete Vermutung. #21 und #22 sind die ersten Proben. Liegt ein Video mit allen drei Pflichtpunkten nach 48 h unter 5.000 Aufrufen, wird die Liste überarbeitet.
+
 ## Zuerst prüfen: Stand 30.12.2026 (Nutzer: "dass wir nicht 20 mal den Text aktualisieren müssen")
 
 Geht den älteren Punkten unten vor. Vorlage ist `video/public/ep-boeller/sprechtext_final.txt`. Jede Zeile muss alle sieben Fragen bestehen, sonst sieht der Nutzer den Text nicht.

@@ -44,3 +44,5 @@ Test 3, Ergebnis (Bindungskurve #17, 25,3 h, aus dem Screenshot abgelesen, etwa 
 01.01.2027, 13:34 Uhr, Test 6 eingeschränkt: #18 8,7 Follower je 1.000 (802 von 92.600), #16 mit demselben Folg-Satz nur 3,8 (19 von 5.066). Der Satz in der Mitte bleibt, weil beide über #15 (2,0) und #17 (2,1) liegen. Die 8,7 kommen aber auch vom Thema und dürfen nicht als Normalwert gelten.
 
 01.01.2027, #21: Der Nutzer hat die Frage „Männer oder Frauen?“ als Abstimmung gestellt statt als Kommentar. Erster Einsatz. Beim Kommentarwert von #21 mitdenken: Wer abstimmt, schreibt vielleicht nichts mehr. Stimmen beim nächsten Screenshot miterfassen.
+
+| 8 | #21, #22 | Erfolgsprobe (TEXT_CHECKLISTE.md): stolzer Satz, sichtbarer Schaden bei jemand anderem, Angriff bis kurz vor Schluss | über 5.000 Aufrufe nach 48 h, Schnitt mindestens 17 s, geteilt über 17 je 1.000 | offen |
