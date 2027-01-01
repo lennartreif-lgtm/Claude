@@ -4,10 +4,9 @@
 [provokation] „Bin grad pleite.“ Du postest Sushi. Ich ess Nudeln.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] „Sind doch nur paar Euro.“ Dann zahl.
-[staunen] Sieben von zehn Leuten ist es unangenehm, einen Freund an seine Schulden zu erinnern.
 [provokation] Du schickst PayPal-Anfragen für Pommes. Will ich mein Geld, bin ich geizig. Das ist Doppelmoral.
+[staunen] Sieben von zehn Leuten ist es unangenehm, einen Freund an seine Schulden zu erinnern.
 [frage] Warum tust du das?
-[staunen] Weil du weißt, dass ich irgendwann aufgebe.
-[provokation] Nächstes Mal flieg ich mit. Ich zahl ja eh.
+[staunen] Weil du genau weißt, dass mir das peinlich ist. Davon lebst du.
 [provokation] Wer wirklich pleite ist, fliegt nicht nach Ibiza.
 [provokation] Und bevor du das nächste Mal sagst:
