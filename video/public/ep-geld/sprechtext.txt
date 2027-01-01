@@ -3,8 +3,8 @@
 [provokation] Wenn du dir was leihst, gib es von selbst zurück. Sonst ist dein Charakter im Dispo.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Nimm im Laden was mit und sag: „Bekommst du noch, Bruder.“ Dann kommt die Polizei.
-[provokation] Bei mir machst du genau das. Und wenn ich nachfrage, bin ich geizig.
-[provokation] Aber für deine drei Euro schickst du sofort PayPal. Das ist Doppelmoral.
+[provokation] Bei mir sagst du genau das. Und wenn ich nachfrage, bin ich geizig.
+[provokation] Aber schulde ich dir drei Euro, kommt sofort eine PayPal-Anfrage. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.
 [provokation] Bist du pleite, sag es. Aber nenn mich nicht Bruder, wenn du mich beklaust.
