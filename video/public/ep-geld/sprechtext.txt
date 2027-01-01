@@ -1,11 +1,11 @@
-[provokation] Halt deine Fresse mit „Sag doch, wenn du dein Geld willst.“
-[provokation] Sag das mal im Laden und lauf raus. Dann bist du ein Dieb.
-[provokation] Bei mir bist du schlimmer. Ein Dieb nennt mich nicht Bruder.
-[provokation] Ich soll betteln. Um mein eigenes Geld.
+[provokation] Halt deine Fresse mit „Bekommst du noch, Bruder.“
+[provokation] Das sagst du seit August.
+[provokation] Wer sich was leiht, gibt es zurück, ohne dass einer fragen muss. Sonst bist du ein Bastard.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] „Voll vergessen.“ Ibiza hast du nicht vergessen.
-[provokation] Du schickst PayPal-Anfragen für drei Euro. Frag ich nach hundert, bin ich geizig. Das ist Doppelmoral.
+[provokation] Nimm im Laden was mit und sag an der Tür: „Bekommst du noch, Bruder.“ Dann kommt die Polizei.
+[provokation] Bei mir machst du genau das. Und wenn ich nachfrage, bin ich geizig.
+[provokation] Aber schuldet dir einer drei Euro, schickst du sofort eine PayPal-Anfrage. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil es klappt. Sieben von zehn Leuten ist es unangenehm, einen Freund an seine Schulden zu erinnern. Darauf setzt du.
-[provokation] Wer pleite ist, sagt Bescheid. Wer klaut, wartet, bis ich frage.
+[staunen] Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.
+[provokation] Wenn du pleite bist, sag es mir. Aber nenn mich nicht Bruder, während du mich beklaust.
 [provokation] Und bevor du das nächste Mal sagst:

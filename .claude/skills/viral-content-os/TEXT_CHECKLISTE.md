@@ -22,6 +22,8 @@ Relativierungssatz (Nutzer, 01.01.2027, zu #22 "Wer wirklich pleite ist, kriegt 
 
 Überspitzter Vergleich (Nutzer, 01.01.2027, zu #22: "richtig hart und das als anderes Beispiel überspitzt machen sodass das Video sehr viel geteilt wird"): In Zeile 2 oder 3 wird dasselbe Verhalten in eine Lage verlegt, in der es jeder sofort verurteilt. #18: einmal im Jahr böllern, einmal im Jahr fremdgehen. #22: Schulden vergessen, an der Kasse das Zahlen vergessen. Genau ein Kern je Text: das Verhalten, über das sich der Geschädigte am meisten ärgert (hier: zahlt nur nach Nachfrage), kein Sammelsurium von Ausreden.
 
+Einfach und ausgeschrieben (Nutzer, 01.01.2027, zu #22: "Der Text macht kein Sinn, erkläre einfach ... und das ganze schreibst du ausgeschrieben im Stil von uns"): Ein Gedanke, in ganzen Sätzen, den man einem Freund so erzählen würde. Die Regel, um die es geht, wird früh einmal klar ausgesprochen ("Wer sich was leiht, gibt es zurück, ohne dass einer fragen muss."). Keine abgehackten Pointen hintereinander, bei denen der Hörer den Zusammenhang selbst bauen muss. Der Satz in Zeile 1 ist einer, den man wörtlich im Chat bekommt ("Bekommst du noch, Bruder.").
+
 Messwerte danach: Schnitt mindestens 17 s, geteilt über 17 je 1.000 (#15, #17, #18).
 Grenze: nachträglich aus wenigen Videos gelesen, also eine begründete Vermutung. #21 und #22 sind die ersten Proben. Liegt ein Video mit allen drei Pflichtpunkten nach 48 h unter 5.000 Aufrufen, wird die Liste überarbeitet.
 
