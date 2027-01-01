@@ -20,6 +20,8 @@ Soll erfüllt sein, unterscheidet aber nicht so sauber:
 
 Relativierungssatz (Nutzer, 01.01.2027, zu #22 "Wer wirklich pleite ist, kriegt Zeit.": "Schwach"): Er nimmt die Unschuldigen aus und schlägt den Täter im selben Satz noch einmal, am besten mit dem Bild aus Zeile 2 ("Wer wirklich pleite ist, fliegt nicht nach Ibiza."). Ein reines Zugeständnis ist zu brav.
 
+Überspitzter Vergleich (Nutzer, 01.01.2027, zu #22: "richtig hart und das als anderes Beispiel überspitzt machen sodass das Video sehr viel geteilt wird"): In Zeile 2 oder 3 wird dasselbe Verhalten in eine Lage verlegt, in der es jeder sofort verurteilt. #18: einmal im Jahr böllern, einmal im Jahr fremdgehen. #22: Schulden vergessen, an der Kasse das Zahlen vergessen. Genau ein Kern je Text: das Verhalten, über das sich der Geschädigte am meisten ärgert (hier: zahlt nur nach Nachfrage), kein Sammelsurium von Ausreden.
+
 Messwerte danach: Schnitt mindestens 17 s, geteilt über 17 je 1.000 (#15, #17, #18).
 Grenze: nachträglich aus wenigen Videos gelesen, also eine begründete Vermutung. #21 und #22 sind die ersten Proben. Liegt ein Video mit allen drei Pflichtpunkten nach 48 h unter 5.000 Aufrufen, wird die Liste überarbeitet.
 

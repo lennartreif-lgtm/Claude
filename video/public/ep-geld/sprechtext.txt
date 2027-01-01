@@ -1,12 +1,11 @@
-[provokation] Halt deine Fresse mit „Unter Freunden rechnet man nicht.“
-[provokation] Du warst auf Ibiza. Mit meinem Geld.
-[provokation] „Überweis ich dir gleich.“ Gleich war im August.
-[provokation] „Bin grad pleite.“ Du postest Sushi. Ich ess Nudeln.
+[provokation] Halt deine Fresse mit „Sag doch, wenn du dein Geld willst.“
+[provokation] Sag das mal im Laden und lauf raus. Dann bist du ein Dieb.
+[provokation] Bei mir bist du schlimmer. Ein Dieb nennt mich nicht Bruder.
+[provokation] Ich soll betteln. Um mein eigenes Geld.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] „Sind doch nur paar Euro.“ Dann zahl.
-[provokation] Du schickst PayPal-Anfragen für Pommes. Will ich mein Geld, bin ich geizig. Das ist Doppelmoral.
-[staunen] Sieben von zehn Leuten ist es unangenehm, einen Freund an seine Schulden zu erinnern.
+[provokation] „Voll vergessen.“ Ibiza hast du nicht vergessen.
+[provokation] Du schickst PayPal-Anfragen für drei Euro. Frag ich nach hundert, bin ich geizig. Das ist Doppelmoral.
 [frage] Warum tust du das?
-[staunen] Weil du genau weißt, dass mir das Fragen peinlich ist. Davon lebst du.
-[provokation] Wer wirklich pleite ist, fliegt nicht nach Ibiza.
+[staunen] Weil es klappt. Sieben von zehn Leuten ist es unangenehm, einen Freund an seine Schulden zu erinnern. Darauf setzt du.
+[provokation] Wer pleite ist, sagt Bescheid. Wer klaut, wartet, bis ich frage.
 [provokation] Und bevor du das nächste Mal sagst:
