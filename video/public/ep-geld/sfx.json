@@ -22,6 +22,16 @@
    }
   },
   {
+   "t": 0.5,
+   "was": "Schein wird weggezogen",
+   "ziel": -15,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.1
+  },
+  {
    "t": 1.128,
    "was": "Blase",
    "ziel": -14,
@@ -456,16 +466,6 @@
     "dur": 0.8,
     "f0": 42
    }
-  },
-  {
-   "t": 20.138,
-   "was": "Kamera blitzt noch mal",
-   "ziel": -9,
-   "treffer": 0.11,
-   "probe": "398412",
-   "start": 0,
-   "dur": 0.38,
-   "weg": 0.1
   },
   {
    "t": 20.268,

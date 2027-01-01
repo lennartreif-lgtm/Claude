@@ -28,8 +28,8 @@ def png(f):
 LIN=sk.SamplingOptions(sk.FilterMode.kLinear,sk.MipmapMode.kLinear)
 def person(c,name,t):
     n=len(list((HIER/'ebenen'/name).glob('*.png'))) if name not in _N else _N[name]; _N[name]=n; w=len(str(n-1))
-    c.drawImage(png(f'{name}/element-{max(0,min(n-1,int(t*FPS+.5))):0{w}d}.png'),0,0,LIN)
-_N={}
+    c.drawImage(png(f'{name}/element-{max(0,min(n-1,int((t-_TEIL[0])*FPS+.5))):0{w}d}.png'),0,0,LIN)
+_N={}; _TEIL=[0.]  # Versatz des Teilbilds: eine Person zeigt im ganzen Filmbild dieselbe Zeichnung, sonst bekommen Hände mehrere Umrisse
 def ding(c,name,x,y,s=1.,dreh=0.,al=1.,sx=1.):
     """Gegenstand mit Mitte in x, y. s 1 entspricht etwa 450 Punkten Höhe"""
     c.save(); c.translate(x,y); c.rotate(dreh); c.scale(s*sx,s); c.translate(-300,-300); c.drawImage(png(f'dinge/{name}.png'),0,0,LIN,sk.Paint(Alphaf=al)); c.restore()
@@ -58,7 +58,7 @@ def film(szene,ziel,von,bis,proben=lambda t:8,verschluss=.42):
 def bild(szene,t,proben=lambda t:8,verschluss=.42):
     _NR[0]+=1; n=proben(t); a=np.zeros((H,W,3),np.float32); o=sk.Surface(W,H)
     for k in range(n):
-        c=o.getCanvas(); c.resetMatrix(); c.save(); szene(c,max(0,t+((k+.5)/n-.5)*verschluss/FPS)); c.restore(); a+=o.toarray(colorType=sk.kRGBA_8888_ColorType)[...,:3]
+        c=o.getCanvas(); c.resetMatrix(); c.save(); _TEIL[0]=max(-t,((k+.5)/n-.5)*verschluss/FPS); szene(c,t+_TEIL[0]); c.restore(); a+=o.toarray(colorType=sk.kRGBA_8888_ColorType)[...,:3]
     return np.rint(a/n).astype(np.uint8)
 def bogen(szene,zeiten,ziel,spalten=8,b=216):
     """Bilderbogen zum Prüfen"""

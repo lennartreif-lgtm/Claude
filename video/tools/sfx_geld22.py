@@ -12,7 +12,7 @@ def plopp(t,was,ziel=-15,pan=0.): g(t,was,ziel,synth='plopp',pan=pan)
 def syn(t,was,ziel,n,pan=0.,**k): g(t,was,ziel,synth=n,pan=pan,**k)
 # 1 er, 2 sie
 papier(.02,'Schein in der Hand',-17,.1); schlag(a(0,2),'Fresse',-9); plopp(a(0,4)-.1,'Blase',-14,-.2)
-M0=T['muenze']; syn(M0,'Münze wird geschnippt',-10,'metall',args={'f0':2900,'aus':.5},raum=.15); leise(M0+.06,'Münze dreht sich',-14); wusch(M0+.36,'Münze kommt näher',-12,(-.2,.2)); schlag(a(1,1)+.16,'du',-9,48,.6)
+papier(.5,'Schein wird weggezogen',-15,.1); M0=T['muenze']; syn(M0,'Münze wird geschnippt',-10,'metall',args={'f0':2900,'aus':.5},raum=.15); leise(M0+.06,'Münze dreht sich',-14); wusch(M0+.36,'Münze kommt näher',-12,(-.2,.2)); schlag(a(1,1)+.16,'du',-9,48,.6)
 plopp(a(1,3)-.1,'Blase',-14,-.2); leise(f.HA,'Hand kommt',-13); 
 for i in range(5): syn(a(1,8)+.06*i+.1,f'Nagel {i+1} glänzt',-20,'pling',(-.3,-.15,0,.15,.3)[i])
 K0=T['krallen']; syn(K0+.05,'Nägel kratzen',-6,'scratch',.1); g(K0+.12,'Papier reißt',-7,synth='riss',raum=.12); wusch(K0+.38,'Risse gehen auf',-14,(.3,-.3))
@@ -26,7 +26,7 @@ F0=T['kreisfahrt']; wusch(F0+.02,'in den Schein hinein',-10,(-.3,0.)); schlag(F0
 g(f.TIPP,'Tippen auf Folgen',-9,treffer=3.12,probe='428634',start=3.05,dur=.22,hp=200,pan=.1); syn(f.TIPP+.1,'gefolgt',-16,'pling',raum=.1); g(a(4,0)+.32,'Pfeil zeichnet sich',-13,probe='46629',start=.05,dur=.4,weg=.06,pan=[.1,.5])
 # 7 Laden, 8 Polizei
 S0=T['strichcode']; syn(S0,'Bild wird Strichcode',-13,'ticks',args={'n':10,'dt':.03,'f':1900}); syn(S0+.34,'Scanner piept',-9,'klang',args={'f0':1980,'aus':.16}); wusch(S0+.34,'Scanner fährt',-15,(0.,0.)); schlag(a(5,2)+.04,'Laden',-11,48,.6); plopp(a(5,7)-.1,'Blase',-14,-.2)
-B0=T['blende']; g(B0+.46*D['blende'],'Kamera löst aus',-4,treffer=.11,probe='398412',start=0,dur=.4,weg=.1); g(B0-.12,'Sirene',-12,probe='159755',start=.2,dur=1.5,auf=.05,weg=.5,pan=[-.5,.4],raum=.25); schlag(a(5,13)+.04,'Polizei',-9,42,.8); g(a(5,13)+.28,'Kamera blitzt noch mal',-9,treffer=.11,probe='398412',start=0,dur=.38,weg=.1)
+B0=T['blende']; g(B0+.46*D['blende'],'Kamera löst aus',-4,treffer=.11,probe='398412',start=0,dur=.4,weg=.1); g(B0-.12,'Sirene',-12,probe='159755',start=.2,dur=1.5,auf=.05,weg=.5,pan=[-.5,.4],raum=.25); schlag(a(5,13)+.04,'Polizei',-9,42,.8)
 # 9 geizig
 W0=T['wischkarte']; papier(W0+.02,'Foto wird zur Karte',-12); wusch(W0+.18,'Foto fliegt weg',-12,(0.,.7)); leise(f.GZ-.14,'zwei Arme zeigen',-11,(-.6,.6)); schlag(f.GZ+.04,'geizig',-7,44,.8)
 H0=T['buchstabe']; wusch(H0+.04,'durch das g',-10,(0.,0.))

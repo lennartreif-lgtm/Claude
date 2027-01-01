@@ -212,17 +212,21 @@ def durch(c,d,malen):
     c.saveLayer(None,None); malen(c); q=sk.Paint(BlendMode=sk.BlendMode.kDstIn); i=sk.Image.fromarray(_alpha(d),colorType=sk.kRGBA_8888_ColorType,alphaType=sk.kPremul_AlphaType); c.drawImageRect(i,sk.Rect.MakeWH(W,H),sk.SamplingOptions(sk.CubicResampler.Mitchell()),q); c.restore()
 class verwandlung:
     """Ein Gegenstand wird zu Tusche, fließt in eine neue Form und ist dann ein anderer Gegenstand. a(c), b(c) malen die Gegenstände"""
-    def __init__(s,a,b,von=K): s.von=von; s.a,s.b=a,b; s.fa,s.fb=feld(maske(a)),feld(maske(b)); y,x=np.nonzero(s.fb<0); s.m=(float(x.mean()*2),float(y.mean()*2)); s.r=float(np.hypot(x*2-s.m[0],y*2-s.m[1]).max())+20
+    def __init__(s,a,b,von=K,nach=K,ring=False): s.von,s.nach,s.ring=von,nach,ring; s.a,s.b=a,b; s.fa,s.fb=feld(maske(a)),feld(maske(b)); y,x=np.nonzero(s.fb<0); s.m=(float(x.mean()*2),float(y.mean()*2)); s.r=float(np.hypot(x*2-s.m[0],y*2-s.m[1]).max())+20
     def __call__(s,c,u,alt,neu):
         """alt, neu: die Szenen ohne die beiden Gegenstände"""
         alt(c); g=sanft(seg(u,.15,.75))
-        if g>0: c.saveLayerAlpha(None,round(255*g)); neu(c); c.restore()
-        k=sanft(seg(u,0,.2)); w=weich(seg(u,.16,.74)); o=weich(seg(u,.66,1))
+        if s.ring:  # die neue Szene geht als harter Kreis hinter dem Gegenstand auf, nichts wird grau
+            f=weich(seg(u,.18,.68)); p=sk.Path(); p.addCircle(mix(s.m[0],W/2,f),mix(s.m[1],H/2,f),1180*f)
+            if f>=1: neu(c)
+            elif f>0: _schatten(c,p,0,0,26,.4); _in(c,p,neu); _rand(c,p,24)
+        elif g>0: c.saveLayerAlpha(None,round(255*g)); neu(c); c.restore()
+        k=sanft(seg(u,0,.2)); w=weich(seg(u,.16,.74)); o=weich(seg(u,.5,.9) if s.ring else seg(u,.66,1))
         if u<.2: s.a(c)
         if u>=1: return s.b(c)
         d=(s.fa*(1-w)+s.fb*w).astype(np.float32); q=math.sin(math.pi*w)
         if q>.02: d=cv2.GaussianBlur(d,(0,0),.5+44*q**.7,borderType=cv2.BORDER_REPLICATE)-34*q  # Tusche fließt rund, ohne Ecken
-        col=misch(s.von,K,sanft(seg(w,.5,.97)))
+        col=misch(s.von,s.nach,sanft(seg(w,.5,.97)))
         if k<1: c.saveLayerAlpha(None,round(255*k)); _tinte(c,d,col); c.restore()
         else: _tinte(c,d,col)
         if o>0: p=sk.Path(); p.addCircle(*s.m,s.r*o); _in(c,p,s.b)
@@ -413,6 +417,19 @@ def kippt(c,u,alt,neu,x=540,y=1100,seite=1):
     if u<=0: return alt(c)
     if u>=1: return neu(c)
     neu(c); q=seg(u,0,1); a=seite*(34*q**2.2+2.2*math.sin(math.pi*seg(u,0,.22))*-1); f=ein(seg(u,.30,1)); s=mix(1,.9,weich(seg(u,0,.35))); p=sk.Path(); p.addRoundRect(sk.Rect.MakeWH(W,H),60*seg(u,0,.2),60*seg(u,0,.2)); c.save(); c.translate(x+seite*260*f,y+2750*f); c.rotate(a); c.scale(s,s); c.translate(-x,-y); _schatten(c,p,0,24,40,.45*min(1,u*8)); _in(c,p,alt); _rand(c,p,16*min(1,u*8)); c.restore()
+def waagbalken(c,u,alt,neu,x,y,w0,l0):
+    """Die Waage kippt ganz um: ihr Balken wird bildbreit, dreht weiter und wischt die alte Szene auf beiden Seiten weg. x, y, w0, l0: Drehpunkt, Winkel und halbe Länge des Balkens in alt"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    q=ein(seg(u,.06,.9))*.3+weich(seg(u,.06,.9))*.7; w=w0+181*q; l=mix(l0,2300,ein(seg(u,0,.34)))*(1-weich(seg(u,.82,1)))+1; alt(c); p=sk.Path()
+    if w>w0:
+        for k in (0,180):
+            p.moveTo(x,y); n=max(2,int((w-w0)/6)+1)
+            for i in range(n+1): a=math.radians(w0+k+(w-w0)*i/n); p.lineTo(x+2600*math.cos(a),y+2600*math.sin(a))
+            p.close()
+        _in(c,p,neu)
+    b=mix(12,26,seg(u,0,.3)); c.save(); c.translate(x,y); c.rotate(w); r=sk.Rect.MakeLTRB(-l,-b,l,b); c.drawRoundRect(r,b,b,pt(HELL)); c.drawRoundRect(r,b,b,pt(K,14)); c.restore()
+    if u<.9: c.drawCircle(x,y,44*(1-ein(seg(u,.6,.9))),pt(K))
 def pupille(c,u,alt,neu,x,y,rx,ry,farbe=K):
     """Kamera fährt in ein Auge, im Schwarz der Pupille geht die nächste Szene auf. x, y, rx, ry: Auge in alt"""
     if u<=0: return alt(c)
@@ -432,13 +449,13 @@ def tritt(c,u,alt,neu,farbe=R):
     """Ein Turnschuh tritt von oben aufs Bild, sein Abdruck geht auf und zeigt die neue Szene"""
     if u<=0: return alt(c)
     if u>=1: return neu(c)
-    a=ein(seg(u,0,.32)); b=feder(max(0,u-.32)*.9,60,12); g=ein(seg(u,.46,1)); s=mix(mix(1.9,1.22,a),5.2,g); y=mix(-1500,960,a); o=zg._svg(SOHLE); c.save(); c.translate(0,26*b); k=1-.02*b; c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); alt(c); c.restore()
+    a=ein(seg(u,0,.32)); b=feder(max(0,u-.32)*.9,60,12); g=ein(seg(u,.46,1)); s=mix(mix(1.9,1.22,a),5.2,g); y=mix(-1500,960,a); o=zg._svg(SOHLE); c.save(); c.translate(0,26*b); k=1+.05*weich(seg(u,.08,.32))-.02*b; c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); alt(c); c.restore()
     m=sk.Matrix(); m.setTranslate(540,y); m.preRotate(mix(-16,-7,a)); m.preScale(s,s); p=sk.Path(); o.transform(m,p); u<.46 and _schatten(c,p,mix(90,8,a),mix(160,14,a),mix(60,18,a),.45); f=weich(seg(u,.42,.74))
     if f<1: c.save(); c.concat(m); zg.sohle(c,farbe); c.restore(); _rand(c,p,24)
     if f>0: n=sk.Matrix(); n.setTranslate(540,y); n.preRotate(mix(-16,-7,a)); n.preScale(s*f,s*f); q=sk.Path(); o.transform(n,q); _in(c,q,neu); _rand(c,q,24)  # der Abdruck geht als hartes Fenster auf, nichts scheint durch
 SOHLE='M -40 -740 C 190 -760 300 -560 290 -330 C 282 -150 200 -60 206 90 C 212 240 250 330 240 500 C 228 690 120 750 0 748 C -130 746 -226 680 -232 500 C -238 330 -180 240 -196 90 C -214 -70 -310 -160 -306 -360 C -302 -580 -200 -730 -40 -740 Z'
 DAUER.update(krallen=.75,unternull=.7,kreisfahrt=.85,strichcode=.8,blende=.6,flut=.8,kippt=.7,pupille=.8,handzug=.75,tritt=.75)
-ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel,krallen,unternull,kreisfahrt,strichcode,blende,flut,kippt,pupille,handzug,tritt)}
+ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel,krallen,unternull,kreisfahrt,strichcode,blende,flut,kippt,waagbalken,pupille,handzug,tritt)}
 PLUS=(955,1061)  # Plus unter dem Profilbild in der TikTok-App, am Bildschirmfoto vom 01.01.2027 ausgemessen. Profilbild links ab x 900, Herz ab y 1180
 def folgpfeil(c,t,an,weg,start=(742,1570),farbe=R,br=24):
     """Pfeil mit Tuschekontur auf das echte Plus in der App. an: ab dann zeichnet er sich (0,45 s), danach stupst er zum Plus. weg: ab dann zieht er sich in die Spitze zurück. Der Platz links vom Plus (x 700 bis 895, y 1060 bis 1580) muss frei sein"""
