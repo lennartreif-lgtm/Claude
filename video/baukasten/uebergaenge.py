@@ -433,10 +433,9 @@ def tritt(c,u,alt,neu,farbe=R):
     if u<=0: return alt(c)
     if u>=1: return neu(c)
     a=ein(seg(u,0,.32)); b=feder(max(0,u-.32)*.9,60,12); g=ein(seg(u,.46,1)); s=mix(mix(1.9,1.22,a),5.2,g); y=mix(-1500,960,a); o=zg._svg(SOHLE); c.save(); c.translate(0,26*b); k=1-.02*b; c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); alt(c); c.restore()
-    m=sk.Matrix(); m.setTranslate(540,y); m.preRotate(mix(-16,-7,a)); m.preScale(s,s); p=sk.Path(); o.transform(m,p); u<.46 and _schatten(c,p,mix(90,8,a),mix(160,14,a),mix(60,18,a),.45); f=sanft(seg(u,.40,.60)); 
-    if f>0: _in(c,p,neu)
-    if f<1: c.saveLayerAlpha(None,round(255*(1-f))); c.save(); c.concat(m); zg.sohle(c,farbe); c.restore(); c.restore()
-    _rand(c,p,24)
+    m=sk.Matrix(); m.setTranslate(540,y); m.preRotate(mix(-16,-7,a)); m.preScale(s,s); p=sk.Path(); o.transform(m,p); u<.46 and _schatten(c,p,mix(90,8,a),mix(160,14,a),mix(60,18,a),.45); f=weich(seg(u,.42,.74))
+    if f<1: c.save(); c.concat(m); zg.sohle(c,farbe); c.restore(); _rand(c,p,24)
+    if f>0: n=sk.Matrix(); n.setTranslate(540,y); n.preRotate(mix(-16,-7,a)); n.preScale(s*f,s*f); q=sk.Path(); o.transform(n,q); _in(c,q,neu); _rand(c,q,24)  # der Abdruck geht als hartes Fenster auf, nichts scheint durch
 SOHLE='M -40 -740 C 190 -760 300 -560 290 -330 C 282 -150 200 -60 206 90 C 212 240 250 330 240 500 C 228 690 120 750 0 748 C -130 746 -226 680 -232 500 C -238 330 -180 240 -196 90 C -214 -70 -310 -160 -306 -360 C -302 -580 -200 -730 -40 -740 Z'
 DAUER.update(krallen=.75,unternull=.7,kreisfahrt=.85,strichcode=.8,blende=.6,flut=.8,kippt=.7,pupille=.8,handzug=.75,tritt=.75)
 ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel,krallen,unternull,kreisfahrt,strichcode,blende,flut,kippt,pupille,handzug,tritt)}

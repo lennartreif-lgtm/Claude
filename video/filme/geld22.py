@@ -208,10 +208,10 @@ def elf(c,t):
     c.save(); c.translate(490,1010+900*(1-g)); c.scale(.98,.98); zg.waage(c,n,305,HELL,lambda q:geld(q,0,-62,.40,-4),lambda q:[(q.save(),q.translate(x,y),zg.euro(q,54),q.restore()) for x,y in ((-62,-48),(62,-48),(0,-118))]); c.restore(); satz(c,t,M1)
 # ---------- 12 Warum ----------
 W1=[(w('WARUM',600,250),K,a(8,0)+.03),(w('tust du das?',740,430,PF),R,a(8,1)+.03)]; AUG=(544,1236,19,26)
-def zwoelf(c,t): raum(c,P); geld(c,612,1700+3*math.sin(t*3),.5,-74); c.save(); c.restore(); pers(c,'warum',t); tasche(c,t); satz(c,t,W1,T['pupille'])
+def zwoelf(c,t): raum(c,P); pers(c,'warum',t); tasche(c,t); satz(c,t,W1,T['pupille'])
 def tasche(c,t):
     """Der Fünfziger schaut aus seiner Bauchtasche"""
-    c.save(); k=sk.Path(); k.addRect(sk.Rect.MakeLTRB(200,1300,900,1812)); c.clipPath(k); u=aus(seg(t,E['kippt']-.25,E['kippt']+.2)); geld(c,505,1812+130*(1-u),.55,-12); c.restore(); q=zg._svg('M 330 1930 L 352 1812 L 640 1812 L 662 1930'); c.drawPath(q,pt(0xFFB52F26)); c.drawPath(q,pt(K,12))
+    c.save(); k=sk.Path(); k.addRect(sk.Rect.MakeLTRB(200,1300,900,1812)); c.clipPath(k); u=aus(seg(t,E['kippt']-.25,E['kippt']+.2)); geld(c,500,1742+240*(1-u)+4*math.sin(t*3),.82,-12); c.restore(); q=zg._svg('M 330 1930 L 352 1812 L 640 1812 L 662 1930'); c.drawPath(q,pt(0xFFB52F26)); c.drawPath(q,pt(K,12))
 # ---------- 13 Nachfragen ist unangenehm ----------
 V1=[(w('WEIL DU',380,210),P,a(9,0)+.06),(w('weißt,',480,375,PF,260),HR,a(9,2)+.04,1)]; V2=[(w('DASS MIR DAS',640,205),P,a(9,3)),(w('Nachfragen',760,360,PF,230),HR,N1+.03,1),(w('UNANGENEHM IST.',720,505),P,a(9,7))]
 BT=sk.Rect.MakeLTRB(110,660,870,880); TXT=wort('Hey, wegen den 50',78,165,770,0); TB=T['tippblase']
@@ -243,9 +243,9 @@ def tippblase(c,t,u):
     """Die Blase mit den drei Punkten wird zum Bild, aus den Punkten werden zehn Leute"""
     ue.blase(c,u,ebene(lambda k:dreizehn(k,t,False),'a'),ebene(lambda k:vierzehn(k,t,False),'n'),BT,70,None,P); Q=punkte(t)
     for i,(x,y) in enumerate(OR):
-        k=0 if i in(0,3,4,7) else 1 if i in(1,8,5) else 2; v=weich(seg(u,.16+.03*(i%4),.80+.03*(i%4))); X,Y=mix(Q[k][0],x,v),mix(Q[k][1],y+4*math.sin(t*2.2+i),v)-60*math.sin(math.pi*v); r=mix(25,RR,v)
-        if v>.45: kopf(c,i,X,Y,r/RR,t)
-        g=pt(G); g.setAlphaf(1-sanft(seg(v,.45,.85))); c.drawCircle(X,Y,r,g)
+        k=0 if i in(0,3,4,7) else 1 if i in(1,8,5) else 2; v=weich(seg(u,.16+.03*(i%4),.80+.03*(i%4))); X,Y=mix(Q[k][0],x,v),mix(Q[k][1],y+4*math.sin(t*2.2+i),v)-60*math.sin(math.pi*v); r=mix(25,RR,sanft(seg(v,.62,1)))
+        if v>.62: kopf(c,i,X,Y,r/RR,t)
+        g=pt(G); g.setAlphaf(1-sanft(seg(v,.62,.80))); c.drawCircle(X,Y,r,g)
 # ---------- 15 Nägel und Sneaker ----------
 X1=[(w('WER WIRKLICH',680,205),K,a(10,0)+.05),(w('pleite',540,365,PF,270),K,a(10,2)+.03,1)]; X2=[(w('HAT KEINE',520,205),K,a(10,4)),(w('frischen Nägel.',780,360,PF,230),R,a(10,7)+.02,1)]; X3=[(w('UND KEINE NEUEN',760,205),K,a(10,8)),(w('Sneaker.',740,385,PF,280),R,a(10,11)+.03,1)]; SN=a(10,9)+.06; HW=a(10,8)-.16
 def geldbeutel(c,t):

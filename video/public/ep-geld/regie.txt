@@ -19,3 +19,18 @@ Und bevor du das nächste Mal sagst:
 > 0,1 > Ach komm, ehrlich. Halt deine Fresse mit: Bekommst du noch, Bruder. Und du mit: Bin grad pleite, Maus. Mit frischen Nägeln.
 > 0 > Ach komm, ehrlich. Halt deine Fresse, mit: Bekommst du noch, Bruder.
 > 2 > Jetzt mal zu euch beiden. Beides genau der gleiche Charakter. Im Dispo, du Klarna-König!
+> 0 > Ehrlich, ich kann das nicht mehr hören. Halt deine Fresse, mit: Bekommst du noch, Bruder.
+> 1 > Und jetzt zu dir. Und du, mit: Bin grad pleite, Maus! Mit frischen Nägeln.
+> 1 > Glaub nicht, du bist besser. Und du? Mit: Bin grad... pleite, Maus. Mit frischen: Nägeln!
+> 2 > Er oder sie, wer ist schlimmer? Beides genau der gleiche Charakter. Im Dispo. Du Klarna-König!
+> 3 > Ist doch ganz einfach. Wenn du dir was leihst, gib es von selbst zurück.
+> 5 > Mach mal den Test. Nimm im Laden was mit, und sag: Bekommst du noch. Dann kommt die Polizei.
+> 5 > Probier das mal woanders. Nimm im Laden was mit! Und sag: Bekommst du... noch! Dann kommt: die Polizei!
+> 6 > Es ist doch mein Geld. Aber frag ich nach meinem Geld, bin ich: geizig!
+> 6 > Im Laden ist das klar. Aber frag ich nach meinem Geld, bin ich geizig.
+> 7 > Und jetzt mal umgekehrt. Und schulde ich dir drei Euro, kommt sofort eine PayPal-Anfrage. Das ist Doppelmoral.
+> 7 > Und andersrum? Und schulde ich dir... drei Euro: kommt sofort! Eine PayPal-Anfrage. Das ist: Doppelmoral!
+> 9 > Ich sag dir, warum. Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es: sieben! Von zehn Leuten.
+> 10 > Schau dir mal die Hände an. Wer wirklich pleite ist, hat keine frischen: Nägel! Und keine neuen: Sneaker!
+> 10 > Woran erkennt man das? Wer wirklich pleite ist, hat keine frischen Nägel. Und keine neuen Sneaker.
+> 11 > Also merk dir das. Und bevor du das nächste Mal sagst:
