@@ -54,7 +54,8 @@ Zuerst `.claude/skills/viral-content-os/TEXT_CHECKLISTE.md` abarbeiten, zuerst d
 
 ## Ton
 
-- Zitate einer Frau spricht eine Frauenstimme (Nutzer, 26.12.2026). Ausnahme seit 27.12.2026, zu #19 und #20: Den ganzen ersten Satz samt Zitat spricht der Erzähler, weil die Frauenstimme am Anfang zu künstlich wirkt. Die Figur hält dabei den Mund zu.
+- Ein Erzähler spricht alles, auch Zitate (Nutzer, 31.12.2026). Vor jeder Aufnahme steht der Betonungsplan nach `BETONUNG.md` (Nutzer, 01.01.2027).
+- Beim Folg-Satz zeigt ein Pfeil auf das Plus unter dem Profilbild, Baustein `folgpfeil` (Nutzer, 01.01.2027).
 - Stimme qwen_e, -14 LUFS, echte CC0-Geräusche aus `video/public/geraeusche/`. Keine Musik, der Nutzer legt in TikTok SYNTHTOPIA darunter.
 
 ## Ablauf und Prüfung

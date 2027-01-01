@@ -7,7 +7,7 @@
    "ziel": -23,
    "probe": "266191",
    "start": 1.0,
-   "dur": 4.298,
+   "dur": 4.63,
    "auf": 0.12,
    "weg": 0.35,
    "lp": 2600,
@@ -15,7 +15,7 @@
    "breit": true
   },
   {
-   "t": 0.441,
+   "t": 0.433,
    "was": "Fresse",
    "ziel": -9,
    "synth": "boom",
@@ -25,7 +25,7 @@
    }
   },
   {
-   "t": 2.399,
+   "t": 2.534,
    "was": "Gläser stoßen an",
    "ziel": -12,
    "probe": "404477",
@@ -35,7 +35,7 @@
    "raum": 0.12
   },
   {
-   "t": 2.529,
+   "t": 2.664,
    "was": "Bier schwappt durchs Bild",
    "ziel": -10,
    "probe": "389458",
@@ -46,7 +46,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.679,
+   "t": 2.814,
    "was": "Bier schwappt",
    "ziel": -15,
    "synth": "tropfen",
@@ -56,7 +56,7 @@
    "pan": -0.3
   },
   {
-   "t": 2.899,
+   "t": 3.034,
    "was": "Bier schwappt",
    "ziel": -15,
    "synth": "tropfen",
@@ -66,7 +66,7 @@
    "pan": 0.2
   },
   {
-   "t": 3.099,
+   "t": 3.234,
    "was": "Bier schwappt",
    "ziel": -15,
    "synth": "tropfen",
@@ -76,14 +76,14 @@
    "pan": 0.3
   },
   {
-   "t": 3.358,
+   "t": 3.53,
    "was": "Kuss",
    "ziel": -13,
    "synth": "plopp",
    "pan": -0.4
   },
   {
-   "t": 3.758,
+   "t": 4.09,
    "was": "Wand kippt",
    "ziel": -12,
    "probe": "402238",
@@ -94,14 +94,14 @@
    "raum": 0.15
   },
   {
-   "t": 4.246,
+   "t": 4.578,
    "was": "Freunde schlagen als Pappe auf",
    "ziel": -5,
    "synth": "plakette",
    "raum": 0.15
   },
   {
-   "t": 4.246,
+   "t": 4.578,
    "was": "Schlag darunter",
    "ziel": -7,
    "synth": "boom",
@@ -111,14 +111,14 @@
    }
   },
   {
-   "t": 4.318,
+   "t": 4.65,
    "was": "Herz",
    "ziel": -16,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 5.083,
+   "t": 5.655,
    "was": "Herz zerfließt",
    "ziel": -13,
    "probe": "402238",
@@ -129,20 +129,20 @@
    "raum": 0.15
   },
   {
-   "t": 5.533,
+   "t": 6.105,
    "was": "Frage kommt",
    "ziel": -14,
    "synth": "plopp"
   },
   {
-   "t": 5.673,
+   "t": 6.245,
    "was": "Antwort kommt",
    "ziel": -13,
    "synth": "plopp",
    "pan": 0.2
   },
   {
-   "t": 6.457,
+   "t": 7.642,
    "was": "Blase wächst",
    "ziel": -11,
    "probe": "389458",
@@ -153,7 +153,7 @@
    "raum": 0.2
   },
   {
-   "t": 7.026,
+   "t": 8.032,
    "was": "dich",
    "ziel": -8,
    "synth": "boom",
@@ -163,7 +163,7 @@
    }
   },
   {
-   "t": 8.157,
+   "t": 8.832,
    "was": "euch",
    "ziel": -10,
    "synth": "boom",
@@ -173,7 +173,7 @@
    }
   },
   {
-   "t": 8.407,
+   "t": 9.082,
    "was": "euch wird weggeschnippt",
    "ziel": -13,
    "probe": "389458",
@@ -184,7 +184,7 @@
    "raum": 0.2
   },
   {
-   "t": 8.487,
+   "t": 9.162,
    "was": "Strich zeichnet",
    "ziel": -9,
    "probe": "46629",
@@ -197,7 +197,7 @@
    ]
   },
   {
-   "t": 8.887,
+   "t": 9.562,
    "was": "Strich zeichnet weiter",
    "ziel": -10,
    "probe": "46629",
@@ -210,7 +210,7 @@
    ]
   },
   {
-   "t": 9.58,
+   "t": 10.175,
    "was": "Stress",
    "ziel": -12,
    "synth": "boom",
@@ -220,35 +220,35 @@
    }
   },
   {
-   "t": 10.942,
+   "t": 11.608,
    "was": "Staffel 1",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 11.142,
+   "t": 11.808,
    "was": "Staffel 2",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0
   },
   {
-   "t": 11.342,
+   "t": 12.008,
    "was": "Staffel 3",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.3
   },
   {
-   "t": 12.102,
+   "t": 12.931,
    "was": "Schweißtropfen",
    "ziel": -16,
    "synth": "plopp",
    "pan": -0.3
   },
   {
-   "t": 12.795,
+   "t": 13.645,
    "was": "erste Falte",
    "ziel": -8,
    "probe": "344644",
@@ -258,7 +258,7 @@
    "pan": -0.1
   },
   {
-   "t": 13.125,
+   "t": 13.975,
    "was": "zweite Falte",
    "ziel": -8,
    "probe": "344644",
@@ -268,7 +268,7 @@
    "pan": 0.1
   },
   {
-   "t": 13.345,
+   "t": 14.195,
    "was": "liegt in der Hand",
    "ziel": -12,
    "synth": "klatscher",
@@ -276,7 +276,7 @@
    "pan": 0.3
   },
   {
-   "t": 13.355,
+   "t": 14.205,
    "was": "dreht sich",
    "ziel": -14,
    "probe": "402238",
@@ -287,7 +287,7 @@
    "raum": 0.15
   },
   {
-   "t": 13.465,
+   "t": 14.315,
    "was": "Pfeil zeichnet sich",
    "ziel": -13,
    "probe": "46629",
@@ -300,7 +300,7 @@
    ]
   },
   {
-   "t": 13.715,
+   "t": 14.725,
    "was": "Tippen auf Folgen",
    "ziel": -9,
    "treffer": 3.12,
@@ -311,14 +311,14 @@
    "pan": 0.2
   },
   {
-   "t": 13.815,
+   "t": 14.825,
    "was": "gefolgt",
    "ziel": -16,
    "synth": "pling",
    "raum": 0.1
   },
   {
-   "t": 14.789,
+   "t": 15.792,
    "was": "Kamera ins Handy",
    "ziel": -11,
    "probe": "389458",
@@ -329,42 +329,42 @@
    "raum": 0.2
   },
   {
-   "t": 14.979,
+   "t": 15.982,
    "was": "Person 1",
    "ziel": -20,
    "synth": "plopp",
    "pan": -0.4
   },
   {
-   "t": 15.049,
+   "t": 16.052,
    "was": "Person 2",
    "ziel": -20,
    "synth": "plopp",
    "pan": 0
   },
   {
-   "t": 15.119,
+   "t": 16.122,
    "was": "Person 3",
    "ziel": -20,
    "synth": "plopp",
    "pan": 0.4
   },
   {
-   "t": 15.189,
+   "t": 16.192,
    "was": "Person 4",
    "ziel": -20,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 15.259,
+   "t": 16.262,
    "was": "Person 5",
    "ziel": -20,
    "synth": "plopp",
    "pan": 0.2
   },
   {
-   "t": 18.437,
+   "t": 19.483,
    "was": "zwei fallen heraus",
    "ziel": -12,
    "probe": "402238",
@@ -375,20 +375,20 @@
    "raum": 0.15
   },
   {
-   "t": 18.697,
+   "t": 19.743,
    "was": "leer",
    "ziel": -15,
    "synth": "klatscher",
    "pan": 0.0
   },
   {
-   "t": 19.126,
+   "t": 20.033,
    "was": "Schatz kommt dazu",
    "ziel": -13,
    "synth": "plopp"
   },
   {
-   "t": 20.23,
+   "t": 21.133,
    "was": "fehlen",
    "ziel": -10,
    "synth": "boom",
@@ -398,7 +398,7 @@
    }
   },
   {
-   "t": 20.6,
+   "t": 21.913,
    "was": "Löcher werden Welt",
    "ziel": -11,
    "probe": "402238",
@@ -409,7 +409,7 @@
    "raum": 0.15
   },
   {
-   "t": 21.709,
+   "t": 22.533,
    "was": "wir",
    "ziel": -8,
    "synth": "boom",
@@ -419,14 +419,14 @@
    }
   },
   {
-   "t": 23.319,
+   "t": 24.023,
    "was": "Bild reißt",
    "ziel": -5,
    "synth": "riss",
    "raum": 0.12
   },
   {
-   "t": 23.369,
+   "t": 24.073,
    "was": "Hälften fliegen weg",
    "ziel": -13,
    "probe": "389458",
@@ -437,7 +437,7 @@
    "raum": 0.2
   },
   {
-   "t": 23.548,
+   "t": 24.154,
    "was": "Handy vibriert",
    "ziel": -14,
    "probe": "403565",
@@ -447,7 +447,7 @@
    "pan": 0.1
   },
   {
-   "t": 25.588,
+   "t": 26.447,
    "was": "Handy vibriert noch mal",
    "ziel": -14,
    "probe": "403565",
@@ -457,7 +457,7 @@
    "pan": -0.1
   },
   {
-   "t": 27.181,
+   "t": 28.047,
    "was": "Ausschläge füllen das Bild",
    "ziel": -9,
    "probe": "389458",
@@ -468,14 +468,14 @@
    "raum": 0.2
   },
   {
-   "t": 28.034,
+   "t": 28.967,
    "was": "Doppelmoral",
    "ziel": -6,
    "synth": "plakette",
    "raum": 0.1
   },
   {
-   "t": 28.054,
+   "t": 28.987,
    "was": "Schlag darunter",
    "ziel": -7,
    "synth": "boom",
@@ -485,7 +485,7 @@
    }
   },
   {
-   "t": 28.234,
+   "t": 29.167,
    "was": "moral",
    "ziel": -8,
    "synth": "boom",
@@ -495,7 +495,7 @@
    }
   },
   {
-   "t": 28.664,
+   "t": 29.574,
    "was": "Kamera zurück",
    "ziel": -12,
    "probe": "402238",
@@ -506,7 +506,7 @@
    "raum": 0.15
   },
   {
-   "t": 30.038,
+   "t": 31.221,
    "was": "Kordeln werden Balken",
    "ziel": -12,
    "probe": "402238",
@@ -517,27 +517,27 @@
    "raum": 0.15
   },
   {
-   "t": 30.728,
+   "t": 31.911,
    "was": "Pause",
    "ziel": -10,
    "synth": "schalter"
   },
   {
-   "t": 32.346,
+   "t": 33.177,
    "was": "Herz 1",
    "ziel": -15,
    "synth": "plopp",
    "pan": -0.4
   },
   {
-   "t": 32.606,
+   "t": 33.437,
    "was": "Herz 2",
    "ziel": -15,
    "synth": "plopp",
    "pan": 0.4
   },
   {
-   "t": 33.264,
+   "t": 34.007,
    "was": "Fenster gehen auf",
    "ziel": -13,
    "probe": "389458",
@@ -548,7 +548,7 @@
    "raum": 0.2
   },
   {
-   "t": 35.175,
+   "t": 36.128,
    "was": "Notdienst",
    "ziel": -9,
    "synth": "boom",
@@ -558,7 +558,7 @@
    }
   },
   {
-   "t": 35.195,
+   "t": 36.148,
    "was": "Blaulicht 1 rastet ein",
    "ziel": -9,
    "synth": "klatscher",
@@ -566,7 +566,7 @@
    "pan": -0.3
   },
   {
-   "t": 35.215,
+   "t": 36.168,
    "was": "Blaulicht 2 rastet ein",
    "ziel": -9,
    "synth": "klatscher",
@@ -574,7 +574,7 @@
    "pan": 0.3
   },
   {
-   "t": 35.723,
+   "t": 36.823,
    "was": "Freunde rücken an ihren Platz",
    "ziel": -13,
    "probe": "402238",
@@ -585,7 +585,7 @@
    "raum": 0.15
   },
   {
-   "t": 35.943,
+   "t": 37.043,
    "was": "er und sie kommen dazu",
    "ziel": -14,
    "probe": "389458",
@@ -596,12 +596,12 @@
    "raum": 0.2
   },
   {
-   "t": 36.118,
+   "t": 37.218,
    "was": "Kneipe",
    "ziel": -23,
    "probe": "266191",
    "start": 9.0,
-   "dur": 5.765,
+   "dur": 5.965,
    "auf": 0.12,
    "weg": 0.35,
    "lp": 2600,
@@ -609,14 +609,14 @@
    "breit": true
   },
   {
-   "t": 36.166,
+   "t": 37.266,
    "was": "Tresen steht",
    "ziel": -12,
    "synth": "klatscher",
    "raum": 0.1
   },
   {
-   "t": 39.011,
+   "t": 40.233,
    "was": "wir",
    "ziel": -9,
    "synth": "boom",
@@ -626,7 +626,7 @@
    }
   },
   {
-   "t": 39.181,
+   "t": 40.323,
    "was": "Gläser stoßen an",
    "ziel": -10,
    "probe": "404477",
@@ -636,7 +636,7 @@
    "raum": 0.12
   },
   {
-   "t": 39.859,
+   "t": 41.024,
    "was": "Platz wird frei",
    "ziel": -19,
    "probe": "402238",

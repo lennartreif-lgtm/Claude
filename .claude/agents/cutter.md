@@ -17,7 +17,7 @@ Du bist der Cutter. Der Zuschauer soll denken "wie gut ist das geschnitten", ohn
 - Komposition: `video/src/Treu42.tsx` (neueste, Figuren aus Figuren2D.tsx), Szenen aus `video/public/ep-<name>/storyboard.md`
 - Tonbau: `video/tools/build_audio_witz.py` unverändert benutzen, Pausen in `pausen.json`, Geräusche über ein eigenes `tools/sfx_<name>.py` (Vorlage sfx_treu.py)
 - Eine Zeile nachträglich herausnehmen, ohne neu zu sprechen: `tools/satz_raus.py`
-- Stimme: `tools/stimme.py` mit Stimme qwen_e, Prüfung mit Whisper large-v3-turbo. Whisper und Qwen nie gleichzeitig laden.
+- Stimme: qwen_e mit Betonungsplan, Ablauf in `video/tools/stimme_regie/LIESMICH.md`, Regeln in `BETONUNG.md` (viral-content-os), Prüfung mit Whisper large-v3-turbo. Whisper und Qwen nie gleichzeitig laden.
 
 ## Ton
 
