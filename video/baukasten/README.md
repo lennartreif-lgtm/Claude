@@ -55,4 +55,21 @@ Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutl
 | tueren | Zwei Fenster wachsen, bis sie das Bild füllen | aus dem Zeichen zu den Leuten |
 | lichtkegel | Eine Lampe kommt herunter, ihr Licht öffnet die neue Szene | Versöhnung, Schluss |
 
+## Dritte Reihe (01.01.2027, gebaut für #22)
+
+| Name | Was passiert | Erzählt |
+|---|---|---|
+| krallen | Fünf Nägel kratzen durchs Bild, die Streifen rutschen weg | Zicke, Angriff |
+| unternull | Der Boden bricht weg, die Person fällt mit der Kamera unter die Nulllinie | Schulden, Absturz |
+| kreisfahrt | Ein Kreis wächst übers Bild und schrumpft als anderer Kreis | Geldschein wird Profilbild |
+| strichcode | Bild zieht sich zum Strichcode zusammen, Scanner öffnet die nächste Szene | Laden, Preis |
+| blende | Kamerablende schließt, blitzt, geht auf | Foto, Polizei, Erinnerung |
+| flut | Meldungen schießen von beiden Seiten ins Bild, bis es eine Fläche ist | zu viel von etwas |
+| kippt | Das Bild bekommt Übergewicht und rutscht weg | Ungerechtigkeit |
+| pupille | Fahrt in die Pupille, im Schwarz öffnet sich die nächste Szene | was jemand weiß oder verdrängt |
+| handzug | Eine Hand greift ins Bild und zieht die Szene weg | Nägel, Ablenkung |
+| tritt | Turnschuh tritt aufs Bild, sein Abdruck wird zur Szene | Sneaker, Machtwort |
+
+Große Gegenstände als reine Linien stehen in zeug.py (Hand mit Nägeln, Sneaker, Sohle, Krone, Kassenbon, Fünfziger, Euro, Handymeldung, Waage, leerer Geldbeutel). Sie bleiben in jeder Größe scharf. Vorlage für die Nutzung: filme/geld22.py.
+
 Zum schnellen Rendern Szenen mit `ebene(f, name)` einfrieren, außer bei `buchstabe` (starke Vergrößerung).

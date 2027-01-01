@@ -129,7 +129,7 @@ def buchstabe(c,u,alt,neu,run,i):
     """Fahrt durch das Loch eines Buchstabens. run: gesetztes Wort in alt, i: Stelle des Buchstabens"""
     if u>=1: return neu(c)
     if u<=0: return alt(c)
-    p=loch(run,i); b=p.getBounds(); x,y,rx,ry=b.centerX(),b.centerY(),b.width()/2,b.height()/2; q=mix(sanft(u),ein(u),.45); z=(1750/ry)**q; cx,cy=mix(x,W/2,q),mix(y,H/2,q)
+    p=i if isinstance(i,sk.Path) else loch(run,i); b=p.getBounds(); x,y,rx,ry=b.centerX(),b.centerY(),b.width()/2,b.height()/2; q=mix(sanft(u),ein(u),.45); z=(1750/ry)**q; cx,cy=mix(x,W/2,q),mix(y,H/2,q)
     c.save(); c.translate(cx,cy); c.scale(z,z); c.translate(-x,-y); alt(c); c.scale(1,1); c.restore()
     m=sk.Matrix(); m.setTranslate(-x,-y); m.postScale(z*1.015,z*1.015); m.postTranslate(cx,cy); o=sk.Path(); p.transform(m,o); k=_deckt(cx,cy,rx*z*1.02,ry*z*1.02); c.save(); c.clipPath(o,doAntiAlias=True); c.translate(cx,cy); c.scale(k,k); c.translate(-W/2,-H/2); neu(c); c.restore()
 def tinte(c,u,alt,neu,x=540,y=960):
@@ -341,7 +341,105 @@ def lichtkegel(c,u,alt,neu,x,y,lx=0):
         for i in range(n+1): a=math.pi/2+w-2*w*i/n; p.lineTo(x+(84 if i>n/2 else -84)*(1-seg(u,.8,1))+L*math.cos(a),o+L*math.sin(a))
         p.lineTo(x+84,o); p.close(); _in(c,p,neu)
     lampe(c,x,Y)
-ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel)}
+# ---------- Dritte Reihe (01.01.2027, für #22) ----------
+import zeug as zg
+def krallen(c,u,alt,neu,farbe=R,w=13.):
+    """Fünf lange Nägel kratzen von oben nach unten durchs Bild, die Streifen dazwischen rutschen abwechselnd nach oben und unten weg"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    neu(c); X=[W/2+(i-2)*240+(-14,10,-4,16,-8)[i] for i in range(5)]; F=[mix((-330,-420,-455,-430,-340)[i],H+760,weich(seg(u,.02+.022*i,.46+.022*i))) for i in range(5)]; ys=list(range(-460,H+461,46)); rg=[random.Random(i) for i in range(5)]; J=[[r.uniform(-9,9) for _ in ys] for r in rg]; g=ein(seg(u,.42,1))
+    def kante(i,s): return [(X[i]+J[i][k]+s*mix(0,17,cl((F[i]-60-y)/520)),y) for k,y in enumerate(ys)]
+    c.save(); c.translate(W/2,H/2); c.rotate(w); c.translate(-W/2,-H/2)
+    for j in range(6):
+        l=kante(j-1,1) if j else [(-900,y) for y in ys]; r=kante(j,-1) if j<5 else [(W+900,y) for y in ys]; v=2700*g*(1 if j%2 else -1); p=sk.Path(); p.moveTo(*l[0]); [p.lineTo(*q) for q in l[1:]+r[::-1]]; p.close(); c.save(); c.translate(0,v); c.save(); c.clipPath(p,doAntiAlias=True); c.translate(W/2,H/2); c.rotate(-w); c.translate(-W/2,-H/2); alt(c); g>0 and c.drawRect(sk.Rect.MakeWH(W,H),pt(K,22)); c.restore()
+        for q,n in ((l,j-1),(r,j)):
+            if not 0<=n<5: continue
+            z=[a for a in q if -150<a[1]<min(F[n]-40,H+150)]
+            if len(z)>1: k=sk.Path(); k.moveTo(*z[0]); [k.lineTo(*a) for a in z[1:]]; c.save(); c.clipPath(p,doAntiAlias=True); c.drawPath(k,pt(HELL,34)); c.restore(); c.drawPath(k,pt(K,6))
+        c.restore()
+    for i,x in enumerate(X):
+        if F[i]<H+700: nagel=zg.nagel; nagel(c,x,F[i]-70,180+(-5,-2,0,2,5)[i],58,230,farbe)
+    c.restore()
+def unternull(c,u,alt,neu,vorn,marken=()):
+    """Der Boden bricht weg: Die Welt rast nach oben, die Person fällt mit der Kamera unter die Nulllinie. vorn(c): Person, marken: [(Tiefe in Punkten ab Nulllinie, Text)]"""
+    q=weich(u); o=H*q
+    for f,y in ((alt,-o),(neu,H-o)):
+        if -H<y<H: c.save(); c.translate(0,y); c.clipRect(sk.Rect.MakeWH(W,H)); f(c); c.restore()
+    if 0<u<1: c.drawRect(sk.Rect.MakeXYWH(0,H-o-22,W,22),pt(R)); c.drawLine(0,H-o,W,H-o,pt(K,9)); c.drawLine(0,H-o-22,W,H-o-22,pt(K,9))
+    z=math.sin(math.pi*seg(u,.05,.75))*.11; l=feder(max(0,u-.8)*1.1,34,10)*.045; s=1+z-l; c.save(); c.translate(W/2,H); c.scale(2-s,s); c.translate(-W/2,-H); vorn(c); c.restore()
+def kreisfahrt(c,u,alt,neu,von,nach,f0=HELL,f1=K):
+    """Ein Kreis in der alten Szene wächst übers Bild und schrumpft als anderer Kreis in der neuen. von, nach: (x,y,r). Nahtlos, weil beide Kreise gefüllt sind"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    h=.46; g=1750; a=weich(seg(u,0,h+.04)) if u<h else 1; b=weich(seg(u,h-.04,1)); 
+    if u<h: r=_loglin(von[2],g,ein(seg(u,0,h))*.55+a*.45); x,y=mix(von[0],W/2,a),mix(von[1],H/2,a); z=r/von[2]; c.save(); c.translate(x,y); c.scale(min(z,9),min(z,9)); c.translate(-von[0],-von[1]); alt(c); c.restore(); q=pt(misch(f0,f1,seg(u,.12,h*.85))); c.drawCircle(x,y,r,q); r<1500 and c.drawCircle(x,y,r,pt(K,11*z**.5))
+    else: r=_loglin(g,nach[2],aus(seg(u,h,1))*.4+weich(seg(u,h,1))*.6); v=weich(seg(u,h,1)); x,y=mix(W/2,nach[0],v),mix(H/2,nach[1],v); z=r/nach[2]; c.save(); c.translate(x,y); c.scale(min(z,4),min(z,4)); c.translate(-nach[0],-nach[1]); neu(c); c.restore(); q=pt(f1); q.setAlphaf(1-seg(u,.62,.86)); c.drawCircle(x,y,r,q)
+def strichcode(c,u,alt,neu):
+    """Das Bild zieht sich zu einem Strichcode zusammen, der rote Scanner fährt darüber und dahinter liegt die neue Szene"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    a=weich(seg(u,0,.42)); y=mix(-60,H+80,sanft(seg(u,.40,.98))); rg=random.Random(8); w=[rg.choice((22,30,44,62)) for _ in range(40)]; x=0; st=[]
+    for b in w:
+        if x>=W: break
+        st.append((x,min(b+22,W-x+1),b)); x+=b+22
+    if y<H:
+        c.clear(HELL)
+        for i,(x,g,b) in enumerate(st):
+            k=weich(seg(a,.25*abs(x-W/2)/W,.25*abs(x-W/2)/W+.8)); m=x+g/2; bb=mix(g+1,b*.78,k); r=sk.Rect.MakeLTRB(m-bb/2,-5,m+bb/2,H+5); c.save(); c.clipRect(r); k<1 and alt(c); q=pt(K); q.setAlphaf(sanft(seg(k,.3,.95))); c.drawRect(r,q); c.restore()
+    if y>0: c.save(); c.clipRect(sk.Rect.MakeWH(W,y)); neu(c); c.restore()
+    if u>.38: [c.drawRect(sk.Rect.MakeLTRB(-5,y-h,W+5,y+h),(lambda q:(q.setAlphaf(z),q)[1])(pt(R))) for h,z in ((70,.14),(34,.25),(11,1.))]
+def blende(c,u,alt,neu,x=540,y=1100):
+    """Die Blende einer Kamera schließt sich, es blitzt, sie geht über der neuen Szene auf"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    zu=u<.46; q=weich(seg(u,0,.44)) if zu else 1-weich(seg(u,.50,1)); r=1500*(1-q)**1.15; n=8; d=70*q*(1 if zu else -1); cx,cy=mix(W/2,x,.5),mix(H/2,y,.5); (alt if zu else neu)(c); v=[(cx+r*math.cos(math.radians(d+k*360/n)),cy+r*math.sin(math.radians(d+k*360/n))) for k in range(n)]; o=sk.Path(); o.addRect(sk.Rect.MakeLTRB(-40,-40,W+40,H+40)); i=sk.Path()
+    [(i.lineTo if k else i.moveTo)(*p) for k,p in enumerate(v)]; i.close(); b=sk.Op(o,i,sk.kDifference_PathOp) if r>2 else o; c.drawPath(b,pt(0xFF2C2824)); c.save(); c.clipPath(b,doAntiAlias=True)
+    for k in range(n): (ax,ay),(bx,by)=v[k-1],v[k]; l=math.hypot(bx-ax,by-ay) or 1; e=math.radians(d+k*360/n-360/n/2+90) ; c.drawLine(ax,ay,ax+2600*math.cos(e),ay+2600*math.sin(e),pt(0xFF8E877C,10))
+    c.restore(); r>2 and c.drawPath(i,pt(K,14)); f=seg(u,.43,.47)*(1-sanft(seg(u,.50,.80)))
+    if f>0: g=pt(HELL); g.setAlphaf(f); c.drawRect(sk.Rect.MakeWH(W,H),g)
+def flut(c,u,alt,neu,zeile,n=9,farbe=R):
+    """Meldungen schießen von beiden Seiten ins Bild, bis es voll ist, dann werden sie zu einer Fläche. zeile(c,i,b,h) malt Meldung i um den Ursprung"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    alt(c); h=H/n; g=weich(seg(u,.58,.86)); f=sanft(seg(u,.60,.84)); folge=[4,2,6,0,8,3,5,1,7][:n]
+    for j,i in enumerate(folge):
+        v=.046*j; q=aus(seg(u,v,v+.22)); 
+        if q<=0: continue
+        x=W/2+(1-q)*(1250 if i%2 else -1250); y=h*(i+.5); b=mix(1000,W+60,g); hh=mix(h-22,h+6,g); r=sk.Rect.MakeLTRB(x-b/2,y-hh/2,x+b/2,y+hh/2); e=54*(1-g); p=sk.Path(); p.addRoundRect(r,e,e); f<.9 and _schatten(c,p,0,10,16,.3*(1-f)); c.drawPath(p,pt(misch(HELL,farbe,f)))
+        if f<1: c.save(); c.translate(x,y); k=pt(K,12); k.setAlphaf(1-f); c.saveLayerAlpha(None,round(255*(1-f))); zeile(c,i,1000,h-22); c.restore(); c.restore(); g>0 and c.drawPath(p,(lambda z:(z.setAlphaf(1-f),z)[1])(pt(K,12)))
+    if u>.86: c.saveLayerAlpha(None,round(255*seg(u,.86,1))); neu(c); c.restore()
+def kippt(c,u,alt,neu,x=540,y=1100,seite=1):
+    """Das Bild hat Übergewicht: Es kippt wie ein Waagebalken um seinen Drehpunkt und rutscht weg"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    neu(c); q=seg(u,0,1); a=seite*(34*q**2.2+2.2*math.sin(math.pi*seg(u,0,.22))*-1); f=ein(seg(u,.30,1)); s=mix(1,.9,weich(seg(u,0,.35))); p=sk.Path(); p.addRoundRect(sk.Rect.MakeWH(W,H),60*seg(u,0,.2),60*seg(u,0,.2)); c.save(); c.translate(x+seite*260*f,y+2750*f); c.rotate(a); c.scale(s,s); c.translate(-x,-y); _schatten(c,p,0,24,40,.45*min(1,u*8)); _in(c,p,alt); _rand(c,p,16*min(1,u*8)); c.restore()
+def pupille(c,u,alt,neu,x,y,rx,ry,farbe=K):
+    """Kamera fährt in ein Auge, im Schwarz der Pupille geht die nächste Szene auf. x, y, rx, ry: Auge in alt"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    q=ein(seg(u,0,.66))*.5+weich(seg(u,0,.66))*.5; z=_loglin(1,1500/rx,q); cx,cy=mix(x,W/2,weich(seg(u,0,.5))),mix(y,H/2,weich(seg(u,0,.5)))
+    if u<.66: c.save(); c.translate(cx,cy); c.scale(z,z); c.translate(-x,-y); alt(c); c.restore()
+    else: c.clear(farbe)
+    c.drawOval(sk.Rect.MakeLTRB(cx-rx*z*1.03,cy-ry*z*1.03,cx+rx*z*1.03,cy+ry*z*1.03),pt(farbe)); v=weich(seg(u,.40,1))
+    if v>0: p=sk.Path(); a=1500*v; p.addOval(sk.Rect.MakeLTRB(W/2-a*.8,H/2-a,W/2+a*.8,H/2+a)); k=mix(.55,1,aus(seg(u,.40,1))); _in(c,p,lambda g:(g.translate(W/2,H/2),g.scale(k,k),g.translate(-W/2,-H/2),neu(g)))
+def handzug(c,u,alt,neu,hand):
+    """Eine Hand greift von rechts ins Bild und zieht die ganze Szene wie ein Blatt weg. hand(c): Hand um den Ursprung, Finger nach oben"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    g=aus(seg(u,0,.30)); z=ein(seg(u,.34,1)); d=-26*math.sin(math.pi*seg(u,.28,.46)); X=1500*z+d; neu(c); p=sk.Path(); p.addRect(sk.Rect.MakeLTRB(-4,-60,W+4,H+60)); c.save(); c.translate(X,-90*z); c.rotate(7*z,W,H/2); z>0 and _schatten(c,p,-14,0,34,.5*min(1,z*12)); _in(c,p,alt); z>0 and _rand(c,p,16)
+    c.save(); c.translate(mix(W+720,W-150,g)+14*math.sin(math.pi*seg(u,.28,.44)),1010); c.rotate(-84); hand(c); c.restore(); c.restore()
+def tritt(c,u,alt,neu,farbe=R):
+    """Ein Turnschuh tritt von oben aufs Bild, sein Abdruck geht auf und zeigt die neue Szene"""
+    if u<=0: return alt(c)
+    if u>=1: return neu(c)
+    a=ein(seg(u,0,.32)); b=feder(max(0,u-.32)*.9,60,12); g=ein(seg(u,.46,1)); s=mix(mix(1.9,1.22,a),5.2,g); y=mix(-1500,960,a); o=zg._svg(SOHLE); c.save(); c.translate(0,26*b); k=1-.02*b; c.translate(W/2,H/2); c.scale(k,k); c.translate(-W/2,-H/2); alt(c); c.restore()
+    m=sk.Matrix(); m.setTranslate(540,y); m.preRotate(mix(-16,-7,a)); m.preScale(s,s); p=sk.Path(); o.transform(m,p); u<.46 and _schatten(c,p,mix(90,8,a),mix(160,14,a),mix(60,18,a),.45); f=sanft(seg(u,.40,.60)); 
+    if f>0: _in(c,p,neu)
+    if f<1: c.saveLayerAlpha(None,round(255*(1-f))); c.save(); c.concat(m); zg.sohle(c,farbe); c.restore(); c.restore()
+    _rand(c,p,24)
+SOHLE='M -40 -740 C 190 -760 300 -560 290 -330 C 282 -150 200 -60 206 90 C 212 240 250 330 240 500 C 228 690 120 750 0 748 C -130 746 -226 680 -232 500 C -238 330 -180 240 -196 90 C -214 -70 -310 -160 -306 -360 C -302 -580 -200 -730 -40 -740 Z'
+DAUER.update(krallen=.75,unternull=.7,kreisfahrt=.85,strichcode=.8,blende=.6,flut=.8,kippt=.7,pupille=.8,handzug=.75,tritt=.75)
+ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel,krallen,unternull,kreisfahrt,strichcode,blende,flut,kippt,pupille,handzug,tritt)}
 PLUS=(955,1061)  # Plus unter dem Profilbild in der TikTok-App, am Bildschirmfoto vom 01.01.2027 ausgemessen. Profilbild links ab x 900, Herz ab y 1180
 def folgpfeil(c,t,an,weg,start=(742,1570),farbe=R,br=24):
     """Pfeil mit Tuschekontur auf das echte Plus in der App. an: ab dann zeichnet er sich (0,45 s), danach stupst er zum Plus. weg: ab dann zieht er sich in die Spitze zurück. Der Platz links vom Plus (x 700 bis 895, y 1060 bis 1580) muss frei sein"""

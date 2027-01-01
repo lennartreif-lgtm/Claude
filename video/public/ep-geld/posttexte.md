@@ -1,5 +1,12 @@
-# Video #22 „Bekommst du noch, Bruder.“ (Entwurf, Text noch nicht freigegeben)
+# Texte zum Posten, Video #22 (02.01.2027, 12:15 Uhr)
 
-Angepinnter Kommentar: „Markier deinen Klarna-König. Er weiß schon, warum.“
-Im Bild kein Logo und kein Firmenname, nur das Wort im Text.
-„Forsa, 2017“ klein zur Zahl einblenden.
+Bildunterschrift:
+Schick das dem, der dir noch Geld schuldet. Ohne Kommentar. #psychologie #geld #freundschaft #doppelmoral #haltdeinefresse
+
+Angepinnter Kommentar:
+Markier deinen Klarna-König. Er weiß schon, warum.
+
+Titelbild: out/geld22_titelbild.png
+Story: out/story_geld.png
+
+Im Bild kein Logo und kein Firmenname, das Wort wird nur gesprochen. Zahl: Forsa für RaboDirect, 2017, siehe beleg.md.
