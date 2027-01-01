@@ -1,0 +1,11 @@
+[provokation] Halt deine Fresse mit „Bekommst du noch, Bruder.“
+[provokation] Oder „Bekommst du noch, Maus.“ Mein Kleid trägst du seit August.
+[provokation] Wenn du dir was leihst, gib es von selbst zurück. Sonst ist dein Charakter im Dispo.
+[provokation] Folg mir, wenn du die Wahrheit verträgst.
+[provokation] Nimm im Laden was mit und sag: „Bekommst du noch.“ Dann kommt die Polizei.
+[provokation] Aber frag ich nach meinem Geld, bin ich geizig.
+[provokation] Und schulde ich dir drei Euro, kommt sofort eine PayPal-Anfrage. Das ist Doppelmoral.
+[frage] Warum tust du das?
+[staunen] Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.
+[provokation] Bist du pleite, sag es. Aber nenn mich nicht Bruder oder Maus, wenn du mich beklaust.
+[provokation] Und bevor du das nächste Mal sagst:
