@@ -57,6 +57,13 @@ Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch 
 
 - Baukasten zuerst (Nutzer, 31.12.2026): Vor jedem Bau `video/baukasten/README.md` lesen und fertige Übergänge, Schriftbewegungen, Personen und Gegenstände nutzen. Jeder Szenenwechsel ist ein Übergang aus dem Bild heraus (Nutzer, 31.12.2026: „deutlich mehr, deutlich kreativer und cleaner“), jeder nur einmal je Video. "Bleib trotzdem beim gleichen CI, also übertreib jetzt nicht mit zu vielen Sachen ... dass es weiterhin sehr clean bleibt." Also Papier, Tusche, Grau, Rot, keine bunten Hintergründe, vorne bewegt sich immer nur eine Sache deutlich.
 
+Aus der Abnahme von #22 (01.01.2027):
+
+- In Sekunde 0 bis 1 tun beide Figuren etwas mit dem Gegenstand des Streits (er greift, der andere zieht weg). Ein Gegenstand wird gehalten oder liegt, er schwebt nie neben einer Hand.
+- Fallende oder fliegende Gegenstände nehmen nie den Weg durch eine stehende Schrift.
+- Ein Gegenstand in einer Tasche ist schmaler als die Tasche.
+- Alle Übergänge eines Films auf doppelte Art prüfen: Karte kippt weg und Karte fliegt weg zählen als dieselbe.
+
 ## Stimme
 
 1. Ein einziger Erzähler spricht das ganze Video, auch die Zitate (Nutzer, 31.12.2026: "Was ich nicht groß will, ist, dass die Stimme währenddessen wechselt auf verschiedene Personen. Also das soll schon eine Erzählerstimme bleiben."). Das ersetzt die Regel, Frauen von einer Frauenstimme zitieren zu lassen.

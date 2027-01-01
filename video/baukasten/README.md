@@ -66,6 +66,7 @@ Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutl
 | blende | Kamerablende schließt, blitzt, geht auf | Foto, Polizei, Erinnerung |
 | flut | Meldungen schießen von beiden Seiten ins Bild, bis es eine Fläche ist | zu viel von etwas |
 | kippt | Das Bild bekommt Übergewicht und rutscht weg | Ungerechtigkeit |
+| waagbalken | Der Balken einer Waage wird bildbreit und wischt die alte Szene weg | Doppelmoral, Vergleich |
 | pupille | Fahrt in die Pupille, im Schwarz öffnet sich die nächste Szene | was jemand weiß oder verdrängt |
 | handzug | Eine Hand greift ins Bild und zieht die Szene weg | Nägel, Ablenkung |
 | tritt | Turnschuh tritt aufs Bild, sein Abdruck wird zur Szene | Sneaker, Machtwort |
