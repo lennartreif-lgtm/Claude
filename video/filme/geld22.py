@@ -59,7 +59,7 @@ CH=a(1,8)-.34  # Schwenk vom Kalender zu ihm
 fig('chill','du',490,1910,1.8,CH-.1,E['linse'],miene=[[-9,'froh'],[a(1,10)-.05,'grinst',.25]],r=[{'t':-9,'a':'prost'}],rechts='cocktail',sr=.62,roll=[[-9,0]])
 fig('autob','ben',300,1500,1.38,T['linse'],E['auszug'],miene=[[-9,'froh'],[a(2,6),'ruhig',.3],[a(2,8)+.1,'sorge',.3]])
 fig('fang','du',775,1905,1.36,T['linse'],E['auszug'],miene=[[-9,'froh'],[a(2,8)-.05,'lacht',.25]],l=[{'t':-9,'a':'offen'}],x=[[-9,-.55]])
-KO=a(2,16)+.02
+KO=e(2,16)-.46
 HM=[[-9,'ruhig'],[a(2,10),'angst',.25],[a(2,12),'ertappt',.3],[KO,'stolz',.25]]
 fig('hdu','du',490,1910,1.8,T['auszug'],E['krone'],miene=HM)
 fig('hsie','sie',490,1910,1.8,T['auszug'],E['krone'],miene=HM)
@@ -306,8 +306,8 @@ def tauch(c,q,inhalt,grund,obendrauf=lambda c:None):
     """q 0: der Bildschirm füllt das Bild. q 1: das Handy liegt in der Hand"""
     x,y,h,dr=HA; z=ue._loglin(1,h/H,q); cx,cy=mix(W/2,x,q),mix(H/2,y,q); grund(c)
     def hand(f):
-        if q>.02: c.save(); c.translate(cx,cy); c.rotate(dr*q); g=z*H/h; c.scale(g,g); f(c); c.restore()
-    hand(hinten); c.save(); c.translate(cx,cy); c.rotate(dr*q); c.scale(z,z); c.translate(-W/2,-H/2); r=mix(70,0,q); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(-r,-r,W+r,H+r),150,150); i=sk.Path(); b=mix(-62,44,q); g=mix(60,112,q); i.addRoundRect(sk.Rect.MakeLTRB(b,b,W-b,H-b),g,g); c.drawPath(p,pt(K)); ue._in(c,i,inhalt); k=pt(K); k.setAlphaf(seg(q,.3,.7)); c.drawRoundRect(sk.Rect.MakeXYWH(W/2-130,84,260,56),28,28,k); c.restore(); hand(vorne); obendrauf(c)
+        if q>.004: c.save(); c.translate(cx,cy); c.rotate(dr*q); g=z*H/h*(1+.75*(1-seg(q,0,.45))**2); c.scale(g,g); f(c); c.restore()
+    hand(hinten); c.save(); c.translate(cx,cy); c.rotate(dr*q); c.scale(z,z); c.translate(-W/2,-H/2); r=mix(44,0,min(1,2*q)); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(-r,-r,W+r,H+r),150*min(1,3*q),150*min(1,3*q)); i=sk.Path(); b=44*min(1,2*q); g=112*min(1,3*q); i.addRoundRect(sk.Rect.MakeLTRB(b,b,W-b,H-b),g,g); c.drawPath(p,pt(K)); ue._in(c,i,inhalt); k=pt(K); k.setAlphaf(seg(q,.3,.7)); c.drawRoundRect(sk.Rect.MakeXYWH(W/2-130,84,260,56),28,28,k); c.restore(); hand(vorne); obendrauf(c)
 def elf(c,t,q=None,inh=None):
     sw=1+0*t; x=3*math.sin(t*1.6)
     tauch(c,1 if q is None else q,inh or (lambda k:teilen(k,t)),lambda k:k.clear(SAND),lambda k:(satz(k,t,Y1,a(8,4)-.2),satz(k,t,Y2,T['loop']+.10)))
@@ -362,7 +362,7 @@ def rotpunkt(c,t,u):
 def ue_(c,t,n,u):
     if n=='pullover':
         ue.pullover(c,u,ebene(lambda k:neun(k,t),'a'),lambda k:zehn(k,t),620,1560)
-        if 0<u<.34: c.save(); c.translate(0,1150*ein(seg(u,0,.33))); waagding(c,t); c.restore(); satz(c,t,M2,T['pullover'])
+        if 0<u<.25: c.save(); c.translate(0,1150*ein(seg(u,0,.24))); waagding(c,t); c.restore(); satz(c,t,M2,T['pullover'])
         return
     if n=='handy': return elf(c,t,weich(u))
     if n=='loop':

@@ -3,12 +3,13 @@ import sys,glob,json,os,re,difflib,numpy as np,soundfile as sf
 from scipy.signal import resample_poly
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mess
 from plan import S,PL,TEILE,NAME
-ZL={'7':'sieben','10':'zehn','8':'acht','5':'fünf','3':'drei','2':'zwei','würde':'würd','habe':'hab'}; nm=lambda w:(lambda x:ZL.get(x,x))(re.sub(r'[^\wäöüß]','',w.lower()))
+ZL={'50':'fünfzig','7':'sieben','10':'zehn','8':'acht','5':'fünf','3':'drei','2':'zwei','würde':'würd','habe':'hab'}; nm=lambda w:(lambda x:ZL.get(x,x))(re.sub(r'[^\wäöüß]','',w.lower()))
 def fest(W):
     """Whisper trennt PayPal | -Anfrage: wieder ein Wort, sonst fehlt das Ende in den Zeiten"""
     o=[]
     for w,a,b in W:
         if w[:1]=='-' and o: o[-1]=(o[-1][0]+w,o[-1][1],b)
+        elif nm(w)=='könig' and o and nm(o[-1][0])[:3]=='kla': o[-1]=('Klarna-König.',o[-1][1],b)  # „Klaner König“, sonst wird der König abgeschnitten
         else: o.append((w,a,b))
     return o
 def schrieb(d,W={}):

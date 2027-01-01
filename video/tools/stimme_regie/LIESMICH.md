@@ -9,4 +9,7 @@ Regeln dazu: `.claude/skills/viral-content-os/BETONUNG.md`. Muster: `video/publi
 5. `psola.py` zieht einzelne Wörter höchstens 2,5 Halbtöne nach, nur wenn keine Aufnahme passt
 6. Zusammenschnitt neu mitschreiben, dann `mess.py WAV TIMELINE betonung.txt`. Abnahme ab 90 % der Kerne
 
+7. `pausen.py NEU.wav ZIEL.npy "8:0.3 28:-0.1"` verlängert oder kürzt die Pause vor einem Wort
+8. Pflicht: die fertige Stimme am Stück mitschreiben lassen und jede Zeile gegen den Sprechtext lesen. Meldet `satz.py` bei einem Satz `w1`, ist meist etwas abgeschnitten (bei #22 „Klarna-König“ ohne König, „Und meine? Und meine?“ statt „Und meine fünfzig?“). Erst weiter, wenn überall `w0` steht.
+
 Aufnahmen, Mitschriften und Stimmspuren bleiben außerhalb des Repos.
