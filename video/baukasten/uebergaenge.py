@@ -312,12 +312,12 @@ def ausschlag(c,u,alt,neu,balken,farbe=R):
     for i,(x,y,h,b) in enumerate(balken):
         v=abs(i/(n-1)-.5)*2*.22; q=weich(seg(u,v,v+.62)); d=weich(seg(u,.42,.95)); X=mix(x,W*(i+.5)/n,q); B=mix(b,W/n+12,d); hh=h*(1+.25*math.sin(math.pi*seg(u,0,.2)))+(H*1.1)*q**1.6; c.drawRoundRect(sk.Rect.MakeLTRB(X-B/2,y-hh,X+B/2,y+hh),B/2*(1-d),B/2*(1-d),pt(farbe))
     if u>.9: c.saveLayerAlpha(None,round(255*seg(u,.9,1))); neu(c); c.restore()
-def pullover(c,u,alt,neu,x,y,z=8.5,farbe=R):
-    """Das Rot des ganzen Bildes war nur der Pullover: Die Kamera fährt zurück, bis die Person dasteht. x, y: Stelle auf dem Stoff"""
+def pullover(c,u,alt,neu,x,y,z=8.5,farbe=R,decke=True):
+    """Das Rot des ganzen Bildes war nur der Pullover: Die Kamera fährt zurück, bis die Person dasteht. x, y: Stelle auf dem Stoff. decke=False mit z ab 30: ganz ohne Blende, der Stoff selbst füllt das Bild"""
     if u<=0: return alt(c)
     q=aus(seg(u,.04,1))*.35+weich(seg(u,.04,1))*.65; s=_loglin(z,1,q); cx,cy=mix(W/2,x,q),mix(H/2,y,q)
     c.save(); c.translate(cx,cy); c.scale(s,s); c.translate(-x,-y); neu(c); c.restore()
-    if u<.34: g=pt(farbe); g.setAlphaf(1-seg(u,.2,.34)); c.drawRect(sk.Rect.MakeWH(W,H),g)
+    if decke and u<.34: g=pt(farbe); g.setAlphaf(1-seg(u,.2,.34)); c.drawRect(sk.Rect.MakeWH(W,H),g)
 def balken(c,u,alt,neu,kordeln,ziele,farbe=R):
     """Zwei Kordeln am Pullover werden die zwei Balken eines Pausezeichens. kordeln, ziele: je zwei sk.Rect"""
     if u<=0: return alt(c)

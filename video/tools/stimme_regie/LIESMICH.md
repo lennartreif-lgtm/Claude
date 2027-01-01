@@ -12,4 +12,6 @@ Regeln dazu: `.claude/skills/viral-content-os/BETONUNG.md`. Muster: `video/publi
 7. `pausen.py NEU.wav ZIEL.npy "8:0.3 28:-0.1"` verlängert oder kürzt die Pause vor einem Wort
 8. Pflicht: die fertige Stimme am Stück mitschreiben lassen und jede Zeile gegen den Sprechtext lesen. Meldet `satz.py` bei einem Satz `w1`, ist meist etwas abgeschnitten (bei #22 „Klarna-König“ ohne König, „Und meine? Und meine?“ statt „Und meine fünfzig?“). Erst weiter, wenn überall `w0` steht.
 
+9. `pegelzeit.py STIMME.npy timeline.json schreiben` setzt die Wortzeiten auf den hörbaren Beginn. Die Mitschrift setzt Wörter nach einer Pause bis zu 0,45 s zu früh an, dann kommt die Schrift vor dem Ton.
+
 Aufnahmen, Mitschriften und Stimmspuren bleiben außerhalb des Repos.

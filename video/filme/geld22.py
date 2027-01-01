@@ -11,7 +11,7 @@ for q in TL['words']: Z.setdefault(q['line'],[]).append((max(0,q['start']),q['en
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
 
 D=dict(wende=.80,linse=.80,auszug=.80,krone=.75,teilung=.80,sammeln=.80,muenzen=.70,rotpunkt=.70,pullover=.70,handy=.85,loop=.62)
-T=dict(wende=a(1,0)-.42,linse=a(2,0)-.44,auszug=a(2,9)-.44,krone=a(3,0)-.50,teilung=a(4,0)-.48,sammeln=a(4,7)-.42,muenzen=a(5,0)-.40,rotpunkt=a(6,3)-.42,pullover=a(7,0)-.40,handy=a(8,0)-.46,loop=GES-.62)
+T=dict(wende=a(1,0)-.42,linse=a(2,0)-.44,auszug=a(2,9)-.44,krone=a(3,0)-.50,teilung=a(4,0)-.48,sammeln=a(4,7)-.42,muenzen=a(5,0)-.40,rotpunkt=a(6,3)-.54,pullover=a(7,0)-.40,handy=a(8,0)-.46,loop=GES-.62)
 E={k:v+D[k] for k,v in T.items()}; BODEN=1500; TIEF=0xFF2C2824; HR=0xFFE4574B
 def raum(c,f):
     c.clear(f); c.drawRect(sk.Rect.MakeLTRB(-3000,BODEN,4000,5000),pt({P:0xFFE6DECF,SAND:0xFFCFC6B5,R:0xFFB52F26,TIEF:0xFF211E1A}[f])); c.drawLine(-3000,BODEN,4000,BODEN,pt(P if f in(R,TIEF) else K,6 if f in(R,TIEF) else 8))
@@ -55,7 +55,7 @@ def handort(ks,t,x,y,s):
 A1=[{'t':-9,'a':'schildHoch'},{'t':.06,'a':'schildHoch','dx':40,'dy':4,'d':.42},{'t':.56,'a':'schildHoch','dx':-66,'dy':-56,'d':.34},{'t':1.14,'a':'schildHoch','d':.5}]
 fig('du1','du',320,1910,1.62,0,E0,miene=[[-9,'grinst'],[a(0,4)-.1,'lacht',.2],[a(0,7)+.1,'grinst',.3]],r=A1,x=[[-9,.35]],roll=[[-9,0],[.5,-4,.4],[1.1,0,.4],[a(0,4)+.3,-4,.4]])
 fig('ben1','ben',815,1850,1.38,0,E0,miene=[[-9,'ernst'],[a(0,2),'genervt',.2],[a(0,6),'sorge',.3]],l=[{'t':-9,'a':'offen'}],r=[{'t':-9,'a':'ruhe'},{'t':.08,'a':'hoch','dx':-58,'dy':6,'dw':-28,'d':.48},{'t':.92,'a':'ruhe','d':.55}],x=[[-9,-.6]],roll=[[-9,0],[a(0,6),5,.4]])
-CH=a(1,8)-.34  # Schwenk vom Kalender zu ihm
+CH=a(1,8)-.26  # Kalender fällt, er kommt dahinter hoch
 fig('chill','du',490,1910,1.8,CH-.1,E['linse'],miene=[[-9,'froh'],[a(1,10)-.05,'grinst',.25]],r=[{'t':-9,'a':'prost'}],rechts='cocktail',sr=.62,roll=[[-9,0]])
 fig('autob','ben',300,1500,1.38,T['linse'],E['auszug'],miene=[[-9,'froh'],[a(2,6),'ruhig',.3],[a(2,8)+.1,'sorge',.3]])
 fig('fang','du',775,1905,1.36,T['linse'],E['auszug'],miene=[[-9,'froh'],[a(2,8)-.05,'lacht',.25]],l=[{'t':-9,'a':'offen'}],x=[[-9,-.55]])
@@ -81,7 +81,7 @@ def eins(c,t,w=None): raum(c,P); pers(c,'ben1',t); fuenfziger(c,A1,t,t if w is N
 # ---------- 2 Vier Monate ----------
 B1=[(w('GELD',380,210),K,a(1,0)+.04),(w('leihen',600,390,PF,300),R,a(1,1)+.02,1)]; B2=[(w('NACH',360,205),K,a(1,4)-.05),(w('vier',420,370,PF,300),R,a(1,5)+.02,1),(w('MONATEN',620,545),K,a(1,6))]; B3=[(w('ICH SOLL',560,215),K,a(1,8)),(w('chillen.',680,400,PF,300),R,a(1,10)+.02,1)]
 MON=('SEPTEMBER','OKTOBER','NOVEMBER','DEZEMBER','JANUAR'); KB,KH=620,690; KX0,KY0=490,1105
-MR=[passt(m,470,0,-KH/2+92) for m in MON]; GE=wort('geliehen',74,0,250),wort('immer noch weg',62,0,250); BL=[a(1,4)+.02+i*(a(1,7)-a(1,4))/4 for i in range(4)]
+MR=[passt(m,470,0,-KH/2+92) for m in MON]; GE=wort('geliehen',74,0,250),wort('immer noch weg',62,0,250); BL=[a(1,4)-.12+i*.165 for i in range(4)]
 def blatt(c,i):
     r=sk.Rect.MakeLTRB(-KB/2,-KH/2,KB/2,KH/2); p=sk.Path(); p.addRoundRect(r,34,34); c.drawPath(p,pt(HELL)); c.save(); c.clipPath(p,doAntiAlias=True); c.drawRect(sk.Rect.MakeLTRB(-KB/2,-KH/2,KB/2,-KH/2+172),pt(R)); c.restore(); c.drawLine(-KB/2,-KH/2+172,KB/2,-KH/2+172,pt(K,10)); c.drawPath(p,pt(K,13)); c.drawPath(MR[i].path,pt(HELL))
     with platz(c,0,48,.62,-4): zg.schein(c)
@@ -105,11 +105,15 @@ def brille(c,x,y):
         p=sk.Path(); p.addRoundRect(sk.Rect.MakeXYWH(s*66-60,-44,120,88),40,40); c.drawPath(p,pt(K)); c.drawLine(s*66-26,-22,s*66-38,8,pt(0xFF6B6156,9))
     c.restore()
 def zwei(c,t):
-    raum(c,P); q=weich(seg(t,CH,CH+.62)); c.save(); c.translate(-1250*q,0); q<1 and kalender(c,t); c.translate(1250,0)
-    if q>0:
-        pers(c,'chill',t); d=t-a(1,10)+.16
+    """Der Kalender fällt vom Nagel, dahinter kommt er hoch"""
+    raum(c,P); v=aus(seg(t,CH+.05,CH+.56))
+    if v>0:
+        c.save(); c.translate(0,1150*(1-v)); pers(c,'chill',t); d=t-a(1,10)+.16
         if d>0: u=aus(d/.24); brille(c,481,mix(760,LY,u)+9*feder(d-.24,30,9))
-    c.restore(); satz(c,t,B1,a(1,4)-.24); satz(c,t,B2,CH+.02); satz(c,t,B3,T['linse']+.02)
+        c.restore()
+    f=t-CH
+    if f<.5: c.save(); c.translate(0,-26*math.sin(math.pi*seg(f,-.10,.06))+(7600*(f-.02)**2 if f>.02 else 0)); c.translate(KX0,KY0); c.rotate(-34*max(0,f)); c.translate(-KX0,-KY0); kalender(c,t); c.restore()
+    satz(c,t,B1,a(1,4)-.24); satz(c,t,B2,CH+.02); satz(c,t,B3,T['linse']+.02)
 # ---------- 3 Geldautomat ----------
 C1=[(w('BRUDER',560,210),K,a(2,0)),(w('bin ich für dich nur,',760,365,PF,190),K,a(2,1)+.05)]; C2=[(w('SOLANGE ICH',640,210),K,a(2,6)),(w('zahle.',520,390,PF,300),R,a(2,8)+.02,1)]
 SCH=(72,792,528,1204); SB=passt('BRUDER',300,300,694); HX,HY=484,1700; NO=(a(2,1)+.1,a(2,5),a(2,8)-.10)
@@ -227,8 +231,8 @@ def anfrage(c,t):
     avatar(c,'du',540,400,122); ui(c,'Bruder',60,540,592,750,.5); ui(c,'möchte Geld von dir',42,540,654,500,.5,UG); ui(c,'3,00 €',200,540,850,750,.5); rund(c,300,892,780,968,38,UL); ui(c,'Döner, extra Soße',40,540,944,550,.5)
     s=t-TS; z=1-.05*math.exp(-max(0,s)*9)*(s>-.03)
     with um(c,540,1085,z):
-        rund(c,90,1020,990,1150,65,BLAU); g=seg(s,.02,.16)
-        if g<1: ui(c,'Senden',56,540,1104,750,.5,WS,1-g)
+        rund(c,90,1020,990,1150,65,BLAU); g=seg(s,.10,.18); g0=1-seg(s,.02,.09)
+        if g0>0: ui(c,'Senden',56,540,1104,750,.5,WS,g0)
         if g>0: ui(c,'Gesendet',56,575,1104,750,.5,WS,g); m=sk.Path(); m.moveTo(385,1086); m.lineTo(403,1104); m.lineTo(437,1066); q=pt(WS,11); q.setAlphaf(g); c.drawPath(m,q)
     ui(c,'Ablehnen',46,540,1236,650,.5,BLAU)
     if -.25<s<.4: q=pt(UT); q.setAlphaf(.22*(1-seg(s,.05,.4))); c.drawCircle(700,1092,58+(120*aus(s/.4) if s>0 else 0),q)
@@ -247,7 +251,7 @@ def schirm(c,t):
         c.save(); c.translate(-360*v,0)
         if o<1:
             sperre(c,t); d=t-TN
-            if d>0: s=aus(d/.28); c.save(); c.translate(540,675); z=mix(.82,1,s)*(1+.025*feder(d-.1,26,9)); c.scale(z,z); c.translate(-540,-675-260*(1-s)); c.saveLayerAlpha(None,round(255*sanft(d/.12))); hinweis(c,t); c.restore(); c.restore()
+            if d>0: s=aus(d/.28); c.save(); c.translate(540,675); z=mix(.5,1,s)*(1+.03*feder(d-.1,26,9)); c.scale(z,z); c.translate(-540,-675); hinweis(c,t); c.restore()
         if o>0:
             r=sk.Rect.MakeLTRB(*(mix(i,j,o) for i,j in zip(KARTE,(0,0,W,H)))); p=sk.Path(); p.addRoundRect(r,mix(52,112,o),mix(52,112,o)); c.save(); c.clipPath(p,doAntiAlias=True); c.saveLayerAlpha(None,round(255*sanft(seg(o,0,.35)))); c.translate(0,mix(KARTE[1]-60,0,o)); anfrage(c,t); c.restore(); c.restore()
         c.restore()
@@ -261,25 +265,26 @@ def acht(c,t,mu=True):
         o=ein(seg(t,KS,KS+.34)); d=t-zt
         if mu and o<1: c.save(); c.translate(x,885-44*max(0,math.sin(math.pi*seg(d,0,.34)))+1200*o); c.rotate(6*feder(d,18,5)+30*o*(i-1)); zg.euro(c,150); c.restore()
     if q>0: wa=math.sin(t*95)*8*math.exp(-9*max(0,t-TN))*(t>TN); ue.telefon(c,TEL[0]+wa,mix(2750,TEL[1],q),TEL[2],0,lambda k:schirm(k,t))
-    satz(c,t,G1,min(KS+.1,a(5,6)-.18)); satz(c,t,G2,a(6,0)-.16); satz(c,t,G3,T['rotpunkt'])
+    satz(c,t,G1,min(KS+.1,a(5,6)-.22)); satz(c,t,G2,a(6,0)-.22); satz(c,t,G3,T['rotpunkt'])
 # ---------- 9 Freundschaft gegen Fünfziger ----------
-FR=a(6,9); WEGS=a(6,13)-.14; FALL=a(6,16)
-M1=[(w('DA HOFFST DU,',680,200),P,a(6,3)),(w('dass dir unsere' if 0 else 'dass mir unsere',560,310,PF,130),P,a(6,6)),(w('Freundschaft',780,450,PF,230),HELL,FR+.04,1),(w('MEHR WERT IST',600,600),P,a(6,10))]; M2=[(w('UND DU DAS GELD',740,210),P,a(6,13)),(w('behalten',720,380,PF,290),HELL,a(6,17)+.04,1),(w('KANNST.',480,560),P,a(6,18))]
-def neigung(t): return 9-25*weich(seg(t,FR-.12,FR+.40))+4*feder(t-FR-.3,16,4)
+FR=a(6,9); WEGS=a(6,13)-.22; FALL=a(6,16)
+M1=[(w('DA HOFFST DU,',680,200),P,a(6,3)+.05),(w('dass dir unsere' if 0 else 'dass mir unsere',560,310,PF,130),P,a(6,6)),(w('Freundschaft',780,450,PF,230),HELL,FR+.04,1),(w('MEHR WERT IST',600,600),P,a(6,10))]; M2=[(w('UND DU DAS GELD',740,210),P,a(6,13)),(w('behalten',720,380,PF,290),HELL,a(6,17)+.04,1),(w('KANNST.',480,560),P,a(6,18))]
+def neigung(t): return 9-25*weich(seg(t,FR-.12,FR+.40))-5*sanft(seg(t,FR+.5,FALL+.1))+4*feder(t-FR-.3,16,4)
 def paarkopf(c,n,x,y,r,d):
     p=sk.Path(); p.addCircle(x,y,r); avatar(c,n,x,y,r,SAND,d); c.drawPath(p,pt(K,11))
 def waagding(c,t,g=1.):
     n=neigung(t); d=t-FALL
     def rechts(q):
         u=ein(seg(d,-.02,.16)); s=max(0,d-.14)
-        if d<.9: geld(q,0+150*u+260*s,-62-10*u+2600*s*s,.40,-4+26*u+220*s)
+        if d<.9: v=ein(seg(t,WEGS-.15,FALL)); geld(q,34*v+116*u+260*s,-62-10*u+2600*s*s,.40,-4+7*v+19*u+220*s)
     c.save(); c.translate(490,1010+1000*(1-g)); c.scale(.98,.98); zg.waage(c,n,305,HELL,lambda q:(paarkopf(q,'du',-66,-76,90,t-FR+.2),paarkopf(q,'ben',66,-76,90,t-FALL+.2)),rechts); c.restore()
 def neun(c,t): c.clear(R); waagding(c,t,aus(seg(t,T['rotpunkt']+.26,E['rotpunkt']+.12))); satz(c,t,M1,WEGS); satz(c,t,M2,T['pullover'])
 # ---------- 10 Peinlich ----------
 W1=[(w('EINFACH',560,215),K,a(7,0)+.03),(w('peinlich.',780,410,PF,330),R,a(7,1)+.02,1)]
+REIN=T['pullover']+.64
 def tasche(c,t):
-    """Der Fünfziger schaut aus seiner Bauchtasche"""
-    c.save(); k=sk.Path(); k.addRect(sk.Rect.MakeLTRB(200,1300,900,1816)); c.clipPath(k); geld(c,496,1735+5*math.sin(t*3),.66,-84+1.5*math.sin(t*2)); c.restore(); q=zg._svg('M 330 1930 L 352 1812 L 640 1812 L 662 1930'); c.drawPath(q,pt(0xFFB52F26)); c.drawPath(q,pt(K,12))
+    """Der Fünfziger, der eben von der Waage gerutscht ist, fällt in seine Bauchtasche"""
+    c.save(); k=sk.Path(); k.addRect(sk.Rect.MakeLTRB(-99,-3000,W+99,1816)); c.clipPath(k); f=seg(t,REIN-.30,REIN); geld(c,496+430*(1-f**4),1735+5*math.sin(t*3)-1750*(1-f*f)+16*feder(t-REIN,30,10),.66,-84+1.5*math.sin(t*2)+70*(1-f**3)); c.restore(); q=zg._svg('M 330 1930 L 352 1812 L 640 1812 L 662 1930'); c.drawPath(q,pt(0xFFB52F26)); c.drawPath(q,pt(K,12))
 def zehn(c,t): raum(c,P); pers(c,'warum',t); tasche(c,t); satz(c,t,W1)
 # ---------- 11 Weiterschicken ----------
 HA=(490,1215,1210,-3); TG=a(8,3)+.18; SW=T['loop']-.02
@@ -287,7 +292,7 @@ Y1=[(w('SCHICK DAS',600,200),K,a(8,0)),(w('der Person,',660,350,PF,240),R,a(8,3)
 NA=(('du','Bruder'),('cousine','Lea'),('leon','Leon'))
 def teilen(c,t):
     """Video im Handy, von unten kommt das Feld zum Weiterschicken"""
-    zehn(c,t) if t<E['handy']+.1 else ebene(lambda k:zehn(k,t),'v')(c); q=aus(seg(t,a(8,0)+.10,a(8,0)+.48)); g=pt(K); g.setAlphaf(.38*q); c.drawRect(sk.Rect.MakeWH(W,H),g); y=mix(H+40,980,q); rund(c,0,y,W,H+200,70,WS); rund(c,470,y+24,610,y+34,5,0xFFC9CED6); ui(c,'Senden an',50,540,y+110,750,.5); s=t-TG
+    zehn(c,t) if t<E['handy']+.1 else ebene(lambda k:zehn(k,t),'v')(c); q=aus(seg(t,a(8,0)+.10,a(8,0)+.48)); g=pt(K); g.setAlphaf(.38*q); c.drawRect(sk.Rect.MakeWH(W,H),g); y=mix(H+40,945,q); rund(c,0,y,W,H+200,70,WS); rund(c,470,y+24,610,y+34,5,0xFFC9CED6); ui(c,'Senden an',50,540,y+110,750,.5); s=t-TG
     for i,(n,x) in enumerate(NA):
         X=230+i*310; z=1-.10*math.exp(-max(0,s)*9)*(s>-.03) if i==0 else 1
         with um(c,X,y+270,z): avatar(c,n,X,y+270,98); i==0 and s>0 and c.drawCircle(X,y+270,104,pt(R,13)); ui(c,x,40,X,y+430,650,.5)
@@ -361,8 +366,8 @@ def rotpunkt(c,t,u):
     q=weich(u); s=TEL[2]/H; x0,y0=TEL[0]+(ROT0[0]-540)*s,TEL[1]+(ROT0[1]+54-960)*s; ebene(lambda k:acht(k,t),'a')(c); r=ue._loglin(20,1900,q); k_=(r-20)/1880; p=sk.Path(); p.addCircle(mix(x0,W/2,k_),mix(y0,H/2,k_),r); ue._in(c,p,ebene(lambda k:neun(k,t),'n'))
 def ue_(c,t,n,u):
     if n=='pullover':
-        ue.pullover(c,u,ebene(lambda k:neun(k,t),'a'),lambda k:zehn(k,t),620,1560)
-        if 0<u<.25: c.save(); c.translate(0,1150*ein(seg(u,0,.24))); waagding(c,t); c.restore(); satz(c,t,M2,T['pullover'])
+        if u<.26: c.clear(R); c.save(); c.translate(0,1150*ein(seg(u,0,.24))); waagding(c,t); c.restore(); satz(c,t,M2,T['pullover'])
+        else: ue.pullover(c,seg(u,.22,1),lambda k:k.clear(R),lambda k:zehn(k,t),620,1560,34,decke=False)
         return
     if n=='handy': return elf(c,t,weich(u))
     if n=='loop':
@@ -384,7 +389,7 @@ def alles(c,t):
     for n,f in zip(T,SZ):
         if t<T[n]: return fahrt(c,t,v,T[n],lambda:f(c,t))
         v=E[n]
-FLOTT=((.05,1.2),(CH-.02,CH+.66),(KO-.25,KO+.05),(KS-.08,KS+.6),(TN,TN+.3),(TO,TO+.36),(TV,TV+.38),(FR-.12,FR+.4),(FALL,FALL+.8),(a(8,0)+.1,a(8,0)+.5),*((z,z+.7) for z in BL))
+FLOTT=((.05,1.2),(CH-.02,CH+.66),(KO-.25,KO+.05),(KS-.08,KS+.6),(TN,TN+.3),(TO,TO+.36),(TV,TV+.38),(FR-.12,FR+.4),(FALL,FALL+.8),(REIN-.3,REIN+.25),(a(8,0)+.1,a(8,0)+.5),*((z,z+.7) for z in BL))
 proben=lambda t:24 if any(T[n]-.01<t<E[n]+.01 for n in T) else 18 if any(x<t<y for x,y in FLOTT) else 6
 if __name__=='__main__':
     q=sys.argv
