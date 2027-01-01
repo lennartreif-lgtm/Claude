@@ -34,6 +34,8 @@ Woher: Regel 1, 6 und 7 aus Unterlagen zur Sprecherziehung (Vortrag der PH Heide
 
 Ergebnis bei #21: vorher 18 von 31 Kernen und 10 falsche Betonungen, danach 29 von 31 und eine falsche.
 
+Ausgewählt wird je Satz, nicht je Zeile (seit 01.01.2027, #22): dieselben Aufnahmen kamen damit von 22 auf 25 von 29 Kernen. Schwache Sätze einzeln nachnehmen, in regie.txt mit `> 5.1 >` für den zweiten Satz der Zeile 5.
+
 Der schwache Satz bekommt einen Vorlauf-Satz, der die passende Frage stellt, und wird danach abgeschnitten: „Jetzt redet er plötzlich in der Mehrzahl. Wir, schauen mal.“
 
 Was nicht hilft (gemessen am 01.01.2027): durchgehende GROSSSCHREIBUNG der Kerne (51 % gegen 47 % ohne, dafür mehr Wortfehler, „DA“ wurde buchstabiert). Nur das „WIR“ in Satz 2 kam damit besser. Auch eine neue Sprechvorlage aus eigenen Aufnahmen half nicht (41 %).

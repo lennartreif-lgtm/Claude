@@ -27,8 +27,8 @@ W=[K[l][i] for l,i in enumerate(reversed(weg))]; tr=sum(q['t'] for q in W); prin
 aus=[]; karte=[]; pos=0
 for l,q in enumerate(W):
     y,sr=sf.read(q['d']); a,b=int(q['a']*sr),int(q['b']*sr); x=y[a:b].copy(); pegel=np.sqrt(np.mean(x[abs(x)>.02]**2)) if (abs(x)>.02).any() else .1; x*=.11/pegel; n=int(.006*sr); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); g=np.zeros(int(.06*sr)); aus+=[x,g]; karte+=[(w,l,s-q['a']+pos,e-q['a']+pos) for w,s,e in q['ws']]; pos+=(len(x)+len(g))/sr
-    print(l,os.path.basename(q['d'])[:-4],f"{q['t']}/{q['K']} f{q['f']} w{q['fe']} {q['hz']:.0f} Hz {q['tempo']:.1f} Silben/s {q['no']:.1f}",q['li'],'| Auswahl',sum(1 for c in K[l] if c['t']==c['K'] and not c['fe']))
+    print(l,'.'.join(map(str,wahl.NAME[l])),os.path.basename(q['d'])[:-4],f"{q['t']}/{q['K']} f{q['f']} w{q['fe']} {q['hz']:.0f} Hz {q['tempo']:.1f} Silben/s {q['no']:.1f}",q['li'],'| Auswahl',sum(1 for c in K[l] if c['t']==c['K'] and not c['fe']))
 if len(sys.argv)>1: o=np.concatenate(aus); sf.write(sys.argv[1],o,sr); json.dump([[w,round(s,3),round(e,3)] for w,l,s,e in karte],open(sys.argv[1][:-4]+'.json','w'),ensure_ascii=False); print('Länge',round(len(o)/sr,1))
 for l in map(int,os.environ.get('ZEIGE','').split()):
-    print('== Satz',l)
+    print('== Satz',l,' '.join(x[0] for x in PL[l]))
     for q in sorted(K[l],key=lambda q:-q['no'])[:7]: print('  ',os.path.basename(q['d'])[:-4],f"{q['t']}/{q['K']} f{q['f']} w{q['fe']} {q['hz']:.0f} Hz {q['tempo']:.1f} {q['no']:.1f}",q['li'])

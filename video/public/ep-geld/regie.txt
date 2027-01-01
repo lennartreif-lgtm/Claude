@@ -34,3 +34,12 @@ Und bevor du das nächste Mal sagst:
 > 10 > Schau dir mal die Hände an. Wer wirklich pleite ist, hat keine frischen: Nägel! Und keine neuen: Sneaker!
 > 10 > Woran erkennt man das? Wer wirklich pleite ist, hat keine frischen Nägel. Und keine neuen Sneaker.
 > 11 > Also merk dir das. Und bevor du das nächste Mal sagst:
+> 1.0 > Und glaub nicht, du bist besser. Und DU, mit: Bin grad pleite, Maus!
+> 1.0 > Nicht nur er. Und du! Mit: Bin grad... pleite, Maus.
+> 5.0 > Wo würdest du das nie machen? Nimm im Laden was mit, und sag: Bekommst du noch!
+> 5.1 > Und weißt du, was passiert? Dann kommt die Polizei!
+> 7.1 > Weißt du, wie man das nennt? Das ist Doppelmoral!
+> 9.1 > Wie vielen geht das so? So geht es sieben! Von zehn Leuten.
+> 6 > Nach deinem Geld frag ich nicht. Aber frag ich nach MEINEM Geld, bin ich geizig.
+> 7.0 > Du schuldest mir fünfzig. Und schulde ICH dir drei Euro, kommt sofort! Eine PayPal-Anfrage.
+> 7.0 > Aber wehe, es ist andersrum. Und schulde ICH dir drei Euro: kommt SOFORT eine PayPal-Anfrage.
