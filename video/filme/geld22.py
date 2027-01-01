@@ -79,12 +79,14 @@ def zwei(c,t):
         y=mix(2500,1265,aus(d/.55)); gl=[max(0,math.sin(math.pi*seg(t-a(1,8)-.06*i,.0,.42))) for i in range(5)]
         with platz(c,500,y,1.0,mix(16,-3,aus(d/.7))+1.6*math.sin(t*3)): zg.hand(c,glanz=gl)
 # ---------- 3 Halb er, halb sie ----------
-C=[(w('BEIDES GENAU',700,215),K,a(2,0)),(w('der gleiche',640,370,PF,250),R,a(2,3),1),(w('CHARAKTER.',700,535),K,a(2,4))]; ZU=a(2,3)-.02
+C=[(w('BEIDES GENAU',700,215),K,max(a(2,0),E['krallen']-.1)),(w('der gleiche',640,370,PF,250),R,a(2,3),1),(w('CHARAKTER.',700,535),K,a(2,4))]; ZU=a(2,3)-.02
 def halb(c,t,sp=None):
     g=(1-aus(seg(t,ZU-.42,ZU)))*210 if sp is None else sp
-    for n,s in (('hdu',-1),('hsie',1)): c.save(); c.translate(s*g+2*s*feder(t-ZU,40,12)*3,0); c.clipRect(sk.Rect.MakeLTRB(-400 if s<0 else 490,0,490 if s<0 else W+400,H),doAntiAlias=True); pers(c,n,t); g>4 and c.drawLine(490,1020,490,1910,pt(K,10)); c.restore()
-    if g<4:
-        p=sk.Path(); p.moveTo(490,1010); [p.lineTo(490+(9 if k%2 else -9),1010+k*36) for k in range(1,26)]; c.drawPath(p,pt(HELL,15)); c.drawPath(p,pt(K,6))
+    # gerissene Kante statt gerader Schnitt, jede Hälfte trägt ihren Riss mit
+    Zk=[(490,1000)]+[(490+(9 if k%2 else -9),1010+k*36) for k in range(1,27)]
+    for n,s in (('hdu',-1),('hsie',1)):
+        k=sk.Path(); k.moveTo(490+s*890,-9); k.lineTo(490,-9); [k.lineTo(*q) for q in Zk]; k.lineTo(490+s*890,H+9); k.close(); p=sk.Path(); p.moveTo(*Zk[0]); [p.lineTo(*q) for q in Zk[1:]]
+        c.save(); c.translate(s*g+2*s*feder(t-ZU,40,12)*3,0); c.save(); c.clipPath(k,doAntiAlias=True); pers(c,n,t); c.restore(); c.drawPath(p,pt(HELL,15)); c.drawPath(p,pt(K,6)); c.restore()
 def drei(c,t,mit=True): raum(c,P); mit and halb(c,t); satz(c,t,C,T['unternull']-.02)
 # ---------- 4 Im Dispo ----------
 DD=E['unternull']-.12; KO=a(2,8)+.02; KX,KY=490,1085
@@ -107,7 +109,7 @@ def rate(c,t):
     d=t-KO-.16
     if d>0:
         l=mix(30,372,aus(d/.45))
-        with platz(c,800,560,.86,5+2*math.sin(t*4)): zg.zettel(c,350,BON,l)
+        with platz(c,862,590,.84,5+2*math.sin(t*4)): zg.zettel(c,350,BON,l)
 def vier(c,t,kr=True): tief(c,t); satz(c,t,C2,KO-.36); minus(c,t); satz(c,t,C3,T['verwandlung']); t<T['verwandlung']+.25 and (c.save(),c.translate(900*ein(seg(t,T['verwandlung'],T['verwandlung']+.25)),0),rate(c,t),c.restore()); c.save(); c.translate(0,1100*ein(seg(t,T['verwandlung']-.02,T['verwandlung']+.34*D['verwandlung']))); halb(c,t,0); c.restore(); kr and kronding(c,t)
 # ---------- 5 Leihen und zurückgeben ----------
 S1=[(w('WENN DU DIR WAS',760,225),K,a(3,0)),(w('leihst,',520,385,PF,260),K,a(3,4),1)]; S2=[(w('GIB ES VON',560,225),K,a(3,5)),(w('selbst',520,385,PF,270),R,RU+.04,1),(w('ZURÜCK.',520,560),K,a(3,9))]
@@ -247,7 +249,7 @@ def tippblase(c,t,u):
         if v>.62: kopf(c,i,X,Y,r/RR,t)
         g=pt(G); g.setAlphaf(1-sanft(seg(v,.62,.80))); c.drawCircle(X,Y,r,g)
 # ---------- 15 Nägel und Sneaker ----------
-X1=[(w('WER WIRKLICH',680,205),K,a(10,0)+.05),(w('pleite',540,365,PF,270),K,a(10,2)+.03,1)]; X2=[(w('HAT KEINE',520,205),K,a(10,4)),(w('frischen Nägel.',780,360,PF,230),R,a(10,7)+.02,1)]; X3=[(w('UND KEINE NEUEN',760,205),K,a(10,8)),(w('Sneaker.',740,385,PF,280),R,a(10,11)+.03,1)]; SN=a(10,9)+.06; HW=a(10,8)-.16
+X1=[(w('WER WIRKLICH',680,205),K,a(10,0)+.05),(w('pleite',540,365,PF,270),K,a(10,2)+.03,1)]; X2=[(w('HAT KEINE',520,205),K,a(10,4)),(w('frischen Nägel.',780,360,PF,230),R,a(10,7)+.02,1)]; X3=[(w('UND KEINE NEUEN',760,205),K,a(10,8)),(w('Sneaker.',740,385,PF,280),R,a(10,11)+.03,1)]; SN=a(10,8)+.26; HW=a(10,8)-.16
 def geldbeutel(c,t):
     """Leerer Geldbeutel: er klappt auf, nur eine Münze fällt heraus"""
     d=t-a(10,2); q=aus(seg(t,T['handzug']+.25,T['handzug']+.65)); o=ein(seg(t,a(10,4)-.22,a(10,4)+.05)); 
@@ -261,11 +263,11 @@ def fuenfzehn(c,t):
         gl=[max(0,math.sin(math.pi*seg(t-a(10,6)-.06*i,.0,.45))) for i in range(5)]; c.save(); c.translate(-1250*o,0)
         with platz(c,450,mix(2600,1270,aus(d/.5)),1.,mix(14,-4,aus(d/.7))-14*o): zg.hand(c,glanz=gl)
         z=t-a(10,7)+.05; z>0 and preis(c,800,1160,'45 €',t,2.0*aus(z/.25)*(1+.06*feder(z,24,7)),6); c.restore()
-    d=t-SN+.2
+    d=t-SN+.36  # der Schuh steigt von rechts ins Bild, während die Hand nach links geht
     if d>0:
-        f=ein(d/.2); k=.16*feder(t-SN,30,9); gl=max(0,math.sin(math.pi*seg(t-a(10,11),0,.5)))
-        with platz(c,480,mix(-400,1270,f),1.16*(1),mix(-22,-5,f),1): c.translate(0,224); c.scale(1+k*.5,1-k); c.translate(0,-224); zg.sneaker(c,glanz=gl)
-        z=t-a(10,11)+.02; z>0 and preis(c,560,650,'180 €',t,1.9*aus(z/.25)*(1+.06*feder(z,24,7)),-4)
+        f=weich(cl(d/.36)); k=.16*feder(t-SN,30,9); gl=max(0,math.sin(math.pi*seg(t-a(10,11),0,.5)))
+        with platz(c,mix(1560,480,f),1270-230*math.sin(math.pi*f),1.16,mix(16,-5,f),1): c.translate(0,224); c.scale(1+k*.5,1-k); c.translate(0,-224); zg.sneaker(c,glanz=gl)
+        z=t-a(10,11)+.02; z>0 and preis(c,408,1012,'180 €',t,1.62*aus(z/.25)*(1+.06*feder(z,24,7)),-4)
     satz(c,t,X1,a(10,4)-.17); satz(c,t,X2,a(10,8)-.16); satz(c,t,X3)
 # ---------- 16 zurück zum Anfang ----------
 Y1=[(w('UND BEVOR DU',700,235),K,a(11,0)+.14),(w('das nächste Mal',760,395,PF,220),R,a(11,4)),(w('SAGST:',440,565),K,a(11,6))]
