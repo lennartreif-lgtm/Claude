@@ -48,10 +48,10 @@ def handort(ks,t,x,y,s):
         if t<=k['t']: break
         n=z(k); u=weich((t-k['t'])/k.get('d',.9)); dx,dy=n[0]-h[0],n[1]-h[1]; l=math.hypot(dx,dy) or 1; h=(mix(h[0],n[0],u)+abs(dy)/l*.12*min(l,420)*math.sin(math.pi*u),mix(h[1],n[1],u))
     return x+s*h[0],y+s*h[1]
-A1=[{'t':-9,'a':'schildHoch'},{'t':.50,'a':'schildHoch','dx':-66,'dy':-56,'d':.34},{'t':1.12,'a':'schildHoch','d':.5}]
+A1=[{'t':-9,'a':'schildHoch'},{'t':.06,'a':'schildHoch','dx':40,'dy':4,'d':.42},{'t':.56,'a':'schildHoch','dx':-66,'dy':-56,'d':.34},{'t':1.14,'a':'schildHoch','d':.5}]
 AE=[{'t':-9,'a':'schildHoch','dx':-66,'dy':-56},{'t':a(11,1)+.1,'a':'schildHoch','dx':22,'dy':-34,'d':.5},{'t':a(11,4)+.05,'a':'schildHoch','d':.55}]
 fig('du1','du',320,1910,1.62,0,E0,miene=[[-9,'grinst'],[a(0,4)-.1,'lacht',.2],[a(0,7)+.1,'grinst',.3]],r=A1,x=[[-9,.35]],roll=[[-9,0],[.5,-4,.4],[1.1,0,.4],[a(0,4)+.3,-4,.4]])
-fig('ben1','ben',815,1850,1.38,0,E0,miene=[[-9,'ernst'],[a(0,2),'genervt',.2],[a(0,6),'sorge',.3]],l=[{'t':-9,'a':'offen'}],r=[{'t':-9,'a':'ruhe'},{'t':.16,'a':'hoch','dx':-42,'dy':4,'dw':-24,'d':.46},{'t':1.1,'a':'ruhe','d':.55}],x=[[-9,-.6]],roll=[[-9,0],[a(0,6),5,.4]])
+fig('ben1','ben',815,1850,1.38,0,E0,miene=[[-9,'ernst'],[a(0,2),'genervt',.2],[a(0,6),'sorge',.3]],l=[{'t':-9,'a':'offen'}],r=[{'t':-9,'a':'ruhe'},{'t':.08,'a':'hoch','dx':-58,'dy':6,'dw':-28,'d':.48},{'t':.92,'a':'ruhe','d':.55}],x=[[-9,-.6]],roll=[[-9,0],[a(0,6),5,.4]])
 fig('sie2','sie',320,1910,1.72,T0,E['krallen'],miene=[[-9,'ruhig'],[a(1,3)-.1,'sorge',.2],[a(1,7)-.1,'grinst',.25]],r=[{'t':-9,'a':'offen'},{'t':a(1,7)-.3,'a':'ruhe','d':.4}],x=[[-9,.4]],roll=[[-9,0],[a(1,3),5,.4],[a(1,7),0,.4]])
 fig('bea2','gastC',825,1870,1.42,T0,E['krallen'],miene=[[-9,'ruhig'],[a(1,5),'sorge',.3],[a(1,8),'genervt',.25]],l=[{'t':-9,'a':'offen'},{'t':a(1,7)-.2,'a':'ruhe','d':.5}],x=[[-9,-.6]])
 HM=[[-9,'grinst'],[T['unternull']+.05,'angst',.2],[E['unternull']+.1,'ertappt',.3],[a(2,8),'stolz',.25]]
@@ -76,7 +76,7 @@ fig('duE','du',320,1910,1.62,L0,GES,miene=[[-9,'weich'],[a(11,4),'grinst',.3]],r
 fig('benE','ben',815,1850,1.38,L0,GES,miene=[[-9,'froh'],[a(11,5),'ernst',.4]],l=[{'t':-9,'a':'offen'}],x=[[-9,-.6]])
 # ---------- 1 Er hat mein Geld ----------
 GX,GY=655,1085
-A=[(w('HALT DEINE',640,205),K,-.05),(w('Fresse',600,375,PF,300),R,a(0,2),1)]
+A=[(w('HALT DEINE',640,205),K,-.16),(w('Fresse',600,375,PF,300),R,a(0,2),1)]
 BL1=sk.Rect.MakeLTRB(80,505,905,850); Q1=[(wort('Bekommst du',112,492,605),K,a(0,4)),(wort('noch, Bruder.',112,492,735),R,a(0,6))]
 def fuenfziger(c,ks,t,w):
     """Der Schein klemmt in seiner Faust und geht jede Bewegung mit"""
@@ -117,7 +117,7 @@ def kronding(c,t=None):
     d=9 if t is None else t-KO
     if d<-.22: return
     f=ein(seg(d,-.22,0)); z=1+.10*feder(d,38,12)
-    with platz(c,KX,mix(-200,KY,f)+(0 if d<0 else 10*feder(d,38,12)),1.02,mix(-26,-4,f),2-z): c.scale(1,z); zg.krone(c)
+    with platz(c,mix(-330,KX,f),KY-330*(1-f*f)+(0 if d<0 else 10*feder(d,38,12)),1.02,mix(-64,-4,f),2-z): c.scale(1,z); zg.krone(c)
 BON=[('Döner',66,K,86,0),('7,50 €',66,K,168,0),('-',0,0,232,0),('Rate 3 von 24',58,R,300,0)]
 def rate(c,t):
     d=t-KO+.10
@@ -209,8 +209,8 @@ def zehn(c,t):
     for i,(x,z) in enumerate(MU):
         d=t-z-.04
         if d<-.2: continue
-        f=ein(seg(d,-.2,0)); o=ein(seg(t,KS,KS+.34)); yy=mix(-200,965,f)-46*abs(math.sin(d*11))*math.exp(-d*6)*(d>0)+1200*o
-        o<1 and (c.save(),c.translate(x,yy),c.rotate(8*feder(d,18,5)+30*o*(i-1)),zg.euro(c,150),c.restore())
+        f=ein(seg(d,-.2,0)); o=ein(seg(t,KS,KS+.34)); yy=mix(600,965,f)-46*abs(math.sin(d*11))*math.exp(-d*6)*(d>0)+1200*o
+        o<1 and (c.save(),c.translate(x,yy),c.rotate(8*feder(d,18,5)+30*o*(i-1)),c.scale(max(.01,sanft(seg(d,-.2,-.06))),max(.01,sanft(seg(d,-.2,-.06)))),zg.euro(c,150),c.restore())
     if q>0:
         wa=math.sin(t*95)*9*max((math.exp(-9*(t-z))*(t>z) for z,*_ in ML)); ue.telefon(c,490+wa,mix(2700,1310,q),1560,0,lambda k:bild10(k,t))
     satz(c,t,G1,a(7,6)-.18); satz(c,t,G2)
@@ -292,7 +292,7 @@ def fuenfzehn(c,t):
 # ---------- 16 zurück zum Anfang ----------
 Y1=[(w('UND BEVOR DU',700,235),K,a(11,0)+.14),(w('das nächste Mal',760,395,PF,220),R,a(11,4)),(w('SAGST:',440,565),K,a(11,6))]
 def ende(c,t):
-    raum(c,P); pers(c,'benE',t); fuenfziger(c,AE,t,t-GES); pers(c,'duE',t); satz(c,t,Y1,GES-.30); satz(c,t,[(A[0][0],A[0][1],GES+A[0][2]-.045)])
+    raum(c,P); pers(c,'benE',t); fuenfziger(c,AE,t,t-GES); pers(c,'duE',t); satz(c,t,Y1,GES-.32); satz(c,t,[(A[0][0],A[0][1],GES+A[0][2])])
 _v={}
 def V_(n,f):
     if n not in _v: _v[n]=f()
@@ -336,7 +336,8 @@ def alles(c,t):
         if t<T[n]: return fahrt(c,t,v,T[n],lambda:f(c,t))
         v=E[n]
     fahrt(c,t,v,GES,lambda:ende(c,t))
-proben=lambda t:20 if any(T[n]-.01<t<E[n]+.01 for n in T) else 6
+FLOTT=((.05,1.2),(KO-.25,KO+.05),(HW-.02,HW+.75),(KS-.08,KS+.5),*((z-.2,z+.1) for _,z in MU))
+proben=lambda t:24 if any(T[n]-.01<t<E[n]+.01 for n in T) else 18 if any(x<t<y for x,y in FLOTT) else 6
 if __name__=='__main__':
     q=sys.argv
     if q[1]=='film': film(alles,q[4],int(q[2]),int(q[3]),proben)
