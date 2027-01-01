@@ -1,11 +1,12 @@
 [provokation] Halt deine Fresse mit „Bekommst du noch, Bruder.“
-[provokation] Oder „Bin grad pleite, Maus.“ Sagst du mit frischen Nägeln.
-[provokation] Wenn du dir was leihst, gib es von selbst zurück. Sonst ist dein Charakter im Dispo.
+[provokation] Und du mit „Bin grad pleite, Maus.“ Sagst du mit frischen Nägeln.
+[provokation] Beides genau der gleiche Charakter. Im Dispo, du Fehlkauf.
+[provokation] Wenn du dir was leihst, gib es von selbst zurück.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [provokation] Nimm im Laden was mit und sag: „Bekommst du noch.“ Dann kommt die Polizei.
 [provokation] Aber frag ich nach meinem Geld, bin ich geizig.
 [provokation] Und schulde ich dir drei Euro, kommt sofort eine PayPal-Anfrage. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.
-[provokation] Wer wirklich pleite ist, hat keine frischen Nägel. Und nenn mich nicht Bruder, wenn du mich beklaust.
+[provokation] Wer wirklich pleite ist, hat keine frischen Nägel. Und keine neuen Sneaker.
 [provokation] Und bevor du das nächste Mal sagst:
