@@ -24,6 +24,8 @@ Relativierungssatz (Nutzer, 01.01.2027, zu #22 "Wer wirklich pleite ist, kriegt 
 
 Einfach und ausgeschrieben (Nutzer, 01.01.2027, zu #22: "Der Text macht kein Sinn, erkläre einfach ... und das ganze schreibst du ausgeschrieben im Stil von uns"): Ein Gedanke, in ganzen Sätzen, den man einem Freund so erzählen würde. Die Regel, um die es geht, wird früh einmal klar ausgesprochen ("Wer sich was leiht, gibt es zurück, ohne dass einer fragen muss."). Keine abgehackten Pointen hintereinander, bei denen der Hörer den Zusammenhang selbst bauen muss. Der Satz in Zeile 1 ist einer, den man wörtlich im Chat bekommt ("Bekommst du noch, Bruder.").
 
+Hart, aber eloquent (Nutzer, 01.01.2027, zu "Sonst bist du ein Bastard": "deutlich eloquenter umschreiben"): Statt eines Schimpfworts ein Bild, das sitzt und das man zitieren kann ("Alles andere ist Diebstahl mit Umarmung.").
+
 Messwerte danach: Schnitt mindestens 17 s, geteilt über 17 je 1.000 (#15, #17, #18).
 Grenze: nachträglich aus wenigen Videos gelesen, also eine begründete Vermutung. #21 und #22 sind die ersten Proben. Liegt ein Video mit allen drei Pflichtpunkten nach 48 h unter 5.000 Aufrufen, wird die Liste überarbeitet.
 
