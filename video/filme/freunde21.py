@@ -38,7 +38,7 @@ fig('tim1','tim',935,1760,1.2,0,E['kulisse'],miene=[[-9,'froh'],[a(0,8),'grinst'
 fig('frag','ben',490,1910,1.75,T['blase'],E['strich'],miene=[[-9,'ernst'],[a(2,5)-.1,'empoert']],r=[{'t':-9,'a':'ruhe'},{'t':a(2,5)-.45,'a':'finger','d':.6}])
 fig('paar1','du',330,1910,1.6,T['strich'],E['falten'],miene=[[-9,'grinst'],[a(3,9)-.1,'muedefroh',.3]],roll=[[-9,7],[a(3,7),9]],biegen=[[-9,2.2]])
 fig('paar2','schatz',620,1910,1.5,T['strich'],E['falten'],miene=[[-9,'weich'],[a(3,7)-.1,'zu',.3]],roll=[[-9,-7],[a(3,7),-9]],biegen=[[-9,-2.2]])
-fig('folg','du',330,1910,1.62,T['falten'],E['hinein'],miene=[[-9,'ruhig'],[a(4,0)+.3,'sorge'],[a(4,5),'ertappt']],r=[{'t':-9,'a':'schildHoch','dx':32,'dy':54}],x=[[-9,.7]],y=[[-9,-.2]])
+fig('folg','du',330,1910,1.62,T['falten'],E['hinein'],miene=[[-9,'ruhig'],[a(4,0)+.3,'sorge'],[a(4,5),'ertappt']],r=[{'t':-9,'a':'schildHoch','dx':-5,'dy':69}],x=[[-9,.7]],y=[[-9,-.2]])
 for n,m in (('cousine','froh'),('tante','froh'),('opa','froh'),('ben','froh'),('tim','grinst'),('schatz','weich')): fig('k_'+n,n,490,1500,1,0,1.4,miene=[[-9,m]])
 fig('ben3','ben',270,1900,1.42,T['kreise'],E['riss'],miene=[[-9,'ernst'],[a(6,3)+.3,'traurig']],r=[{'t':-9,'a':'ruhe'},{'t':a(6,3)-.35,'a':'herz','d':.55}])
 fig('tim3','tim',720,1900,1.42,T['kreise'],E['riss'],miene=[[-9,'ernst'],[a(6,3)+.2,'genervt']],x=[[a(6,3),-.4]])
@@ -120,7 +120,7 @@ def stress(c,t):
     raum(c,P); paar(c,t); satz(c,t,S1,a(3,4)-.19); satz(c,t,S0,a(3,5)-.2); satz(c,t,S2,T['falten']); staffeln(c,t); d=t-a(3,9)-.1
     if d>0: tropfen(c,205,1150+120*ein(d/1.1),aus(d/.3))
 # ---------- 7 Folgen ----------
-ZIEL=(700,865,680,6); KL=wort('Halt deine',74,540,470),wort('Fresse',150,540,580,f=PF); NAME=passt('@haltdeinefresse.psyche',820,540,860); FO,GF=wort('Folgen',130,540,1135),wort('Gefolgt',120,480,1135); TIPP=a(4,1)+.25
+ZIEL=(640,870,620,6); KL=wort('Halt deine',74,540,470),wort('Fresse',150,540,580,f=PF); NAME=passt('@haltdeinefresse.psyche',820,540,860); FO,GF=wort('Folgen',130,540,1135),wort('Gefolgt',120,480,1135); TIPP=a(4,1)+.25
 def profil(c,t):
     c.clear(P); c.drawCircle(540,520,230,pt(K)); [c.drawPath(r.path,pt(f)) for r,f in zip(KL,(HELL,0xFFE4574B))]; c.drawPath(NAME.path,pt(K)); d=t-TIPP; z=1-.07*math.exp(-max(0,d)*9)*(d>-.03)
     with um(c,540,1135,z):
@@ -134,7 +134,7 @@ def aufdruck(c):
     c.save(); c.scale(.5,.5); c.drawCircle(540,760,300,pt(K)); c.translate(540,760); c.scale(1.3,1.3); c.translate(-540,-520); [c.drawPath(q.path,pt(f)) for q,f in zip(KL,(HELL,0xFFE4574B))]; c.restore()
 FT=[(w('FOLG MIR',600,190),K,a(4,0)+.15),(w('wenn du die',340,290,PF,110),K,a(4,2)),(w('Wahrheit',460,380,PF,125),R,a(4,5)),(w('VERTRÄGST.',330,468),K,a(4,6)-.25)]
 def folg(c,t,handy=True):
-    raum(c,SAND); pers(c,'folg',t); satz(c,t,FT,T['hinein']); handy and ue.telefon(c,*ZIEL,lambda k:profil(k,t))
+    raum(c,SAND); pers(c,'folg',t); satz(c,t,FT,T['hinein']); handy and ue.telefon(c,*ZIEL,lambda k:profil(k,t)); ue.folgpfeil(c,t,a(4,0)+.32,T['hinein'])
 # ---------- 8 fünf enge Leute ----------
 KR=135; KP=[('cousine',195,745),('tante',490,745),('opa',785,745),('ben',342,1050),('tim',638,1050)]; LEER=[(342,1050),(638,1050)]
 E1=[(w('SINGLES',540,215),K,a(5,0)),(w('fünf',330,375,PF,225),R,a(5,4),1),(w('ENGE LEUTE',470,530),K,a(5,5))]; E2=[(w('VERGEBENE',680,215),K,a(5,7)),(w('drei',300,375,PF,225),R,a(5,9),1),(w('PLUS SCHATZ',510,530),K,a(5,10))]; E3=[(w('ZWEI',430,250),K,a(6,0)),(w('fehlen',560,430,PF,260),R,a(6,1),1)]

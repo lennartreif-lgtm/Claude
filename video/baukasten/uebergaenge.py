@@ -342,3 +342,14 @@ def lichtkegel(c,u,alt,neu,x,y,lx=0):
         p.lineTo(x+84,o); p.close(); _in(c,p,neu)
     lampe(c,x,Y)
 ALLE={f.__name__:f for f in (zuendschnur,handy,wischkarte,muenze,schwapp,rauch,riss,schere,blatt,buchstabe,tinte,bleibt,kulisse,zeiger,verwandlung,blase,strich,falten,hinein,kreise,ausschlag,pullover,balken,tueren,lichtkegel)}
+PLUS=(955,1061)  # Plus unter dem Profilbild in der TikTok-App, am Bildschirmfoto vom 01.01.2027 ausgemessen. Profilbild links ab x 900, Herz ab y 1180
+def folgpfeil(c,t,an,weg,start=(742,1570),farbe=R,br=24):
+    """Pfeil mit Tuschekontur auf das echte Plus in der App. an: ab dann zeichnet er sich (0,45 s), danach stupst er zum Plus. weg: ab dann zieht er sich in die Spitze zurück. Der Platz links vom Plus (x 700 bis 895, y 1060 bis 1580) muss frei sein"""
+    d=t-an; r=ein((t-weg)/.16)
+    if d<=0 or r>=1: return
+    px,py=PLUS[0]-68,PLUS[1]+34; qx,qy=px-105,py+125; w=math.atan2(py-qy,px-qx); st=max(0,math.sin((d-.55)*11))*16*(d>.55); z=weich(seg(d,0,.45)); h=aus(seg(d,.34,.54))*(1-r)
+    k=sk.Path(); k.moveTo(*start); k.cubicTo(start[0]+4,start[1]-190,qx,qy,px,py); m=sk.PathMeasure(k,False); l=m.getLength(); q=sk.Path(); m.getSegment(l*r,l*z,q,True)
+    if h>.02: x=[(px+98*h*math.cos(w+v),py+98*h*math.sin(w+v)) for v in (2.5,-2.5)]; q.moveTo(*x[0]); q.lineTo(px,py); q.lineTo(*x[1])
+    c.save(); c.translate(st*math.cos(w),st*math.sin(w))
+    for f,b in ((K,br+18),(farbe,br)): g=pt(f,b); g.setStrokeCap(sk.Paint.kRound_Cap); g.setStrokeJoin(sk.Paint.kRound_Join); c.drawPath(q,g)
+    c.restore()

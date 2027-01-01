@@ -46,6 +46,7 @@ Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutl
 | blase | Sprechblase wächst und ist die nächste Szene | ein Satz und seine Folge |
 | strich | Bodenlinie zeichnet die nächste Szene mit einem Strich, dann füllt sie sich | Ausrede wird sichtbar |
 | falten | Szene wird zweimal gefaltet und ist das Handy in der Hand, druck(c) bemalt die Rückseite des Blatts | Rückblick |
+| folgpfeil | Kein Übergang: Pfeil auf das echte Plus unter dem Profilbild in der App | Pflicht beim Folg-Satz |
 | hinein | Kamera fährt ins Handy, der Bildschirm ist die nächste Szene | Zahl, Profil, Chat |
 | kreise | Leere Kreise wachsen und werden zur nächsten Szene | wer fehlt |
 | ausschlag | Ausschläge der Sprachnachricht wachsen, bis das Bild voll ist | Wut, Urteil |

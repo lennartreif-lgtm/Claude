@@ -72,6 +72,7 @@ Die letzten vier stammen als Gedanken aus Leonxlnx/cinetic @07e41b2 (MIT), auch 
 - Was im Übergang gezeigt wird, lebt weiter: Nachrichten ploppen sichtbar auf, statt nach dem Übergang fertig dazustehen. Leere Flächen im Übergang tragen etwas aus der Geschichte.
 - Kommen dieselben Personen in der nächsten Szene vor, bleiben sie im Bild stehen und wandern an ihren Platz.
 - Eine Handlung, die man nur ahnt, bekommt ein eindeutiges Zeichen (Kuss: Lippenabdruck auf der Wange).
+- Folg-Satz in jedem Video mit Pfeil auf das echte Plus (Nutzer, 01.01.2027: „einen Pfeil, der direkt auf das Plus rechts unter dem Profilbild zeigt, so wie in der Story“). Baustein `folgpfeil` in `video/baukasten/uebergaenge.py`, Plus im Video bei x 955, y 1061. Die Fläche x 700 bis 895, y 1060 bis 1580 bleibt in dieser Szene frei, der Pfeil steht mindestens 0,8 s. Vor der Auslieferung ein Bild unter die echte App-Oberfläche legen und prüfen.
 - Das letzte Wort einer Szene bleibt mindestens 0,35 s stehen, bevor der Übergang beginnt. Reicht die Sprechpause nicht, wird die Pause bis 0,2 s verlängert, das Sprechtempo bleibt gleich.
 - Bei Filmen mit 60 Bildern je Sekunde wird jeder Übergang über seine ganze Dauer geprüft, mit mindestens 12 Bildern.
 - "Ich erwarte, dass jeder Übergang so smooth und attraktiv wie möglich durchgeschaut wird und wir es danach nicht nochmal korrigieren müssen" (Nutzer, 31.12.2026).

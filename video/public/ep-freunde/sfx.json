@@ -287,6 +287,19 @@
    "raum": 0.15
   },
   {
+   "t": 13.465,
+   "was": "Pfeil zeichnet sich",
+   "ziel": -13,
+   "probe": "46629",
+   "start": 0.05,
+   "dur": 0.4,
+   "weg": 0.06,
+   "pan": [
+    0.1,
+    0.5
+   ]
+  },
+  {
    "t": 13.715,
    "was": "Tippen auf Folgen",
    "ziel": -9,

@@ -23,7 +23,7 @@ S0=T['strich']; wusch(S0-.08,'euch wird weggeschnippt',-13,(0.,.7)); g(S0,'Stric
 # Folgen, Kreise
 F0=T['falten']; papier(F0+.22,'erste Falte',-8,-.1); papier(F0+.55,'zweite Falte',-8,.1); leise(F0+.78,'dreht sich',-14); g(E['falten']-.03,'liegt in der Hand',-12,synth='klatscher',raum=.08,pan=.3)
 g(f.TIPP,'Tippen auf Folgen',-9,treffer=3.12,probe='428634',start=3.05,dur=.22,hp=200,pan=.2); g(f.TIPP+.1,'gefolgt',-16,synth='pling',raum=.1)
-H0=T['hinein']; wusch(H0+.05,'Kamera ins Handy',-11,(0.,0.))
+g(a(4,0)+.34,'Pfeil zeichnet sich',-13,probe='46629',start=.05,dur=.4,weg=.06,pan=[.1,.5]); H0=T['hinein']; wusch(H0+.05,'Kamera ins Handy',-11,(0.,0.))
 for i in range(5): g(T['hinein']+.24+.07*i,f'Person {i+1}',-20,synth='plopp',pan=[-.4,0,.4,-.2,.2][i])
 v=a(5,9)-.1; leise(v+.1,'zwei fallen heraus',-12,(-.2,.2)); g(v+.36,'leer',-15,synth='klatscher',pan=0.); g(a(5,11)-.03,'Schatz kommt dazu',-13,synth='plopp'); schlag(a(6,1)+.05,'fehlen',-10,44,.7)
 Q0=T['kreise']; leise(Q0+.08,'Löcher werden Welt',-11); schlag(a(6,3)+.1,'wir',-8,42,.8)
