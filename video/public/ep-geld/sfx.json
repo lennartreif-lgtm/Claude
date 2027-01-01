@@ -1023,7 +1023,7 @@
    "raum": 0.15
   },
   {
-   "t": 40.062,
+   "t": 39.802,
    "was": "Schuh landet",
    "ziel": -6,
    "synth": "boom",
@@ -1033,7 +1033,7 @@
    }
   },
   {
-   "t": 40.062,
+   "t": 39.802,
    "was": "Sohle klatscht",
    "ziel": -9,
    "synth": "klatscher",
