@@ -87,3 +87,11 @@ Kanal 470 Follower (+42 in 24 h). #16 nach 24,8 h: 4.428 Aufrufe, je 1.000: 146 
 1. #16 hat nach einem Tag fünf- bis sechsmal so viele Aufrufe wie #20 (756 nach 21 h) und #19 (920 nach 48 h), aber nur ein Siebtel von #15 und #17 nach derselben Zeit (31.400, 30.700). Der kurze Einstieg passt dazu, bewiesen ist er nicht, weil auch das Thema anders ist.
 2. #16 wird so oft geteilt wie #15 (27,6 und 27,1 je 1.000). Kommentare 4,3 statt 1,2 je 1.000, das Ziel 8 ist verfehlt. 19 Kommentare sind wenig, der Unterschied kann noch schwanken. Frage mit zwei überspitzten Antworten beibehalten.
 3. Für #21: In Satz 2 sofort das "du" treffen und eine Lage zeigen, bei der man jemanden markiert. Beides steht im freigegebenen Text.
+
+## Tägliche Auswertung, 01.01.2027, 13:10 Uhr
+
+Kanal 1.312 Follower (+842 in 24 h, davon +208 seit 01:49 Uhr). #21 seit 13:07 Uhr online (43 s, Fassung mit neuer Betonung und Pfeil), noch ohne Aussage. #16 nach 48,8 h: 5.058 Aufrufe, je 1.000: 144 Likes, 4,7 Kommentare (24), 24,7 geteilt (125). #20 nach 69,3 h: 1.245 (gestern 816). #19 nach 96,3 h: 1.306 (gestern 983). #15 nach 120,7 h: 48.800. #17 und #18 sind öffentlich nicht lesbar, letzter Stand #18: 70.100 nach 11,7 h.
+
+1. #19 und #20 standen fast still und bekamen in den letzten 24 h 323 und 429 Aufrufe dazu. Zeitgleich lief #18. Wahrscheinlich sehen sich neue Besucher die älteren Videos im Profil an, bewiesen ist es nicht.
+2. #21 ändert gleich mehrere Dinge (Übergänge, Betonung, Pfeil, Thema). Ein gutes oder schlechtes Ergebnis lässt sich keiner einzelnen Änderung zuschreiben. Vergleich: Follower je 1.000 gegen #18 (8,5), Schnitt gegen 16,6 s, Kommentare gegen 4,0.
+3. Nächstes Video: 30 bis 38 s halten. #21 ist mit 43 s das längste der letzten Videos.

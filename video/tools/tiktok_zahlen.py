@@ -6,14 +6,17 @@
 
 Nicht öffentlich und darum nur per Screenshot: Bindungskurve, Schnitt, ganz gesehen, Follower je Video.
 """
-import json, re, subprocess, sys
+import json, re, subprocess, sys, time
 from datetime import datetime, timezone
 KANAL = "haltdeinefresse.psyche"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 
 def daten(url, marke):
-    s = subprocess.run(["curl", "-sS", "-m", "25", "-A", UA, url], capture_output=True, text=True).stdout
-    m = re.search(r'id="%s"[^>]*>(.*?)</script>' % marke, s, re.S)
+    for n in range(3):  # TikTok liefert die Seite manchmal erst beim zweiten Abruf vollständig
+        s = subprocess.run(["curl", "-sS", "-m", "25", "-A", UA, url], capture_output=True, text=True).stdout
+        m = re.search(r'id="%s"[^>]*>(.*?)</script>' % marke, s, re.S)
+        if m: break
+        time.sleep(3)
     if not m: sys.exit(f"Keine Daten von {url} (gesperrt oder Seite geändert)")
     return json.loads(m.group(1))
 
