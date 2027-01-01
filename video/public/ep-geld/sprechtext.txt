@@ -1,11 +1,11 @@
 [provokation] Halt deine Fresse mit „Bekommst du noch, Bruder.“
 [provokation] Das sagst du seit August.
-[provokation] Wer sich was leiht, gibt es zurück, ohne dass einer fragen muss. Sonst bist du ein Bastard.
+[provokation] Wenn du dir was leihst, gib es von selbst zurück. Sonst bist du ein Bastard.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
-[provokation] Nimm im Laden was mit und sag an der Tür: „Bekommst du noch, Bruder.“ Dann kommt die Polizei.
+[provokation] Nimm im Laden was mit und sag: „Bekommst du noch, Bruder.“ Dann kommt die Polizei.
 [provokation] Bei mir machst du genau das. Und wenn ich nachfrage, bin ich geizig.
-[provokation] Aber schuldet dir einer drei Euro, schickst du sofort eine PayPal-Anfrage. Das ist Doppelmoral.
+[provokation] Aber für deine drei Euro schickst du sofort PayPal. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.
-[provokation] Wenn du pleite bist, sag es mir. Aber nenn mich nicht Bruder, während du mich beklaust.
+[provokation] Bist du pleite, sag es. Aber nenn mich nicht Bruder, wenn du mich beklaust.
 [provokation] Und bevor du das nächste Mal sagst:
