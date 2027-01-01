@@ -36,3 +36,5 @@ Test 3, Ergebnis (Bindungskurve #17, 25,3 h, aus dem Screenshot abgelesen, etwa 
 31.12.2026, #16 nach 24,8 h: 4,3 Kommentare je 1.000 (19 von 4.428), Ziel 8 verfehlt, aber besser als #15 (1,4 nach 24,7 h). Tests 6 und 7 bleiben offen, Follower je Video fehlen (Screenshot erbeten).
 
 31.12.2026, #18 nach 2,5 h (Screenshot des Nutzers, 16:38 Uhr): 16.600 Aufrufe, je 1.000: 229 Likes, 5,7 Kommentare, 24,9 geteilt, 14,9 gemerkt, 8,5 neue Follower (141). 17,3 s im Schnitt, 19,85 % ganz, beides bei 39,7 s Länge. Test 6 (Folg-Satz mit Grund in der Mitte): deutlich positiv, #17 ohne Folg-Satz kam auf 1,7, #7 auf 4,3. Kommentarziel 8 verfehlt. Vorbehalt: Das Thema war an diesem Tag aktuell, der Vergleich mit #21 zeigt, was davon bleibt.
+
+01.01.2027, #18 nach 11,7 h (Screenshot, 01:49 Uhr): 70.100 Aufrufe, je 1.000: 185 Likes, 4,0 Kommentare, 18,0 geteilt, 15,2 gemerkt, 8,5 neue Follower (598). 16,6 s im Schnitt, 17,72 % ganz. Der Follower-Wert ist seit 2,5 h gleich geblieben, obwohl das Publikum viermal so groß ist: Folg-Satz mit Grund in der Mitte bestätigt. Kommentare fielen von 5,7 auf 4,0, Ziel 8 verfehlt.
