@@ -8,6 +8,6 @@
 [provokation] Du schickst PayPal-Anfragen für Pommes. Will ich mein Geld, bin ich geizig. Das ist Doppelmoral.
 [frage] Warum tust du das?
 [staunen] Weil du weißt, dass ich irgendwann aufgebe.
-[provokation] Nächstes Mal flieg ich mit nach Ibiza. Ich zahl ja eh.
-[ruhig] Wer wirklich pleite ist, kriegt Zeit.
+[provokation] Nächstes Mal flieg ich mit. Ich zahl ja eh.
+[provokation] Wer wirklich pleite ist, fliegt nicht nach Ibiza.
 [provokation] Und bevor du das nächste Mal sagst:

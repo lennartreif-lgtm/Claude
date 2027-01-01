@@ -18,6 +18,8 @@ Soll erfüllt sein, unterscheidet aber nicht so sauber:
 5. Partner oder Freundin kommt vor (#15, #17, #18).
 6. Der Geschädigte kann es jemandem schicken: "das bist du".
 
+Relativierungssatz (Nutzer, 01.01.2027, zu #22 "Wer wirklich pleite ist, kriegt Zeit.": "Schwach"): Er nimmt die Unschuldigen aus und schlägt den Täter im selben Satz noch einmal, am besten mit dem Bild aus Zeile 2 ("Wer wirklich pleite ist, fliegt nicht nach Ibiza."). Ein reines Zugeständnis ist zu brav.
+
 Messwerte danach: Schnitt mindestens 17 s, geteilt über 17 je 1.000 (#15, #17, #18).
 Grenze: nachträglich aus wenigen Videos gelesen, also eine begründete Vermutung. #21 und #22 sind die ersten Proben. Liegt ein Video mit allen drei Pflichtpunkten nach 48 h unter 5.000 Aufrufen, wird die Liste überarbeitet.
 
