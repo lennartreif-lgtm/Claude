@@ -95,3 +95,13 @@ Kanal 1.312 Follower (+842 in 24 h, davon +208 seit 01:49 Uhr). #21 seit 13:07 U
 1. #19 und #20 standen fast still und bekamen in den letzten 24 h 323 und 429 Aufrufe dazu. Zeitgleich lief #18. Wahrscheinlich sehen sich neue Besucher die älteren Videos im Profil an, bewiesen ist es nicht.
 2. #21 ändert gleich mehrere Dinge (Übergänge, Betonung, Pfeil, Thema). Ein gutes oder schlechtes Ergebnis lässt sich keiner einzelnen Änderung zuschreiben. Vergleich: Follower je 1.000 gegen #18 (8,5), Schnitt gegen 16,6 s, Kommentare gegen 4,0.
 3. Nächstes Video: 30 bis 38 s halten. #21 ist mit 43 s das längste der letzten Videos.
+
+## Neun Screenshots vom 01.01.2027, 13:34 Uhr
+
+Neue Follower: #18 802 (8,7 je 1.000), #17 173 (2,1), #15 97 (2,0), #16 19 (3,8), #19 9, #20 7, #10 6, #9 1, #21 0. #18 brachte 802 von 1.114, also 72 %.
+
+1. Sehzeit: Alle Videos über 45.000 Aufrufe (#8, #15, #17, #18) haben im Schnitt mindestens 17,1 s. Alle unter 15 s (#6, #9, #10, #11, #19, #20) blieben bei höchstens 3.501. Genug ist das allein nicht: #16 hat 17,2 s, 18,24 % ganz und 24,9 geteilt je 1.000, aber nur 5.066 Aufrufe.
+2. Korrektur zu Test 6: Der Folg-Satz in der Mitte erklärt die 8,7 von #18 nicht allein. #16 hat denselben Satz an ähnlicher Stelle und kommt auf 3,8 (19 Stück, kleine Zahl). Besser als #15 und #17 (2,0 und 2,1) sind beide.
+3. Vermutung, noch nicht bewiesen: Die vier großen Videos haben einen Täter, über den sich viele andere ärgern (Böllerer, übergriffige Männer, Fremdgeher, Fleischesser). Der Zuschauer schickt es gegen jemanden weiter. #9, #10 und #11 treffen vor allem den Zuschauer selbst. #21 (Freund, der in der Beziehung verschwindet) prüft das.
+4. #17 bekam am 30. und 31.12. noch einmal rund 10.000 Aufrufe am Tag, vier Tage nach dem Hochladen (aus der Kurve abgelesen). #19 und #20 hatten am 31.12. einen kleinen zweiten Anstieg (rund 340 und 430).
+5. #21 nach 0,5 h: 175 Aufrufe, 12,2 s, 12,38 % ganz, 0 Kommentare, 0 geteilt. Zu früh für ein Urteil.

@@ -40,3 +40,5 @@ Test 3, Ergebnis (Bindungskurve #17, 25,3 h, aus dem Screenshot abgelesen, etwa 
 01.01.2027, #18 nach 11,7 h (Screenshot, 01:49 Uhr): 70.100 Aufrufe, je 1.000: 185 Likes, 4,0 Kommentare, 18,0 geteilt, 15,2 gemerkt, 8,5 neue Follower (598). 16,6 s im Schnitt, 17,72 % ganz. Der Follower-Wert ist seit 2,5 h gleich geblieben, obwohl das Publikum viermal so groß ist: Folg-Satz mit Grund in der Mitte bestätigt. Kommentare fielen von 5,7 auf 4,0, Ziel 8 verfehlt.
 
 01.01.2027, #21 (43,2 s, online 13:07 Uhr): erster Einsatz von Pfeil auf das Plus und Betonungsplan. Maß für den Pfeil sind die Follower je 1.000 gegen #18 (8,5), Urteil erst mit Screenshot nach 20 bis 48 h. #16 nach 48,8 h: 4,7 Kommentare je 1.000 (24 von 5.058), Ziel 8 verfehlt.
+
+01.01.2027, 13:34 Uhr, Test 6 eingeschränkt: #18 8,7 Follower je 1.000 (802 von 92.600), #16 mit demselben Folg-Satz nur 3,8 (19 von 5.066). Der Satz in der Mitte bleibt, weil beide über #15 (2,0) und #17 (2,1) liegen. Die 8,7 kommen aber auch vom Thema und dürfen nicht als Normalwert gelten.
