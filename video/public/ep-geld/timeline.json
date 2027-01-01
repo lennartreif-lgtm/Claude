@@ -1,5 +1,5 @@
 {
-"duration": 35.97,
+"duration": 35.07,
 "platzhalter": false,
 "words": [
 {
@@ -52,536 +52,536 @@
 },
 {
 "text": "Geld",
-"start": 3.12,
-"end": 3.34,
+"start": 2.97,
+"end": 3.1900000000000004,
 "line": 1
 },
 {
 "text": "leihen",
-"start": 3.34,
-"end": 3.7,
+"start": 3.1900000000000004,
+"end": 3.55,
 "line": 1
 },
 {
 "text": "und",
-"start": 4.04,
-"end": 4.14,
+"start": 3.8,
+"end": 3.91,
 "line": 1
 },
 {
 "text": "mir",
-"start": 4.14,
-"end": 4.279999999999999,
+"start": 3.91,
+"end": 4.05,
 "line": 1
 },
 {
 "text": "nach",
-"start": 4.279999999999999,
-"end": 4.46,
+"start": 4.05,
+"end": 4.2299999999999995,
 "line": 1
 },
 {
 "text": "vier",
-"start": 4.46,
-"end": 4.7,
+"start": 4.2299999999999995,
+"end": 4.47,
 "line": 1
 },
 {
 "text": "Monaten",
-"start": 4.7,
-"end": 5.1,
+"start": 4.47,
+"end": 4.87,
 "line": 1
 },
 {
 "text": "sagen,",
-"start": 5.1,
-"end": 5.52,
+"start": 4.87,
+"end": 5.29,
 "line": 1
 },
 {
 "text": "ich",
-"start": 5.56,
-"end": 5.779999999999999,
+"start": 5.33,
+"end": 5.55,
 "line": 1
 },
 {
 "text": "soll",
-"start": 5.779999999999999,
-"end": 6.12,
+"start": 5.55,
+"end": 5.89,
 "line": 1
 },
 {
 "text": "chillen.",
-"start": 6.57,
-"end": 7.08,
+"start": 6.02,
+"end": 6.54,
 "line": 1
 },
 {
 "text": "Bruder",
-"start": 7.52,
-"end": 7.835,
+"start": 6.98,
+"end": 7.295,
 "line": 2
 },
 {
 "text": "bin",
-"start": 7.835,
-"end": 7.995,
+"start": 7.295,
+"end": 7.455,
 "line": 2
 },
 {
 "text": "ich",
-"start": 7.995,
-"end": 8.135,
+"start": 7.455,
+"end": 7.595,
 "line": 2
 },
 {
 "text": "für",
-"start": 8.135,
-"end": 8.255,
+"start": 7.595,
+"end": 7.715,
 "line": 2
 },
 {
 "text": "dich",
-"start": 8.255,
-"end": 8.415000000000001,
+"start": 7.715,
+"end": 7.874999999999999,
 "line": 2
 },
 {
 "text": "nur,",
-"start": 8.415000000000001,
-"end": 8.695,
+"start": 7.874999999999999,
+"end": 8.155000000000001,
 "line": 2
 },
 {
 "text": "solange",
-"start": 8.835,
-"end": 9.135,
+"start": 8.295,
+"end": 8.595,
 "line": 2
 },
 {
 "text": "ich",
-"start": 9.135,
-"end": 9.295,
+"start": 8.595,
+"end": 8.755,
 "line": 2
 },
 {
 "text": "zahle.",
-"start": 9.295,
-"end": 9.735000000000001,
+"start": 8.755,
+"end": 9.195,
 "line": 2
 },
 {
 "text": "Charakter",
-"start": 10.223,
-"end": 10.663,
+"start": 9.72,
+"end": 10.123000000000001,
 "line": 2
 },
 {
 "text": "im",
-"start": 10.663,
-"end": 10.823,
+"start": 10.123000000000001,
+"end": 10.283000000000001,
 "line": 2
 },
 {
 "text": "Dispo,",
-"start": 10.823,
-"end": 11.223,
+"start": 10.283000000000001,
+"end": 10.683,
 "line": 2
 },
 {
 "text": "Ehre",
-"start": 11.59,
-"end": 11.863000000000001,
+"start": 11.040000000000001,
+"end": 11.323,
 "line": 2
 },
 {
 "text": "auf",
-"start": 11.863000000000001,
-"end": 12.103,
+"start": 11.323,
+"end": 11.563,
 "line": 2
 },
 {
 "text": "Raten,",
-"start": 12.103,
-"end": 12.37,
+"start": 11.563,
+"end": 11.83,
 "line": 2
 },
 {
 "text": "du",
-"start": 12.803,
-"end": 12.903,
+"start": 12.263,
+"end": 12.363000000000001,
 "line": 2
 },
 {
 "text": "Klarna-König.",
-"start": 12.903,
-"end": 13.803,
+"start": 12.363000000000001,
+"end": 13.263,
 "line": 2
 },
 {
 "text": "Folg",
-"start": 14.190000000000001,
-"end": 14.57,
+"start": 13.65,
+"end": 14.030000000000001,
 "line": 3
 },
 {
 "text": "mir,",
-"start": 14.57,
-"end": 14.75,
+"start": 14.030000000000001,
+"end": 14.21,
 "line": 3
 },
 {
 "text": "wenn",
-"start": 14.83,
-"end": 14.930000000000001,
+"start": 14.290000000000001,
+"end": 14.39,
 "line": 3
 },
 {
 "text": "du",
-"start": 14.930000000000001,
-"end": 15.030000000000001,
+"start": 14.39,
+"end": 14.49,
 "line": 3
 },
 {
 "text": "die",
-"start": 15.030000000000001,
-"end": 15.15,
+"start": 14.49,
+"end": 14.610000000000001,
 "line": 3
 },
 {
 "text": "Wahrheit",
-"start": 15.15,
-"end": 15.57,
+"start": 14.610000000000001,
+"end": 15.030000000000001,
 "line": 3
 },
 {
 "text": "verträgst.",
-"start": 15.57,
-"end": 16.13,
+"start": 15.030000000000001,
+"end": 15.59,
 "line": 3
 },
 {
 "text": "Sieben",
-"start": 16.49,
-"end": 16.849999999999998,
+"start": 15.950000000000001,
+"end": 16.31,
 "line": 4
 },
 {
 "text": "von",
-"start": 16.849999999999998,
-"end": 17.009999999999998,
+"start": 16.31,
+"end": 16.47,
 "line": 4
 },
 {
 "text": "zehn",
-"start": 17.009999999999998,
-"end": 17.27,
+"start": 16.47,
+"end": 16.73,
 "line": 4
 },
 {
 "text": "Leuten",
-"start": 17.27,
-"end": 17.61,
+"start": 16.73,
+"end": 17.07,
 "line": 4
 },
 {
 "text": "ist",
-"start": 17.61,
-"end": 17.83,
+"start": 17.07,
+"end": 17.29,
 "line": 4
 },
 {
 "text": "Nachfragen",
-"start": 17.83,
-"end": 18.45,
+"start": 17.29,
+"end": 17.91,
 "line": 4
 },
 {
 "text": "unangenehm,",
-"start": 18.45,
-"end": 19.13,
+"start": 17.91,
+"end": 18.59,
 "line": 4
 },
 {
 "text": "weil",
-"start": 19.47,
-"end": 19.61,
+"start": 18.93,
+"end": 19.07,
 "line": 4
 },
 {
 "text": "keiner",
-"start": 19.61,
-"end": 20.029999999999998,
+"start": 19.07,
+"end": 19.49,
 "line": 4
 },
 {
 "text": "über",
-"start": 20.029999999999998,
-"end": 20.25,
+"start": 19.49,
+"end": 19.709999999999997,
 "line": 4
 },
 {
 "text": "Geld",
-"start": 20.25,
-"end": 20.529999999999998,
+"start": 19.709999999999997,
+"end": 19.99,
 "line": 4
 },
 {
 "text": "reden",
-"start": 20.529999999999998,
-"end": 20.77,
+"start": 19.99,
+"end": 20.23,
 "line": 4
 },
 {
 "text": "will.",
-"start": 20.77,
-"end": 21.029999999999998,
+"start": 20.23,
+"end": 20.49,
 "line": 4
 },
 {
 "text": "Aber",
-"start": 21.72,
-"end": 21.91,
+"start": 21.02,
+"end": 21.209999999999997,
 "line": 5
 },
 {
 "text": "schulde",
-"start": 21.91,
-"end": 22.33,
+"start": 21.209999999999997,
+"end": 21.63,
 "line": 5
 },
 {
 "text": "ich",
-"start": 22.33,
-"end": 22.45,
+"start": 21.63,
+"end": 21.75,
 "line": 5
 },
 {
 "text": "dir",
-"start": 22.45,
-"end": 22.59,
+"start": 21.75,
+"end": 21.89,
 "line": 5
 },
 {
 "text": "drei",
-"start": 22.59,
-"end": 22.869999999999997,
+"start": 21.89,
+"end": 22.169999999999998,
 "line": 5
 },
 {
 "text": "Euro,",
-"start": 22.869999999999997,
-"end": 23.209999999999997,
+"start": 22.169999999999998,
+"end": 22.509999999999998,
 "line": 5
 },
 {
 "text": "kommt",
-"start": 23.39,
-"end": 23.57,
+"start": 22.689999999999998,
+"end": 22.869999999999997,
 "line": 5
 },
 {
 "text": "sofort",
-"start": 23.57,
-"end": 24.029999999999998,
+"start": 22.869999999999997,
+"end": 23.33,
 "line": 5
 },
 {
 "text": "die",
-"start": 24.029999999999998,
-"end": 24.209999999999997,
+"start": 23.33,
+"end": 23.509999999999998,
 "line": 5
 },
 {
 "text": "PayPal-Anfrage.",
-"start": 24.209999999999997,
-"end": 25.13,
+"start": 23.509999999999998,
+"end": 24.43,
 "line": 5
 },
 {
 "text": "Und",
-"start": 25.41,
-"end": 25.56,
+"start": 24.71,
+"end": 24.86,
 "line": 6
 },
 {
 "text": "meine",
-"start": 25.56,
-"end": 25.82,
+"start": 24.86,
+"end": 25.119999999999997,
 "line": 6
 },
 {
 "text": "fünfzig?",
-"start": 25.82,
-"end": 26.22,
+"start": 25.119999999999997,
+"end": 25.52,
 "line": 6
 },
 {
 "text": "Da",
-"start": 26.93,
-"end": 27.052999999999997,
+"start": 26.22,
+"end": 26.352999999999998,
 "line": 6
 },
 {
 "text": "hoffst",
-"start": 27.052999999999997,
-"end": 27.453,
+"start": 26.352999999999998,
+"end": 26.753,
 "line": 6
 },
 {
 "text": "du,",
-"start": 27.453,
-"end": 27.573,
+"start": 26.753,
+"end": 26.872999999999998,
 "line": 6
 },
 {
 "text": "dass",
-"start": 27.692999999999998,
-"end": 27.813,
+"start": 26.993,
+"end": 27.113,
 "line": 6
 },
 {
 "text": "mir",
-"start": 27.813,
-"end": 27.993,
+"start": 27.113,
+"end": 27.293,
 "line": 6
 },
 {
 "text": "unsere",
-"start": 27.993,
-"end": 28.293,
+"start": 27.293,
+"end": 27.593,
 "line": 6
 },
 {
 "text": "Freundschaft",
-"start": 28.293,
-"end": 28.793,
+"start": 27.593,
+"end": 28.093,
 "line": 6
 },
 {
 "text": "mehr",
-"start": 28.793,
-"end": 29.012999999999998,
+"start": 28.093,
+"end": 28.313,
 "line": 6
 },
 {
 "text": "wert",
-"start": 29.012999999999998,
-"end": 29.293,
+"start": 28.313,
+"end": 28.593,
 "line": 6
 },
 {
 "text": "ist",
-"start": 29.293,
-"end": 29.532999999999998,
+"start": 28.593,
+"end": 28.833,
 "line": 6
 },
 {
 "text": "und",
-"start": 29.95,
-"end": 30.052999999999997,
+"start": 29.04,
+"end": 29.153,
 "line": 6
 },
 {
 "text": "du",
-"start": 30.052999999999997,
-"end": 30.153,
+"start": 29.153,
+"end": 29.253,
 "line": 6
 },
 {
 "text": "das",
-"start": 30.153,
-"end": 30.352999999999998,
+"start": 29.253,
+"end": 29.453,
 "line": 6
 },
 {
 "text": "Geld",
-"start": 30.352999999999998,
-"end": 30.573,
+"start": 29.453,
+"end": 29.673,
 "line": 6
 },
 {
 "text": "behalten",
-"start": 30.65,
-"end": 31.032999999999998,
+"start": 29.75,
+"end": 30.133,
 "line": 6
 },
 {
 "text": "kannst.",
-"start": 31.032999999999998,
-"end": 31.372999999999998,
+"start": 30.133,
+"end": 30.473,
 "line": 6
 },
 {
 "text": "Einfach",
-"start": 31.89,
-"end": 32.235,
+"start": 30.99,
+"end": 31.334999999999997,
 "line": 7
 },
 {
 "text": "peinlich.",
-"start": 32.235,
-"end": 32.775,
+"start": 31.334999999999997,
+"end": 31.875,
 "line": 7
 },
 {
 "text": "Schick",
-"start": 33.269999999999996,
-"end": 33.53,
+"start": 32.37,
+"end": 32.629999999999995,
 "line": 8
 },
 {
 "text": "das",
-"start": 33.53,
-"end": 33.71,
+"start": 32.629999999999995,
+"end": 32.81,
 "line": 8
 },
 {
 "text": "der",
-"start": 33.71,
-"end": 33.85,
+"start": 32.81,
+"end": 32.949999999999996,
 "line": 8
 },
 {
 "text": "Person,",
-"start": 33.85,
-"end": 34.25,
+"start": 32.949999999999996,
+"end": 33.35,
 "line": 8
 },
 {
 "text": "der",
-"start": 34.37,
-"end": 34.47,
+"start": 33.47,
+"end": 33.57,
 "line": 8
 },
 {
 "text": "du",
-"start": 34.47,
-"end": 34.57,
+"start": 33.57,
+"end": 33.67,
 "line": 8
 },
 {
 "text": "schon",
-"start": 34.57,
-"end": 34.769999999999996,
+"start": 33.67,
+"end": 33.87,
 "line": 8
 },
 {
 "text": "lange",
-"start": 34.769999999999996,
-"end": 35.03,
+"start": 33.87,
+"end": 34.129999999999995,
 "line": 8
 },
 {
 "text": "sagen",
-"start": 35.03,
-"end": 35.35,
+"start": 34.129999999999995,
+"end": 34.449999999999996,
 "line": 8
 },
 {
 "text": "willst:",
-"start": 35.35,
-"end": 35.69,
+"start": 34.449999999999996,
+"end": 34.79,
 "line": 8
 }
 ],
@@ -595,53 +595,53 @@
 {
 "art": "fakt",
 "text": "Geld leihen und mir nach vier Monaten sagen, ich soll chillen.",
-"start": 3.12,
-"end": 7.08
+"start": 2.97,
+"end": 6.54
 },
 {
 "art": "fakt",
 "text": "Bruder bin ich für dich nur, solange ich zahle. Charakter im Dispo, Ehre auf Raten, du Klarna-König.",
-"start": 7.52,
-"end": 13.803
+"start": 6.98,
+"end": 13.263
 },
 {
 "art": "fakt",
 "text": "Folg mir, wenn du die Wahrheit verträgst.",
-"start": 14.190000000000001,
-"end": 16.13
+"start": 13.65,
+"end": 15.59
 },
 {
 "art": "fakt",
 "text": "Sieben von zehn Leuten ist Nachfragen unangenehm, weil keiner über Geld reden will.",
-"start": 16.49,
-"end": 21.029999999999998
+"start": 15.950000000000001,
+"end": 20.49
 },
 {
 "art": "fakt",
 "text": "Aber schulde ich dir drei Euro, kommt sofort die PayPal-Anfrage.",
-"start": 21.72,
-"end": 25.13
+"start": 21.02,
+"end": 24.43
 },
 {
 "art": "fakt",
 "text": "Und meine fünfzig? Da hoffst du, dass mir unsere Freundschaft mehr wert ist und du das Geld behalten kannst.",
-"start": 25.41,
-"end": 31.372999999999998
+"start": 24.71,
+"end": 30.473
 },
 {
 "art": "fakt",
 "text": "Einfach peinlich.",
-"start": 31.89,
-"end": 32.775
+"start": 30.99,
+"end": 31.875
 },
 {
 "art": "fakt",
 "text": "Schick das der Person, der du schon lange sagen willst:",
-"start": 33.269999999999996,
-"end": 35.69
+"start": 32.37,
+"end": 34.79
 }
 ],
 "ev": {
-"end": 35.97
+"end": 35.07
 }
 }
