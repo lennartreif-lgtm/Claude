@@ -87,6 +87,10 @@ Aus der Abnahme von #22 (01.01.2027):
 - Eine Handlung, die man nur ahnt, bekommt ein eindeutiges Zeichen (Kuss: Lippenabdruck auf der Wange).
 - Folg-Satz in jedem Video mit Pfeil auf das echte Plus (Nutzer, 01.01.2027: „einen Pfeil, der direkt auf das Plus rechts unter dem Profilbild zeigt, so wie in der Story“). Baustein `folgpfeil` in `video/baukasten/uebergaenge.py`, Plus im Video bei x 955, y 1061. Die Fläche x 700 bis 895, y 1060 bis 1580 bleibt in dieser Szene frei, der Pfeil steht mindestens 0,8 s. Vor der Auslieferung ein Bild unter die echte App-Oberfläche legen und prüfen.
 - Das letzte Wort einer Szene bleibt mindestens 0,35 s stehen, bevor der Übergang beginnt. Reicht die Sprechpause nicht, wird die Pause bis 0,2 s verlängert, das Sprechtempo bleibt gleich.
+- Schrift, Schlag und Übergang richten sich nach dem hörbaren Beginn eines Wortes. Vor dem Bau läuft `video/tools/stimme_regie/pegelzeit.py` über die Wortzeiten (bei #22 stand „chillen“ 0,45 s vor dem Ton im Bild).
+- Keine Deckkraft-Blende zwischen zwei Szenen. Eine Farbfläche ist von Anfang an deckend der nächste Gegenstand, die Kamera fährt nur zurück.
+- Auch der Ortswechsel mitten in einer Szene zählt als Übergang und braucht einen Gegenstand, der führt. Was einen Satz auflöst (bei #22 der Januar), steht mindestens 0,25 s frei.
+- Ein Gegenstand, der aus dem Bild fällt, kommt in der nächsten Szene sichtbar wieder herein.
 - Bei Filmen mit 60 Bildern je Sekunde wird jeder Übergang über seine ganze Dauer geprüft, mit mindestens 12 Bildern.
 - "Ich erwarte, dass jeder Übergang so smooth und attraktiv wie möglich durchgeschaut wird und wir es danach nicht nochmal korrigieren müssen" (Nutzer, 31.12.2026).
 
