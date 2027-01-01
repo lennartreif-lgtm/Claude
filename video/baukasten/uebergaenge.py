@@ -371,9 +371,9 @@ def kreisfahrt(c,u,alt,neu,von,nach,f0=HELL,f1=K):
     """Ein Kreis in der alten Szene wächst übers Bild und schrumpft als anderer Kreis in der neuen. von, nach: (x,y,r). Nahtlos, weil beide Kreise gefüllt sind"""
     if u<=0: return alt(c)
     if u>=1: return neu(c)
-    h=.46; g=1750; a=weich(seg(u,0,h+.04)) if u<h else 1; b=weich(seg(u,h-.04,1)); 
+    h=.46; g=1180; a=weich(seg(u,0,h+.04)) if u<h else 1; b=weich(seg(u,h-.04,1)); 
     if u<h: r=_loglin(von[2],g,ein(seg(u,0,h))*.55+a*.45); x,y=mix(von[0],W/2,a),mix(von[1],H/2,a); z=r/von[2]; c.save(); c.translate(x,y); c.scale(min(z,9),min(z,9)); c.translate(-von[0],-von[1]); alt(c); c.restore(); q=pt(misch(f0,f1,seg(u,.12,h*.85))); c.drawCircle(x,y,r,q); r<1500 and c.drawCircle(x,y,r,pt(K,11*z**.5))
-    else: r=_loglin(g,nach[2],aus(seg(u,h,1))*.4+weich(seg(u,h,1))*.6); v=weich(seg(u,h,1)); x,y=mix(W/2,nach[0],v),mix(H/2,nach[1],v); z=r/nach[2]; c.save(); c.translate(x,y); c.scale(min(z,4),min(z,4)); c.translate(-nach[0],-nach[1]); neu(c); c.restore(); q=pt(f1); q.setAlphaf(1-seg(u,.62,.86)); c.drawCircle(x,y,r,q)
+    else: r=_loglin(g,nach[2],aus(seg(u,h,1))*.4+weich(seg(u,h,1))*.6); v=weich(seg(u,h,1)); x,y=mix(W/2,nach[0],v),mix(H/2,nach[1],v); z=r/nach[2]; c.save(); c.translate(x,y); c.scale(min(z,6),min(z,6)); c.translate(-nach[0],-nach[1]); neu(c); c.restore(); q=pt(f1); q.setAlphaf(1-sanft(seg(u,.47,.66))); c.drawCircle(x,y,r,q)
 def strichcode(c,u,alt,neu):
     """Das Bild zieht sich zu einem Strichcode zusammen, der rote Scanner fährt darüber und dahinter liegt die neue Szene"""
     if u<=0: return alt(c)

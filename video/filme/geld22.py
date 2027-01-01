@@ -90,7 +90,7 @@ def halb(c,t,sp=None):
 def drei(c,t,mit=True): raum(c,P); mit and halb(c,t); satz(c,t,C,T['unternull']-.02)
 # ---------- 4 Im Dispo ----------
 DD=E['unternull']-.12; KO=a(2,8)+.02; KX,KY=490,1085
-C2=[(w('IM',170,215),P,a(2,5)+.05),(w('Dispo',560,385,PF,300),HR,a(2,6)+.06,1)]; C3=[(w('DU',210,250),P,a(2,7)),(w('König',600,450,PF,320),HELL,KO+.06,1)]
+C2=[(w('IM',170,215),P,max(a(2,5)+.05,E['unternull']-.16)),(w('Dispo',560,385,PF,300),HR,a(2,6)+.06,1)]; C3=[(w('DU',210,250),P,a(2,7)),(w('König',600,450,PF,320),HELL,KO+.06,1)]
 def tief(c,t,hoch=True):
     c.clear(TIEF)
     for i in range(9): y=260+i*190; c.drawLine(0,y,W,y,pt(0xFF3A352F,5))
