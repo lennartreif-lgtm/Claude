@@ -1,719 +1,719 @@
 {
-"duration": 42.608000000000004,
+"duration": 43.637,
 "platzhalter": false,
 "words": [
 {
 "text": "Halt",
-"start": -0.088,
-"end": 0.212,
+"start": -0.093,
+"end": 0.208,
 "line": 0
 },
 {
 "text": "deine",
-"start": 0.212,
-"end": 0.392,
+"start": 0.208,
+"end": 0.368,
 "line": 0
 },
 {
 "text": "Fresse",
-"start": 0.392,
-"end": 0.772,
+"start": 0.368,
+"end": 0.768,
 "line": 0
 },
 {
 "text": "mit",
-"start": 0.772,
-"end": 1.012,
+"start": 0.768,
+"end": 1.008,
 "line": 0
 },
 {
 "text": "„Bekommst",
-"start": 1.212,
-"end": 1.732,
+"start": 1.228,
+"end": 1.768,
 "line": 0
 },
 {
 "text": "du",
-"start": 1.732,
-"end": 1.812,
+"start": 1.768,
+"end": 1.848,
 "line": 0
 },
 {
 "text": "noch,",
-"start": 1.812,
-"end": 1.973,
+"start": 1.848,
+"end": 2.008,
 "line": 0
 },
 {
 "text": "Bruder.“",
-"start": 2.092,
-"end": 2.352,
+"start": 2.008,
+"end": 2.368,
 "line": 0
 },
 {
 "text": "Und",
-"start": 2.615,
-"end": 2.975,
+"start": 2.698,
+"end": 3.118,
 "line": 1
 },
 {
 "text": "du",
-"start": 2.975,
-"end": 3.195,
+"start": 3.118,
+"end": 3.298,
 "line": 1
 },
 {
 "text": "mit",
-"start": 3.195,
-"end": 3.455,
+"start": 3.298,
+"end": 3.538,
 "line": 1
 },
 {
 "text": "„Bin",
-"start": 3.575,
-"end": 3.955,
+"start": 3.678,
+"end": 3.838,
 "line": 1
 },
 {
 "text": "grad",
-"start": 3.955,
-"end": 4.155,
+"start": 3.838,
+"end": 4.078,
 "line": 1
 },
 {
 "text": "pleite,",
-"start": 4.155,
-"end": 4.555,
+"start": 4.078,
+"end": 4.538,
 "line": 1
 },
 {
 "text": "Maus.“",
-"start": 4.555,
-"end": 4.935,
+"start": 4.778,
+"end": 5.098,
 "line": 1
 },
 {
 "text": "Mit",
-"start": 5.095,
-"end": 5.395,
+"start": 5.278,
+"end": 5.518,
 "line": 1
 },
 {
 "text": "frischen",
-"start": 5.395,
-"end": 5.755,
+"start": 5.518,
+"end": 5.838,
 "line": 1
 },
 {
 "text": "Nägeln.",
-"start": 5.755,
-"end": 6.175,
+"start": 5.838,
+"end": 6.278,
 "line": 1
 },
 {
 "text": "Beides",
-"start": 6.458,
-"end": 6.798,
+"start": 6.598,
+"end": 6.958,
 "line": 2
 },
 {
 "text": "genau",
-"start": 6.798,
-"end": 7.038,
+"start": 6.958,
+"end": 7.198,
 "line": 2
 },
 {
 "text": "der",
-"start": 7.038,
-"end": 7.218,
+"start": 7.198,
+"end": 7.378,
 "line": 2
 },
 {
 "text": "gleiche",
-"start": 7.218,
-"end": 7.578,
+"start": 7.378,
+"end": 7.738,
 "line": 2
 },
 {
 "text": "Charakter.",
-"start": 7.578,
-"end": 8.038,
+"start": 7.738,
+"end": 8.158,
 "line": 2
 },
 {
 "text": "Im",
-"start": 8.298,
-"end": 8.698,
+"start": 8.518,
+"end": 8.818,
 "line": 2
 },
 {
 "text": "Dispo,",
-"start": 8.698,
-"end": 9.158,
+"start": 8.818,
+"end": 9.318,
 "line": 2
 },
 {
 "text": "du",
-"start": 9.258,
-"end": 9.338,
+"start": 9.618,
+"end": 9.698,
 "line": 2
 },
 {
 "text": "Klarna-König.",
-"start": 9.338,
-"end": 9.738,
+"start": 9.698,
+"end": 10.498,
 "line": 2
 },
 {
 "text": "Wenn",
-"start": 9.673,
-"end": 10.173,
+"start": 10.993,
+"end": 11.453,
 "line": 3
 },
 {
 "text": "du",
-"start": 10.173,
-"end": 10.292,
+"start": 11.453,
+"end": 11.593,
 "line": 3
 },
 {
 "text": "dir",
-"start": 10.292,
-"end": 10.413,
+"start": 11.593,
+"end": 11.753,
 "line": 3
 },
 {
 "text": "was",
-"start": 10.413,
-"end": 10.632,
+"start": 11.753,
+"end": 11.953,
 "line": 3
 },
 {
 "text": "leihst,",
-"start": 10.632,
-"end": 11.093,
+"start": 11.953,
+"end": 12.333,
 "line": 3
 },
 {
 "text": "gib",
-"start": 11.533,
-"end": 11.652,
+"start": 12.593,
+"end": 12.713,
 "line": 3
 },
 {
 "text": "es",
-"start": 11.652,
-"end": 11.832,
+"start": 12.713,
+"end": 12.873,
 "line": 3
 },
 {
 "text": "von",
-"start": 11.832,
-"end": 12.033,
+"start": 12.873,
+"end": 13.033,
 "line": 3
 },
 {
 "text": "selbst",
-"start": 12.033,
-"end": 12.413,
+"start": 13.033,
+"end": 13.353,
 "line": 3
 },
 {
 "text": "zurück.",
-"start": 12.413,
-"end": 12.693,
+"start": 13.353,
+"end": 13.653,
 "line": 3
 },
 {
 "text": "Folg",
-"start": 13.088,
-"end": 13.428,
+"start": 14.133,
+"end": 14.433,
 "line": 4
 },
 {
 "text": "mir,",
-"start": 13.428,
-"end": 13.608,
+"start": 14.433,
+"end": 14.613,
 "line": 4
 },
 {
 "text": "wenn",
-"start": 13.728,
-"end": 13.808,
+"start": 14.733,
+"end": 14.813,
 "line": 4
 },
 {
 "text": "du",
-"start": 13.808,
-"end": 13.908,
+"start": 14.813,
+"end": 14.893,
 "line": 4
 },
 {
 "text": "die",
-"start": 13.908,
-"end": 14.048,
+"start": 14.893,
+"end": 15.013,
 "line": 4
 },
 {
 "text": "Wahrheit",
-"start": 14.048,
-"end": 14.488,
+"start": 15.013,
+"end": 15.393,
 "line": 4
 },
 {
 "text": "verträgst.",
-"start": 14.488,
-"end": 15.068,
+"start": 15.393,
+"end": 15.993,
 "line": 4
 },
 {
 "text": "Nimm",
-"start": 15.428,
-"end": 15.648,
+"start": 16.248,
+"end": 16.448,
 "line": 5
 },
 {
 "text": "im",
-"start": 15.648,
-"end": 15.848,
+"start": 16.448,
+"end": 16.588,
 "line": 5
 },
 {
 "text": "Laden",
-"start": 15.848,
-"end": 16.128,
+"start": 16.588,
+"end": 16.848,
 "line": 5
 },
 {
 "text": "was",
-"start": 16.128,
-"end": 16.408,
+"start": 16.848,
+"end": 17.088,
 "line": 5
 },
 {
 "text": "mit",
-"start": 16.408,
-"end": 16.668,
+"start": 17.088,
+"end": 17.308,
 "line": 5
 },
 {
 "text": "und",
-"start": 16.668,
-"end": 17.328,
+"start": 17.308,
+"end": 17.468,
 "line": 5
 },
 {
 "text": "sag:",
-"start": 17.328,
-"end": 17.668,
+"start": 17.468,
+"end": 17.768,
 "line": 5
 },
 {
 "text": "„Bekommst",
-"start": 17.848,
-"end": 18.388,
+"start": 17.928,
+"end": 18.448,
 "line": 5
 },
 {
 "text": "du",
-"start": 18.388,
-"end": 18.488,
+"start": 18.448,
+"end": 18.548,
 "line": 5
 },
 {
 "text": "noch.“",
-"start": 18.488,
-"end": 18.708,
+"start": 18.548,
+"end": 18.748,
 "line": 5
 },
 {
 "text": "Dann",
-"start": 18.948,
-"end": 19.308,
+"start": 19.178,
+"end": 19.478,
 "line": 5
 },
 {
 "text": "kommt",
-"start": 19.308,
-"end": 19.568,
+"start": 19.478,
+"end": 19.738,
 "line": 5
 },
 {
 "text": "die",
-"start": 19.568,
-"end": 19.688,
+"start": 19.738,
+"end": 19.858,
 "line": 5
 },
 {
 "text": "Polizei.",
-"start": 19.688,
-"end": 20.168,
+"start": 19.858,
+"end": 20.318,
 "line": 5
 },
 {
 "text": "Aber",
-"start": 20.615,
-"end": 20.835,
+"start": 20.628,
+"end": 21.088,
 "line": 6
 },
 {
 "text": "frag",
-"start": 20.835,
-"end": 21.135,
+"start": 21.088,
+"end": 21.388,
 "line": 6
 },
 {
 "text": "ich",
-"start": 21.135,
-"end": 21.295,
+"start": 21.388,
+"end": 21.548,
 "line": 6
 },
 {
 "text": "nach",
-"start": 21.295,
-"end": 21.455,
+"start": 21.548,
+"end": 21.708,
 "line": 6
 },
 {
 "text": "meinem",
-"start": 21.455,
-"end": 21.715,
+"start": 21.708,
+"end": 22.048,
 "line": 6
 },
 {
 "text": "Geld,",
-"start": 21.715,
-"end": 22.075,
+"start": 22.048,
+"end": 22.428,
 "line": 6
 },
 {
 "text": "bin",
-"start": 22.355,
-"end": 22.555,
+"start": 22.508,
+"end": 22.668,
 "line": 6
 },
 {
 "text": "ich",
-"start": 22.555,
-"end": 22.695,
+"start": 22.668,
+"end": 22.828,
 "line": 6
 },
 {
 "text": "geizig.",
-"start": 22.695,
-"end": 23.235,
+"start": 22.828,
+"end": 23.368,
 "line": 6
 },
 {
 "text": "Und",
-"start": 23.295,
-"end": 23.895,
+"start": 23.598,
+"end": 24.038,
 "line": 7
 },
 {
 "text": "schulde",
-"start": 23.895,
-"end": 24.235,
+"start": 24.038,
+"end": 24.398,
 "line": 7
 },
 {
 "text": "ich",
-"start": 24.235,
-"end": 24.355,
+"start": 24.398,
+"end": 24.498,
 "line": 7
 },
 {
 "text": "dir",
-"start": 24.355,
-"end": 24.515,
+"start": 24.498,
+"end": 24.638,
 "line": 7
 },
 {
 "text": "drei",
-"start": 24.515,
-"end": 24.835,
+"start": 24.638,
+"end": 24.938,
 "line": 7
 },
 {
 "text": "Euro,",
-"start": 24.835,
-"end": 25.215,
+"start": 24.938,
+"end": 25.298,
 "line": 7
 },
 {
 "text": "kommt",
-"start": 25.535,
-"end": 25.935,
+"start": 25.518,
+"end": 25.878,
 "line": 7
 },
 {
 "text": "sofort",
-"start": 25.935,
-"end": 26.415,
+"start": 25.878,
+"end": 26.238,
 "line": 7
 },
 {
 "text": "eine",
-"start": 26.415,
-"end": 26.675,
+"start": 26.238,
+"end": 26.478,
 "line": 7
 },
 {
 "text": "PayPal-Anfrage.",
-"start": 26.675,
-"end": 27.075,
+"start": 26.478,
+"end": 27.458,
 "line": 7
 },
 {
 "text": "Das",
-"start": 27.935,
-"end": 28.375,
+"start": 27.795,
+"end": 28.115,
 "line": 7
 },
 {
 "text": "ist",
-"start": 28.375,
-"end": 28.675,
+"start": 28.115,
+"end": 28.335,
 "line": 7
 },
 {
 "text": "Doppelmoral.",
-"start": 28.675,
-"end": 29.555,
+"start": 28.335,
+"end": 29.055,
 "line": 7
 },
 {
 "text": "Warum",
-"start": 29.792,
-"end": 30.032,
+"start": 29.35,
+"end": 29.75,
 "line": 8
 },
 {
 "text": "tust",
-"start": 30.032,
-"end": 30.332,
+"start": 29.75,
+"end": 30.11,
 "line": 8
 },
 {
 "text": "du",
-"start": 30.332,
-"end": 30.392,
+"start": 30.11,
+"end": 30.21,
 "line": 8
 },
 {
 "text": "das?",
-"start": 30.392,
-"end": 30.632,
+"start": 30.21,
+"end": 30.45,
 "line": 8
 },
 {
 "text": "Weil",
-"start": 30.952,
-"end": 31.272,
+"start": 30.91,
+"end": 31.27,
 "line": 9
 },
 {
 "text": "du",
-"start": 31.272,
-"end": 31.392,
+"start": 31.27,
+"end": 31.41,
 "line": 9
 },
 {
 "text": "weißt,",
-"start": 31.392,
-"end": 31.712,
+"start": 31.41,
+"end": 31.77,
 "line": 9
 },
 {
 "text": "dass",
-"start": 31.792,
-"end": 31.912,
+"start": 31.85,
+"end": 31.95,
 "line": 9
 },
 {
 "text": "mir",
-"start": 31.912,
-"end": 32.032,
+"start": 31.95,
+"end": 32.09,
 "line": 9
 },
 {
 "text": "das",
-"start": 32.032,
-"end": 32.192,
+"start": 32.09,
+"end": 32.25,
 "line": 9
 },
 {
 "text": "Nachfragen",
-"start": 32.192,
-"end": 32.712,
+"start": 32.25,
+"end": 32.83,
 "line": 9
 },
 {
 "text": "unangenehm",
-"start": 32.712,
-"end": 33.332,
+"start": 32.83,
+"end": 33.57,
 "line": 9
 },
 {
 "text": "ist.",
-"start": 33.332,
-"end": 33.532,
+"start": 33.57,
+"end": 33.81,
 "line": 9
 },
 {
 "text": "So",
-"start": 33.792,
-"end": 34.052,
+"start": 34.315,
+"end": 34.475,
 "line": 9
 },
 {
 "text": "geht",
-"start": 34.052,
-"end": 34.272,
+"start": 34.475,
+"end": 34.735,
 "line": 9
 },
 {
 "text": "es",
-"start": 34.272,
-"end": 34.412,
+"start": 34.735,
+"end": 34.955,
 "line": 9
 },
 {
 "text": "sieben",
-"start": 34.412,
-"end": 34.712,
+"start": 35.155,
+"end": 35.595,
 "line": 9
 },
 {
 "text": "von",
-"start": 34.712,
-"end": 34.912,
+"start": 35.735,
+"end": 36.055,
 "line": 9
 },
 {
 "text": "zehn",
-"start": 34.912,
-"end": 35.172,
+"start": 36.055,
+"end": 36.415,
 "line": 9
 },
 {
 "text": "Leuten.",
-"start": 35.172,
-"end": 35.512,
+"start": 36.415,
+"end": 36.795,
 "line": 9
 },
 {
 "text": "Wer",
-"start": 35.787,
-"end": 36.067,
+"start": 37.192,
+"end": 37.352,
 "line": 10
 },
 {
 "text": "wirklich",
-"start": 36.067,
-"end": 36.467,
+"start": 37.352,
+"end": 37.672,
 "line": 10
 },
 {
 "text": "pleite",
-"start": 36.467,
-"end": 36.887,
+"start": 37.672,
+"end": 38.132,
 "line": 10
 },
 {
 "text": "ist,",
-"start": 36.887,
-"end": 37.147,
+"start": 38.132,
+"end": 38.332,
 "line": 10
 },
 {
 "text": "hat",
-"start": 37.327,
-"end": 37.507,
+"start": 38.352,
+"end": 38.472,
 "line": 10
 },
 {
 "text": "keine",
-"start": 37.507,
-"end": 37.807,
+"start": 38.472,
+"end": 38.772,
 "line": 10
 },
 {
 "text": "frischen",
-"start": 37.807,
-"end": 38.167,
+"start": 38.772,
+"end": 39.132,
 "line": 10
 },
 {
 "text": "Nägel.",
-"start": 38.167,
-"end": 38.567,
+"start": 39.132,
+"end": 39.492,
 "line": 10
 },
 {
 "text": "Und",
-"start": 38.787,
-"end": 39.227,
+"start": 39.542,
+"end": 40.002,
 "line": 10
 },
 {
 "text": "keine",
-"start": 39.227,
-"end": 39.587,
+"start": 40.002,
+"end": 40.362,
 "line": 10
 },
 {
 "text": "neuen",
-"start": 39.587,
-"end": 39.867,
+"start": 40.362,
+"end": 40.642,
 "line": 10
 },
 {
 "text": "Sneaker.",
-"start": 39.867,
-"end": 40.327,
+"start": 40.642,
+"end": 41.102,
 "line": 10
 },
 {
 "text": "Und",
-"start": 40.728,
-"end": 41.008,
+"start": 41.517,
+"end": 41.857,
 "line": 11
 },
 {
 "text": "bevor",
-"start": 41.008,
-"end": 41.248,
+"start": 41.857,
+"end": 42.137,
 "line": 11
 },
 {
 "text": "du",
-"start": 41.248,
-"end": 41.388,
+"start": 42.137,
+"end": 42.297,
 "line": 11
 },
 {
 "text": "das",
-"start": 41.388,
-"end": 41.568,
+"start": 42.297,
+"end": 42.497,
 "line": 11
 },
 {
 "text": "nächste",
-"start": 41.568,
-"end": 41.828,
+"start": 42.497,
+"end": 42.737,
 "line": 11
 },
 {
 "text": "Mal",
-"start": 41.828,
-"end": 42.028,
+"start": 42.737,
+"end": 42.957,
 "line": 11
 },
 {
 "text": "sagst:",
-"start": 42.028,
-"end": 42.328,
+"start": 42.957,
+"end": 43.357,
 "line": 11
 }
 ],
@@ -721,77 +721,77 @@
 {
 "art": "fakt",
 "text": "Halt deine Fresse mit „Bekommst du noch, Bruder.“",
-"start": -0.088,
-"end": 2.352
+"start": -0.093,
+"end": 2.368
 },
 {
 "art": "fakt",
 "text": "Und du mit „Bin grad pleite, Maus.“ Mit frischen Nägeln.",
-"start": 2.615,
-"end": 6.175
+"start": 2.698,
+"end": 6.278
 },
 {
 "art": "fakt",
 "text": "Beides genau der gleiche Charakter. Im Dispo, du Klarna-König.",
-"start": 6.458,
-"end": 9.738
+"start": 6.598,
+"end": 10.498
 },
 {
 "art": "fakt",
 "text": "Wenn du dir was leihst, gib es von selbst zurück.",
-"start": 9.673,
-"end": 12.693
+"start": 10.993,
+"end": 13.653
 },
 {
 "art": "fakt",
 "text": "Folg mir, wenn du die Wahrheit verträgst.",
-"start": 13.088,
-"end": 15.068
+"start": 14.133,
+"end": 15.993
 },
 {
 "art": "fakt",
 "text": "Nimm im Laden was mit und sag: „Bekommst du noch.“ Dann kommt die Polizei.",
-"start": 15.428,
-"end": 20.168
+"start": 16.248,
+"end": 20.318
 },
 {
 "art": "fakt",
 "text": "Aber frag ich nach meinem Geld, bin ich geizig.",
-"start": 20.615,
-"end": 23.235
+"start": 20.628,
+"end": 23.368
 },
 {
 "art": "fakt",
 "text": "Und schulde ich dir drei Euro, kommt sofort eine PayPal-Anfrage. Das ist Doppelmoral.",
-"start": 23.295,
-"end": 29.555
+"start": 23.598,
+"end": 29.055
 },
 {
 "art": "fakt",
 "text": "Warum tust du das?",
-"start": 29.792,
-"end": 30.632
+"start": 29.35,
+"end": 30.45
 },
 {
 "art": "fakt",
 "text": "Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.",
-"start": 30.952,
-"end": 35.512
+"start": 30.91,
+"end": 36.795
 },
 {
 "art": "fakt",
 "text": "Wer wirklich pleite ist, hat keine frischen Nägel. Und keine neuen Sneaker.",
-"start": 35.787,
-"end": 40.327
+"start": 37.192,
+"end": 41.102
 },
 {
 "art": "fakt",
 "text": "Und bevor du das nächste Mal sagst:",
-"start": 40.728,
-"end": 42.328
+"start": 41.517,
+"end": 43.357
 }
 ],
 "ev": {
-"end": 42.608000000000004
+"end": 43.637
 }
 }

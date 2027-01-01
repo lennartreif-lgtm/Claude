@@ -7,7 +7,7 @@ def grenze(y,sr,a,b):
 K=[[] for _ in PL]
 for d in sorted(glob.glob(S+'*-*-*.wav')):
     if not os.path.exists(d[:-4]+'.json'): continue
-    r=wahl.pruef(d); k=r['k']; y,sr=sf.read(d); z=wahl.TEILE[k]; j=0; W=r['W']; M,med,st=mess.merkmale(y,sr,W); wj=json.load(open(d[:-4]+'.json')); alle=[wahl.nm(x[0]) for x in wj]
+    r=wahl.pruef(d); k=r['k']; y,sr=sf.read(d); z=wahl.TEILE[k]; j=0; W=r['W']; M,med,st=mess.merkmale(y,sr,W); wj=wahl.fest(json.load(open(d[:-4]+'.json'))); alle=[wahl.nm(x[0]) for x in wj]
     for n,l in enumerate(z):
         q=PL[l]; ws=W[j:j+len(q)]; me=M[j:j+len(q)]; vor=W[j-1] if j else next((( '',0,x[2]) for x in reversed(wj) if x[2]<=ws[0][1]+.06),('',0,max(0,ws[0][1]-.3))); nach=W[j+len(q)] if j+len(q)<len(W) else None
         a,pa,ea=grenze(y,sr,max(vor[2]-.12,vor[1]+.05),ws[0][1]+.12); b,pb,eb=grenze(y,sr,ws[-1][2]-.1,(nach[1]+.12) if nach else min(len(y)/sr-.03,ws[-1][2]+.4))

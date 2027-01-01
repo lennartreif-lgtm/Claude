@@ -10,7 +10,7 @@ EP=Path(os.environ.get('EP',V/'public/ep-geld')); TL=json.load(open(EP/'timeline
 for q in TL['words']: Z.setdefault(q['line'],[]).append((max(0,q['start']),q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
 D={**ue.DAUER,'muenze':.72,'verwandlung':.75,'wischkarte':.66,'buchstabe':.7,'tippblase':.8,'kreisfahrt':.8}
-T=dict(muenze=a(1,0)-.40,krallen=a(2,0)-.42,unternull=a(2,5)-.30,verwandlung=a(3,0)-.50,kreisfahrt=a(4,0)-.55,strichcode=a(5,0)-.52,blende=a(5,10)-.34,wischkarte=a(6,0)-.42,buchstabe=a(7,0)-.45,flut=a(7,10)-.52,kippt=a(8,0)-.45,pupille=a(9,0)-.35,tippblase=a(9,9)-.42,handzug=a(10,0)-.42,tritt=a(11,0)-.42)
+T=dict(muenze=a(1,0)-.34,krallen=a(2,0)-.38,unternull=a(2,5)-.30,verwandlung=a(3,0)-.50,kreisfahrt=a(4,0)-.48,strichcode=a(5,0)-.48,blende=a(5,10)-.30,wischkarte=a(6,0)-.38,buchstabe=a(7,0)-.40,flut=a(7,10)-.52,kippt=a(8,0)-.45,pupille=a(9,0)-.35,tippblase=a(9,9)-.42,handzug=a(10,0)-.42,tritt=a(11,0)-.42)
 E={k:v+D[k] for k,v in T.items()}; BODEN=1500; TIEF=0xFF2C2824; HR=0xFFE4574B
 def raum(c,f):
     c.clear(f); c.drawRect(sk.Rect.MakeXYWH(0,BODEN,W,H-BODEN),pt({P:0xFFE6DECF,SAND:0xFFCFC6B5,R:0xFFB52F26,TIEF:0xFF211E1A}[f])); c.drawLine(-9,BODEN,W+9,BODEN,pt(P if f in(R,TIEF) else K,6 if f in(R,TIEF) else 8))

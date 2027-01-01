@@ -4,9 +4,16 @@ from scipy.signal import resample_poly
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mess
 from plan import S,PL,TEILE,NAME
 ZL={'7':'sieben','10':'zehn','8':'acht','5':'fünf','3':'drei','2':'zwei','würde':'würd','habe':'hab'}; nm=lambda w:(lambda x:ZL.get(x,x))(re.sub(r'[^\wäöüß]','',w.lower()))
+def fest(W):
+    """Whisper trennt PayPal | -Anfrage: wieder ein Wort, sonst fehlt das Ende in den Zeiten"""
+    o=[]
+    for w,a,b in W:
+        if w[:1]=='-' and o: o[-1]=(o[-1][0]+w,o[-1][1],b)
+        else: o.append((w,a,b))
+    return o
 def schrieb(d,W={}):
     j=d[:-4]+'.json'
-    if os.path.exists(j): return json.load(open(j))
+    if os.path.exists(j): return fest(json.load(open(j)))
     if 'm' not in W:
         from faster_whisper import WhisperModel
         W['m']=WhisperModel('large-v3-turbo',device='cpu',compute_type='int8',cpu_threads=int(os.environ.get('FAEDEN','2')))

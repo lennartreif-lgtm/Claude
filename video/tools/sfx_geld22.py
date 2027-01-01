@@ -26,7 +26,7 @@ F0=T['kreisfahrt']; wusch(F0+.02,'in den Schein hinein',-10,(-.3,0.)); schlag(F0
 g(f.TIPP,'Tippen auf Folgen',-9,treffer=3.12,probe='428634',start=3.05,dur=.22,hp=200,pan=.1); syn(f.TIPP+.1,'gefolgt',-16,'pling',raum=.1); g(a(4,0)+.32,'Pfeil zeichnet sich',-13,probe='46629',start=.05,dur=.4,weg=.06,pan=[.1,.5])
 # 7 Laden, 8 Polizei
 S0=T['strichcode']; syn(S0,'Bild wird Strichcode',-13,'ticks',args={'n':10,'dt':.03,'f':1900}); syn(S0+.34,'Scanner piept',-9,'klang',args={'f0':1980,'aus':.16}); wusch(S0+.34,'Scanner fährt',-15,(0.,0.)); schlag(a(5,2)+.04,'Laden',-11,48,.6); plopp(a(5,7)-.1,'Blase',-14,-.2)
-B0=T['blende']; g(B0+.46*D['blende'],'Kamera löst aus',-4,treffer=1.02,probe='398412',start=.98,dur=.5,weg=.1); g(B0-.12,'Sirene',-12,probe='159755',start=.2,dur=1.5,auf=.05,weg=.5,pan=[-.5,.4],raum=.25); schlag(a(5,13)+.04,'Polizei',-9,42,.8); g(a(5,13)+.28,'Kamera blitzt noch mal',-9,treffer=1.02,probe='398412',start=.98,dur=.4,weg=.1)
+B0=T['blende']; g(B0+.46*D['blende'],'Kamera löst aus',-4,treffer=.11,probe='398412',start=0,dur=.4,weg=.1); g(B0-.12,'Sirene',-12,probe='159755',start=.2,dur=1.5,auf=.05,weg=.5,pan=[-.5,.4],raum=.25); schlag(a(5,13)+.04,'Polizei',-9,42,.8); g(a(5,13)+.28,'Kamera blitzt noch mal',-9,treffer=.11,probe='398412',start=0,dur=.38,weg=.1)
 # 9 geizig
 W0=T['wischkarte']; papier(W0+.02,'Foto wird zur Karte',-12); wusch(W0+.18,'Foto fliegt weg',-12,(0.,.7)); leise(f.GZ-.14,'zwei Arme zeigen',-11,(-.6,.6)); schlag(f.GZ+.04,'geizig',-7,44,.8)
 H0=T['buchstabe']; wusch(H0+.04,'durch das g',-10,(0.,0.))
