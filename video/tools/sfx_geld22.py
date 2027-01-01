@@ -31,7 +31,7 @@ for i in range(10): plopp(t+.16+.045*i,f'Kopf {i+1}',-19,(-.5,0,.5)[i%3])
 for i in range(7): syn(f.ZI+.05*i,f'rot {i+1}',-18,'pling' if i==6 else 'plopp',(-.4,0,.4)[i%3])
 schlag(f.ZI+.02,'sieben',-9,44,.7)
 # 7 keiner redet
-t=T['sammeln']; leise(t+.03,'laufen zusammen',-12,(.3,-.1)); [plopp(t+.3+.05*i,f'Punkt {i+1}',-17,(-.2,0,.2)[i%3]) for i in range(6)]; z0=a(4,5)+.42; n=max(4,int((f.ND-z0)/.07)); syn(z0,'tippt',-16,'tipp',args={'n':n,'dt':.07}); z1=f.ND+.28; syn(z1,'löscht wieder',-15,'backspace',args={'n':max(4,int((T['muenzen']-.06-z1)/.06))}); schlag(a(4,8),'Geld',-11,46,.5)
+t=T['sammeln']; leise(t+.03,'laufen zusammen',-12,(.3,-.1)); [plopp(t+.3+.05*i,f'Punkt {i+1}',-17,(-.2,0,.2)[i%3]) for i in range(6)]; z0=a(4,7)+.42; n=max(4,int((f.ND-z0)/.07)); syn(z0,'tippt',-16,'tipp',args={'n':n,'dt':.07}); z1=f.ND+.28; syn(z1,'löscht wieder',-15,'backspace',args={'n':max(4,int((T['muenzen']-.06-z1)/.06))}); schlag(a(4,10),'Geld',-11,46,.5)
 # 8 drei Euro, Anfrage
 t=T['muenzen']; leise(t+.03,'Punkte springen',-13); [syn(t+.42+.07*i,f'Euro {i+1}',-10,'metall',(-.4,0,.4)[i],args={'f0':(2500,2800,3100)[i],'aus':.3},raum=.12) for i in range(3)]; schlag(a(5,4)+.02,'drei',-10,48,.6)
 leise(f.KS,'Handy kommt hoch',-12,(0.,0.)); syn(f.TN+.02,'Anfrage kommt an',-8,'senden',.1,raum=.08); g(f.TN+.02,'Handy vibriert',-12,probe='403565',start=.1,dur=.30,weg=.08); leise(f.TO,'Anfrage geht auf',-15,(0.,0.)); tipp(f.TS,'Tippen auf Senden'); syn(f.TS+.12,'gesendet',-13,'pling'); leise(f.TV,'Verlauf',-14,(.4,-.2)); schlag(a(6,2)+.02,'fünfzig',-8,42,.8)

@@ -71,6 +71,22 @@ Nutzer, 31.12.2026, zur ersten Reihe: "Übergänge muss noch deutlich mehr deutl
 | handzug | Eine Hand greift ins Bild und zieht die Szene weg | Nägel, Ablenkung |
 | tritt | Turnschuh tritt aufs Bild, sein Abdruck wird zur Szene | Sneaker, Machtwort |
 
+## Vierte Reihe (01.01.2027, zweite Fassung von #22, steht in filme/geld22.py)
+
+Nutzer: „cleanere Übergänge, die den Zuschauer zum Bleiben fesseln“. Alles tritt zur Seite, nur ein Gegenstand führt weiter.
+
+| Name | Was passiert | Erzählt |
+|---|---|---|
+| wende | Der Schein dreht sich um und ist ein Kalenderblatt | geliehen, Zeit vergeht |
+| linse | Fahrt ins Brillenglas, das Glas wird zum Bild | so sieht er dich |
+| auszug | Aus dem Schlitz des Automaten kommt die nächste Szene als Kontoauszug | Minus |
+| iris | Die Szene schrumpft auf das Profilbild, ein Gegenstand fliegt in ein Feld des Profils | vor dem Folg-Satz |
+| teilung | Das Profilbild teilt sich in zehn Köpfe | Zahl |
+| sammeln | Zehn Köpfe laufen in die drei Punkte einer Sprechblase | keiner redet |
+| muenzen | Die drei Punkte werden drei Münzen | kleine Summe |
+| rotpunkt | Der Statuspunkt in der App wächst über das Bild | offen, Alarm |
+| tauch | Das Bild war das Handy in der Hand, rückwärts ins Handy hinein schließt den Loop | Weiterschicken |
+
 Große Gegenstände als reine Linien stehen in zeug.py (Hand mit Nägeln, Sneaker, Sohle, Krone, Kassenbon, Fünfziger, Euro, Handymeldung, Waage, leerer Geldbeutel). Sie bleiben in jeder Größe scharf. Vorlage für die Nutzung: filme/geld22.py.
 
 Zum schnellen Rendern Szenen mit `ebene(f, name)` einfrieren, außer bei `buchstabe` (starke Vergrößerung).
