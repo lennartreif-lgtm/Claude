@@ -1,45 +1,38 @@
 Halt deine Fresse mit: Bekommst du noch, Bruder!
-Und DU mit: Bin grad pleite, Maus. Mit frischen Nägeln!
+Geld leihen... und mir nach VIER Monaten sagen, ich soll chillen!
 
-Beides genau der gleiche Charakter. Im Dispo! Du Klarna-König.
-Wenn du dir was leihst... gib es von selbst zurück!
+Bruder bin ich für dich nur, solange ich zahle. Charakter im Dispo! Ehre auf Raten! Du Klarna-König.
 
 Folg mir, wenn du die Wahrheit verträgst.
-Nimm im Laden was mit! Und sag: Bekommst du noch. Dann kommt die Polizei!
+Sieben von zehn Leuten ist Nachfragen unangenehm, weil keiner über Geld reden will.
 
-Aber frag ich nach meinem Geld? Bin ich geizig!
-Und schulde ich dir drei Euro... kommt sofort eine PayPal-Anfrage! Das ist: Doppelmoral!
+Aber schulde ICH dir drei Euro... kommt sofort die PayPal-Anfrage!
 
-Warum tust du das?
-Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es sieben von zehn Leuten.
+Und meine fünfzig? Da hoffst du, dass mir unsere Freundschaft mehr wert ist, und du das Geld behalten kannst.
 
-Wer wirklich pleite ist, hat keine frischen Nägel! Und keine neuen Sneaker.
-Und bevor du das nächste Mal sagst:
+Einfach peinlich!
+Schick das der Person, der du schon lange sagen willst:
 
-> 0,1 > Ach komm, ehrlich. Halt deine Fresse mit: Bekommst du noch, Bruder. Und du mit: Bin grad pleite, Maus. Mit frischen Nägeln.
 > 0 > Ach komm, ehrlich. Halt deine Fresse, mit: Bekommst du noch, Bruder.
-> 2 > Jetzt mal zu euch beiden. Beides genau der gleiche Charakter. Im Dispo, du Klarna-König!
 > 0 > Ehrlich, ich kann das nicht mehr hören. Halt deine Fresse, mit: Bekommst du noch, Bruder.
-> 1 > Und jetzt zu dir. Und du, mit: Bin grad pleite, Maus! Mit frischen Nägeln.
-> 1 > Glaub nicht, du bist besser. Und du? Mit: Bin grad... pleite, Maus. Mit frischen: Nägeln!
-> 2 > Er oder sie, wer ist schlimmer? Beides genau der gleiche Charakter. Im Dispo. Du Klarna-König!
-> 3 > Ist doch ganz einfach. Wenn du dir was leihst, gib es von selbst zurück.
-> 5 > Mach mal den Test. Nimm im Laden was mit, und sag: Bekommst du noch. Dann kommt die Polizei.
-> 5 > Probier das mal woanders. Nimm im Laden was mit! Und sag: Bekommst du... noch! Dann kommt: die Polizei!
-> 6 > Es ist doch mein Geld. Aber frag ich nach meinem Geld, bin ich: geizig!
-> 6 > Im Laden ist das klar. Aber frag ich nach meinem Geld, bin ich geizig.
-> 7 > Und jetzt mal umgekehrt. Und schulde ich dir drei Euro, kommt sofort eine PayPal-Anfrage. Das ist Doppelmoral.
-> 7 > Und andersrum? Und schulde ich dir... drei Euro: kommt sofort! Eine PayPal-Anfrage. Das ist: Doppelmoral!
-> 9 > Ich sag dir, warum. Weil du weißt, dass mir das Nachfragen unangenehm ist. So geht es: sieben! Von zehn Leuten.
-> 10 > Schau dir mal die Hände an. Wer wirklich pleite ist, hat keine frischen: Nägel! Und keine neuen: Sneaker!
-> 10 > Woran erkennt man das? Wer wirklich pleite ist, hat keine frischen Nägel. Und keine neuen Sneaker.
-> 11 > Also merk dir das. Und bevor du das nächste Mal sagst:
-> 1.0 > Und glaub nicht, du bist besser. Und DU, mit: Bin grad pleite, Maus!
-> 1.0 > Nicht nur er. Und du! Mit: Bin grad... pleite, Maus.
-> 5.0 > Wo würdest du das nie machen? Nimm im Laden was mit, und sag: Bekommst du noch!
-> 5.1 > Und weißt du, was passiert? Dann kommt die Polizei!
-> 7.1 > Weißt du, wie man das nennt? Das ist Doppelmoral!
-> 9.1 > Wie vielen geht das so? So geht es sieben! Von zehn Leuten.
-> 6 > Nach deinem Geld frag ich nicht. Aber frag ich nach MEINEM Geld, bin ich geizig.
-> 7.0 > Du schuldest mir fünfzig. Und schulde ICH dir drei Euro, kommt sofort! Eine PayPal-Anfrage.
-> 7.0 > Aber wehe, es ist andersrum. Und schulde ICH dir drei Euro: kommt SOFORT eine PayPal-Anfrage.
+> 1 > Das muss man sich mal geben. Geld leihen, und mir nach vier Monaten sagen, ich soll: chillen!
+> 1 > Weißt du, was du machst? Geld leihen, und mir nach vier Monaten sagen, ich soll chillen.
+> 2.0 > Ich hab dich durchschaut. Bruder... bin ich für dich nur, solange ich zahle!
+> 2.0 > Sei ehrlich. Bruder bin ich für dich nur, solange ich zahle.
+> 2.1 > Ich sag dir, was du hast. Charakter im Dispo! Ehre auf Raten! Du Klarna-König!
+> 2.1 > Weißt du, was das ist? Charakter im Dispo, Ehre auf Raten, du Klarna-König.
+> 4 > Und weißt du, was das Schlimme ist? Sieben! Von zehn Leuten, ist Nachfragen unangenehm. Weil KEINER über Geld reden will.
+> 5 > Du schuldest mir fünfzig. Aber schulde ICH dir drei Euro, kommt SOFORT die PayPal-Anfrage.
+> 5 > Mir ist das unangenehm. Aber schulde ICH dir drei Euro: kommt sofort! Die PayPal-Anfrage.
+> 6 > Deine drei Euro hast du. Und MEINE fünfzig? Da hoffst du, dass mir unsere Freundschaft mehr wert ist, und du das Geld behalten kannst!
+> 6 > Deine drei Euro kriegst du. Und meine fünfzig? Da HOFFST du, dass mir unsere FREUNDSCHAFT mehr wert ist, und du das Geld behalten kannst.
+> 7 > Und das nennst du Freundschaft. Einfach peinlich.
+> 7 > Ganz ehrlich? Einfach: peinlich!
+> 8 > Und jetzt du. Schick das der Person, der du schon LANGE sagen willst:
+> 8 > Also los. Schick das der Person, der du schon lange sagen willst:
+> 1 > Und dann hör ich mir das an. Geld leihen! Und mir nach VIER Monaten sagen, ich soll chillen.
+> 1 > Das ist deine Masche. Geld leihen... und mir nach vier Monaten sagen: ich soll chillen!
+> 5 > Ich soll nicht nachfragen. Aber schulde ICH... dir drei Euro, kommt SOFORT die PayPal-Anfrage!
+> 6.0 > Deine drei Euro hast du sofort zurück. Und MEINE fünfzig?
+> 6.0 > Du kriegst deine drei Euro. Und MEINE? Und MEINE fünfzig?
+> 2.1 > So einer bist du. Charakter im Dispo! Ehre auf Raten! DU Klarna-König!

@@ -18,7 +18,9 @@ Vor der Lieferung wurden Standbilder angesehen, die Übergänge aber nie Bild f�
 3d. Erfolgsprobe (Nutzer, 01.01.2027): Jeder Text besteht zuerst die drei Pflichtpunkte aus TEXT_CHECKLISTE.md: stolzer Satz in Zeile 1, jemand anderes hat sichtbar den Schaden, der Angriff hält bis kurz vor Schluss.
 4. Jede Zeile versteht man allein und beim ersten Hören. Jede Zeile wird mit der Zeile davor laut gelesen: Klingt sie wie eine Antwort auf etwas anderes, wird sie umgeschrieben.
 5. Keine persönliche Geschichte zwischen den Argumenten. Solche Szenen gehören ins Bild.
-6. Höchstens 115 Wörter, 30 bis 38 s. Der Nutzer sieht immer den ganzen Text in einer Fassung.
+6. Höchstens 95 Wörter, Ziel 30 bis 35 s (Nutzer, 01.01.2027, zur 43,6-s-Fassung von #22: „Video ist viel zu lange“). Die Länge wird vor dem Zeigen ausgerechnet (Wörter geteilt durch 2,7) und mit dem Text genannt. Der Nutzer sieht immer den ganzen Text in einer Fassung.
+6b. Am Anfang steht genau ein Spruch der angegriffenen Person, danach sofort der Vorwurf und der Angriff auf ihren Charakter. Zwei Sprüche für zwei Leute hintereinander sind abgelehnt („Anfang gefällt mir nicht wegen den 2 Sätzen“).
+6c. Aufbau, den der Nutzer bei #22 selbst vorgegeben hat: Spruch, was die Person getan hat, Angriff auf den Charakter, Folg-Satz, Zahl, Gegenbeispiel mit ihrer Doppelmoral, was sie dabei hofft, ein kurzes Urteil, Satz zum Weiterschicken, der in Zeile 1 übergeht.
 
 Genaue Prüfliste: TEXT_CHECKLISTE.md.
 
@@ -63,6 +65,8 @@ Aus der Abnahme von #22 (01.01.2027):
 - Fallende oder fliegende Gegenstände nehmen nie den Weg durch eine stehende Schrift.
 - Ein Gegenstand in einer Tasche ist schmaler als die Tasche.
 - Alle Übergänge eines Films auf doppelte Art prüfen: Karte kippt weg und Karte fliegt weg zählen als dieselbe.
+- „Cleanere Übergänge, die den Zuschauer zum Bleiben fesseln“ (Nutzer, 01.01.2027): Immer führt ein Gegenstand, auf den man gerade schaut, in die nächste Szene und wird dort selbst gebraucht (Schein wird Kalenderblatt, drei Punkte werden drei Münzen, der rote Punkt in der App wird zum roten Bild). Alles andere tritt nur zur Seite. Keine Effekte, die nichts mit der Szene zu tun haben.
+- Apps werden als glaubwürdiger Handybildschirm gezeigt: Sperrbildschirm, Meldung, Fingertipp, Ansicht geht auf. Kein fremdes Logo, kein Firmenname.
 
 ## Stimme
 

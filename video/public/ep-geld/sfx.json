@@ -12,16 +12,6 @@
    "pan": 0.1
   },
   {
-   "t": 0.368,
-   "was": "Fresse",
-   "ziel": -9,
-   "synth": "boom",
-   "args": {
-    "dur": 0.7,
-    "f0": 46
-   }
-  },
-  {
    "t": 0.5,
    "was": "Schein wird weggezogen",
    "ziel": -15,
@@ -32,50 +22,85 @@
    "pan": 0.1
   },
   {
-   "t": 1.128,
+   "t": 0.608,
+   "was": "Fresse",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 1.116,
    "was": "Blase",
    "ziel": -14,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 2.358,
-   "was": "Münze wird geschnippt",
-   "ziel": -10,
-   "synth": "metall",
-   "pan": 0.0,
-   "args": {
-    "f0": 2900,
-    "aus": 0.5
-   },
-   "raum": 0.15
-  },
-  {
-   "t": 2.418,
-   "was": "Münze dreht sich",
-   "ziel": -14,
+   "t": 2.624,
+   "was": "beide gehen zur Seite",
+   "ziel": -13,
    "probe": "402238",
    "pan": [
-    -0.2,
-    0.2
+    0.0,
+    0.4
    ],
    "raum": 0.15
   },
   {
-   "t": 2.718,
-   "was": "Münze kommt näher",
+   "t": 2.824,
+   "was": "Schein dreht sich",
    "ziel": -12,
    "probe": "389458",
    "pan": [
-    -0.2,
+    -0.1,
     0.2
    ],
    "raum": 0.2
   },
   {
-   "t": 3.278,
-   "was": "du",
-   "ziel": -9,
+   "t": 2.99,
+   "was": "wird zum Kalender",
+   "ziel": -11,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.0
+  },
+  {
+   "t": 3.294,
+   "was": "hängt am Nagel",
+   "ziel": -16,
+   "synth": "plopp",
+   "pan": 0.0
+  },
+  {
+   "t": 4.146,
+   "was": "Blatt 1 fällt",
+   "ziel": -11.0,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": -0.3
+  },
+  {
+   "t": 4.386,
+   "was": "Blatt 2 fällt",
+   "ziel": -10.3,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.3
+  },
+  {
+   "t": 4.454,
+   "was": "vier",
+   "ziel": -10,
    "synth": "boom",
    "args": {
     "dur": 0.6,
@@ -83,115 +108,57 @@
    }
   },
   {
-   "t": 3.578,
-   "was": "Blase",
-   "ziel": -14,
-   "synth": "plopp",
-   "pan": -0.2
-  },
-  {
-   "t": 5.158,
-   "was": "Hand kommt",
-   "ziel": -13,
-   "probe": "402238",
-   "pan": [
-    -0.2,
-    0.2
-   ],
-   "raum": 0.15
-  },
-  {
-   "t": 5.618,
-   "was": "Nagel 1 glänzt",
-   "ziel": -20,
-   "synth": "pling",
+   "t": 4.626,
+   "was": "Blatt 3 fällt",
+   "ziel": -9.6,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
    "pan": -0.3
   },
   {
-   "t": 5.678,
-   "was": "Nagel 2 glänzt",
-   "ziel": -20,
-   "synth": "pling",
-   "pan": -0.15
-  },
-  {
-   "t": 5.738,
-   "was": "Nagel 3 glänzt",
-   "ziel": -20,
-   "synth": "pling",
-   "pan": 0
-  },
-  {
-   "t": 5.798,
-   "was": "Nagel 4 glänzt",
-   "ziel": -20,
-   "synth": "pling",
-   "pan": 0.15
-  },
-  {
-   "t": 5.858,
-   "was": "Nagel 5 glänzt",
-   "ziel": -20,
-   "synth": "pling",
+   "t": 4.866,
+   "was": "Blatt 4 fällt",
+   "ziel": -8.9,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
    "pan": 0.3
   },
   {
-   "t": 6.268,
-   "was": "Nägel kratzen",
-   "ziel": -6,
-   "synth": "scratch",
-   "pan": 0.1
-  },
-  {
-   "t": 6.338,
-   "was": "Papier reißt",
-   "ziel": -7,
-   "synth": "riss",
-   "raum": 0.12
-  },
-  {
-   "t": 6.598,
-   "was": "Risse gehen auf",
-   "ziel": -14,
+   "t": 5.308,
+   "was": "Schwenk zu ihm",
+   "ziel": -13,
    "probe": "389458",
    "pan": [
-    0.3,
-    -0.3
+    0.4,
+    -0.2
    ],
    "raum": 0.2
   },
   {
-   "t": 7.058,
-   "was": "Hälften fahren zusammen",
-   "ziel": -14,
-   "probe": "402238",
-   "pan": [
-    -0.5,
-    0.5
-   ],
-   "raum": 0.15
+   "t": 6.212,
+   "was": "chillen",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 44
+   }
   },
   {
-   "t": 7.338,
-   "was": "Hälften rasten ein",
+   "t": 6.272,
+   "was": "Brille sitzt",
    "ziel": -9,
    "synth": "klatscher",
    "pan": 0.0,
    "raum": 0.08
   },
   {
-   "t": 7.358,
-   "was": "gleich",
-   "ziel": -10,
-   "synth": "boom",
-   "args": {
-    "dur": 0.6,
-    "f0": 44
-   }
-  },
-  {
-   "t": 8.238,
-   "was": "Sturz unter null",
+   "t": 6.578,
+   "was": "Fahrt ins Brillenglas",
    "ziel": -9,
    "probe": "389458",
    "pan": [
@@ -201,9 +168,115 @@
    "raum": 0.2
   },
   {
-   "t": 8.818,
-   "was": "Aufprall im Minus",
-   "ziel": -7,
+   "t": 7.158,
+   "was": "angekommen",
+   "ziel": -13,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 40
+   }
+  },
+  {
+   "t": 7.43,
+   "was": "Automat zahlt 1",
+   "ziel": -16,
+   "synth": "ticks",
+   "pan": -0.3,
+   "args": {
+    "n": 6,
+    "dt": 0.04
+   }
+  },
+  {
+   "t": 7.93,
+   "was": "Schein 1 in der Hand",
+   "ziel": -13,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.2
+  },
+  {
+   "t": 8.386,
+   "was": "Automat zahlt 2",
+   "ziel": -16,
+   "synth": "ticks",
+   "pan": -0.3,
+   "args": {
+    "n": 6,
+    "dt": 0.04
+   }
+  },
+  {
+   "t": 8.886,
+   "was": "Schein 2 in der Hand",
+   "ziel": -13,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.2
+  },
+  {
+   "t": 9.404,
+   "was": "Automat zahlt 3",
+   "ziel": -16,
+   "synth": "ticks",
+   "pan": -0.3,
+   "args": {
+    "n": 6,
+    "dt": 0.04
+   }
+  },
+  {
+   "t": 9.524,
+   "was": "zahle",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 9.606,
+   "was": "Auszug wird gedruckt",
+   "ziel": -12,
+   "synth": "ticks",
+   "pan": -0.2,
+   "args": {
+    "n": 11,
+    "dt": 0.04,
+    "f": 1500
+   }
+  },
+  {
+   "t": 9.878,
+   "was": "Auszug füllt das Bild",
+   "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    -0.3,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 9.904,
+   "was": "Schein 3 in der Hand",
+   "ziel": -13,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.2
+  },
+  {
+   "t": 10.326,
+   "was": "Minus",
+   "ziel": -8,
    "synth": "boom",
    "args": {
     "dur": 1.0,
@@ -211,7 +284,7 @@
    }
   },
   {
-   "t": 8.828,
+   "t": 10.768,
    "was": "Zahl läuft",
    "ziel": -17,
    "synth": "ticks",
@@ -222,7 +295,29 @@
    }
   },
   {
-   "t": 9.708,
+   "t": 11.824,
+   "was": "Raten",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 11.924,
+   "was": "Bon wird gedruckt",
+   "ziel": -15,
+   "synth": "ticks",
+   "pan": 0.3,
+   "args": {
+    "n": 8,
+    "dt": 0.042,
+    "f": 1700
+   }
+  },
+  {
+   "t": 12.58,
    "was": "Krone sitzt",
    "ziel": -8,
    "synth": "metall",
@@ -234,7 +329,7 @@
    "raum": 0.15
   },
   {
-   "t": 9.778,
+   "t": 12.65,
    "was": "König",
    "ziel": -8,
    "synth": "boom",
@@ -244,113 +339,40 @@
    }
   },
   {
-   "t": 9.888,
-   "was": "Bon wird gedruckt",
-   "ziel": -15,
-   "synth": "ticks",
-   "pan": 0.0,
-   "args": {
-    "n": 10,
-    "dt": 0.042,
-    "f": 1500
-   }
-  },
-  {
-   "t": 10.553,
-   "was": "Krone zerfließt",
-   "ziel": -12,
-   "probe": "402238",
-   "pan": [
-    -0.2,
-    0.2
-   ],
-   "raum": 0.15
-  },
-  {
-   "t": 11.063,
-   "was": "wird zum Schein",
-   "ziel": -13,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.0
-  },
-  {
-   "t": 11.893,
-   "was": "Schein geht zu ihm",
-   "ziel": -12,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.3
-  },
-  {
-   "t": 13.053,
-   "was": "Schein fliegt zurück",
+   "t": 13.056,
+   "was": "dunkle Welt schrumpft",
    "ziel": -11,
-   "probe": "402238",
-   "pan": [
-    0.4,
-    -0.4
-   ],
-   "raum": 0.15
-  },
-  {
-   "t": 13.063,
-   "was": "selbst",
-   "ziel": -10,
-   "synth": "boom",
-   "args": {
-    "dur": 0.6,
-    "f0": 48
-   }
-  },
-  {
-   "t": 13.553,
-   "was": "Schein ist zurück",
-   "ziel": -11,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": -0.3
-  },
-  {
-   "t": 13.673,
-   "was": "in den Schein hinein",
-   "ziel": -10,
    "probe": "389458",
    "pan": [
-    -0.3,
-    0.0
+    0.0,
+    -0.2
    ],
    "raum": 0.2
   },
   {
-   "t": 14.023,
-   "was": "Umkehr",
-   "ziel": -12,
-   "synth": "boom",
-   "args": {
-    "dur": 0.6,
-    "f0": 40
-   }
-  },
-  {
-   "t": 14.093,
-   "was": "und wieder heraus",
-   "ziel": -12,
+   "t": 13.216,
+   "was": "Krone fliegt",
+   "ziel": -14,
    "probe": "402238",
    "pan": [
-    -0.2,
-    0.2
+    0.0,
+    0.5
    ],
    "raum": 0.15
   },
   {
-   "t": 14.453,
+   "t": 13.666,
+   "was": "Krone im Feld",
+   "ziel": -15,
+   "synth": "metall",
+   "pan": 0.5,
+   "args": {
+    "f0": 2300,
+    "aus": 0.25
+   }
+  },
+  {
+   "t": 13.836,
    "was": "Pfeil zeichnet sich",
    "ziel": -13,
    "probe": "46629",
@@ -363,7 +385,7 @@
    ]
   },
   {
-   "t": 14.853,
+   "t": 14.224,
    "was": "Tippen auf Folgen",
    "ziel": -9,
    "treffer": 3.12,
@@ -374,7 +396,7 @@
    "pan": 0.1
   },
   {
-   "t": 14.953,
+   "t": 14.324,
    "was": "gefolgt",
    "ziel": -16,
    "synth": "pling",
@@ -382,610 +404,8 @@
    "raum": 0.1
   },
   {
-   "t": 15.768,
-   "was": "Bild wird Strichcode",
-   "ziel": -13,
-   "synth": "ticks",
-   "pan": 0.0,
-   "args": {
-    "n": 10,
-    "dt": 0.03,
-    "f": 1900
-   }
-  },
-  {
-   "t": 16.108,
-   "was": "Scanner piept",
-   "ziel": -9,
-   "synth": "klang",
-   "pan": 0.0,
-   "args": {
-    "f0": 1980,
-    "aus": 0.16
-   }
-  },
-  {
-   "t": 16.108,
-   "was": "Scanner fährt",
-   "ziel": -15,
-   "probe": "389458",
-   "pan": [
-    0.0,
-    0.0
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 16.628,
-   "was": "Laden",
-   "ziel": -11,
-   "synth": "boom",
-   "args": {
-    "dur": 0.6,
-    "f0": 48
-   }
-  },
-  {
-   "t": 17.828,
-   "was": "Blase",
-   "ziel": -14,
-   "synth": "plopp",
-   "pan": -0.2
-  },
-  {
-   "t": 18.758,
-   "was": "Sirene",
-   "ziel": -12,
-   "probe": "159755",
-   "start": 0.2,
-   "dur": 1.5,
-   "auf": 0.05,
-   "weg": 0.5,
-   "pan": [
-    -0.5,
-    0.4
-   ],
-   "raum": 0.25
-  },
-  {
-   "t": 19.154,
-   "was": "Kamera löst aus",
-   "ziel": -4,
-   "treffer": 0.11,
-   "probe": "398412",
-   "start": 0,
-   "dur": 0.4,
-   "weg": 0.1
-  },
-  {
-   "t": 19.898,
-   "was": "Polizei",
-   "ziel": -9,
-   "synth": "boom",
-   "args": {
-    "dur": 0.8,
-    "f0": 42
-   }
-  },
-  {
-   "t": 20.268,
-   "was": "Foto wird zur Karte",
-   "ziel": -12,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.0
-  },
-  {
-   "t": 20.428,
-   "was": "Foto fliegt weg",
-   "ziel": -12,
-   "probe": "389458",
-   "pan": [
-    0.0,
-    0.7
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 22.688,
-   "was": "zwei Arme zeigen",
-   "ziel": -11,
-   "probe": "402238",
-   "pan": [
-    -0.6,
-    0.6
-   ],
-   "raum": 0.15
-  },
-  {
-   "t": 22.868,
-   "was": "geizig",
-   "ziel": -7,
-   "synth": "boom",
-   "args": {
-    "dur": 0.8,
-    "f0": 44
-   }
-  },
-  {
-   "t": 23.238,
-   "was": "durch das g",
-   "ziel": -10,
-   "probe": "389458",
-   "pan": [
-    0.0,
-    0.0
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 24.078,
-   "was": "Euro 1 fällt",
-   "ziel": -9,
-   "synth": "metall",
-   "pan": -0.4,
-   "args": {
-    "f0": 2500,
-    "aus": 0.3
-   },
-   "raum": 0.12
-  },
-  {
-   "t": 24.538,
-   "was": "Euro 2 fällt",
-   "ziel": -9,
-   "synth": "metall",
-   "pan": 0,
-   "args": {
-    "f0": 2800,
-    "aus": 0.3
-   },
-   "raum": 0.12
-  },
-  {
-   "t": 24.698,
-   "was": "Euro 3 fällt",
-   "ziel": -9,
-   "synth": "metall",
-   "pan": 0.4,
-   "args": {
-    "f0": 3100,
-    "aus": 0.3
-   },
-   "raum": 0.12
-  },
-  {
-   "t": 25.358,
-   "was": "Handy kommt hoch",
-   "ziel": -13,
-   "probe": "402238",
-   "pan": [
-    0.0,
-    0.0
-   ],
-   "raum": 0.15
-  },
-  {
-   "t": 25.898,
-   "was": "Meldung 1",
-   "ziel": -10,
-   "synth": "senden",
-   "pan": 0.1,
-   "raum": 0.08
-  },
-  {
-   "t": 25.898,
-   "was": "Handy vibriert 1",
-   "ziel": -13,
-   "probe": "403565",
-   "start": 0.1,
-   "dur": 0.3,
-   "weg": 0.08
-  },
-  {
-   "t": 26.478,
-   "was": "Meldung 2",
-   "ziel": -10,
-   "synth": "pling",
-   "pan": 0.1,
-   "raum": 0.08
-  },
-  {
-   "t": 26.478,
-   "was": "Handy vibriert 2",
-   "ziel": -13,
-   "probe": "403565",
-   "start": 0.1,
-   "dur": 0.3,
-   "weg": 0.08
-  },
-  {
-   "t": 26.918,
-   "was": "Meldung 3",
-   "ziel": -10,
-   "synth": "pling",
-   "pan": 0.1,
-   "raum": 0.08
-  },
-  {
-   "t": 26.918,
-   "was": "Handy vibriert 3",
-   "ziel": -13,
-   "probe": "403565",
-   "start": 0.1,
-   "dur": 0.3,
-   "weg": 0.08
-  },
-  {
-   "t": 27.295,
-   "was": "Meldungen fluten das Bild",
-   "ziel": -11,
-   "probe": "389458",
-   "pan": [
-    -0.6,
-    0.6
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 27.325,
-   "was": "Flut 1",
-   "ziel": -15.0,
-   "synth": "plopp",
-   "pan": -0.6
-  },
-  {
-   "t": 27.362,
-   "was": "Flut 2",
-   "ziel": -14.6,
-   "synth": "plopp",
-   "pan": 0.6
-  },
-  {
-   "t": 27.399,
-   "was": "Flut 3",
-   "ziel": -14.2,
-   "synth": "plopp",
-   "pan": -0.6
-  },
-  {
-   "t": 27.435,
-   "was": "Flut 4",
-   "ziel": -13.8,
-   "synth": "plopp",
-   "pan": 0.6
-  },
-  {
-   "t": 27.472,
-   "was": "Flut 5",
-   "ziel": -13.4,
-   "synth": "plopp",
-   "pan": -0.6
-  },
-  {
-   "t": 27.509,
-   "was": "Flut 6",
-   "ziel": -13.0,
-   "synth": "plopp",
-   "pan": 0.6
-  },
-  {
-   "t": 27.546,
-   "was": "Flut 7",
-   "ziel": -12.6,
-   "synth": "plopp",
-   "pan": -0.6
-  },
-  {
-   "t": 27.583,
-   "was": "Flut 8",
-   "ziel": -12.2,
-   "synth": "plopp",
-   "pan": 0.6
-  },
-  {
-   "t": 27.619,
-   "was": "Flut 9",
-   "ziel": -11.8,
-   "synth": "plopp",
-   "pan": -0.6
-  },
-  {
-   "t": 28.385,
-   "was": "Doppelmoral",
-   "ziel": -6,
-   "synth": "plakette",
-   "raum": 0.1
-  },
-  {
-   "t": 28.405,
-   "was": "Schlag darunter",
-   "ziel": -7,
-   "synth": "boom",
-   "args": {
-    "dur": 0.9,
-    "f0": 42
-   }
-  },
-  {
-   "t": 28.585,
-   "was": "moral",
-   "ziel": -8,
-   "synth": "boom",
-   "args": {
-    "dur": 0.6,
-    "f0": 50
-   }
-  },
-  {
-   "t": 28.9,
-   "was": "Balken knarrt",
-   "ziel": -10,
-   "synth": "metall",
-   "pan": 0.0,
-   "args": {
-    "f0": 700,
-    "aus": 0.3
-   }
-  },
-  {
-   "t": 29.1,
-   "was": "Bild rutscht weg",
-   "ziel": -10,
-   "probe": "389458",
-   "pan": [
-    -0.1,
-    0.5
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 29.4,
-   "was": "Schein in der Tasche",
-   "ziel": -15,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.1
-  },
-  {
-   "t": 29.52,
-   "was": "schlägt auf",
-   "ziel": -12,
-   "synth": "boom",
-   "args": {
-    "dur": 0.7,
-    "f0": 40
-   }
-  },
-  {
-   "t": 30.58,
-   "was": "Fahrt ins Auge",
-   "ziel": -9,
-   "probe": "402238",
-   "pan": [
-    0.0,
-    0.0
-   ],
-   "raum": 0.15
-  },
-  {
-   "t": 31.01,
-   "was": "dunkel",
-   "ziel": -12,
-   "synth": "boom",
-   "args": {
-    "dur": 0.9,
-    "f0": 38
-   }
-  },
-  {
-   "t": 31.32,
-   "was": "tippt",
-   "ziel": -17,
-   "synth": "tipp",
-   "pan": 0.0,
-   "args": {
-    "n": 9,
-    "dt": 0.085
-   }
-  },
-  {
-   "t": 32.7,
-   "was": "löscht wieder",
-   "ziel": -16,
-   "synth": "backspace",
-   "pan": 0.0,
-   "args": {
-    "n": 12
-   }
-  },
-  {
-   "t": 33.945,
-   "was": "Blase wird Bild",
-   "ziel": -12,
-   "probe": "389458",
-   "pan": [
-    0.0,
-    0.0
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 34.195,
-   "was": "Kopf 1",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": -0.5
-  },
-  {
-   "t": 34.225,
-   "was": "Kopf 2",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0
-  },
-  {
-   "t": 34.255,
-   "was": "Kopf 3",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0.5
-  },
-  {
-   "t": 34.285,
-   "was": "Kopf 4",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": -0.5
-  },
-  {
-   "t": 34.315,
-   "was": "Kopf 5",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0
-  },
-  {
-   "t": 34.345,
-   "was": "Kopf 6",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0.5
-  },
-  {
-   "t": 34.375,
-   "was": "Kopf 7",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": -0.5
-  },
-  {
-   "t": 34.405,
-   "was": "Kopf 8",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0
-  },
-  {
-   "t": 34.435,
-   "was": "Kopf 9",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": 0.5
-  },
-  {
-   "t": 34.465,
-   "was": "Kopf 10",
-   "ziel": -21,
-   "synth": "plopp",
-   "pan": -0.5
-  },
-  {
-   "t": 35.155,
-   "was": "rot 1",
-   "ziel": -17,
-   "synth": "plopp",
-   "pan": -0.4
-  },
-  {
-   "t": 35.195,
-   "was": "sieben",
-   "ziel": -9,
-   "synth": "boom",
-   "args": {
-    "dur": 0.7,
-    "f0": 44
-   }
-  },
-  {
-   "t": 35.205,
-   "was": "rot 2",
-   "ziel": -17,
-   "synth": "plopp",
-   "pan": 0
-  },
-  {
-   "t": 35.255,
-   "was": "rot 3",
-   "ziel": -17,
-   "synth": "plopp",
-   "pan": 0.4
-  },
-  {
-   "t": 35.305,
-   "was": "rot 4",
-   "ziel": -17,
-   "synth": "plopp",
-   "pan": -0.4
-  },
-  {
-   "t": 35.355,
-   "was": "rot 5",
-   "ziel": -17,
-   "synth": "plopp",
-   "pan": 0
-  },
-  {
-   "t": 35.405,
-   "was": "rot 6",
-   "ziel": -17,
-   "synth": "plopp",
-   "pan": 0.4
-  },
-  {
-   "t": 35.455,
-   "was": "rot 7",
-   "ziel": -17,
-   "synth": "pling",
-   "pan": -0.4
-  },
-  {
-   "t": 36.952,
-   "was": "Nägel greifen zu",
-   "ziel": -12,
-   "synth": "scratch",
-   "pan": 0.4,
-   "dur": 0.14
-  },
-  {
-   "t": 37.012,
-   "was": "Blatt knistert",
-   "ziel": -10,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.3
-  },
-  {
-   "t": 37.072,
-   "was": "Bild wird weggezogen",
-   "ziel": -10,
-   "probe": "389458",
-   "pan": [
-    0.1,
-    0.8
-   ],
-   "raum": 0.2
-  },
-  {
-   "t": 37.772,
-   "was": "eine Münze fällt heraus",
-   "ziel": -11,
-   "synth": "metall",
-   "pan": 0.0,
-   "args": {
-    "f0": 2700,
-    "aus": 0.3
-   }
-  },
-  {
-   "t": 38.292,
-   "was": "Hand kommt",
+   "t": 15.876,
+   "was": "Profil rutscht weg",
    "ziel": -13,
    "probe": "402238",
    "pan": [
@@ -995,83 +415,451 @@
    "raum": 0.15
   },
   {
-   "t": 39.092,
-   "was": "Preisschild",
-   "ziel": -12,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.3
+   "t": 15.996,
+   "was": "Kopf 1",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": -0.5
   },
   {
-   "t": 39.132,
-   "was": "45 Euro",
-   "ziel": -14,
-   "synth": "pling",
-   "pan": 0.3
+   "t": 16.041,
+   "was": "Kopf 2",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0
   },
   {
-   "t": 39.382,
-   "was": "Hand geht",
-   "ziel": -15,
-   "probe": "402238",
-   "pan": [
-    0.0,
-    -0.6
-   ],
-   "raum": 0.15
+   "t": 16.086,
+   "was": "Kopf 3",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.5
   },
   {
-   "t": 39.802,
-   "was": "Schuh landet",
-   "ziel": -6,
+   "t": 16.131,
+   "was": "Kopf 4",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": -0.5
+  },
+  {
+   "t": 16.176,
+   "was": "Kopf 5",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 16.221,
+   "was": "Kopf 6",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.5
+  },
+  {
+   "t": 16.266,
+   "was": "Kopf 7",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": -0.5
+  },
+  {
+   "t": 16.311,
+   "was": "Kopf 8",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 16.356,
+   "was": "Kopf 9",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": 0.5
+  },
+  {
+   "t": 16.366,
+   "was": "rot 1",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": -0.4
+  },
+  {
+   "t": 16.386,
+   "was": "sieben",
+   "ziel": -9,
    "synth": "boom",
    "args": {
-    "dur": 0.8,
+    "dur": 0.7,
     "f0": 44
    }
   },
   {
-   "t": 39.802,
-   "was": "Sohle klatscht",
-   "ziel": -9,
-   "synth": "klatscher",
-   "pan": 0.0,
-   "raum": 0.1
+   "t": 16.401,
+   "was": "Kopf 10",
+   "ziel": -19,
+   "synth": "plopp",
+   "pan": -0.5
   },
   {
-   "t": 40.622,
-   "was": "Preisschild",
+   "t": 16.416,
+   "was": "rot 2",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 16.466,
+   "was": "rot 3",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": 0.4
+  },
+  {
+   "t": 16.516,
+   "was": "rot 4",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": -0.4
+  },
+  {
+   "t": 16.566,
+   "was": "rot 5",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 16.616,
+   "was": "rot 6",
+   "ziel": -18,
+   "synth": "plopp",
+   "pan": 0.4
+  },
+  {
+   "t": 16.666,
+   "was": "rot 7",
+   "ziel": -18,
+   "synth": "pling",
+   "pan": -0.4
+  },
+  {
+   "t": 17.43,
+   "was": "laufen zusammen",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.3,
+    -0.1
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 17.7,
+   "was": "Punkt 1",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": -0.2
+  },
+  {
+   "t": 17.75,
+   "was": "Punkt 2",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 17.8,
+   "was": "Punkt 3",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": 0.2
+  },
+  {
+   "t": 17.85,
+   "was": "Punkt 4",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": -0.2
+  },
+  {
+   "t": 17.9,
+   "was": "Punkt 5",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": 0
+  },
+  {
+   "t": 17.95,
+   "was": "Punkt 6",
+   "ziel": -17,
+   "synth": "plopp",
+   "pan": 0.2
+  },
+  {
+   "t": 18.24,
+   "was": "tippt",
+   "ziel": -16,
+   "synth": "tipp",
+   "pan": 0.0,
+   "args": {
+    "n": 15,
+    "dt": 0.07
+   }
+  },
+  {
+   "t": 19.29,
+   "was": "Geld",
+   "ziel": -11,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 46
+   }
+  },
+  {
+   "t": 19.62,
+   "was": "löscht wieder",
+   "ziel": -15,
+   "synth": "backspace",
+   "pan": 0.0,
+   "args": {
+    "n": 19
+   }
+  },
+  {
+   "t": 20.858,
+   "was": "Punkte springen",
    "ziel": -13,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 21.248,
+   "was": "Euro 1",
+   "ziel": -10,
+   "synth": "metall",
+   "pan": -0.4,
+   "args": {
+    "f0": 2500,
+    "aus": 0.3
+   },
+   "raum": 0.12
+  },
+  {
+   "t": 21.318,
+   "was": "Euro 2",
+   "ziel": -10,
+   "synth": "metall",
+   "pan": 0,
+   "args": {
+    "f0": 2800,
+    "aus": 0.3
+   },
+   "raum": 0.12
+  },
+  {
+   "t": 21.388,
+   "was": "Euro 3",
+   "ziel": -10,
+   "synth": "metall",
+   "pan": 0.4,
+   "args": {
+    "f0": 3100,
+    "aus": 0.3
+   },
+   "raum": 0.12
+  },
+  {
+   "t": 22.432,
+   "was": "drei",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 48
+   }
+  },
+  {
+   "t": 23.01,
+   "was": "Handy kommt hoch",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 23.57,
+   "was": "Anfrage kommt an",
+   "ziel": -8,
+   "synth": "senden",
+   "pan": 0.1,
+   "raum": 0.08
+  },
+  {
+   "t": 23.57,
+   "was": "Handy vibriert",
+   "ziel": -12,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.3,
+   "weg": 0.08
+  },
+  {
+   "t": 24.17,
+   "was": "Anfrage geht auf",
+   "ziel": -15,
+   "probe": "402238",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 24.79,
+   "was": "Tippen auf Senden",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": 0.1
+  },
+  {
+   "t": 24.91,
+   "was": "gesendet",
+   "ziel": -13,
+   "synth": "pling",
+   "pan": 0.0
+  },
+  {
+   "t": 24.988,
+   "was": "Verlauf",
+   "ziel": -14,
+   "probe": "402238",
+   "pan": [
+    0.4,
+    -0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 25.744,
+   "was": "fünfzig",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 25.97,
+   "was": "Rot füllt das Bild",
+   "ziel": -10,
+   "probe": "389458",
+   "pan": [
+    -0.3,
+    0.1
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 26.26,
+   "was": "Rot",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 40
+   }
+  },
+  {
+   "t": 28.188,
+   "was": "Waage kippt",
+   "ziel": -12,
+   "synth": "metall",
+   "pan": -0.2,
+   "args": {
+    "f0": 700,
+    "aus": 0.3
+   }
+  },
+  {
+   "t": 28.548,
+   "was": "Freundschaft unten",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 30.36,
+   "was": "Schein rutscht",
+   "ziel": -10,
    "probe": "344644",
    "start": 0.05,
    "dur": 0.32,
    "weg": 0.12,
-   "pan": 0.1
+   "pan": 0.4
   },
   {
-   "t": 40.662,
-   "was": "180 Euro",
-   "ziel": -14,
-   "synth": "pling",
-   "pan": 0.1
-  },
-  {
-   "t": 41.077,
-   "was": "Schuh kommt herunter",
+   "t": 30.46,
+   "was": "Schein fällt",
    "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.4,
+    0.5
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 30.688,
+   "was": "behalten",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 31.518,
+   "was": "Kamera zurück",
+   "ziel": -10,
    "probe": "389458",
    "pan": [
-    0.3,
+    0.0,
     0.0
    ],
    "raum": 0.2
   },
   {
-   "t": 41.337,
-   "was": "Tritt",
-   "ziel": -4,
+   "t": 31.968,
+   "was": "Schein in der Tasche",
+   "ziel": -14,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.1
+  },
+  {
+   "t": 32.222,
+   "was": "peinlich",
+   "ziel": -6,
    "synth": "boom",
    "args": {
     "dur": 1.0,
@@ -1079,22 +867,85 @@
    }
   },
   {
-   "t": 41.337,
-   "was": "Sohle klatscht",
-   "ziel": -8,
-   "synth": "klatscher",
-   "pan": 0.0,
-   "raum": 0.1
+   "t": 32.64,
+   "was": "Bild wird Handy",
+   "ziel": -12,
+   "probe": "389458",
+   "pan": [
+    0.2,
+    -0.2
+   ],
+   "raum": 0.2
   },
   {
-   "t": 42.347,
-   "was": "Schein wechselt die Hand",
-   "ziel": -11,
-   "probe": "344644",
-   "start": 0.05,
-   "dur": 0.32,
-   "weg": 0.12,
-   "pan": 0.2
+   "t": 33.028,
+   "was": "Hand greift",
+   "ziel": -13,
+   "synth": "klatscher",
+   "pan": 0.0,
+   "raum": 0.08
+  },
+  {
+   "t": 33.12,
+   "was": "Feld kommt",
+   "ziel": -15,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 34.064,
+   "was": "Bruder ausgewählt",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": -0.2
+  },
+  {
+   "t": 34.204,
+   "was": "gesendet",
+   "ziel": -10,
+   "synth": "senden",
+   "pan": 0.0,
+   "raum": 0.08
+  },
+  {
+   "t": 35.278,
+   "was": "lange",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 35.847,
+   "was": "nächstes Video",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 35.967,
+   "was": "hinein ins Handy",
+   "ziel": -10,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.2
   }
  ]
 }

@@ -1,7 +1,7 @@
 # Texte zum Posten, Video #22 (02.01.2027, 12:15 Uhr)
 
 Bildunterschrift:
-Schick das dem, der dir noch Geld schuldet. Ohne Kommentar. #psychologie #geld #freundschaft #doppelmoral #haltdeinefresse
+Schick das der Person, die dir noch Geld schuldet. Ohne Kommentar. #psychologie #geld #freundschaft #doppelmoral #haltdeinefresse
 
 Angepinnter Kommentar:
 Markier deinen Klarna-König. Er weiß schon, warum.

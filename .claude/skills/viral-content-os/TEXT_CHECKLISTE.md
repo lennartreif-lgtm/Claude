@@ -41,7 +41,7 @@ E. Versteht man die Zeile allein und beim ersten Hören? (abgelehnt: "Alles gut?
 F. Zahl: bundesweit, belegt, über Menschen, mit einem Vergleich, der sie riesig macht ("Das ist ganz Köln"). Abgelehnt: Vögel, Hunde, 5.000 in Berlin. Sagt der Nutzer etwas, das nicht belegbar ist (Steuern), die belegbare Variante einbauen (Umsatz der Firmen).
 G. Keine persönliche Geschichte zwischen den Argumenten (abgelehnt: Mama im OP). Solche Szenen gehören ins Bild.
 
-Dem Nutzer immer den ganzen Text zeigen, eine Fassung. Länge: 105 bis 115 Wörter. Die Schlussfrage darf zwei Extreme anbieten ("Noch eine Ausrede oder einfach scheißegal?"), "Ja oder nein" ist nicht mehr nötig.
+Dem Nutzer immer den ganzen Text zeigen, eine Fassung. Länge: 80 bis 95 Wörter, 30 bis 35 s (seit 01.01.2027). Die Schlussfrage darf zwei Extreme anbieten ("Noch eine Ausrede oder einfach scheißegal?"), "Ja oder nein" ist nicht mehr nötig.
 
 ## Wohin der Kanal will (Nutzer, 27.12.2026)
 Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. Darum zeigen wir zuerst die Doppelmoral von Frauen: Sie fühlen sich gemeint, und Männer kommen dazu. Ziel ist das Gleichgewicht. Danach zeigen wir Doppelmoral überall im Leben. Der analyst prüft nach jedem Video, wer zuschaut und kommentiert. Verschiebt sich das Publikum, verschieben sich Thema und Alter der Lager mit, und diese Seite wird angepasst.
@@ -74,7 +74,7 @@ Das Publikum der stärksten Videos sind gerade vor allem Frauen von 16 bis 25. D
 12b. Wer redet gerade? Nach einer Frage an den Zuschauer klingt ein Zitat wie die Antwort darauf (Nutzer, 30.12.2026, zu #18: "Und wenn deine Freundin fremdgeht?" und danach „Ist Tradition.“ "hört sich das wie eine Antwort an"). Lösung ist kein Vorspann wie "Nächste Ausrede:", der in den ersten Sekunden bremst ("da darf nicht so lang rausgezögert werden"). In den ersten 8 Sekunden stehen nur Feststellungen, keine Fragen: Vergleich plus Folge ("…, heulst du rum."), dann die Ausrede direkt abräumen ("Und komm mir nicht mit Tradition."). "Das muss knallhart und klar sein." Probe: jede Zeile nur mit der Zeile davor laut lesen.
 13. Nach "Ja? …" und "Nein? …" kommt höchstens noch ein harter Satz, dann der Loop-Satz.
 14. Immer vollständig zeigen, mit "Folg mir, wenn du die Wahrheit verträgst." und "Und bevor du das nächste Mal sagst:".
-15. 30 bis 38 Sekunden, höchstens 115 Wörter, Sätze wie gesprochen.
+15. 30 bis 35 Sekunden, höchstens 95 Wörter (01.01.2027: 43,6 s war „viel zu lange“), Sätze wie gesprochen.
 
 ## Neuer Ablauf
 1. Idee zuerst: Der Nutzer bekommt je Thema drei Zeilen (Satz, was du machst und was er macht, die zwei Lager). Erst nach seinem Ja wird geschrieben.
