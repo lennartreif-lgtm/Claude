@@ -15,3 +15,5 @@ Täglich 12:15 Uhr. Reihenfolge ab #22 ist ein Vorschlag, je nach Zahlen von #19
 | danach | Jede Frau soll leben (ep-leben), Bester Freund (ep-bester), Männerklo (ep-klo), Ich brauch keinen Mann (ep-keinenmann) | Texte frei, vor dem Bau auf den neuen Aufbau umstellen |
 
 Nächste Themen aus der Analyse vom 31.12.: „Ich bin gleich da.“ (stark zum Teilen, Zahl noch am Original prüfen), „Ist nur eine Station.“ (Schwarzfahren, 32 % laut YouGov 2024, Original gelesen). „Ich bin immer ehrlich.“ (ep-ehrlich) kam im Vergleich auf den letzten Platz. Fünf der sechs älteren Entwürfe zielen nur auf Frauen und rutschen nach hinten.
+
+Profil am 02.01.2027, 11:59 Uhr (Screenshot): 1.527 Follower, 61.958 Likes. Aufrufe: #18 112.188, #17 85.494, #8 67.977, #16 5.340, #21 1.657 (nach 23 h), #20 1.450. Vorschlag für neues Profilbild und Banner in `public/profil/`, gebaut mit `tools/profil_bilder.js`, Entscheidung offen.
