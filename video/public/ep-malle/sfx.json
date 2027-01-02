@@ -76,7 +76,7 @@
    "ziel": -19,
    "synth": "plaetschern",
    "args": {
-    "dur": 2.99,
+    "dur": 3.09,
     "tief": 1.0
    },
    "pan": -0.15
@@ -119,7 +119,7 @@
    }
   },
   {
-   "t": 5.99,
+   "t": 6.09,
    "was": "Kulisse kippt",
    "ziel": -11,
    "probe": "389458",
@@ -130,29 +130,29 @@
    "raum": 0.2
   },
   {
-   "t": 6.304,
+   "t": 6.404,
    "was": "Menge am Ballermann",
    "ziel": -20,
    "probe": "266191",
    "start": 0.5,
-   "dur": 3.756,
+   "dur": 3.656,
    "auf": 0.12,
    "weg": 0.35,
    "breit": true
   },
   {
-   "t": 6.35,
+   "t": 6.45,
    "was": "vor die Haustür auf Malle",
    "ziel": -22,
    "synth": "plaetschern",
    "args": {
-    "dur": 2.553,
+    "dur": 2.453,
     "tief": 1.0
    },
    "pan": -0.15
   },
   {
-   "t": 6.396,
+   "t": 6.496,
    "was": "Kulisse schlägt auf",
    "ziel": -6,
    "synth": "plakette",
@@ -160,7 +160,7 @@
    "raum": 0.15
   },
   {
-   "t": 6.405,
+   "t": 6.505,
    "was": "Boden",
    "ziel": -7,
    "synth": "boom",

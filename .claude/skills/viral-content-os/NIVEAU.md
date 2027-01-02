@@ -99,6 +99,10 @@ Aus der Abnahme von #22 (01.01.2027):
 - Jedes geschmetterte Wort steht groß und einzeln im Bild, erscheint genau mit dem Ton und bekommt einen kurzen Kameraruck (`stoss` in `video/filme/geld22.py`). Nebenwörter stehen klein oder gar nicht da.
 - Bei Filmen mit 60 Bildern je Sekunde wird jeder Übergang über seine ganze Dauer geprüft, mit mindestens 12 Bildern.
 - "Ich erwarte, dass jeder Übergang so smooth und attraktiv wie möglich durchgeschaut wird und wir es danach nicht nochmal korrigieren müssen" (Nutzer, 31.12.2026).
+- Echte Orte und Gebäude vor dem Zeichnen an Fotos ansehen und ihre zwei bis drei auffälligsten Merkmale übernehmen (Nutzer am 02.01.2027 zu #23: „wie Megapack und Bierkönig wirklich aussehen. Dass man die erkennt direkt.“). Fotos nie ins Repo legen.
+- Stempel, Mopp und andere große Werkzeuge kommen von der Seite und laufen nie über stehende Schrift. Ihr Abdruck steht mindestens 0,25 s ganz frei (Regie zu #23).
+- Hält eine Figur etwas, sieht man Ärmel, Hand und Gegenstand als eine Linie. Keine losen Finger, keine zweite Hand, kein Gegenstand ohne Arm (Regie zu #23).
+- Verschluckt die Mitschrift des fertigen Zusammenschnitts ein Wort, wird diese Stelle aus einer anderen Aufnahme ersetzt, bevor gebaut wird (#23: „misst doppelt“ aus 24 Aufnahmen, 13 davon klar).
 
 ## Pflichtprüfung vor jeder ersten Lieferung
 

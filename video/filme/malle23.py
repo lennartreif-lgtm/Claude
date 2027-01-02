@@ -13,7 +13,7 @@ TL=json.load(open(EP/'timeline.json')); GES=round(TL['duration']*60)/60; Z={}
 for q in TL['words']: Z.setdefault(q['line'],[]).append((max(0,q['start']),q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
 D=dict(tuer=.72,kulisse=.92,profil=.70,kopf=.66,buch=.74,kotze=1.22,eimer=.74,spuelung=.84,loop=.64)
-T=dict(tuer=a(1,0)-.40,kulisse=a(2,0)-.50,profil=a(3,0)-.46,kopf=a(4,0)-.42,buch=a(5,0)-.44,kotze=a(6,0)-.42,eimer=a(7,0)-.46,spuelung=a(8,0)-.48,loop=GES-.64)
+T=dict(tuer=a(1,0)-.40,kulisse=a(2,0)-.40,profil=a(3,0)-.46,kopf=a(4,0)-.42,buch=a(5,0)-.44,kotze=a(6,0)-.42,eimer=a(7,0)-.46,spuelung=a(8,0)-.48,loop=GES-.64)
 E={k:v+D[k] for k,v in T.items()}; KOTZ=0xFFC2A54A; NA_=ur.NACHT
 # ---------- Personen ----------
 P_={}; S0=1.755
@@ -38,11 +38,12 @@ KA=a(4,5)-.24
 fig('misst','du',a(4,5)-.1,E['buch'],miene=[[-9,'denkt'],[a(4,6)-.05,'grinst',.25],[a(4,10)-.12,'empoert',.22]],x=[[-9,0],[a(4,5)-.05,-.8,.4],[a(4,10)-.2,.8,.4]],y=[[-9,-.5]])
 AUF=a(5,4)-.24; OFF=AUF+.34
 fig('liest','du',E['buch']-.05,E['kotze'],s=1.45,miene=[[-9,'empoert'],[AUF+.1,'stolz',.3],[a(5,8)-.05,'lacht',.2]],y=[[-9,.25]],
-    l=[{'t':-9,'a':'glas','dx':52,'dy':8},{'t':OFF,'a':'glas','dx':158,'dy':8,'d':.42}],r=[{'t':-9,'a':'glas','dx':52,'dy':8},{'t':OFF,'a':'glas','dx':158,'dy':8,'d':.42}])
+    l=[{'t':-9,'a':'ruhe','dx':52,'dy':-4},{'t':OFF,'a':'ruhe','dx':184,'dy':-4,'d':.42}],r=[{'t':-9,'a':'ruhe','dx':52,'dy':-4},{'t':OFF,'a':'ruhe','dx':184,'dy':-4,'d':.42}])
 WI=a(6,4)-.10; ST=a(6,11)+.03
 AW=[{'t':-9,'a':'glas','dx':10},{'t':WI,'a':'glas','dx':-36,'d':.24},{'t':WI+.24,'a':'glas','dx':60,'d':.26},{'t':WI+.50,'a':'glas','dx':-30,'d':.26},{'t':WI+.78,'a':'glas','dx':20,'d':.4}]
 MS=.80; FS=.82
 fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,7),'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
+fig('putz0','putz',T['kotze'],E['kotze'],s=1.2,miene=[[-9,'muede'],[a(6,7),'genervt',.3]],l=AW,r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
 fig('sitz','duMalle',T['kotze'],E['eimer'],s=1.5,miene=[[-9,'zu'],[ST+.02,'ertappt',.14]],roll=[[-9,13],[ST,-3,.16],[ST+.3,2,.4]],y=[[-9,.7],[ST,-.1,.18]],x=[[-9,.2]])
 # ---------- 1 Hausregeln ----------
 DX,GX,KY=240,600,738
@@ -76,20 +77,20 @@ FIG=(652,1612,.90); B1=[(w('PINKELT DIR EIN',760,170),K,a(1,0)),(w('Ausländer',
 def kopfinfenster(c,t): kp(c,'tuer',t,282,868+40*(1-aus(seg(t,T['tuer']+.3,T['tuer']+.62))),1.02)
 STA=a(1,0)-.06
 def nass(c,t,x0=300,y0=1590,b=150): ur.pfuetze(c,x0,y0,b*aus(seg(t,STA+.24,STA+2.6)))
-def boden2(c,t): ur.matte(c); regeln(c,ZB[0],ZB[1]-60,1.0,-12,.42,seg(t,STA+.3,STA+1.2)); nass(c,t)
-def stempelt(c,t,t0,txt,x,y,b,dr,s=1.25):
-    """Der Stempel kracht aufs Bild und gibt den Abdruck frei"""
+def boden2(c,t,pf=True): ur.matte(c); regeln(c,ZB[0],ZB[1]-60,1.0,-12,.42,seg(t,STA+.3,STA+1.2)); pf and nass(c,t)
+def stempelt(c,t,t0,txt,x,y,b,dr,s=1.25,seite=1):
+    """Der Stempel kommt von der Seite, damit er nie über Schrift läuft, kracht aufs Bild und gibt den Abdruck frei"""
     d=t-t0
     if d>=0:
         with platz(c,x,y,1+.035*feder(d,44,13),dr): ur.abdruck(c,txt,b)
-    if -.24<d<.42: f=ein(seg(d,-.24,0)); o=ein(seg(d,.09,.42)); platz_=platz(c,x,y+66-1750*(1-f)-1750*o,s,dr*f*(1-o)); platz_.__enter__(); ur.stempel(c); platz_.__exit__()
+    if -.24<d<.30: f=weich(seg(d,-.24,0)); o=ein(seg(d,.06,.30)); k_=(1-f)+o; platz_=platz(c,x+seite*1500*k_,y+66-90*math.sin(math.pi*f)-120*o,s,dr+seite*14*k_); platz_.__enter__(); ur.stempel(c); platz_.__exit__()
 def mann(c,t,art,x,y,s,hut=0.,k=0.):
     with platz(c,x,y,s): ur.rueck(c,art,hut,k)
 def zwei(c,t,mit=True):
-    ur.haus(c,1,fenster=lambda c:kopfinfenster(c,t)); boden2(c,t)
+    ur.haus(c,1,fenster=lambda c:kopfinfenster(c,t)); boden2(c,t,mit)
     if mit: x,y,s=FIG; ur.strahl(c,t,x-58*s,y-440*s,318,1584,150,17,seg(t,STA,STA+.3)); mann(c,t,ur.GR_,x,y,s,0,3*math.sin(t*1.7))
-def zweitext(c,t): satz(c,t,B1,a(1,4)-.16); satz(c,t,B2,a(1,7)-.16); satz(c,t,B3,T['kulisse'])
-def zweistempel(c,t): stempelt(c,t,AB+.02,'ABSCHIEBEN',490,1060,850,-8)
+def zweitext(c,t): satz(c,t,B1,a(1,4)-.16); satz(c,t,B2,a(1,7)-.16); satz(c,t,B3,AB-.20) # ABSCHIEBEN steht danach an derselben Stelle
+def zweistempel(c,t): stempelt(c,t,AB+.02,'ABSCHIEBEN',490,372,860,-5)
 # ---------- 3 Auf Malle ----------
 FM=(566,1655,.72); MD=a(2,1); C1=[(w('MACHST DU DAS',760,150),P,a(2,0)),(w('auf Malle,',700,310,PF,230),HELL,a(2,4)-.04,1)]; C2=[(w('HEISST ES',560,240),P,a(2,5))]; C3=[(w('DU',230,165),P,a(2,8)),(w('Export',560,330,PF,250),HELL,a(2,9),1),(w('schaden.',620,520,PF,250),HR,a(2,9)+.24,1)]
 def typ(c,t,q=1.):
@@ -102,17 +103,19 @@ def typ(c,t,q=1.):
 def hutallein(c):
     form(c,'M -66 -994 C -72 -1096 72 -1096 66 -994 Z',ur.STROH,11); form(c,'M -68 -1016 C -30 -1004 30 -1004 68 -1016 L 68 -986 L -68 -986 Z',RT,8); form(c,'M -136 -978 C -90 -1010 90 -1010 136 -978 C 146 -964 120 -954 96 -960 C 40 -972 -40 -972 -96 -960 C -120 -954 -146 -964 -136 -978 Z',ur.STROH,11)
 KH=(566,1655-913*.72); ZM=S0/.72
+def exp_(c,t,s):
+    kp(c,'exp',t,0,0,s); c.save(); c.scale(s/S0,s/S0); c.drawPath(zg._svg('M 120 560 C 170 500 205 466 240 432 L 302 478 C 276 530 250 590 196 640 C 150 660 110 620 120 560 Z'),pt(R)); q=pt(K,11); q.setStrokeCap(sk.Paint.kRound_Cap); c.drawPath(zg._svg('M 302 478 C 282 540 252 600 196 636'),q); form(c,'M 228 440 L 250 418 L 314 466 L 296 496 Z',RT,9); c.restore()
 def drei(c,t,kleber=True,text=True):
-    v=weich(seg(t,DU-.08,DU+.42)); z=ue._loglin(1,ZM,v); hx,hy=mix(KH[0],490,v),mix(KH[1],1165,v); zb=ue._loglin(1,1.22,v); c.save(); c.translate(hx,hy); c.scale(zb,zb); c.translate(-KH[0],-KH[1]); ur.ballermann(c,t); c.restore(); c.save(); c.translate(hx,hy); c.scale(z,z); c.translate(-KH[0],-KH[1])
+    v=weich(seg(t,DU-.08,DU+.42)); z=ue._loglin(1,ZM,v); hx,hy=mix(KH[0],490,v),mix(KH[1],1165,v); zb=ue._loglin(1,1.10,v); c.save(); c.translate(hx+72*v,hy); c.scale(zb,zb); c.translate(-KH[0],-KH[1]); ur.ballermann(c,t); c.restore(); c.save(); c.translate(hx,hy); c.scale(z,z); c.translate(-KH[0],-KH[1])
     sx=math.cos(math.pi*weich(seg(t,DU,DU+.30)))
     if sx>0: 
         if v<=0: typ(c,t)
         else: c.save(); c.translate(KH[0],0); c.scale(max(.02,sx),1); c.translate(-KH[0],0); typ(c,t); c.restore()
     c.restore()
-    if sx<=0: c.save(); c.translate(hx,hy); c.scale(max(.02,-sx),1); kp(c,'exp',t,0,0,.72*z); c.restore()
+    if sx<=0: c.save(); c.translate(hx,hy); c.scale(max(.02,-sx),1); exp_(c,t,.72*z); c.restore()
     if t<DU+.3: c.save(); c.translate(0,1300*ein(seg(t,DU-.06,DU+.26))); stempelt(c,t,a(2,7)+.02,'URLAUB',490,1215,640,-7,.95); c.restore()
     if kleber: klebt(c,t)
-    if text: satz(c,t,C1,a(2,5)-.16); satz(c,t,C2,DU-.04); satz(c,t,C3,T['profil'])
+    if text: satz(c,t,C1,a(2,5)-.16); satz(c,t,C2,DU-.12); satz(c,t,C3,T['profil'])
 AK=(440,1530,.80,-6); EM=(-205,-65,90)
 def avabild(c,x,y,r,t=-1.):
     """Dein Profilbild: du mit Reißverschluss, auf Sand"""
@@ -128,9 +131,9 @@ def duzip(c,t,x,y,s,auf,n='kopf'):
         c.save(); c.translate(xs,0); c.rotate(-4); form(c,'M -9 -11.5 L 9 -11.5 L 11 8 Q 0 15 -11 8 Z',zg.GOLD,4.5); q=sk.Rect.MakeXYWH(-5,3,10,31); c.drawRoundRect(q,5,5,pt(zg.GOLD)); c.drawRoundRect(q,5,5,pt(K,4.5)); c.restore(); c.restore()
 def klebt(c,t):
     d=t-KL
-    if d<-.16: return
-    f=ein(seg(d,-.16,0)); z=mix(2.3,1,f)*(1+.05*feder(d,40,12)); x,y,s,dr=AK
-    with platz(c,x,y,s*z,dr*f+14*(1-f)): ur.aufkleber(c); avabild(c,*EM)
+    if d<-.20: return
+    f=aus(seg(d,-.20,.02)); z=mix(1.25,1,f)*(1+.05*feder(d,40,12)); x,y,s,dr=AK
+    with platz(c,x-60*(1-f),y+900*(1-f),s*z,dr*f+22*(1-f)): ur.aufkleber(c); avabild(c,*EM)
 # ---------- 4 Folgen ----------
 PK=(430,800,215); NAME=g.NAME; FO,GF=g.FO,g.GF; TIPP=a(3,1)+.40
 FT=[(w('FOLG MIR,',640,200),K,a(3,0)+.02),(w('wenn du die',380,305,PF,120),K,a(3,2)),(w('WAHRHEIT',480,410,IT,125),R,a(3,5)),(w('verträgst.',400,510,PF,125),K,a(3,6))]
@@ -185,7 +188,7 @@ def karten(c,t):
     for k,x,t0 in (('l',82,KA),('r',498,t2)):
         d=t-t0
         if d<=0: continue
-        u=aus(d/.34); z=u*(1+.05*feder(d-.1,26,9))*(mix(1.16,1,v) if k=='l' else 1); X,Y=x+KB/2,(KO_+KU)/2; gx,gy=(mix(490,X,v),mix(790,Y,v)) if k=='l' else (X,Y); cx,cy=mix(490 if k=='l' else 1100,gx,u),mix(1250,gy,u); c.save(); c.translate(cx,cy); c.scale(max(.02,z),max(.02,z)); c.translate(-X,-Y); karte_(c,k,t,x,KO_); messer(c,x,t,k); c.restore()
+        u=aus(d/.34); z=u*(1+.05*feder(d-.1,26,9))*(mix(1.16,1,v) if k=='l' else 1); X,Y=x+KB/2,(KO_+KU)/2; gx,gy=(mix(490,X,v),mix(790,Y,v)) if k=='l' else (X,Y); cx,cy=mix(490 if k=='l' else 1100,gx,u),mix(930 if k=='l' else 1250,gy,u); c.save(); c.translate(cx,cy); c.scale(max(.02,z),max(.02,z)); c.translate(-X,-Y); karte_(c,k,t,x,KO_); messer(c,x,t,k); c.restore()
 def kopfort(t): u=weich(seg(t,KA-.05,KA+.45)); return tuple(mix(i,j,u) for i,j in zip(H1,H2))
 def funf(c,t,person_=True):
     c.clear(SAND); x,y,s=kopfort(t)
@@ -235,7 +238,7 @@ def frau(c,t,mop=True):
         with platz(c,X,Y,s,w_): c.save(); c.clipRect(sk.Rect.MakeLTRB(-400,-20,400,900)); ur.mopp(c); c.restore()
     form(c,f'M {x-98} 1100 L {x-104} 1530 L {x-20} 1530 L {x} 1230 L {x+20} 1530 L {x+104} 1530 L {x+98} 1100 Z',0xFF4A443B,11)
     for s in (-1,1): form(c,f'M {x+s*62-52} 1566 C {x+s*62-56} 1508 {x+s*62+56} 1508 {x+s*62+52} 1566 Z',0xFF2B2620,11)
-    kp(c,'putz',t,*PH,FS,False); form(c,f'M {x-84} 1098 C {x-40} 1108 {x+40} 1108 {x+84} 1098 L {x+92} 1330 C {x+50} 1352 {x-50} 1352 {x-92} 1330 Z',HELL,10); c.drawPath(zg._svg(f'M {x-34} 1180 L {x+34} 1180 L {x+28} 1250 L {x-28} 1250 Z'),pt(K,6))
+    kp(c,'putz' if mop else 'putz0',t,*PH,FS,False); form(c,f'M {x-84} 1098 C {x-40} 1108 {x+40} 1108 {x+84} 1098 L {x+92} 1330 C {x+50} 1352 {x-50} 1352 {x-92} 1330 Z',HELL,10); c.drawPath(zg._svg(f'M {x-34} 1180 L {x+34} 1180 L {x+28} 1250 L {x-28} 1250 Z'),pt(K,6))
 def sitzt(c,t):
     """Er lehnt an der Wand und schläft, Knie angezogen, Socken in Sandalen"""
     x=232; kp(c,'sitz',t,x,1198,1.12,False); form(c,f'M {x-176} 1610 C {x-190} 1500 {x-150} 1452 {x-88} 1452 L {x+88} 1452 C {x+150} 1452 {x+190} 1500 {x+176} 1610 Z',0xFFDDD5C6,11)
@@ -247,13 +250,13 @@ def sieben(c,t,text=True,mop=True):
     v=weich(seg(t,a(6,7)-.10,a(6,7)+.55)); c.save(); z=mix(1,1.14,v); c.translate(mix(232,300,v),1560); c.scale(z,z); c.translate(-232,-1560); c.save(); c.translate(0,60); ur.ballermann(c,t,0); c.restore(); q=wischt(t); c.drawRect(sk.Rect.MakeLTRB(-900,-900,2400,1562),NEBEL)
     c.drawRect(sk.Rect.MakeLTRB(-900,1562,2400,2600),pt(0xFFE6DECF)); c.drawLine(-900,1560,2400,1560,pt(K,8)); sitzt(c,t); q>.02 and ur.pfuetze(c,PF_[0]-60*(1-q),PF_[1]+40,165*q,KOTZ,1)
     if q<.3: [zg._funkel_(c,PF_[0]+i*62-60,PF_[1]+16+(i%2)*34,24*max(0,math.sin(3.1*(t-WI-.55)-i*.7))) for i in range(3) if t>WI+.55] if hasattr(zg,'_funkel_') else [funkel(c,PF_[0]+i*62-60,PF_[1]+16+(i%2)*34,26*max(0,math.sin(3.1*(t-WI-.55)-i*.7))) for i in range(3) if t>WI+.55]
-    with platz(c,*EI,.62): ur.eimer(c,w=misch(0xFFCFC6B5,KOTZ,1-q))
-    frau(c,t,mop); stempelt(c,t,ST+.02,'AUSLÄNDER',246,1330,400,-9,.60); c.restore()
+    with platz(c,*EI,.62): ur.eimer(c,w=misch(misch(0xFFCFC6B5,KOTZ,1-q),0xFFCCD6D6,weich(seg(t,T['eimer']-.45,T['eimer']))))
+    frau(c,t,mop); stempelt(c,t,ST+.02,'AUSLÄNDER',246,1330,400,-9,.60,-1); c.restore()
     if text: satz(c,t,J1,a(6,4)-.16); satz(c,t,J2,a(6,7)-.16); satz(c,t,J3,T['eimer'])
 def funkel(c,x,y,r):
     if r>2: p=sk.Path(); p.moveTo(x,y-r); p.quadTo(x,y,x+r,y); p.quadTo(x,y,x,y+r); p.quadTo(x,y,x-r,y); p.quadTo(x,y,x,y-r); c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,5))
 # ---------- 8 Das Klo ----------
-KC=(490,1235,1.0); TR=a(7,3)-.02; M1=[(w('WER DAS',470,150),K,a(7,0)),(w('Klo trifft,',740,305,PF,230),R,a(7,2)+.02,1)]; M2=[(w('IST NICHT',520,150),K,a(7,4)),(w('gemeint.',640,305,PF,230),K,a(7,6),1)]
+KC=(490,1235,1.0); TR=a(7,3)-.02; M1=[(w('WER DAS',470,150),K,a(7,0)+.06),(w('Klo trifft,',740,305,PF,230),R,a(7,2)+.02,1)]; M2=[(w('IST NICHT',520,150),K,a(7,4)),(w('gemeint.',640,305,PF,230),K,a(7,6),1)]
 def acht(c,t,text=True):
     c.clear(0xFFE2DACB)
     for i in range(-20,28): c.drawLine(i*180-50,-4000,i*180-50,6000,pt(0xFFCFC6B5,6))
@@ -263,7 +266,7 @@ def acht(c,t,text=True):
     # erst rechts daneben, vorn herum nach links, hoch auf die Brille, dann mitten hinein
     P0=[(880,1560),(500,1640),(104,1376),(226,1010),(490,1235)]; zt=[d0,d0+.34,d0+.44,d0+.60,TR]; x,y=P0[0]
     for (X,Y),z in zip(P0[1:],zt[1:]): u=weich(seg(t,z-.22,z+.02)); x,y=mix(x,X,u),mix(y,Y,u)
-    en=seg(t,T['spuelung']-.34,T['spuelung']-.06); ur.strahl(c,t,470,2040,x,y,260,22,seg(t,d0-.05,d0+.16),en)
+    en=seg(t,T['spuelung']-.34,T['spuelung']-.06); ur.strahl(c,t,470,2500,x,y,260,22,seg(t,d0-.05,d0+.16),en)
     d=t-TR-.05
     if d>0: 
         r=passt('Niveau +1',330,770,720,f=PF); o=sk.Rect.MakeLTRB(575,650,965,790); z=aus(d/.24)*(1+.06*feder(d,26,9))
@@ -271,7 +274,7 @@ def acht(c,t,text=True):
     if text: satz(c,t,M1,a(7,4)-.16); satz(c,t,M2,T['spuelung'])
 # ---------- 9 Dein Kumpel ----------
 N1=[(w('SCHICK DAS',600,150),K,a(8,0)),(w('deinem Kumpel,',780,295,PF,190),R,a(8,3)+.02,1)]; N2=[(w('DER FLIESSEND',680,150),K,a(8,4)),(w('Cerveza',620,310,PF,230),R,a(8,6)+.02,1),(w('SPRICHT,',420,460),K,a(8,7))]; N3=[(w('UND SAG IHM:',740,260),K,a(8,8))]
-TH=(470,790,1000,1500); SE=a(8,0)+.30; AN=a(8,6)-.02
+TH=(410,790,940,1500); SE=a(8,0)+.30; AN=a(8,6)-.02
 @functools.lru_cache(1)
 def erstes():
     o=sk.Surface(W,H); eins(o.getCanvas(),0); return o.makeImageSnapshot()
@@ -300,17 +303,16 @@ def tuer(c,t,u):
         ur.haus(c,max(0,zu),lambda c:dusteht(c,t) if u<.42 else None,lambda c:kopfinfenster(c,t)); u>.3 and (c.save(),ur.matte(c),c.restore())
         x=mix(GX,FIG[0],v)
         def blatt(): regeln(c,mix(zx+10,ZB[0],weich(f))+40*math.sin(f*9)*(1-f),mix(zy+30,ZB[1]-60,f**1.6),1,mix(-3,-12,f)+18*math.sin(f*8)*(1-f),mix(1,.42,f**3))
-        if u<.28: blatt()
         c.save(); c.translate(x,0); c.scale(max(.02,abs(r)),1); c.translate(-x,0)
         if r>0: kp(c,'gast0',t,x,KY,.9)
         else: mann(c,t,ur.GR_,x,FIG[1],FIG[2],0,3*math.sin(t*1.7))
         c.restore()
-        if u>=.28: blatt()
         if u<.10: dusteht(c,t)
+        blatt()
     kam(c,q,welt); satz(c,t,A,T['tuer']); blase(c,BL1,t-a(0,4)+.12,(250,985),Q1,t=t,weg=T['tuer']); satz(c,t,B1)
 def kulisse(c,t,u):
     """Das deutsche Haus war nur Kulisse. Er bleibt stehen, dahinter steht der Ballermann"""
-    q=weich(seg(u,.30,1)); ue.kulisse(c,u,lambda c:(c.save(),c.clipRect(sk.Rect.MakeWH(W,H)),zwei(c,t,False),zweistempel(c,t),c.restore()),lambda c:ur.ballermann(c,t),lambda c:typ(c,t,q)); u<.2 and satz(c,t,B3,T['kulisse']); satz(c,t,C1)
+    q=weich(seg(u,.30,1)); ue.kulisse(c,u,lambda c:(c.save(),c.clipRect(sk.Rect.MakeWH(W,H)),zwei(c,t,False),zweistempel(c,t),c.restore()),lambda c:ur.ballermann(c,t),lambda c:typ(c,t,q)); satz(c,t,C1)
 def profil(c,t,u):
     """Der Aufkleber wächst und ist das Profil, sein Absender wird das Profilbild"""
     q=weich(u); drei(c,t,False,False); satz(c,t,C3,T['profil']); x,y,s,dr=AK; bx,by=mix(310*s,720,q),mix(190*s,1150,q); cx,cy=mix(x,W/2,q),mix(y,H/2,q); c.save(); c.translate(cx,cy); c.rotate(dr*(1-q)); r=sk.Rect.MakeLTRB(-bx,-by,bx,by); p=sk.Path(); p.addRoundRect(r,mix(21,80,q),mix(21,80,q)); ue._schatten(c,p,0,16,30,.35*(1-q)); c.drawPath(p,pt(misch(HELL,SAND,seg(u,.1,.7)))); c.save(); c.clipPath(p,doAntiAlias=True)
@@ -325,7 +327,7 @@ def buch_(c,t,u):
     """Die zwei Karten sind zwei Buchseiten: Das Buch klappt zu und heißt Deutsch"""
     bg=weich(seg(u,.1,.8)); g.raum(c,P); k=pt(SAND); k.setAlphaf(1-bg); c.drawRect(sk.Rect.MakeWH(W,H),k); v=weich(seg(u,.10,1)); x,y,s=kopfort(t); sw=aus(seg(u,.0,1)); hx,hy,hs=mix(x,L1[0],v),mix(y,L1[1],v),mix(s,L1[2],v)
     # er taucht hinter dem Buch weg und steht dahinter wieder auf
-    kp(c,'misst' if u<.55 else 'liest',t,hx,hy+(700*math.sin(math.pi*seg(u,.1,1)) if .1<u else 0),hs)
+    kp(c,'misst' if u<.55 else 'liest',t,hx,hy+(700*math.sin(math.pi*seg(u,.1,.86)) if .1<u else 0),hs)
     tresen(c,420*(1-aus(seg(u,.35,.95)))); th=weich(seg(u,.04,.70)); z=mix(1,SB,v); hw=mix(KB,ur.BB,1); hh=mix((KU-KO_),ur.BH,v); yy=mix((KO_+KU)/2,BY,v); fx=mix(490,490-ur.BB/2*SB,v); m=seg(u,0,.18)
     if m<1:
         for k_,x_ in (('l',82),('r',498)): c.save(); c.translate(0,500*ein(m)); c.saveLayerAlpha(None,round(255*(1-m))); messer(c,x_,t,k_); c.restore(); c.restore()
@@ -353,7 +355,7 @@ def brocken(c,t,oben):
         c.save(); c.translate(x,y); c.drawPath(p,pt(f)); c.drawPath(p,pt(K,9)); c.drawLine(-r*.35,-r*.3,0,-r*.42,pt(HELL,8)); c.restore()
 def kotze(c,t,u):
     """Das Bier kippt, es kommt wieder hoch, und jemand wischt es vom Bild"""
-    f=seg(u,0,.34)
+    f=seg(u,0,.30)
     if f<1:
         sechs(c,t,False); x,y,z,dr=krugort(t); v=weich(seg(f,0,.8)); ob=mix(H+160,-260,weich(seg(f,.16,1))); q=weich(seg(f,.05,1))
         with platz(c,x,mix(y,1010,v),mix(z,2.1,v),mix(dr,-96,v)): ur.krug(c,1-.9*seg(f,.25,.8),1-seg(f,.2,.4))
@@ -362,12 +364,13 @@ def kotze(c,t,u):
             for X in range(-20,W+41,20): p.lineTo(X,y_+am*math.sin(X/170+ph)+am*.45*math.sin(X/71-ph*1.7))
             p.lineTo(W+20,H+900); p.close(); return p
         s=welle(ob-70,40,f*7+.5); c.drawPath(s,pt(HELL)); c.drawPath(s,pt(K,11)); o=welle(ob,40,f*7); c.drawPath(o,pt(misch(ur.GOLD,KOTZ,q))); c.drawPath(o,pt(K,11)); c.save(); c.clipPath(o,doAntiAlias=True); brocken(c,t,ob); c.restore(); return
-    h=seg(u,.36,1); v=sanft(h/.86)*.96+.04*h; v=mix(seg(h,0,.9),sanft(h/.9),.55); l=MM.getLength(); c.drawRect(sk.Rect.MakeWH(W,H),pt(KOTZ)); brocken(c,t,-99); p=sk.Path(); MM.getSegment(0,l*v,p,True); B=sk.Path(); q=pt(K,mix(800,1500,ein(seg(h,.74,.98)))); q.setStrokeCap(sk.Paint.kRound_Cap); q.setStrokeJoin(sk.Paint.kRound_Join); q.getFillPath(p,B); B=sk.Simplify(B) or B
-    if h>0: ue._in(c,B,lambda c:sieben(c,t,False,h>=1)); c.drawPath(B,pt(HELL,34)); c.drawPath(B,pt(K,9))
+    h=seg(u,.31,1); v=sanft(h/.86)*.96+.04*h; v=mix(seg(h,0,.9),sanft(h/.9),.55); l=MM.getLength(); c.drawRect(sk.Rect.MakeWH(W,H),pt(KOTZ)); brocken(c,t,-99); p=sk.Path(); MM.getSegment(0,l*v,p,True); B=sk.Path(); q=pt(K,mix(800,1500,ein(seg(h,.74,.98)))); q.setStrokeCap(sk.Paint.kRound_Cap); q.setStrokeJoin(sk.Paint.kRound_Join); q.getFillPath(p,B); B=sk.Simplify(B) or B
+    if h>0: ue._in(c,B,lambda c:(sieben(c,t,False,h>=1),satz(c,t,J1,99))); c.drawPath(B,pt(HELL,34)); c.drawPath(B,pt(K,9))
     pos,tan=MM.getPosTan(l*v)[:2] if not isinstance(MM.getPosTan(l*v),bool) else ((0,0),(1,0)); x,y=pos.x(),pos.y(); w_=max(-26,min(26,-tan.x()*24)); s=2.25
-    e_=weich(seg(h,.74,1)); X,Y,S_,W_=mopp_(t); s=mix(s,S_,e_); w_=mix(w_,W_,e_); o=math.radians(w_); x,y=mix(x,X-690*S_*math.sin(math.radians(W_)),e_),mix(y+60,Y+690*S_*math.cos(math.radians(W_)),e_)
-    with platz(c,x,y,s,w_): c.translate(0,-690); ur.mopp(c)
-    satz(c,t,J1,99)
+    e_=weich(seg(h,.62,1)); X,Y,S_,W_=mopp_(t); s=mix(s,S_,e_); w_=mix(w_,W_,e_); o=math.radians(w_); x,y=mix(x,X-690*S_*math.sin(math.radians(W_)),e_),mix(y+60,Y+690*S_*math.cos(math.radians(W_)),e_)
+    if h<1:
+        with platz(c,x,y,s,w_): c.translate(0,-690); c.clipRect(sk.Rect.MakeLTRB(-600,mix(-2400,-180,weich(seg(h,.55,.84))),600,1400)); ur.mopp(c)
+    if h>.42: satz(c,t,J1,99) # Schrift liegt vor dem Stiel
 def eimer(c,t,u):
     """Kamera taucht in den Putzeimer, und der ist ein Klo"""
     q=weich(u); z0=1.14; ex,ey=300+(EI[0]-232)*z0,1560+(EI[1]-232*.62-1560)*z0; gr=ue._loglin(1,5.2,q); cx,cy=mix(ex,KC[0],q),mix(ey,KC[1]+35*KC[2],q); c.save(); c.translate(cx,cy); c.scale(gr,gr); c.translate(-ex,-ey); sieben(c,t); c.restore()
@@ -379,7 +382,7 @@ def spuelung(c,t,u):
     c.save(); ank=aus(seg(u,.30,1)); c.translate(0,H*.0); z=mix(.86,1,ank); c.translate(W/2,H/2); c.scale(z,z); c.translate(-W/2,-H/2); neun(c,t); c.restore(); cx,cy=KC[0],KC[1]+35*KC[2]; h=ein(seg(u,.04,1)) if 0 else weich(seg(u,.03,.97))
     o=sk.Surface(W,H); acht(o.getCanvas(),t); b=o.toarray(colorType=sk.kRGBA_8888_ColorType); RM=1560*(1-h)**1.25
     if RM<6: return
-    X,Y=_GIT; dx,dy=X-cx,Y-cy; r=np.hypot(dx,dy); k=r/RM*1560; w_=-(9.5*h)*(1-np.clip(r/RM,0,1))**1.6-2.6*h; co,si=np.cos(w_),np.sin(w_); f=k/np.maximum(r,1e-3); mx,my=(cx+(dx*co-dy*si)*f).astype(np.float32),(cy+(dx*si+dy*co)*f).astype(np.float32); m=cv2.remap(b,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101); al=np.clip((RM-r)/3,0,1); rand=np.clip((r-(RM-16))/3,0,1)*(h>.02); m=m.astype(np.float32); m[...,:3]=m[...,:3]*(1-rand[...,None])+np.array([27,25,22],np.float32)*rand[...,None]; m[...,3]=255; m=(m*al[...,None]).astype(np.uint8); m=cv2.resize(m,(W,H)) if m.shape[1]!=W else m; c.drawImage(sk.Image.fromarray(m.copy(),colorType=sk.kRGBA_8888_ColorType,alphaType=sk.kPremul_AlphaType),0,0)
+    X,Y=_GIT; dx,dy=X-cx,Y-cy; r=np.hypot(dx,dy); k=r/RM*1560; w_=-(9.5*h)*(1-np.clip(r/RM,0,1))**1.6-2.6*h; co,si=np.cos(w_),np.sin(w_); f=k/np.maximum(r,1e-3); mx,my=(cx+(dx*co-dy*si)*f).astype(np.float32),(cy+(dx*si+dy*co)*f).astype(np.float32); m=cv2.remap(b,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=(226,218,203,255)); al=np.clip((RM-r)/3,0,1); rand=np.clip((r-(RM-16))/3,0,1)*(h>.02); m=m.astype(np.float32); m[...,:3]=m[...,:3]*(1-rand[...,None])+np.array([27,25,22],np.float32)*rand[...,None]; m[...,3]=255; m=(m*al[...,None]).astype(np.uint8); m=cv2.resize(m,(W,H)) if m.shape[1]!=W else m; c.drawImage(sk.Image.fromarray(m.copy(),colorType=sk.kRGBA_8888_ColorType,alphaType=sk.kPremul_AlphaType),0,0)
 _GIT=np.meshgrid(np.arange(W,dtype=np.float32),np.arange(H,dtype=np.float32))
 def loop(c,t,u):
     """Er tippt das Video an, es geht auf, und es ist der Anfang"""

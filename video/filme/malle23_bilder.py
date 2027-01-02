@@ -6,7 +6,7 @@ def titel(c):
     c.clear(P); l=wort('PSYCHO-FALLE #23',36,540,305); m=540-(len(l.clusters)*8)/2-0
     for i,k in enumerate(l.clusters): c.save(); c.translate((i-(len(l.clusters)-1)/2)*8,0); c.drawPath(k.path,pt(G)); c.restore()
     d=wort('DU',230,540,440); c.drawPath(d.path,pt(R)); b=d.path.getBounds(); q=pt(R,13); q.setStrokeCap(sk.Paint.kRound_Cap); c.drawPath(zg._svg(f'M {b.left()-6} {b.bottom()+30} Q {b.centerX()} {b.bottom()+12} {b.right()+6} {b.bottom()+24}'),q); c.drawPath(passt('Exportschaden.',900,540,650,f=PF,mx=230).path,pt(K))
-    r=sk.Path(); r.addRect(sk.Rect.MakeLTRB(-20,800,W+20,H+20)); c.save(); c.clipPath(r); c.save(); c.translate(0,330); ur.ballermann(c,.3); c.restore(); c.restore(); c.drawLine(0,800,W,800,pt(K,12)); t=KL-.05; kp(c,'exp',t,530,1330,1.5)
+    r=sk.Path(); r.addRect(sk.Rect.MakeLTRB(-20,800,W+20,H+20)); c.save(); c.clipPath(r); c.save(); c.translate(0,330); ur.ballermann(c,.3); c.restore(); c.restore(); c.drawLine(0,800,W,800,pt(K,12)); t=KL-.05; c.save(); c.translate(530,1330); exp_(c,t,1.5); c.restore()
     with platz(c,455,1690,.84,-6): ur.aufkleber(c); avabild(c,*EM)
 def story(c):
     c.clear(K); c.drawPath(passt('MEIN SPANISCH',690,470,345).path,pt(P)); c.drawPath(passt('fließend.',560,470,475,f=PF,mx=190).path,pt(HR))
