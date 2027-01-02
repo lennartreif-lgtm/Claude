@@ -1,7 +1,7 @@
 // Profilbild und Banner für TikTok mit den Figuren aus den Videos. Aufruf: bash tools/profil_bilder.sh <zielordner>
 import React from 'react';
 import {Composition, registerRoot, useCurrentFrame} from 'remotion';
-import '../theme';
+import {F} from '../theme';
 import {Edel, Figur, spiel} from '../components/Figuren2D';
 import type {MieneKey, Wer} from '../components/Figuren2D';
 const TU = '#1B1916', PA = '#F3EEE4', GOLD = '#D9B45B';
@@ -18,12 +18,18 @@ const Bild: React.FC = () => { const [a, b] = GRUND[useCurrentFrame()]; const s 
 const MENGE: [Wer, number, number, MieneKey[1]][] = [
   ['nachbar', -20, 0, 'ernst'], ['gastC', 190, 0, 'genervt'], ['er', 395, 0, 'ernst'], ['gastB', 610, 0, 'empoert'], ['prof', 810, 0, 'genervt'], ['schueler', 1020, 0, 'ertappt'], ['tante', 1225, 0, 'empoert'], ['finn', 1440, 0, 'ernst'], ['cousine', 1650, 0, 'genervt'], ['bruder', 1850, 0, 'ernst'],
   ['cousine', 80, 1, 'ertappt'], ['lehrer', 290, 1, 'empoert'], ['schatz', 500, 1, 'genervt'], ['kumpel', 715, 1, 'ernst'], ['fremd', 920, 1, 'ertappt'], ['tim', 1130, 1, 'genervt'], ['gastC', 1335, 1, 'ernst'], ['opa', 1550, 1, 'empoert'], ['gastB', 1765, 1, 'genervt'],
-  ['gastA', -15, 2, 'genervt'], ['tante', 190, 2, 'ernst'], ['ben', 405, 2, 'empoert'], ['fremd', 615, 2, 'genervt'], ['papa', 830, 2, 'genervt'], ['schatz', 1045, 2, 'ertappt'], ['schueler', 1250, 2, 'ernst'], ['cousine', 1455, 2, 'empoert'], ['nachbar', 1670, 2, 'genervt'], ['gastA', 1870, 2, 'ernst']];
+  ['gastA', -15, 2, 'genervt'], ['tante', 160, 2, 'ernst'], ['schueler', 1250, 2, 'ernst'], ['cousine', 1455, 2, 'empoert'], ['nachbar', 1670, 2, 'genervt'], ['gastA', 1870, 2, 'ernst']];
+/** Schild, das die zweite Reihe hält: liegt in der freien Fläche zwischen den Knöpfen der App */
+const Finger: React.FC<{x: number}> = ({x}) => <g transform={`translate(${x} 0)`} fill={PA} stroke={TU} strokeWidth={6}>{[0, 1, 2, 3].map((i) => <rect key={i} x={-38 + i * 19} y={-20 + [5, 0, 1, 7][i]} width={19} height={46} rx={9.5} />)}</g>;
+const Schild: React.FC = () => <g transform="translate(722 386) rotate(-1.2)"><rect x={-432} y={-100} width={880} height={210} rx={10} fill={TU} opacity={0.28} /><rect x={-440} y={-108} width={880} height={210} rx={10} fill="#FFFDF7" stroke={TU} strokeWidth={9} />
+  <text x={0} y={22} textAnchor="middle" fontFamily={F.sans} fontWeight={900} fontSize={87} letterSpacing={-2} fill={TU}>HALT DEINE <tspan fontFamily={F.serif} fontStyle="italic" fontWeight={700} fontSize={100} letterSpacing={0} fill="#C8372D">Fresse.</tspan></text>
+  <text x={9} y={74} textAnchor="middle" fontFamily={F.sans} fontWeight={700} fontSize={36} letterSpacing={18} fill="#6E675C">PSYCHOLOGIE</text>
+  <g transform="translate(0 -106)">{[-312, -132, 108, 288].map((x) => <Finger key={x} x={x} />)}</g></g>;
 const Menge: React.FC = () => <svg width={1840} height={734} viewBox="0 0 1840 734"><defs>
   <linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={TU} stopOpacity=".74" /><stop offset=".26" stopColor={TU} stopOpacity=".4" /><stop offset=".55" stopColor={TU} stopOpacity="0" /></linearGradient>
   <linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop offset=".52" stopColor={PA} stopOpacity="0" /><stop offset=".74" stopColor={PA} stopOpacity=".9" /><stop offset=".86" stopColor={PA} /><stop offset="1" stopColor={PA} /></linearGradient></defs>
   <rect width={1840} height={734} fill="#CFC2AB" /><Edel.Provider value>{MENGE.map(([wer, x, r, m], i) => { const s = [1.12, 1.2, 1.28][r], y = [62, 222, 388][r] + ((i * 37) % 5) * 7 - 14, c = (v: number) => Math.max(-1, Math.min(1, v));
     const q = spiel({ruhig: true, k: i, miene: [[-9, m]], x: [[-9, c((1548 - x) / 420)]], y: [[-9, 0.9]], roll: [[-9, c((1548 - x) / 700) * 5]]}, 0, 1); q.atem = 0; q.m.lid = Math.min(q.m.lid, 0.3);
     return <React.Fragment key={i}><Figur wer={wer} x={x} y={y + 378 * s} s={s} q={q} />{i === 9 || i === 18 ? <rect width={1840} height={734} fill="#CFC2AB" opacity={0.2} /> : null}</React.Fragment>; })}</Edel.Provider>
-  <rect width={1840} height={734} fill="url(#o)" /><rect width={1840} height={734} fill="url(#u)" /></svg>;
+  <rect width={1840} height={734} fill="url(#o)" /><rect width={1840} height={734} fill="url(#u)" /><Schild /></svg>;
 registerRoot(() => <><Composition id="Bild" component={Bild} durationInFrames={3} fps={30} width={1080} height={1080} /><Composition id="Menge" component={Menge} durationInFrames={1} fps={30} width={1840} height={734} /></>);
