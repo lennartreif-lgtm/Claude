@@ -12,7 +12,7 @@
    "pan": -0.1
   },
   {
-   "t": 0.555,
+   "t": 0.389,
    "was": "Fresse",
    "ziel": -8,
    "synth": "boom",
@@ -22,14 +22,14 @@
    }
   },
   {
-   "t": 1.01,
+   "t": 1.075,
    "was": "Blase",
    "ziel": -14,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 1.43,
+   "t": 1.5,
    "was": "Zettel näher",
    "ziel": -15,
    "probe": "344644",
@@ -39,7 +39,7 @@
    "pan": 0.1
   },
   {
-   "t": 2.931,
+   "t": 2.826,
    "was": "Kamera zurück",
    "ziel": -13,
    "probe": "389458",
@@ -50,7 +50,7 @@
    "raum": 0.2
   },
   {
-   "t": 2.989,
+   "t": 2.884,
    "was": "Tür knallt zu",
    "ziel": -6,
    "synth": "holz",
@@ -61,7 +61,7 @@
    "raum": 0.15
   },
   {
-   "t": 3.003,
+   "t": 2.898,
    "was": "Tür Schlag",
    "ziel": -8,
    "synth": "boom",
@@ -71,18 +71,18 @@
    }
   },
   {
-   "t": 3.105,
+   "t": 3.0,
    "was": "vor die Haustür",
    "ziel": -19,
    "synth": "plaetschern",
    "args": {
-    "dur": 3.215,
+    "dur": 2.99,
     "tief": 1.0
    },
    "pan": -0.15
   },
   {
-   "t": 3.111,
+   "t": 3.006,
    "was": "Zettel fällt",
    "ziel": -15,
    "probe": "344644",
@@ -92,7 +92,7 @@
    "pan": -0.2
   },
   {
-   "t": 3.875,
+   "t": 3.666,
    "was": "Ausländer",
    "ziel": -11,
    "synth": "boom",
@@ -102,14 +102,14 @@
    }
   },
   {
-   "t": 5.825,
+   "t": 5.64,
    "was": "Abschieben",
    "ziel": -6,
    "synth": "stempel",
    "pan": 0.0
   },
   {
-   "t": 5.845,
+   "t": 5.66,
    "was": "Abschieben Schlag",
    "ziel": -8,
    "synth": "boom",
@@ -119,7 +119,7 @@
    }
   },
   {
-   "t": 6.32,
+   "t": 5.99,
    "was": "Kulisse kippt",
    "ziel": -11,
    "probe": "389458",
@@ -130,29 +130,29 @@
    "raum": 0.2
   },
   {
-   "t": 6.634,
+   "t": 6.304,
    "was": "Menge am Ballermann",
    "ziel": -20,
    "probe": "266191",
    "start": 0.5,
-   "dur": 3.331,
+   "dur": 3.756,
    "auf": 0.12,
    "weg": 0.35,
    "breit": true
   },
   {
-   "t": 6.68,
+   "t": 6.35,
    "was": "vor die Haustür auf Malle",
    "ziel": -22,
    "synth": "plaetschern",
    "args": {
-    "dur": 2.13,
+    "dur": 2.553,
     "tief": 1.0
    },
    "pan": -0.15
   },
   {
-   "t": 6.726,
+   "t": 6.396,
    "was": "Kulisse schlägt auf",
    "ziel": -6,
    "synth": "plakette",
@@ -160,7 +160,7 @@
    "raum": 0.15
   },
   {
-   "t": 6.735,
+   "t": 6.405,
    "was": "Boden",
    "ziel": -7,
    "synth": "boom",
@@ -170,21 +170,21 @@
    }
   },
   {
-   "t": 7.245,
+   "t": 6.931,
    "was": "Hut sitzt",
    "ziel": -13,
    "synth": "plopp",
    "pan": 0.1
   },
   {
-   "t": 8.32,
+   "t": 8.003,
    "was": "Urlaub",
    "ziel": -6,
    "synth": "stempel",
    "pan": 0.0
   },
   {
-   "t": 8.34,
+   "t": 8.023,
    "was": "Urlaub Schlag",
    "ziel": -8,
    "synth": "boom",
@@ -194,7 +194,7 @@
    }
   },
   {
-   "t": 8.67,
+   "t": 8.763,
    "was": "dreht sich um",
    "ziel": -12,
    "probe": "402238",
@@ -205,7 +205,7 @@
    "raum": 0.15
   },
   {
-   "t": 9.085,
+   "t": 9.095,
    "was": "Aufkleber drauf",
    "ziel": -6,
    "synth": "klatscher",
@@ -213,7 +213,7 @@
    "raum": 0.1
   },
   {
-   "t": 9.235,
+   "t": 9.245,
    "was": "Schaden",
    "ziel": -8,
    "synth": "boom",
@@ -223,7 +223,7 @@
    }
   },
   {
-   "t": 9.665,
+   "t": 9.76,
    "was": "Aufkleber wird Profil",
    "ziel": -11,
    "probe": "389458",
@@ -234,7 +234,7 @@
    "raum": 0.2
   },
   {
-   "t": 10.395,
+   "t": 10.49,
    "was": "Pfeil zeichnet sich",
    "ziel": -13,
    "probe": "46629",
@@ -247,7 +247,7 @@
    ]
   },
   {
-   "t": 10.66,
+   "t": 10.847,
    "was": "Tippen auf Folgen",
    "ziel": -9,
    "treffer": 3.12,
@@ -258,7 +258,7 @@
    "pan": 0.1
   },
   {
-   "t": 10.76,
+   "t": 10.947,
    "was": "gefolgt",
    "ziel": -15,
    "synth": "pling",
@@ -266,7 +266,7 @@
    "raum": 0.1
   },
   {
-   "t": 11.81,
+   "t": 11.841,
    "was": "Bild geht auf",
    "ziel": -12,
    "probe": "402238",
@@ -277,7 +277,7 @@
    "raum": 0.15
   },
   {
-   "t": 12.22,
+   "t": 12.251,
    "was": "Reißverschluss auf",
    "ziel": -10,
    "synth": "ticks",
@@ -289,7 +289,7 @@
    }
   },
   {
-   "t": 12.67,
+   "t": 12.701,
    "was": "Schieber fällt",
    "ziel": -16,
    "synth": "metall",
@@ -300,7 +300,7 @@
    }
   },
   {
-   "t": 13.265,
+   "t": 13.656,
    "was": "doppelt",
    "ziel": -8,
    "synth": "boom",
@@ -310,7 +310,7 @@
    }
   },
   {
-   "t": 13.495,
+   "t": 13.86,
    "was": "deine Karte",
    "ziel": -13,
    "probe": "402238",
@@ -321,7 +321,7 @@
    "raum": 0.15
   },
   {
-   "t": 13.795,
+   "t": 14.16,
    "was": "Schuld steigt",
    "ziel": -17,
    "synth": "ticks",
@@ -332,7 +332,7 @@
    }
   },
   {
-   "t": 14.475,
+   "t": 14.822,
    "was": "Alkohol, Schuld weg",
    "ziel": -9,
    "synth": "boom",
@@ -342,7 +342,7 @@
    }
   },
   {
-   "t": 15.01,
+   "t": 15.41,
    "was": "seine Karte",
    "ziel": -13,
    "probe": "402238",
@@ -353,7 +353,7 @@
    "raum": 0.15
   },
   {
-   "t": 16.055,
+   "t": 16.35,
    "was": "Schuld läuft voll",
    "ziel": -14,
    "synth": "ticks",
@@ -365,7 +365,7 @@
    }
   },
   {
-   "t": 16.115,
+   "t": 16.41,
    "was": "Kultur",
    "ziel": -8,
    "synth": "boom",
@@ -375,7 +375,7 @@
    }
   },
   {
-   "t": 16.445,
+   "t": 16.768,
    "was": "Seiten",
    "ziel": -12,
    "probe": "344644",
@@ -385,14 +385,14 @@
    "pan": 0.0
   },
   {
-   "t": 16.804,
+   "t": 17.127,
    "was": "Buch klappt zu",
    "ziel": -7,
    "synth": "plakette",
    "pan": 0.0
   },
   {
-   "t": 17.73,
+   "t": 17.751,
    "was": "Deutsch",
    "ziel": -10,
    "synth": "boom",
@@ -402,7 +402,7 @@
    }
   },
   {
-   "t": 18.145,
+   "t": 18.278,
    "was": "Buch dreht sich",
    "ziel": -13,
    "probe": "402238",
@@ -413,7 +413,7 @@
    "raum": 0.15
   },
   {
-   "t": 18.535,
+   "t": 18.668,
    "was": "Buch geht auf",
    "ziel": -10,
    "probe": "344644",
@@ -423,14 +423,14 @@
    "pan": 0.0
   },
   {
-   "t": 19.435,
+   "t": 19.886,
    "was": "Krug auf den Tisch",
    "ziel": -7,
    "synth": "glas",
    "raum": 0.15
   },
   {
-   "t": 19.515,
+   "t": 19.966,
    "was": "Cerveza",
    "ziel": -8,
    "synth": "boom",
@@ -440,7 +440,7 @@
    }
   },
   {
-   "t": 19.99,
+   "t": 20.461,
    "was": "Bier schwappt hoch",
    "ziel": -7,
    "synth": "schwall",
@@ -450,7 +450,7 @@
    }
   },
   {
-   "t": 20.409,
+   "t": 20.88,
    "was": "Mopp Zug 1",
    "ziel": -8,
    "synth": "wischen",
@@ -462,7 +462,7 @@
    }
   },
   {
-   "t": 20.651,
+   "t": 21.122,
    "was": "Mopp Zug 2",
    "ziel": -8,
    "synth": "wischen",
@@ -474,7 +474,7 @@
    }
   },
   {
-   "t": 20.893,
+   "t": 21.364,
    "was": "Mopp Zug 3",
    "ziel": -8,
    "synth": "wischen",
@@ -486,7 +486,7 @@
    }
   },
   {
-   "t": 21.105,
+   "t": 21.576,
    "was": "Mopp klatscht auf",
    "ziel": -11,
    "synth": "klatscher",
@@ -494,7 +494,7 @@
    "raum": 0.1
   },
   {
-   "t": 21.42,
+   "t": 21.58,
    "was": "wischt 1",
    "ziel": -13,
    "synth": "wischen",
@@ -506,7 +506,7 @@
    }
   },
   {
-   "t": 21.67,
+   "t": 21.83,
    "was": "wischt 2",
    "ziel": -13,
    "synth": "wischen",
@@ -518,7 +518,7 @@
    }
   },
   {
-   "t": 21.89,
+   "t": 21.854,
    "was": "Kotze",
    "ziel": -8,
    "synth": "boom",
@@ -528,7 +528,7 @@
    }
   },
   {
-   "t": 21.94,
+   "t": 22.1,
    "was": "wischt 3",
    "ziel": -13,
    "synth": "wischen",
@@ -540,7 +540,7 @@
    }
   },
   {
-   "t": 22.3,
+   "t": 22.46,
    "was": "sauber",
    "ziel": -16,
    "synth": "pling",
@@ -548,14 +548,14 @@
    "raum": 0.1
   },
   {
-   "t": 24.24,
+   "t": 23.832,
    "was": "Ausländer",
    "ziel": -6,
    "synth": "stempel",
    "pan": 0.0
   },
   {
-   "t": 24.26,
+   "t": 23.852,
    "was": "Ausländer Schlag",
    "ziel": -8,
    "synth": "boom",
@@ -565,7 +565,7 @@
    }
   },
   {
-   "t": 24.51,
+   "t": 24.251,
    "was": "Kamera in den Eimer",
    "ziel": -10,
    "probe": "389458",
@@ -576,7 +576,7 @@
    "raum": 0.2
   },
   {
-   "t": 24.8,
+   "t": 24.541,
    "was": "daneben",
    "ziel": -14,
    "synth": "plaetschern",
@@ -587,7 +587,7 @@
    "pan": 0.4
   },
   {
-   "t": 24.904,
+   "t": 24.645,
    "was": "Platsch",
    "ziel": -11,
    "synth": "tropfen",
@@ -597,7 +597,7 @@
    }
   },
   {
-   "t": 25.31,
+   "t": 25.07,
    "was": "Klo",
    "ziel": -9,
    "synth": "boom",
@@ -607,29 +607,29 @@
    }
   },
   {
-   "t": 25.34,
+   "t": 25.081,
    "was": "auf die Brille",
    "ziel": -15,
    "synth": "plaetschern",
    "args": {
-    "dur": 0.25,
+    "dur": 0.322,
     "tief": 1.5
    },
    "pan": -0.3
   },
   {
-   "t": 25.435,
+   "t": 25.383,
    "was": "getroffen",
    "ziel": -13,
    "synth": "plaetschern",
    "args": {
-    "dur": 0.865,
+    "dur": 0.93,
     "tief": 0.55
    },
    "pan": 0.0
   },
   {
-   "t": 25.515,
+   "t": 25.463,
    "was": "Niveau plus eins",
    "ziel": -10,
    "synth": "pling",
@@ -637,7 +637,7 @@
    "raum": 0.12
   },
   {
-   "t": 26.33,
+   "t": 26.343,
    "was": "Spültaste",
    "ziel": -10,
    "synth": "klatscher",
@@ -645,7 +645,7 @@
    "raum": 0.05
   },
   {
-   "t": 26.4,
+   "t": 26.413,
    "was": "Spülung",
    "ziel": -7,
    "synth": "spuelung",
@@ -655,7 +655,7 @@
    }
   },
   {
-   "t": 27.21,
+   "t": 27.223,
    "was": "Video gesendet",
    "ziel": -9,
    "synth": "senden",
@@ -663,14 +663,14 @@
    "raum": 0.08
   },
   {
-   "t": 28.625,
+   "t": 28.314,
    "was": "Cerveza kommt zurück",
    "ziel": -11,
    "synth": "plopp",
    "pan": -0.2
   },
   {
-   "t": 28.625,
+   "t": 28.314,
    "was": "Handy vibriert",
    "ziel": -14,
    "probe": "403565",
@@ -679,7 +679,7 @@
    "weg": 0.08
   },
   {
-   "t": 28.665,
+   "t": 28.354,
    "was": "Cerveza",
    "ziel": -9,
    "synth": "boom",
@@ -689,7 +689,7 @@
    }
   },
   {
-   "t": 29.78,
+   "t": 29.213,
    "was": "Video angetippt",
    "ziel": -9,
    "treffer": 3.12,
@@ -700,7 +700,7 @@
    "pan": 0.2
   },
   {
-   "t": 29.86,
+   "t": 29.293,
    "was": "hinein",
    "ziel": -11,
    "probe": "389458",

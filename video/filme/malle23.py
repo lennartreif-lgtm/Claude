@@ -26,8 +26,8 @@ def kp(c,n,t,x,y,s,lang=True):
     if lang: c.save(); c.clipRect(sk.Rect.MakeLTRB(-9,1902,W+9,1902+1500)); c.translate(0,1901); c.scale(1,500); c.translate(0,-1901); person(c,'m_'+n,t-d['ab']); c.restore()
     c.restore()
 A1=[{'t':-9,'a':'schildHoch'},{'t':.05,'a':'schildHoch','dx':46,'dy':10,'d':.34},{'t':.48,'a':'schildHoch','dx':6,'dy':-10,'d':.3},{'t':a(0,6)-.1,'a':'schildHoch','dx':56,'dy':6,'d':.3},{'t':a(0,10)-.12,'a':'schildHoch','dx':30,'dy':-16,'d':.34},{'t':a(0,10)+.3,'a':'schildHoch','d':.4}]
-fig('du0','du',0,T['tuer']+.5,miene=[[-9,'ernst'],[a(0,4)-.08,'empoert',.18],[a(0,10)+.2,'ernst',.3]],r=A1,x=[[-9,.45]],roll=[[-9,0],[a(0,6)-.1,4,.3],[a(0,10)+.2,0,.3]])
-fig('gast0','tim',0,T['tuer']+.5,miene=[[-9,'ruhig'],[.08,'ertappt',.2],[a(0,10),'sorge',.3]],x=[[-9,-.5]],roll=[[-9,0],[.05,6,.35],[a(0,8),0,.5]])
+fig('du0','du',0,T['tuer']+.5,k=1,miene=[[-9,'ernst'],[a(0,4)-.08,'empoert',.18],[a(0,10)+.2,'ernst',.3]],r=A1,x=[[-9,.45]],roll=[[-9,0],[a(0,6)-.1,4,.3],[a(0,10)+.2,0,.3]])
+fig('gast0','tim',0,T['tuer']+.5,k=2,miene=[[-9,'ruhig'],[.08,'ertappt',.2],[a(0,10),'sorge',.3]],x=[[-9,-.5]],roll=[[-9,0],[.05,6,.35],[a(0,8),0,.5]])
 AB=a(1,10)
 fig('tuer','du',T['tuer'],E['kulisse'],s=1.2,miene=[[-9,'ertappt'],[a(1,3)-.05,'empoert',.25]],x=[[-9,.5]],y=[[-9,.5]])
 DU=a(2,8)-.10; KL=a(2,9)+.10
@@ -50,7 +50,7 @@ def kam(c,q,f):
     """q 1: nah an den beiden, q 0: das ganze Haus"""
     c.save(); c.translate(mix(420,540,q),mix(760,1290,q)); z=ue._loglin(1,1.82,q); c.scale(z,z); c.translate(-420,-760); f(c); c.restore()
 A=[(w('HALT DEINE',640,205),K,-.16),(w('Fresse',600,375,PF,300),R,a(0,2),1)]
-BL1=sk.Rect.MakeLTRB(80,520,905,842); Q1=[(wort('Wer hier Gast ist,',96,492,612),K,a(0,4)),(wort('soll sich',88,272,740),K,a(0,8)),(wort('benehmen.',88,640,740),R,a(0,10))]
+BL1=sk.Rect.MakeLTRB(80,520,905,842); Q1=[(wort('Wer hier Gast ist,',96,492,612),K,a(0,4)),(wort('soll sich',88,262,740),K,a(0,8)),(wort('benehmen.',88,664,740),R,a(0,10))]
 def armort(ks,t):
     """Hand 'schildHoch' rechts in Figurmaßen, gleiche Rechnung wie armBei in Figuren2D.tsx"""
     z=lambda k:(150+k.get('dx',0),-452+k.get('dy',0)); h=z(ks[0])
@@ -176,7 +176,7 @@ def karte_(c,k,t,x,y,al=1.):
 def stand(k,t):
     """Anzeige: Bei dir steigt die Schuld kurz und fällt beim Wort Alkohol auf 0, beim anderen läuft sie voll"""
     if k=='l': return .68*aus(seg(t,KA+.30,a(4,9)-.10))*(1-ein(seg(t,a(4,9)-.04,a(4,9)+.24)))
-    return aus(seg(t,a(4,13)-.05,a(4,13)+.40))
+    return weich(seg(t,a(4,11)+.10,a(4,13)+.06))
 def messer(c,x,t,k):
     v=stand(k,t); r=sk.Rect.MakeXYWH(x+6,KU+30,KB-12,92); p=sk.Path(); p.addRoundRect(r,46,46); c.drawPath(p,pt(HELL)); c.save(); c.clipPath(p,doAntiAlias=True); c.drawRect(sk.Rect.MakeXYWH(x+6,KU+30,(KB-12)*v,92),pt(R)); q=wort(f'Schuld {round(100*v)} %',50,x+KB/2,KU+78); c.drawPath(q.path,pt(K)); c.clipRect(sk.Rect.MakeXYWH(x+6,KU+30,(KB-12)*v,92)); c.drawPath(q.path,pt(HELL)); c.restore(); c.drawPath(p,pt(K,10))
 def karten(c,t):
@@ -260,8 +260,8 @@ def acht(c,t,text=True):
     for i in range(-20,32): c.drawLine(-4000,i*180+20,5000,i*180+20,pt(0xFFCFC6B5,6))
     d0=a(7,0)-.10; ur.pfuetze(c,880,1572,96*aus(seg(t,d0+.1,d0+.6)),sd=5); ur.pfuetze(c,100,1376,70*aus(seg(t,d0+.5,d0+.85)),sd=7)
     with platz(c,*KC): ur.klo(c,t,ziel=max(0,t-TR)%0.9 if t>TR else 0.)
-    # erst rechts daneben, dann links über die Brille, dann mitten hinein
-    P0=[(880,1560),(232,890),(104,1360),(490,1235)]; zt=[d0,d0+.30,d0+.52,TR]; x,y=P0[0]
+    # erst rechts daneben, vorn herum nach links, hoch auf die Brille, dann mitten hinein
+    P0=[(880,1560),(500,1640),(104,1376),(226,1010),(490,1235)]; zt=[d0,d0+.34,d0+.44,d0+.60,TR]; x,y=P0[0]
     for (X,Y),z in zip(P0[1:],zt[1:]): u=weich(seg(t,z-.22,z+.02)); x,y=mix(x,X,u),mix(y,Y,u)
     en=seg(t,T['spuelung']-.34,T['spuelung']-.06); ur.strahl(c,t,470,2040,x,y,260,22,seg(t,d0-.05,d0+.16),en)
     d=t-TR-.05
