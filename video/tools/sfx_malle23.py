@@ -2,8 +2,8 @@
 import json,sys
 from pathlib import Path
 V=Path(__file__).resolve().parent.parent; sys.path.insert(0,str(V/'filme')); import malle23 as f
-T,E,D,a,e=f.T,f.E,f.D,f.a,f.e; L=[]
-def g(t,was,ziel,**k): L.append({'t':round(max(0,t),3),'was':was,'ziel':ziel,**k})
+T,E,D,a,e=f.T,f.E,f.D,f.a,f.e; L=[]; LEISER=2.5 # Nutzer, 02.01.2027: Sprecher lauter und deutlicher
+def g(t,was,ziel,**k): L.append({'t':round(max(0,t),3),'was':was,'ziel':ziel-LEISER,**k})
 def wusch(t,was,ziel=-15,pan=(-.4,.4)): g(t,was,ziel,probe='389458',pan=list(pan),raum=.2)
 def leise(t,was,ziel=-18,pan=(-.2,.2)): g(t,was,ziel,probe='402238',pan=list(pan),raum=.15)
 def schlag(t,was,ziel=-10,f0=46,dur=.7): g(t,was,ziel,synth='boom',args={'dur':dur,'f0':f0})
