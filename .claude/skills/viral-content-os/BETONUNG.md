@@ -14,6 +14,13 @@ Der Nutzer zu #23: „Die Stimme … ist auf einmal wieder so KI gemacht“, „
    Vorlage ist `tools/stimmen/qwen_e.wav` (Wahl des Nutzers am 02.01.2027: „Stimme 3“), gesprochen mit `zonos.py`, `RATE=19`, acht Durchgänge des ganzen Textes, davon einer komplett genommen. Davor steht der Satz „Pass mal auf.“, der danach abgeschnitten wird.
    Die Satzpausen sind kürzer als früher: Übergänge im Film beginnen frühestens am Wortende (`max(a(..)-.44, e(..)-.02)`), sonst verschwindet das letzte Wort vor dem Ton.
 5. Hörproben gehen zuerst an den Nutzer, erst danach wird das Video auf die neue Stimme gebaut.
+6. Ansage des Nutzers, wie ein Text gesprochen wird (02.01.2027, zu #23, gilt als Muster für die nächsten):
+   - „Halt deine Fresse“ scharf, „mit“ geht ohne Pause ins Zitat über, das Zitat bleibt „relativ nah in der Tonlage“.
+   - Der Vorwurf wird auf der Person betont („dir“, „du“), „aber nicht zu stark“. „abschieben“ klingt „so ein bisschen Frage-Aussage-mäßig“, danach eine kleine Pause.
+   - Beschimpfung sofort hinterher („ohne lange Pause du Exportschaden“).
+   - Der Folg-Satz „ganz normal“, „Warum?“ als echte Frage.
+   - Beim Messen mit zweierlei Maß: kurze Pause davor, „dir“ betont, dann „fordernd erklärender, besserwissener Ton“ beim anderen.
+   - Das Gegenbeispiel „in einem Erklärton“, als Aussage.
 
 ## Erst verstehen
 

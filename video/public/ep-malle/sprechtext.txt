@@ -3,7 +3,7 @@
 [provokation] Machst du das auf Malle, heißt es Urlaub, du Exportschaden.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [staunen] Warum? Dein Kopf misst doppelt: Bei dir war's der Alkohol, beim Ausländer die Kultur.
-[provokation] Ausländer sollen Deutsch lernen? Dein ganzes Spanisch ist „Cerveza“.
-[provokation] Morgens wischt eine Frau deine Kotze weg. Der Ausländer ohne Benehmen bist du.
+[provokation] Ausländer sollen Deutsch lernen. Dein ganzes Spanisch ist „Cerveza“.
+[provokation] Und komm mir nicht mit „nur Urlaub“: Der Ausländer soll sich ein Leben lang benehmen, du schaffst keine fünf Tage.
 [provokation] Wer das Klo trifft, ist nicht gemeint.
-[provokation] Schick das deinem Kumpel, der fließend Cerveza spricht, und sag ihm:
+[provokation] Schick das dem Kumpel, der schon am Gate besoffen ist, und sag ihm:

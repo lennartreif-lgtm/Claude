@@ -12,8 +12,8 @@ from zeug import platz,form
 TL=json.load(open(EP/'timeline.json')); GES=round(TL['duration']*60)/60; Z={}
 for q in TL['words']: Z.setdefault(q['line'],[]).append((max(0,q['start']),q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
-D=dict(tuer=.72,kulisse=.92,profil=.70,kopf=.66,buch=.74,kotze=1.22,eimer=.66,spuelung=.84,loop=.54)
-T=dict(tuer=a(1,0)-.40,kulisse=a(2,0)-.40,profil=max(a(3,0)-.46,e(2,9)-.04),kopf=max(a(4,0)-.42,e(3,6)-.08),buch=max(a(5,0)-.44,e(4,13)-.02),kotze=a(6,0)-.42,eimer=max(a(7,0)-.46,e(6,12)+.06),spuelung=max(a(8,0)-.48,e(7,6)-.02),loop=GES-.54)
+D=dict(tuer=.72,kulisse=.92,profil=.70,kopf=.66,buch=.74,kotze=1.22,blatt=.58,riss=.60,eimer=.66,spuelung=.84,loop=.54)
+T=dict(tuer=a(1,0)-.40,kulisse=a(2,0)-.40,profil=max(a(3,0)-.46,e(2,9)-.04),kopf=max(a(4,0)-.42,e(3,6)-.08),buch=max(a(5,0)-.44,e(4,13)-.02),kotze=a(6,0)-.42,blatt=max(a(6,7)-.34,e(6,6)-.06),riss=max(a(6,15)-.40,e(6,14)-.12),eimer=max(a(7,0)-.46,e(6,19)-.02),spuelung=max(a(8,0)-.48,e(7,6)-.02),loop=GES-.54)
 E={k:v+D[k] for k,v in T.items()}; KOTZ=0xFFC2A54A; NA_=ur.NACHT
 # ---------- Personen ----------
 P_={}; S0=1.755
@@ -39,12 +39,14 @@ fig('misst','du',a(4,5)-.1,E['buch'],miene=[[-9,'denkt'],[a(4,6)-.05,'grinst',.2
 AUF=a(5,4)-.24; OFF=AUF+.34
 fig('liest','du',E['buch']-.05,E['kotze'],s=1.45,miene=[[-9,'empoert'],[AUF+.1,'stolz',.3],[a(5,8)-.05,'lacht',.2]],y=[[-9,.25]],
     l=[{'t':-9,'a':'ruhe','dx':52,'dy':-4},{'t':OFF,'a':'ruhe','dx':184,'dy':-4,'d':.42}],r=[{'t':-9,'a':'ruhe','dx':52,'dy':-4},{'t':OFF,'a':'ruhe','dx':184,'dy':-4,'d':.42}])
-WI=a(6,4)-.10; ST=a(6,11)+.03
+WI=a(6,0)+.66; SP=a(6,5)-.14 # SP: er macht den Mund auf
 AW=[{'t':-9,'a':'glas','dx':10},{'t':WI,'a':'glas','dx':-36,'d':.24},{'t':WI+.24,'a':'glas','dx':60,'d':.26},{'t':WI+.50,'a':'glas','dx':-30,'d':.26},{'t':WI+.78,'a':'glas','dx':20,'d':.4}]
 MS=.80; FS=.82
-fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,7),'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
-fig('putz0','putz',T['kotze'],E['kotze'],s=1.2,miene=[[-9,'muede'],[a(6,7),'genervt',.3]],l=AW,r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
-fig('sitz','duMalle',T['kotze'],E['eimer'],s=1.5,miene=[[-9,'zu'],[ST+.02,'ertappt',.14]],roll=[[-9,13],[ST,-3,.16],[ST+.3,2,.4]],y=[[-9,.7],[ST,-.1,.18]],x=[[-9,.2]])
+fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,5)+.1,'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
+fig('putz0','putz',T['kotze'],E['kotze'],s=1.2,miene=[[-9,'muede'],[a(6,5)+.1,'genervt',.3]],l=AW,r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
+fig('sitz','duMalle',T['kotze'],E['eimer'],s=1.5,miene=[[-9,'zu'],[SP,'grinst',.16],[T['riss'],'grinst',.1],[a(6,17)-.04,'ertappt',.14]],roll=[[-9,13],[SP,-4,.24],[T['riss'],3,.2],[a(6,17)-.04,-4,.2]],y=[[-9,.7],[SP,-.2,.2]],x=[[-9,.2],[SP,.5,.25],[a(6,17)-.04,.1,.2]])
+fig('brav','tim',T['blatt']-.05,E['riss'],k=2,miene=[[-9,'ruhig'],[a(6,14)-.1,'stolz',.3]],y=[[-9,.1]])
+fig('gate','leon',T['spuelung']-.1,GES,miene=[[-9,'lacht']],r=[{'t':-9,'a':'prost','dx':26}],rechts='bier',sr=.62,roll=[[-9,7]])
 # ---------- 1 Hausregeln ----------
 DX,GX,KY=240,600,738
 def kam(c,q,f):
@@ -225,7 +227,8 @@ def sechs(c,t,kr=True):
     if kr and t>KR: x,y,z,dr=krugort(t); platz_=platz(c,x,y,max(.01,z),dr); platz_.__enter__(); ur.krug(c); platz_.__exit__()
 # ---------- 7 Der Morgen danach ----------
 PX=772; PH=(PX,1560-913*FS); EI=(585,1588); PF_=(430,1604)
-J1=[(w('MORGENS WISCHT',780,150),K,a(6,0)),(w('eine Frau',600,300,PF,210),K,a(6,3),1)]; J2=[(w('DEINE',330,150),K,a(6,4)),(w('Kotze weg.',760,310,PF,230),R,a(6,5)+.02,1)]; J3=[(w('DER AUSLÄNDER',760,150),K,a(6,7)),(w('ohne Benehmen',760,290,PF,170),K,a(6,10)),(w('BIST DU.',560,440,IT,170),R,a(6,11)-.02,1)]
+J1=[(w('UND KOMM MIR',700,150),K,a(6,0)),(w('NICHT MIT',500,262),K,a(6,3))]; BJ=sk.Rect.MakeLTRB(70,430,650,800); QJ=[(w('nur',230,548,PF,190,360),K,a(6,5),1),(w('Urlaub',480,700,PF,210,360),R,a(6,6)+.02,1)]; JZ=(262,1040)
+J2=[(w('DER AUSLÄNDER',760,140),K,a(6,7)),(w('SOLL SICH',470,246),K,a(6,9)),(w('ein Leben lang',860,392,PF,200),K,a(6,11),1),(w('BENEHMEN,',620,532),K,a(6,14))]; J3=[(w('DU SCHAFFST',700,140),R,a(6,15)),(w('keine fünf Tage.',880,285,PF,210),K,a(6,17),1)]
 def mopp_(t):
     """Hand mit Mopp: x, y, Größe, Neigung. Gleiche Rechnung wie in der Figur, damit Stiel und Hand zusammenbleiben"""
     hx=10
@@ -246,13 +249,47 @@ def sitzt(c,t):
         k=x+s*88; form(c,f'M {k-50} 1470 C {k-54} 1408 {k+54} 1408 {k+50} 1470 L {k+34} 1608 L {k-34} 1608 Z',P,11); form(c,f'M {k-41} 1540 L {k-35} 1618 L {k+35} 1618 L {k+41} 1540 Z',HELL,9); c.drawLine(k-39,1562,k+39,1562,pt(R,8)); form(c,f'M {k-58} 1650 C {k-62} 1590 {k+62} 1590 {k+58} 1650 Z',HELL,10); form(c,f'M {k-62} 1630 L {k+62} 1630 L {k+62} 1656 L {k-62} 1656 Z',0xFF6B6156,9); c.drawLine(k-46,1612,k+46,1612,pt(0xFF6B6156,15))
 def wischt(t): return 1-weich(seg(t,WI+.02,WI+.80))
 NEBEL=sk.Paint(Shader=sk.GradientShader.MakeLinear([sk.Point(0,560),sk.Point(0,860)],[P,(P&0xFFFFFF)|0x86000000]))
-def sieben(c,t,text=True,mop=True):
-    v=weich(seg(t,a(6,7)-.10,a(6,7)+.55)); c.save(); z=mix(1,1.14,v); c.translate(mix(232,300,v),1560); c.scale(z,z); c.translate(-232,-1560); c.save(); c.translate(0,60); ur.ballermann(c,t,0); c.restore(); q=wischt(t); c.drawRect(sk.Rect.MakeLTRB(-900,-900,2400,1562),NEBEL)
+def sieben(c,t,text=True,mop=True,v=0.):
+    c.save(); z=mix(1,1.14,v); c.translate(mix(232,300,v),1560); c.scale(z,z); c.translate(-232,-1560); c.save(); c.translate(0,60); ur.ballermann(c,t,0); c.restore(); q=wischt(t); c.drawRect(sk.Rect.MakeLTRB(-900,-900,2400,1562),NEBEL)
     c.drawRect(sk.Rect.MakeLTRB(-900,1562,2400,2600),pt(0xFFE6DECF)); c.drawLine(-900,1560,2400,1560,pt(K,8)); sitzt(c,t); q>.02 and ur.pfuetze(c,PF_[0]-60*(1-q),PF_[1]+40,165*q,KOTZ,1)
     if q<.3: [zg._funkel_(c,PF_[0]+i*62-60,PF_[1]+16+(i%2)*34,24*max(0,math.sin(3.1*(t-WI-.55)-i*.7))) for i in range(3) if t>WI+.55] if hasattr(zg,'_funkel_') else [funkel(c,PF_[0]+i*62-60,PF_[1]+16+(i%2)*34,26*max(0,math.sin(3.1*(t-WI-.55)-i*.7))) for i in range(3) if t>WI+.55]
     with platz(c,*EI,.62): ur.eimer(c,w=misch(misch(0xFFCFC6B5,KOTZ,1-q),0xFFCCD6D6,weich(seg(t,T['eimer']-.45,T['eimer']))))
-    frau(c,t,mop); stempelt(c,t,ST+.02,'AUSLÄNDER',246,1330,400,-9,.60,-1); c.restore()
-    if text: satz(c,t,J1,a(6,4)-.16); satz(c,t,J2,a(6,7)-.16); satz(c,t,J3,T['eimer'])
+    frau(c,t,mop); c.restore()
+    if text: satz(c,t,J1,T['blatt']); sagt(c,t)
+def sagt(c,t): blase(c,BJ,t-SP,JZ,QJ,t=t)
+# ---------- 7b Kalender ----------
+GX0,GY0=65,690; FH=(540,1395,1.5); CH,CK=190,44
+def kalz(t): return ue._loglin(CH,CK,weich(seg(t,a(6,7)+.10,a(6,14)+.10)))
+def kalender(c,t,text=True,gast=True):
+    """Jeder Tag bekommt einen Haken, die Kamera fährt zurück, es werden immer mehr"""
+    c.drawRect(sk.Rect.MakeLTRB(-60,-60,W+60,H+60),pt(P)); z=kalz(t); sp,ze=int((W+40-GX0)/z)+1,int((H+40-GY0)/z)+1; p,h=sk.Path(),sk.Path(); b=z*.9
+    for k in range(ze):
+        for i in range(sp):
+            x,y=GX0+i*z,GY0+k*z; p.addRoundRect(sk.Rect.MakeXYWH(x,y,b,b),z*.09,z*.09); r_=k+i*.42 # Welle von links oben nach rechts unten
+            q=seg(haken_w(t)-r_,0,1.1)
+            if q>0: f=aus(q); h.moveTo(x+b*.24,y+b*.54); h.lineTo(x+b*.24+b*.18*min(1,f*2.5),y+b*.54+b*.19*min(1,f*2.5)); f>.4 and h.lineTo(x+b*.42+b*.36*(f-.4)/.6,y+b*.73-b*.43*(f-.4)/.6)
+    c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,max(3.5,z*.045))); q=pt(0xFF5E6B4A,max(5,z*.085)); q.setStrokeCap(sk.Paint.kRound_Cap); q.setStrokeJoin(sk.Paint.kRound_Join); c.drawPath(h,q)
+    if gast: kp(c,'brav',t,*FH); zaehler(c,t)
+    if text: satz(c,t,J2,T['riss'])
+def haken_w(t): return .9+64*seg(t,a(6,7)-.05,a(6,14)+.15)**2.1
+def zaehler(c,t):
+    t=math.floor(t*30-.25)/30 # eine Zahl je Bild, sonst verwischt sie
+    n=int(round(ue._loglin(1,18250,seg(t,a(6,7)+.05,a(6,14)+.10)))); r=wort(f'Tag {n:,}'.replace(',','.'),84,540,1735); o=sk.Rect.MakeLTRB(540-270,1655,540+270,1785); c.drawRoundRect(o,65,65,pt(HELL)); c.drawRoundRect(o,65,65,pt(K,11)); c.drawPath(r.path,pt(K))
+# ---------- 7c Fünf Tage ----------
+BZ,BA=166,178; BO=(540-2.5*BA+(BA-BZ)/2,400); XT=[mix(a(6,16)+.10,a(6,19)+.06,i/4) for i in range(5)]
+def tage(c,t,u=1.):
+    """Die ersten fünf Kästchen lösen sich aus dem Kalender und werden groß"""
+    z=kalz(t)
+    for i in range(5):
+        v=weich(seg(u,.02+i*.05,.62+i*.05)); x,y,b=mix(GX0+i*z,BO[0]+i*BA,v),mix(GY0,BO[1],v)-120*math.sin(math.pi*v),ue._loglin(z*.9,BZ,v); d=t-XT[i]; s=1+.10*feder(d,30,11) if d>0 else 1
+        with platz(c,x+b/2,y+b/2,b/BZ*s,(-2,1.5,-1,2,-1.5)[i]*v):
+            r=sk.Rect.MakeLTRB(-BZ/2,-BZ/2,BZ/2,BZ/2); c.drawRoundRect(r,16,16,pt(HELL)); c.save(); c.clipRect(sk.Rect.MakeLTRB(-BZ/2,-BZ/2,BZ/2,-BZ/2+54)); c.drawRoundRect(r,16,16,pt(K)); c.restore(); c.drawRoundRect(r,16,16,pt(K,9)); c.drawPath(wort(f'TAG {i+1}',37,0,-BZ/2+28).path,pt(HELL))
+            if d>-.02:
+                k=pt(R,20); k.setStrokeCap(sk.Paint.kRound_Cap); q1,q2=aus(seg(d,0,.09)),aus(seg(d,.07,.17)); q1>0 and c.drawLine(-38,-10,-38+76*q1,-10+72*q1,k); q2>0 and c.drawLine(38,-10,38-76*q2,-10+72*q2,k)
+def zehn(c,t,text=True,u=1.):
+    sieben(c,t,False,True,weich(seg(t,T['riss'],T['riss']+1.1)))
+    if u>=1: tage(c,t)
+    if text: satz(c,t,J3,T['eimer'])
 def funkel(c,x,y,r):
     if r>2: p=sk.Path(); p.moveTo(x,y-r); p.quadTo(x,y,x+r,y); p.quadTo(x,y,x,y+r); p.quadTo(x,y,x-r,y); p.quadTo(x,y,x,y-r); c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,5))
 # ---------- 8 Das Klo ----------
@@ -273,8 +310,8 @@ def acht(c,t,text=True):
         with um(c,620,800,max(.01,z),-5): c.drawRoundRect(o,50,50,pt(HELL)); c.drawRoundRect(o,50,50,pt(K,11)); c.drawPath(r.path,pt(R))
     if text: satz(c,t,M1,a(7,4)-.16); satz(c,t,M2,T['spuelung'])
 # ---------- 9 Dein Kumpel ----------
-N1=[(w('SCHICK DAS',600,150),K,a(8,0)),(w('deinem Kumpel,',780,295,PF,190),R,a(8,3)+.02,1)]; N2=[(w('DER FLIESSEND',680,150),K,a(8,4)),(w('Cerveza',620,310,PF,230),R,a(8,6)+.02,1),(w('SPRICHT,',420,460),K,a(8,7))]; N3=[(w('UND SAG IHM:',740,260),K,a(8,8))]
-TH=(410,790,940,1500); SE=a(8,0)+.30; AN=a(8,6)-.02
+N1=[(w('SCHICK DAS',600,150),K,a(8,0)),(w('dem Kumpel,',700,295,PF,190),K,a(8,3)+.02,1)]; N2=[(w('DER SCHON AM GATE',820,150),K,a(8,4)),(w('besoffen ist,',800,305,PF,210),R,a(8,8)+.02,1)]; N3=[(w('UND SAG IHM:',740,260),K,a(8,10))]
+TH=(410,790,940,1500); SE=a(8,0)+.30; AN=a(8,8)-.02
 @functools.lru_cache(1)
 def erstes():
     o=sk.Surface(W,H); eins(o.getCanvas(),0); return o.makeImageSnapshot()
@@ -283,18 +320,21 @@ def sprech(c,txt,y,t,t0,b,uhr,mein=False,f=WS):
     if d<=0: return
     z=aus(d/.22)*(1+.04*feder(d-.08,26,9)); x0=70
     with um(c,x0,y+110,max(.01,z)): rund(c,x0,y,x0+b,y+124,44,f); ui(c,txt,62,x0+40,y+84,700); ui(c,uhr,30,x0+b-24,y+108,500,1.,UG)
+def foto(c,t):
+    """Selfie vom Gate: Abflugtafel, Kumpel, Bier"""
+    r=sk.Rect.MakeLTRB(70,352,630,632); rund(c,60,342,640,642,40,WS); p=sk.Path(); p.addRoundRect(r,32,32); c.save(); c.clipPath(p,doAntiAlias=True); c.drawRect(r,pt(SAND)); rund(c,330,376,616,520,12,K); ui(c,'PALMA',52,352,436,800,0.,0xFFF2C14E); ui(c,'18:40   B12',34,352,490,600,0.,HELL); c.drawLine(60,600,640,600,pt(K,6)); kp(c,'gate',t,196,478,.47); c.restore()
 def chat(c,t,voll=0.,inh=None):
     c.clear(0xFFE9E2D4); c.drawRect(sk.Rect.MakeLTRB(0,0,W,270),pt(WS)); g.leiste(c,UT); q=pt(UT,9); c.drawLine(96,212,70,186,q) if 0 else None; c.drawPath(zg._svg('M 92 184 L 68 210 L 92 236'),q); avatar(c,'leon',190,206,54); ui(c,'Kumpel Malle',50,270,200,750); ui(c,'online',34,270,244,500,0.,UG); c.drawLine(0,270,W,270,pt(0xFFD5CDBE,4))
-    hoch=150*weich(seg(t,AN-.12,AN+.16)); c.save(); c.translate(0,-hoch); c.clipRect(sk.Rect.MakeLTRB(0,272+hoch,W,H+200)); ui(c,'August',34,540,330,600,.5,UG)
-    for i,(x,b,u) in enumerate((('cerveza',400,'03:12'),('CERVEZA!!!',520,'03:14'),('cerveza?',440,'11:58'))): sprech(c,x,360+i*142,9,0,b,u)
+    hoch=150*weich(seg(t,AN-.12,AN+.16)); c.save(); c.translate(0,-hoch); c.clipRect(sk.Rect.MakeLTRB(0,272+hoch,W,H+200)); ui(c,'Heute',34,540,330,600,.5,UG)
+    foto(c,t); sprech(c,'erst das vierte',652,9,0,560,'18:02')
     d=t-SE
     if d>0:
         s=aus(d/.30); x0,y0,x1,y1=TH; c.save(); c.translate(0,500*(1-s)); rund(c,x0-14,y0-14,x1+14,y1+14,44,0xFFF2C9C2); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(*TH),34,34); c.save(); c.clipPath(p,doAntiAlias=True); b=(x1-x0)*H/W; c.drawImageRect(erstes(),sk.Rect.MakeLTRB(x0,y0-(b-(y1-y0))*.62,x1,y0-(b-(y1-y0))*.62+b),g.LIN); c.restore(); cx,cy=(x0+x1)/2,(y0+y1)/2+70; c.drawCircle(cx,cy,64,pt(K,Alphaf=.72)); c.drawPath(zg._svg(f'M {cx-20} {cy-30} L {cx+34} {cy} L {cx-20} {cy+30} Z'),pt(WS)); c.restore()
-    sprech(c,'CERVEZA!',1540,t,AN,440,'12:15'); c.restore()
+    sprech(c,'is doch nur Urlaub',1540,t,AN,680,'20:15'); c.restore()
     rund(c,50,1745,1030,1850,52,WS); ui(c,'Nachricht',42,100,1812,500,0.,UG)
 g.HA=(490,1305,1330,-3)
 def neun(c,t,q=None,inh=None):
-    tauch(c,1 if q is None else q,inh or (lambda k:chat(k,t)),lambda k:k.clear(SAND),lambda k:(satz(k,t,N1,a(8,4)-.16),satz(k,t,N2,a(8,8)-.16),satz(k,t,N3,T['loop']+.10)))
+    tauch(c,1 if q is None else q,inh or (lambda k:chat(k,t)),lambda k:k.clear(SAND),lambda k:(satz(k,t,N1,a(8,4)-.16),satz(k,t,N2,a(8,10)-.16),satz(k,t,N3,T['loop']+.10)))
 # ---------- Übergänge ----------
 def tuer(c,t,u):
     """Die Tür knallt ihm vor der Nase zu, die Kamera fährt zurück, der Gast dreht sich um"""
@@ -371,9 +411,24 @@ def kotze(c,t,u):
     if h<1:
         with platz(c,x,y,s,w_): c.translate(0,-690); c.clipRect(sk.Rect.MakeLTRB(-600,mix(-2400,-180,weich(seg(h,.55,.84))),600,1400)); ur.mopp(c)
     if h>.42: satz(c,t,J1,99) # Schrift liegt vor dem Stiel
+def blatt(c,t,u):
+    """Seine Ausrede wächst und ist das Kalenderblatt"""
+    q=weich(u); z=1+.45*q; x,y=BJ.centerX(),BJ.centerY(); c.save(); c.translate(x,y); c.scale(z,z); c.translate(-x,-y); sieben(c,t,False); c.restore(); satz(c,t,J1,T['blatt'])
+    l=sk.Rect.MakeLTRB(mix(BJ.left(),-30,q),mix(BJ.top(),-30,q),mix(BJ.right(),W+30,q),mix(BJ.bottom(),H+30,q)); p=sk.Path(); p.addRoundRect(l,mix(64,36,q),mix(64,36,q)); sp=sk.Path(); m=max(BJ.left()+120,JZ[0]); k=1-seg(u,0,.35); yb=l.bottom(); sp.moveTo(m-46,yb-20); sp.lineTo(mix(m,JZ[0],k),yb-20+(JZ[1]-BJ.bottom()+20)*k); sp.lineTo(m+46,yb-20); sp.close(); p=sk.Op(p,sp,sk.kUnion_PathOp)
+    ue._schatten(c,p,0,16,30,.3*min(1,u*6)*(1-q)); c.drawPath(p,pt(misch(HELL,P,q))); c.save(); c.clipPath(p,doAntiAlias=True); al=seg(u,.16,.46)
+    if u<.34: c.save(); zz=l.width()/BJ.width(); c.translate(l.centerX(),l.centerY()); c.scale(zz,zz); c.translate(-x,-y); c.saveLayerAlpha(None,round(255*(1-seg(u,.12,.34)))); satz(c,t,QJ); c.restore(); c.restore()
+    if al>0: k=max(l.width()/(W+60),.01); c.saveLayerAlpha(None,round(255*al)); c.translate(l.centerX(),l.centerY()); c.scale(k,k); c.translate(-W/2,-H/2); kalender(c,t,False); c.restore()
+    c.restore(); c.drawPath(p,pt(K,13)); satz(c,t,J2,T['riss'])
+def riss(c,t,u):
+    """Das Blatt rollt sich nach oben auf, nur die ersten fünf Tage bleiben übrig. Darunter sitzt er noch da"""
+    q=weich(seg(u,.06,1)); ro=mix(46,150,q); yk=mix(H+60,-2*ro-60,q); zehn(c,t,False,0.)
+    c.save(); c.clipRect(sk.Rect.MakeLTRB(-20,-20,W+20,yk)); kalender(c,t,False); c.restore()
+    c.drawRect(sk.Rect.MakeLTRB(-20,yk+2*ro,W+20,yk+2*ro+46*min(1,u*5)),sk.Paint(Shader=sk.GradientShader.MakeLinear([sk.Point(0,yk+2*ro),sk.Point(0,yk+2*ro+46)],[0x551B1916,0x001B1916])))
+    o=sk.Rect.MakeLTRB(-30,yk,W+30,yk+2*ro); c.drawRect(o,sk.Paint(Shader=sk.GradientShader.MakeLinear([sk.Point(0,yk),sk.Point(0,yk+2*ro)],[0xFFFFFDF7,0xFFF3EEE2,0xFFCFC6B5],[0,.55,1]))); c.drawLine(-30,yk,W+30,yk,pt(K,11)); c.drawLine(-30,yk+2*ro,W+30,yk+2*ro,pt(K,11)); [c.drawLine(-30,yk+2*ro*f,W+30,yk+2*ro*f,pt(0xFFD8CFBE,5)) for f in (.34,.62)]
+    satz(c,t,J2,T['riss']); tage(c,t,u); satz(c,t,J3)
 def eimer(c,t,u):
     """Kamera taucht in den Putzeimer, und der ist ein Klo"""
-    q=weich(u); z0=1.14; ex,ey=300+(EI[0]-232)*z0,1560+(EI[1]-232*.62-1560)*z0; gr=ue._loglin(1,5.2,q); cx,cy=mix(ex,KC[0],q),mix(ey,KC[1]+35*KC[2],q); c.save(); c.translate(cx,cy); c.scale(gr,gr); c.translate(-ex,-ey); sieben(c,t); c.restore()
+    q=weich(u); z0=1.14; ex,ey=300+(EI[0]-232)*z0,1560+(EI[1]-232*.62-1560)*z0; gr=ue._loglin(1,5.2,q); cx,cy=mix(ex,KC[0],q),mix(ey,KC[1]+35*KC[2],q); c.save(); c.translate(cx,cy); c.scale(gr,gr); c.translate(-ex,-ey); zehn(c,t); c.restore()
     rx,ry=ue._loglin(130*.62*z0,1500,q),ue._loglin(32*.62*z0,1900,q); p=sk.Path(); p.addOval(sk.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry)); sx,sy=ue._loglin(130*.62*z0/(190*KC[2]),1,q),ue._loglin(32*.62*z0/(205*KC[2]),1,q)
     def drin(c): c.save(); c.translate(cx,cy); c.scale(sx,sy); c.translate(-KC[0],-(KC[1]+35*KC[2])); acht(c,t,False); c.restore()
     ue._in(c,p,drin); c.drawPath(p,pt(K,mix(12,26,q))); satz(c,t,M1)
@@ -390,10 +445,10 @@ def loop(c,t,u):
     def inh(k):
         chat(k,t); hoch=150; y0_,y1_=y0-hoch,y1-hoch; r=sk.Rect.MakeLTRB(mix(x0,0,v),mix(y0_,0,v),mix(x1,W,v),mix(y1_,H,v)); p=sk.Path(); p.addRoundRect(r,34*(1-v),34*(1-v)); k.save(); k.clipPath(p,doAntiAlias=True); b=(r.width())*H/W; o=r.top()-(b-r.height())*.62; k.translate(r.left(),o); k.scale(r.width()/W,r.width()/W); k.clipRect(sk.Rect.MakeWH(W,H)); eins(k,t-GES); k.restore()
     neun(c,t,1-weich(seg(u,.12,1)),inh)
-UE=dict(tuer=tuer,kulisse=kulisse,profil=profil,kopf=kopf,buch=buch_,kotze=kotze,eimer=eimer,spuelung=spuelung,loop=loop)
+UE=dict(tuer=tuer,kulisse=kulisse,profil=profil,kopf=kopf,buch=buch_,kotze=kotze,blatt=blatt,riss=riss,eimer=eimer,spuelung=spuelung,loop=loop)
 def zweiganz(c,t): zwei(c,t); zweistempel(c,t); zweitext(c,t)
-SZ=(eins,zweiganz,drei,vier,funf,sechs,sieben,acht,neun)
-HART=(a(0,2),a(0,10),a(1,3),a(1,6),AB+.02,a(2,4),a(2,7)+.02,a(2,9),KL,a(4,0),a(4,4),a(4,9),a(4,13),a(5,2),a(5,8),a(6,5),ST+.02,a(7,2))
+SZ=(eins,zweiganz,drei,vier,funf,sechs,sieben,kalender,zehn,acht,neun)
+HART=(a(0,2),a(0,10),a(1,3),a(1,6),AB+.02,a(2,4),a(2,7)+.02,a(2,9),KL,a(4,0),a(4,4),a(4,9),a(4,13),a(5,2),a(5,8),a(6,6),a(6,11),a(6,17),a(7,2))
 def stoss(t,v,b): return sum(.030*math.exp(-9*(t-h))*min(1,(t-h)/.03) for h in HART if 0<t-h<.6)*sanft(seg(t,v,v+.08))*(1-sanft(seg(t,b-.12,b)))
 def fahrt(c,t,v,b,f):
     p=max(0,min(1,(t-v)/(b-v))); d=min(.026,.011*(b-v)); z=1+d*math.sin(math.pi*p)+stoss(t,v,b); m=300*d; c.save(); c.translate(540+m*math.sin(2*math.pi*p),960); c.scale(z,z); c.translate(-540,-960); f(); c.restore()
@@ -405,7 +460,7 @@ def alles(c,t):
     for n,f in zip(T,SZ):
         if t<T[n]: return fahrt(c,t,v,T[n],lambda:f(c,t))
         v=E[n]
-FLOTT=((0,.9),(AB-.24,AB+.45),(a(2,7)-.24,a(2,7)+.45),(DU-.1,DU+.5),(KL-.16,KL+.2),(ZIP,ZIP+.6),(KA,KA+.5),(a(4,10)-.25,a(4,10)+.2),(AUF,OFF+.45),(KR,KR+.3),(WI,WI+.85),(a(6,7)-.1,a(6,7)+.55),(ST-.24,ST+.45),(a(7,0),TR+.1),(SE,SE+.3),(AN-.1,AN+.2),*((h,h+.2) for h in HART))
+FLOTT=((0,.9),(AB-.24,AB+.45),(a(2,7)-.24,a(2,7)+.45),(DU-.1,DU+.5),(KL-.16,KL+.2),(ZIP,ZIP+.6),(KA,KA+.5),(a(4,10)-.25,a(4,10)+.2),(AUF,OFF+.45),(KR,KR+.3),(WI,WI+.85),(SP,SP+.3),(a(6,7),a(6,14)+.1),(E['riss'],a(6,19)+.3),(a(7,0),TR+.1),(SE,SE+.3),(AN-.1,AN+.2),*((h,h+.2) for h in HART))
 proben=lambda t:20 if any(T[n]-.01<t<E[n]+.01 for n in T) else 16 if any(x<t<y for x,y in FLOTT) else 6
 if __name__=='__main__':
     q=sys.argv

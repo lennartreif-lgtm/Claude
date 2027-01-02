@@ -4,7 +4,7 @@ Bildunterschrift:
 Psychologen nennen das den ultimativen Attributionsfehler. Wir nennen es Malle. #psychologie #malle #ballermann #doppelmoral #haltdeinefresse
 
 Angepinnter Kommentar:
-Wer benimmt sich schlimmer: Touristen hier oder Deutsche auf Malle?
+„Ist doch nur Urlaub“: Ausrede oder Argument?
 
 Titelbild: out/malle23_titelbild.png
 Story: out/story_malle.png

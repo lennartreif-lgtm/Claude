@@ -31,10 +31,15 @@ t=T['buch']; d=D['buch']; papier(t+.1,'Seiten',-12); syn(t+.62*d,'Buch klappt zu
 # 7 Kotze, Mopp
 t=T['kotze']; d=D['kotze']; syn(t+.02,'Bier schwappt hoch',-7,'schwall',args={'dur':.5}); [syn(t+(.36+.64*q)*d,f'Mopp Zug {i+1}',-8,'wischen',(.2,-.2,.1)[i],args={'dur':.26,'auf':(1,-1,1)[i],'seed':5+i}) for i,q in enumerate((.0,.31,.62))]; syn(t+.93*d,'Mopp klatscht auf',-11,'klatscher',-.1,raum=.1)
 for i,q in enumerate((.02,.27,.54)): syn(f.WI+q,f'wischt {i+1}',-13,'wischen',(-.1,-.25,-.1)[i],args={'dur':.24,'auf':(1,-1,1)[i],'seed':8+i})
-schlag(a(6,5)+.02,'Kotze',-8,42,.8); syn(f.WI+.9,'sauber',-16,'pling',-.1,raum=.1); stempel(f.ST+.02,'Ausländer')
+syn(f.WI+.9,'sauber',-16,'pling',-.1,raum=.1); plopp(f.SP,'Ausrede',-13,-.2); schlag(a(6,6)+.02,'Urlaub',-9,44,.7)
+# 7b Kalender, 7c fünf Tage
+t=T['blatt']; d=D['blatt']; wusch(t+.02,'Ausrede wird Kalender',-11,(-.2,.1)); syn(a(6,7),'Haken',-13,'ticks',args={'n':max(8,int((a(6,14)-a(6,7))/.055)),'dt':.055,'f':1500}); schlag(a(6,11)+.02,'ein Leben lang',-9,44,.8)
+t=T['riss']; d=D['riss']; papier(t,'Blatt rollt hoch',-8); wusch(t+.06,'Rolle',-11,(0.,.1)); leise(t+.30,'fünf Tage kommen',-13)
+for i,x in enumerate(f.XT): g(x,f'Kreuz Tag {i+1}',-10,probe='46629',start=.05,dur=.2,weg=.04,pan=-.4+.2*i)
+schlag(a(6,17)+.02,'keine fünf',-8,42,.8)
 # 8 Klo
 t=T['eimer']; d=D['eimer']; wusch(t+.05,'Kamera in den Eimer',-10,(.1,0.)); syn(t+.6*d,'Platsch',-11,'tropfen',args={'f0':420}); strahl(a(7,0)-.12,a(7,0)+.45,'daneben',-14,1.2,.4); strahl(a(7,0)+.42,f.TR,'auf die Brille',-15,1.5,-.3); strahl(f.TR-.02,T['spuelung']-.08,'getroffen',-13,.55,0.); syn(f.TR+.06,'Niveau plus eins',-10,'pling',.2,raum=.12); schlag(a(7,2)+.02,'Klo',-9,46,.6)
 # 9 Spülung, Kumpel, Anfang
 t=T['spuelung']; syn(t-.05,'Spültaste',-10,'klatscher',raum=.05); syn(t+.02,'Spülung',-7,'spuelung',args={'dur':1.05})
-syn(f.SE+.05,'Video gesendet',-9,'senden',.2,raum=.08); syn(f.AN,'Cerveza kommt zurück',-11,'plopp',-.2); g(f.AN,'Handy vibriert',-14,probe='403565',start=.1,dur=.30,weg=.08); schlag(a(8,6)+.02,'Cerveza',-9,44,.7); tipp(T['loop']+.02,'Video angetippt',.2); wusch(T['loop']+.10,'hinein',-11,(0.,0.))
+syn(f.SE+.05,'Video gesendet',-9,'senden',.2,raum=.08); syn(f.AN,'Antwort kommt zurück',-11,'plopp',-.2); g(f.AN,'Handy vibriert',-14,probe='403565',start=.1,dur=.30,weg=.08); schlag(a(8,8)+.02,'besoffen',-9,44,.7); tipp(T['loop']+.02,'Video angetippt',.2); wusch(T['loop']+.10,'hinein',-11,(0.,0.))
 json.dump({'echt':True,'sfx':sorted(L,key=lambda q:q['t'])},open(V/'public/ep-malle/sfx.json','w'),ensure_ascii=False,indent=1); print(len(L),'Geräusche')
