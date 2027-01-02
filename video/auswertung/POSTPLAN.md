@@ -11,7 +11,7 @@ Täglich 12:15 Uhr. Reihenfolge ab #22 ist ein Vorschlag, je nach Zahlen von #19
 | 31.12. | #18 Böllerer, „Ich böller doch nur einmal im Jahr.“ (ep-boeller) | Text freigegeben am 30.12., online seit 31.12., 14:09 Uhr: out/boeller18_v10.mp4 (v3 bis v9 überholt, v10 mit neuem Schluss), Titelbild out/boeller18_titelbild.png, Story out/story_vorsatz.png, Texte in ep-boeller/posttexte.md. Das alte falle18 ist überholt |
 | 01.01. | #21 „Für meine Freunde würd ich sterben.“ (ep-freunde) | online seit 01.01., 13:07 Uhr: out/freunde21_final_neue_betonung.mp4 (Ersatz mit alter Stimme: freunde21_final_pfeil.mp4), Titelbild, Story und Texte in public/ep-freunde/posttexte.md. „Ich bin morgen krank.“ (ep-krank) bleibt als Ersatz |
 | 02.01. | #22 „Bekommst du noch, Bruder.“ (ep-geld) | dritte Fassung am 02.01. nachts, 29 s, vom Nutzer freigegeben: out/geld22.mp4, Titelbild out/geld22_titelbild.png, Story out/story_geld.png, Texte in public/ep-geld/posttexte.md |
-| 03.01. | #23 „Wer hier Gast ist, soll sich benehmen.“, Malle (ep-malle) | gebaut am 02.01., 30,2 s: out/malle23.mp4, Titelbild out/malle23_titelbild.png, Story out/story_malle.png, Texte in public/ep-malle/posttexte.md |
+| 03.01. | #23 „Wer hier Gast ist, soll sich benehmen.“, Malle (ep-malle) | gebaut am 02.01., 31,3 s, neue Textfassung: out/malle23.mp4, Titelbild out/malle23_titelbild.png, Story out/story_malle.png, Texte in public/ep-malle/posttexte.md |
 | 04.01. | „Ich bin morgen krank.“ (ep-krank) | Vorschlag: passt auf den ersten Montag nach den Feiertagen |
 | danach | Jede Frau soll leben (ep-leben), Bester Freund (ep-bester), Männerklo (ep-klo), Ich brauch keinen Mann (ep-keinenmann) | Texte frei, vor dem Bau auf den neuen Aufbau umstellen |
 

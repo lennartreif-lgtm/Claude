@@ -42,8 +42,8 @@ fig('liest','du',E['buch']-.05,E['kotze'],s=1.45,miene=[[-9,'empoert'],[AUF+.1,'
 WI=a(6,0)+.66; SP=a(6,5)-.14 # SP: er macht den Mund auf
 AW=[{'t':-9,'a':'glas','dx':10},{'t':WI,'a':'glas','dx':-36,'d':.24},{'t':WI+.24,'a':'glas','dx':60,'d':.26},{'t':WI+.50,'a':'glas','dx':-30,'d':.26},{'t':WI+.78,'a':'glas','dx':20,'d':.4}]
 MS=.80; FS=.82
-fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,5)+.1,'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
-fig('putz0','putz',T['kotze'],E['kotze'],s=1.2,miene=[[-9,'muede'],[a(6,5)+.1,'genervt',.3]],l=AW,r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
+fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,5)+.1,'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt','dx':-2,'dy':-118}],x=[[-9,-.5]],y=[[-9,.6]])
+fig('putz0','putz',T['kotze'],E['kotze'],s=1.2,miene=[[-9,'muede'],[a(6,5)+.1,'genervt',.3]],l=AW,r=[{'t':-9,'a':'haengt','dx':-2,'dy':-118}],x=[[-9,-.5]],y=[[-9,.6]])
 fig('sitz','duMalle',T['kotze'],E['eimer'],s=1.5,miene=[[-9,'zu'],[SP,'grinst',.16],[T['riss'],'grinst',.1],[a(6,17)-.04,'ertappt',.14]],roll=[[-9,13],[SP,-4,.24],[T['riss'],3,.2],[a(6,17)-.04,-4,.2]],y=[[-9,.7],[SP,-.2,.2]],x=[[-9,.2],[SP,.5,.25],[a(6,17)-.04,.1,.2]])
 fig('brav','tim',T['blatt']-.05,E['riss'],k=2,miene=[[-9,'ruhig'],[a(6,14)-.1,'stolz',.3]],y=[[-9,.1]])
 fig('gate','leon',T['spuelung']-.1,GES,miene=[[-9,'lacht']],r=[{'t':-9,'a':'prost','dx':26}],rechts='bier',sr=.62,roll=[[-9,7]])
@@ -322,14 +322,14 @@ def sprech(c,txt,y,t,t0,b,uhr,mein=False,f=WS):
     with um(c,x0,y+110,max(.01,z)): rund(c,x0,y,x0+b,y+124,44,f); ui(c,txt,62,x0+40,y+84,700); ui(c,uhr,30,x0+b-24,y+108,500,1.,UG)
 def foto(c,t):
     """Selfie vom Gate: Abflugtafel, Kumpel, Bier"""
-    r=sk.Rect.MakeLTRB(70,352,630,632); rund(c,60,342,640,642,40,WS); p=sk.Path(); p.addRoundRect(r,32,32); c.save(); c.clipPath(p,doAntiAlias=True); c.drawRect(r,pt(SAND)); rund(c,330,376,616,520,12,K); ui(c,'PALMA',52,352,436,800,0.,0xFFF2C14E); ui(c,'18:40   B12',34,352,490,600,0.,HELL); c.drawLine(60,600,640,600,pt(K,6)); kp(c,'gate',t,196,478,.47); c.restore()
+    r=sk.Rect.MakeLTRB(70,352,630,632); rund(c,60,342,640,642,40,WS); p=sk.Path(); p.addRoundRect(r,32,32); c.save(); c.clipPath(p,doAntiAlias=True); c.drawRect(r,pt(SAND)); rund(c,330,376,616,520,12,K); ui(c,'PALMA',52,352,436,800,0.,0xFFF2C14E); ui(c,'20:55   B12',34,352,490,600,0.,HELL); c.drawLine(60,600,640,600,pt(K,6)); kp(c,'gate',t,196,478,.47); c.restore()
 def chat(c,t,voll=0.,inh=None):
     c.clear(0xFFE9E2D4); c.drawRect(sk.Rect.MakeLTRB(0,0,W,270),pt(WS)); g.leiste(c,UT); q=pt(UT,9); c.drawLine(96,212,70,186,q) if 0 else None; c.drawPath(zg._svg('M 92 184 L 68 210 L 92 236'),q); avatar(c,'leon',190,206,54); ui(c,'Kumpel Malle',50,270,200,750); ui(c,'online',34,270,244,500,0.,UG); c.drawLine(0,270,W,270,pt(0xFFD5CDBE,4))
     hoch=150*weich(seg(t,AN-.12,AN+.16)); c.save(); c.translate(0,-hoch); c.clipRect(sk.Rect.MakeLTRB(0,272+hoch,W,H+200)); ui(c,'Heute',34,540,330,600,.5,UG)
-    foto(c,t); sprech(c,'erst das vierte',652,9,0,560,'18:02')
+    foto(c,t); sprech(c,'erst das vierte',652,9,0,560,'20:02')
     d=t-SE
     if d>0:
-        s=aus(d/.30); x0,y0,x1,y1=TH; c.save(); c.translate(0,500*(1-s)); rund(c,x0-14,y0-14,x1+14,y1+14,44,0xFFF2C9C2); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(*TH),34,34); c.save(); c.clipPath(p,doAntiAlias=True); b=(x1-x0)*H/W; c.drawImageRect(erstes(),sk.Rect.MakeLTRB(x0,y0-(b-(y1-y0))*.62,x1,y0-(b-(y1-y0))*.62+b),g.LIN); c.restore(); cx,cy=(x0+x1)/2,(y0+y1)/2+70; c.drawCircle(cx,cy,64,pt(K,Alphaf=.72)); c.drawPath(zg._svg(f'M {cx-20} {cy-30} L {cx+34} {cy} L {cx-20} {cy+30} Z'),pt(WS)); c.restore()
+        s=aus(d/.30); x0,y0,x1,y1=TH; c.save(); c.translate(0,500*(1-s)); rund(c,x0-14,y0-14,x1+14,y1+14,44,0xFFF2C9C2); p=sk.Path(); p.addRoundRect(sk.Rect.MakeLTRB(*TH),34,34); c.save(); c.clipPath(p,doAntiAlias=True); b=(x1-x0)*H/W; c.drawImageRect(erstes(),sk.Rect.MakeLTRB(x0,y0-(b-(y1-y0))*.62,x1,y0-(b-(y1-y0))*.62+b),g.LIN); c.restore(); cx,cy=(x0+x1)/2,(y0+y1)/2-130; c.drawCircle(cx,cy,64,pt(K,Alphaf=.72)); c.drawPath(zg._svg(f'M {cx-20} {cy-30} L {cx+34} {cy} L {cx-20} {cy+30} Z'),pt(WS)); c.restore()
     sprech(c,'is doch nur Urlaub',1540,t,AN,680,'20:15'); c.restore()
     rund(c,50,1745,1030,1850,52,WS); ui(c,'Nachricht',42,100,1812,500,0.,UG)
 g.HA=(490,1305,1330,-3)
@@ -415,13 +415,13 @@ def blatt(c,t,u):
     """Seine Ausrede wächst und ist das Kalenderblatt"""
     q=weich(u); z=1+.45*q; x,y=BJ.centerX(),BJ.centerY(); c.save(); c.translate(x,y); c.scale(z,z); c.translate(-x,-y); sieben(c,t,False); c.restore(); satz(c,t,J1,T['blatt'])
     l=sk.Rect.MakeLTRB(mix(BJ.left(),-30,q),mix(BJ.top(),-30,q),mix(BJ.right(),W+30,q),mix(BJ.bottom(),H+30,q)); p=sk.Path(); p.addRoundRect(l,mix(64,36,q),mix(64,36,q)); sp=sk.Path(); m=max(BJ.left()+120,JZ[0]); k=1-seg(u,0,.35); yb=l.bottom(); sp.moveTo(m-46,yb-20); sp.lineTo(mix(m,JZ[0],k),yb-20+(JZ[1]-BJ.bottom()+20)*k); sp.lineTo(m+46,yb-20); sp.close(); p=sk.Op(p,sp,sk.kUnion_PathOp)
-    ue._schatten(c,p,0,16,30,.3*min(1,u*6)*(1-q)); c.drawPath(p,pt(misch(HELL,P,q))); c.save(); c.clipPath(p,doAntiAlias=True); al=seg(u,.16,.46)
-    if u<.34: c.save(); zz=l.width()/BJ.width(); c.translate(l.centerX(),l.centerY()); c.scale(zz,zz); c.translate(-x,-y); c.saveLayerAlpha(None,round(255*(1-seg(u,.12,.34)))); satz(c,t,QJ); c.restore(); c.restore()
+    ue._schatten(c,p,0,16,30,.3*min(1,u*6)*(1-q)); c.drawPath(p,pt(misch(HELL,P,q))); c.save(); c.clipPath(p,doAntiAlias=True); al=seg(u,.18,.44)
+    if u<.17: c.save(); zz=l.width()/BJ.width(); c.translate(l.centerX(),l.centerY()); c.scale(zz,zz); c.translate(-x,-y); c.saveLayerAlpha(None,round(255*(1-seg(u,.01,.16)))); satz(c,t,QJ); c.restore(); c.restore()
     if al>0: k=max(l.width()/(W+60),.01); c.saveLayerAlpha(None,round(255*al)); c.translate(l.centerX(),l.centerY()); c.scale(k,k); c.translate(-W/2,-H/2); kalender(c,t,False); c.restore()
     c.restore(); c.drawPath(p,pt(K,13)); satz(c,t,J2,T['riss'])
 def riss(c,t,u):
     """Das Blatt rollt sich nach oben auf, nur die ersten fünf Tage bleiben übrig. Darunter sitzt er noch da"""
-    q=weich(seg(u,.06,1)); ro=mix(46,150,q); yk=mix(H+60,-2*ro-60,q); zehn(c,t,False,0.)
+    q=weich(seg(u,.03,.70)); ro=mix(46,150,q); yk=mix(H+60,-2*ro-60,q); zehn(c,t,False,0.)
     c.save(); c.clipRect(sk.Rect.MakeLTRB(-20,-20,W+20,yk)); kalender(c,t,False); c.restore()
     c.drawRect(sk.Rect.MakeLTRB(-20,yk+2*ro,W+20,yk+2*ro+46*min(1,u*5)),sk.Paint(Shader=sk.GradientShader.MakeLinear([sk.Point(0,yk+2*ro),sk.Point(0,yk+2*ro+46)],[0x551B1916,0x001B1916])))
     o=sk.Rect.MakeLTRB(-30,yk,W+30,yk+2*ro); c.drawRect(o,sk.Paint(Shader=sk.GradientShader.MakeLinear([sk.Point(0,yk),sk.Point(0,yk+2*ro)],[0xFFFFFDF7,0xFFF3EEE2,0xFFCFC6B5],[0,.55,1]))); c.drawLine(-30,yk,W+30,yk,pt(K,11)); c.drawLine(-30,yk+2*ro,W+30,yk+2*ro,pt(K,11)); [c.drawLine(-30,yk+2*ro*f,W+30,yk+2*ro*f,pt(0xFFD8CFBE,5)) for f in (.34,.62)]
