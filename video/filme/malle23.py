@@ -201,7 +201,7 @@ def funf(c,t,person_=True):
     karten(c,t); satz(c,t,G3,GW); satz(c,t,G4,T['buch'])
 # ---------- 6 Cerveza ----------
 L1=(490,845,1.45); BY=1365; SB=.92
-I1=[(w('AUSLÄNDER SOLLEN',780,150),K,a(5,0)),(w('Deutsch',640,310,PF,230),R,a(5,2)+.02,1),(w('LERNEN?',430,470),K,a(5,3))]; I2=[(w('DEIN GANZES',660,160),K,a(5,4)),(w('SPANISCH IST',660,290),K,a(5,6)),(w('„Cerveza“.',760,455,PF,230),R,a(5,8)+.02,1)]
+I1=[(w('AUSLÄNDER SOLLEN',780,150),K,a(5,0)),(w('Deutsch',640,310,PF,230),R,a(5,2)+.02,1),(w('LERNEN.',410,470),K,a(5,3))]; I2=[(w('DEIN GANZES',660,160),K,a(5,4)),(w('SPANISCH IST',660,290),K,a(5,6)),(w('„Cerveza“.',760,455,PF,230),R,a(5,8)+.02,1)]
 def finger(c,x,y,s):
     for i in range(4): yy=y-66+i*44; form(c,f'M {x+s*26} {yy-21} L {x-s*26} {yy-21} C {x-s*56} {yy-21} {x-s*56} {yy+21} {x-s*26} {yy+21} L {x+s*26} {yy+21} Z',P,9)
 def leer(c,s,k):
@@ -228,7 +228,7 @@ def sechs(c,t,kr=True):
 # ---------- 7 Der Morgen danach ----------
 PX=772; PH=(PX,1560-913*FS); EI=(585,1588); PF_=(430,1604)
 J1=[(w('UND KOMM MIR',700,150),K,a(6,0)),(w('NICHT MIT',500,262),K,a(6,3))]; BJ=sk.Rect.MakeLTRB(70,430,650,800); QJ=[(w('nur',230,548,PF,190,360),K,a(6,5),1),(w('Urlaub',480,700,PF,210,360),R,a(6,6)+.02,1)]; JZ=(262,1040)
-J2=[(w('DER AUSLÄNDER',760,140),K,a(6,7)),(w('SOLL SICH',470,246),K,a(6,9)),(w('ein Leben lang',860,392,PF,200),K,a(6,11),1),(w('BENEHMEN,',620,532),K,a(6,14))]; J3=[(w('DU SCHAFFST',700,140),R,a(6,15)),(w('keine fünf Tage.',880,285,PF,210),K,a(6,17),1)]
+J2=[(w('DER AUSLÄNDER',760,140),K,max(a(6,7),E['blatt']-.22)),(w('SOLL SICH',470,246),K,a(6,9)),(w('ein Leben lang',860,392,PF,200),K,a(6,11),1),(w('BENEHMEN,',620,532),K,a(6,14))]; J3=[(w('DU SCHAFFST',700,140),R,a(6,15)),(w('keine fünf Tage.',880,285,PF,210),K,a(6,17),1)]
 def mopp_(t):
     """Hand mit Mopp: x, y, Größe, Neigung. Gleiche Rechnung wie in der Figur, damit Stiel und Hand zusammenbleiben"""
     hx=10
