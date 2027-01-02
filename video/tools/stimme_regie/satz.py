@@ -12,7 +12,7 @@ for d in sorted(glob.glob(S+'*-*-*.wav')):
         q=PL[l]; ws=W[j:j+len(q)]; me=M[j:j+len(q)]; vor=W[j-1] if j else next((( '',0,x[2]) for x in reversed(wj) if x[2]<=ws[0][1]+.06),('',0,max(0,ws[0][1]-.3))); nach=W[j+len(q)] if j+len(q)<len(W) else None
         a,pa,ea=grenze(y,sr,max(vor[2]-.12,vor[1]+.05),ws[0][1]+.12); b,pb,eb=grenze(y,sr,ws[-1][2]-.1,(nach[1]+.12) if nach else min(len(y)/sr-.03,ws[-1][2]+.4))
         fe=sum(1 for (w,*_),x in zip(q,ws) if not any(wahl.nm(w)==wahl.nm(c[0]) and abs(c[1]-x[1])<.02 for c in wj)); t,Kn,f,pk,li,G=mess.note(me,q); reg=float(np.nanmedian([m['hoch'] for m in me])); hz=med*2**(float(np.nanmean([(m['hoch']+m['tief'])/2 for m in me]))/12); tempo=sum(mess.silben(w) for w,*_ in q)/(ws[-1][2]-ws[0][1])
-        no=10*t/Kn+.8*pk/Kn-.8*f/Kn-4*fe-(2 if pa<.04 or pb<.04 else 0)-max(0,abs(12*np.log2(hz/112))-2)*.8-(1.5 if tempo>7.5 else 0)-max(0,4.5-tempo)*2.2
+        no=10*t/Kn+.8*pk/Kn-.8*f/Kn-4*fe-(2 if pa<.04 or pb<.04 else 0)-max(0,abs(12*np.log2(hz/112))-2)*.8-(1.5 if tempo>float(os.environ.get('TEMPO','4.5'))+3 else 0)-max(0,float(os.environ.get('TEMPO','4.5'))-tempo)*2.2
         if os.path.basename(d) not in SP.get(str(l),[]): K[l].append(dict(d=d,l=l,a=a,b=b,no=float(no),t=t,K=Kn,f=f,fe=fe,hz=float(hz),li=li,ws=ws,tempo=tempo,pa=pa))
         j+=len(q)
 V=[[q['no'] for q in K[0]]]; Z=[]
