@@ -1,563 +1,563 @@
 {
-"duration": 29.84,
+"duration": 30.183333333333334,
 "platzhalter": false,
 "words": [
 {
 "text": "Halt",
-"start": 0.05,
-"end": 0.22799999999999998,
+"start": 0,
+"end": 0.21999999999999997,
 "line": 0
 },
 {
 "text": "deine",
-"start": 0.22799999999999998,
-"end": 0.389,
+"start": 0.21999999999999997,
+"end": 0.3799999999999999,
 "line": 0
 },
 {
 "text": "Fresse",
-"start": 0.389,
-"end": 0.7290000000000001,
+"start": 0.3799999999999999,
+"end": 0.6800000000000002,
 "line": 0
 },
 {
 "text": "mit",
-"start": 0.7290000000000001,
-"end": 0.9430000000000001,
+"start": 0.6800000000000002,
+"end": 0.9199999999999999,
 "line": 0
 },
 {
 "text": "„Wer",
-"start": 1.175,
-"end": 1.372,
+"start": 1.1400000000000001,
+"end": 1.3399999999999999,
 "line": 0
 },
 {
 "text": "hier",
-"start": 1.372,
-"end": 1.55,
+"start": 1.3399999999999999,
+"end": 1.54,
 "line": 0
 },
 {
 "text": "Gast",
-"start": 1.55,
-"end": 1.818,
+"start": 1.54,
+"end": 1.8599999999999999,
 "line": 0
 },
 {
 "text": "ist,",
-"start": 1.818,
-"end": 2.033,
+"start": 1.8599999999999999,
+"end": 2.06,
 "line": 0
 },
 {
 "text": "soll",
-"start": 2.158,
-"end": 2.247,
+"start": 2.1999999999999997,
+"end": 2.3,
 "line": 0
 },
 {
 "text": "sich",
-"start": 2.247,
-"end": 2.4259999999999997,
+"start": 2.3,
+"end": 2.48,
 "line": 0
 },
 {
 "text": "benehmen.“",
-"start": 2.4259999999999997,
-"end": 2.819,
+"start": 2.48,
+"end": 2.9,
 "line": 0
 },
 {
 "text": "Pinkelt",
-"start": 3.01,
-"end": 3.381,
+"start": 3.4200000000000004,
+"end": 3.7399999999999998,
 "line": 1
 },
 {
 "text": "dir",
-"start": 3.381,
-"end": 3.4869999999999997,
+"start": 3.7399999999999998,
+"end": 3.86,
 "line": 1
 },
 {
 "text": "ein",
-"start": 3.4869999999999997,
-"end": 3.646,
+"start": 3.86,
+"end": 3.94,
 "line": 1
 },
 {
 "text": "Ausländer",
-"start": 3.646,
-"end": 4.088,
+"start": 3.94,
+"end": 4.380000000000001,
 "line": 1
 },
 {
 "text": "vor",
-"start": 4.088,
-"end": 4.212000000000001,
+"start": 4.380000000000001,
+"end": 4.539999999999999,
 "line": 1
 },
 {
 "text": "die",
-"start": 4.212000000000001,
-"end": 4.3180000000000005,
+"start": 4.539999999999999,
+"end": 4.68,
 "line": 1
 },
 {
 "text": "Haustür,",
-"start": 4.3180000000000005,
-"end": 4.707,
+"start": 4.68,
+"end": 5.16,
 "line": 1
 },
 {
 "text": "willst",
-"start": 4.8660000000000005,
-"end": 5.273000000000001,
+"start": 5.34,
+"end": 5.6,
 "line": 1
 },
 {
 "text": "du",
-"start": 5.273000000000001,
-"end": 5.361000000000001,
+"start": 5.6,
+"end": 5.74,
 "line": 1
 },
 {
 "text": "ihn",
-"start": 5.361000000000001,
-"end": 5.5200000000000005,
+"start": 5.74,
+"end": 5.880000000000001,
 "line": 1
 },
 {
 "text": "abschieben.",
-"start": 5.64,
-"end": 6.158,
+"start": 5.880000000000001,
+"end": 6.359999999999999,
 "line": 1
 },
 {
 "text": "Machst",
-"start": 6.39,
-"end": 6.591,
+"start": 6.76,
+"end": 6.979999999999999,
 "line": 2
 },
 {
 "text": "du",
-"start": 6.591,
-"end": 6.746,
+"start": 6.979999999999999,
+"end": 7.039999999999999,
 "line": 2
 },
 {
 "text": "das",
-"start": 6.746,
-"end": 6.933,
+"start": 7.039999999999999,
+"end": 7.199999999999999,
 "line": 2
 },
 {
 "text": "auf",
-"start": 6.933,
-"end": 7.12,
+"start": 7.199999999999999,
+"end": 7.379999999999999,
 "line": 2
 },
 {
 "text": "Malle,",
-"start": 7.12,
-"end": 7.391,
+"start": 7.379999999999999,
+"end": 7.639999999999999,
 "line": 2
 },
 {
 "text": "heißt",
-"start": 7.5440000000000005,
-"end": 7.833,
+"start": 7.84,
+"end": 8.078,
 "line": 2
 },
 {
 "text": "es",
-"start": 7.833,
-"end": 8.003,
+"start": 8.078,
+"end": 8.18,
 "line": 2
 },
 {
 "text": "Urlaub,",
-"start": 8.003,
-"end": 8.546000000000001,
+"start": 8.18,
+"end": 8.5,
 "line": 2
 },
 {
 "text": "du",
-"start": 8.903,
-"end": 9.005,
+"start": 8.62,
+"end": 8.74,
 "line": 2
 },
 {
 "text": "Exportschaden.",
-"start": 9.005,
-"end": 9.735,
+"start": 8.74,
+"end": 9.42,
 "line": 2
 },
 {
 "text": "Folg",
-"start": 10.17,
-"end": 10.447000000000001,
+"start": 9.72,
+"end": 9.94,
 "line": 3
 },
 {
 "text": "mir,",
-"start": 10.447000000000001,
-"end": 10.633000000000001,
+"start": 9.94,
+"end": 10.1,
 "line": 3
 },
 {
 "text": "wenn",
-"start": 10.818,
-"end": 10.953,
+"start": 10.44,
+"end": 10.559999999999999,
 "line": 3
 },
 {
 "text": "du",
-"start": 10.953,
-"end": 11.054,
+"start": 10.559999999999999,
+"end": 10.66,
 "line": 3
 },
 {
 "text": "die",
-"start": 11.054,
-"end": 11.155000000000001,
+"start": 10.66,
+"end": 10.78,
 "line": 3
 },
 {
 "text": "Wahrheit",
-"start": 11.155000000000001,
-"end": 11.543000000000001,
+"start": 10.78,
+"end": 11.12,
 "line": 3
 },
 {
 "text": "verträgst.",
-"start": 11.543000000000001,
-"end": 12.015,
+"start": 11.12,
+"end": 11.7,
 "line": 3
 },
 {
 "text": "Warum?",
-"start": 12.231,
-"end": 12.454,
+"start": 11.86,
+"end": 12.08,
 "line": 4
 },
 {
 "text": "Dein",
-"start": 12.979000000000001,
-"end": 13.139000000000001,
+"start": 12.51,
+"end": 12.66,
 "line": 4
 },
 {
 "text": "Kopf",
-"start": 13.139000000000001,
-"end": 13.396,
+"start": 12.66,
+"end": 12.9,
 "line": 4
 },
 {
 "text": "misst",
-"start": 13.396,
-"end": 13.636000000000001,
+"start": 12.9,
+"end": 13.2,
 "line": 4
 },
 {
 "text": "doppelt:",
-"start": 13.636000000000001,
-"end": 13.901,
+"start": 13.2,
+"end": 13.5,
 "line": 4
 },
 {
 "text": "Bei",
-"start": 14.1,
-"end": 14.239,
+"start": 13.78,
+"end": 13.9,
 "line": 4
 },
 {
 "text": "dir",
-"start": 14.239,
-"end": 14.462,
+"start": 13.9,
+"end": 14.059999999999999,
 "line": 4
 },
 {
 "text": "war's",
-"start": 14.462,
-"end": 14.719,
+"start": 14.059999999999999,
+"end": 14.28,
 "line": 4
 },
 {
 "text": "der",
-"start": 14.719,
-"end": 14.822000000000001,
+"start": 14.28,
+"end": 14.42,
 "line": 4
 },
 {
 "text": "Alkohol,",
-"start": 14.822000000000001,
-"end": 15.308,
+"start": 14.42,
+"end": 14.94,
 "line": 4
 },
 {
 "text": "beim",
-"start": 15.55,
-"end": 15.685,
+"start": 15.2,
+"end": 15.319999999999999,
 "line": 4
 },
 {
 "text": "Ausländer",
-"start": 15.685,
-"end": 16.147,
+"start": 15.319999999999999,
+"end": 15.860000000000001,
 "line": 4
 },
 {
 "text": "die",
-"start": 16.29,
-"end": 16.369999999999997,
+"start": 15.860000000000001,
+"end": 15.999999999999998,
 "line": 4
 },
 {
 "text": "Kultur.",
-"start": 16.369999999999997,
-"end": 16.660999999999998,
+"start": 15.999999999999998,
+"end": 16.42,
 "line": 4
 },
 {
 "text": "Ausländer",
-"start": 17.107999999999997,
-"end": 17.529,
+"start": 16.82,
+"end": 17.3,
 "line": 5
 },
 {
 "text": "sollen",
-"start": 17.529,
-"end": 17.730999999999998,
+"start": 17.3,
+"end": 17.52,
 "line": 5
 },
 {
 "text": "Deutsch",
-"start": 17.730999999999998,
-"end": 17.967,
+"start": 17.52,
+"end": 17.76,
 "line": 5
 },
 {
 "text": "lernen?",
-"start": 17.967,
-"end": 18.27,
+"start": 17.76,
+"end": 18.1,
 "line": 5
 },
 {
 "text": "Dein",
-"start": 18.517999999999997,
-"end": 18.686,
+"start": 18.6,
+"end": 18.740000000000002,
 "line": 5
 },
 {
 "text": "ganzes",
-"start": 18.686,
-"end": 19.073999999999998,
+"start": 18.740000000000002,
+"end": 19.060000000000002,
 "line": 5
 },
 {
 "text": "Spanisch",
-"start": 19.073999999999998,
-"end": 19.444,
+"start": 19.060000000000002,
+"end": 19.5,
 "line": 5
 },
 {
 "text": "ist",
-"start": 19.444,
-"end": 19.663,
+"start": 19.5,
+"end": 19.68,
 "line": 5
 },
 {
 "text": "„Cerveza“.",
-"start": 19.945999999999998,
-"end": 20.401,
+"start": 19.68,
+"end": 20.200000000000003,
 "line": 5
 },
 {
 "text": "Morgens",
-"start": 20.860999999999997,
-"end": 21.122,
+"start": 20.6,
+"end": 20.96,
 "line": 6
 },
 {
 "text": "wischt",
-"start": 21.122,
-"end": 21.313,
+"start": 20.96,
+"end": 21.16,
 "line": 6
 },
 {
 "text": "eine",
-"start": 21.313,
-"end": 21.468999999999998,
+"start": 21.16,
+"end": 21.26,
 "line": 6
 },
 {
 "text": "Frau",
-"start": 21.468999999999998,
-"end": 21.66,
+"start": 21.26,
+"end": 21.5,
 "line": 6
 },
 {
 "text": "deine",
-"start": 21.66,
-"end": 21.834,
+"start": 21.5,
+"end": 21.740000000000002,
 "line": 6
 },
 {
 "text": "Kotze",
-"start": 21.834,
-"end": 22.147,
+"start": 21.740000000000002,
+"end": 22.080000000000002,
 "line": 6
 },
 {
 "text": "weg.",
-"start": 22.147,
-"end": 22.354999999999997,
+"start": 22.080000000000002,
+"end": 22.3,
 "line": 6
 },
 {
 "text": "Der",
-"start": 22.648999999999997,
-"end": 22.741999999999997,
+"start": 22.65,
+"end": 22.740000000000002,
 "line": 6
 },
 {
 "text": "Ausländer",
-"start": 22.741999999999997,
-"end": 23.194,
+"start": 22.740000000000002,
+"end": 23.200000000000003,
 "line": 6
 },
 {
 "text": "ohne",
-"start": 23.194,
-"end": 23.384999999999998,
+"start": 23.200000000000003,
+"end": 23.44,
 "line": 6
 },
 {
 "text": "Benehmen",
-"start": 23.384999999999998,
-"end": 23.802,
+"start": 23.44,
+"end": 23.860000000000003,
 "line": 6
 },
 {
 "text": "bist",
-"start": 23.802,
-"end": 23.993,
+"start": 23.860000000000003,
+"end": 24.060000000000002,
 "line": 6
 },
 {
 "text": "du.",
-"start": 23.993,
-"end": 24.218999999999998,
+"start": 24.060000000000002,
+"end": 24.220000000000002,
 "line": 6
 },
 {
 "text": "Wer",
-"start": 24.660999999999998,
-"end": 24.846999999999998,
+"start": 24.59,
+"end": 24.720000000000002,
 "line": 7
 },
 {
 "text": "das",
-"start": 24.846999999999998,
-"end": 25.049999999999997,
+"start": 24.720000000000002,
+"end": 24.92,
 "line": 7
 },
 {
 "text": "Klo",
-"start": 25.049999999999997,
-"end": 25.423,
+"start": 24.92,
+"end": 25.14,
 "line": 7
 },
 {
 "text": "trifft,",
-"start": 25.423,
-"end": 25.761,
+"start": 25.14,
+"end": 25.46,
 "line": 7
 },
 {
 "text": "ist",
-"start": 25.863,
-"end": 25.913999999999998,
+"start": 25.560000000000002,
+"end": 25.62,
 "line": 7
 },
 {
 "text": "nicht",
-"start": 25.913999999999998,
-"end": 26.083,
+"start": 25.62,
+"end": 25.82,
 "line": 7
 },
 {
 "text": "gemeint.",
-"start": 26.083,
-"end": 26.473,
+"start": 25.82,
+"end": 26.3,
 "line": 7
 },
 {
 "text": "Schick",
-"start": 26.872999999999998,
-"end": 27.090999999999998,
+"start": 26.66,
+"end": 26.880000000000003,
 "line": 8
 },
 {
 "text": "das",
-"start": 27.090999999999998,
-"end": 27.226,
+"start": 26.880000000000003,
+"end": 27.02,
 "line": 8
 },
 {
 "text": "deinem",
-"start": 27.226,
-"end": 27.461,
+"start": 27.02,
+"end": 27.32,
 "line": 8
 },
 {
 "text": "Kumpel,",
-"start": 27.461,
-"end": 27.796999999999997,
+"start": 27.32,
+"end": 27.68,
 "line": 8
 },
 {
 "text": "der",
-"start": 27.881,
-"end": 27.947999999999997,
+"start": 27.720000000000002,
+"end": 27.8,
 "line": 8
 },
 {
 "text": "fließend",
-"start": 27.947999999999997,
-"end": 28.334,
+"start": 27.8,
+"end": 28.18,
 "line": 8
 },
 {
 "text": "Cerveza",
-"start": 28.334,
-"end": 28.721,
+"start": 28.18,
+"end": 28.64,
 "line": 8
 },
 {
 "text": "spricht,",
-"start": 28.721,
-"end": 29.006,
+"start": 28.64,
+"end": 28.98,
 "line": 8
 },
 {
 "text": "und",
-"start": 29.124,
-"end": 29.174,
+"start": 29.32,
+"end": 29.42,
 "line": 8
 },
 {
 "text": "sag",
-"start": 29.174,
-"end": 29.375999999999998,
+"start": 29.42,
+"end": 29.68,
 "line": 8
 },
 {
 "text": "ihm:",
-"start": 29.375999999999998,
-"end": 29.56,
+"start": 29.68,
+"end": 29.900000000000002,
 "line": 8
 }
 ],
@@ -565,59 +565,59 @@
 {
 "art": "fakt",
 "text": "Halt deine Fresse mit „Wer hier Gast ist, soll sich benehmen.“",
-"start": 0.05,
-"end": 2.819
+"start": 0,
+"end": 2.9
 },
 {
 "art": "fakt",
 "text": "Pinkelt dir ein Ausländer vor die Haustür, willst du ihn abschieben.",
-"start": 3.01,
-"end": 6.158
+"start": 3.4200000000000004,
+"end": 6.359999999999999
 },
 {
 "art": "fakt",
 "text": "Machst du das auf Malle, heißt es Urlaub, du Exportschaden.",
-"start": 6.39,
-"end": 9.735
+"start": 6.76,
+"end": 9.42
 },
 {
 "art": "fakt",
 "text": "Folg mir, wenn du die Wahrheit verträgst.",
-"start": 10.17,
-"end": 12.015
+"start": 9.72,
+"end": 11.7
 },
 {
 "art": "fakt",
 "text": "Warum? Dein Kopf misst doppelt: Bei dir war's der Alkohol, beim Ausländer die Kultur.",
-"start": 12.231,
-"end": 16.660999999999998
+"start": 11.86,
+"end": 16.42
 },
 {
 "art": "fakt",
 "text": "Ausländer sollen Deutsch lernen? Dein ganzes Spanisch ist „Cerveza“.",
-"start": 17.107999999999997,
-"end": 20.401
+"start": 16.82,
+"end": 20.200000000000003
 },
 {
 "art": "fakt",
 "text": "Morgens wischt eine Frau deine Kotze weg. Der Ausländer ohne Benehmen bist du.",
-"start": 20.860999999999997,
-"end": 24.218999999999998
+"start": 20.6,
+"end": 24.220000000000002
 },
 {
 "art": "fakt",
 "text": "Wer das Klo trifft, ist nicht gemeint.",
-"start": 24.660999999999998,
-"end": 26.473
+"start": 24.59,
+"end": 26.3
 },
 {
 "art": "fakt",
 "text": "Schick das deinem Kumpel, der fließend Cerveza spricht, und sag ihm:",
-"start": 26.872999999999998,
-"end": 29.56
+"start": 26.66,
+"end": 29.900000000000002
 }
 ],
 "ev": {
-"end": 29.84
+"end": 30.183333333333334
 }
 }

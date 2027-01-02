@@ -11,6 +11,8 @@ Der Nutzer zu #23: „Die Stimme … ist auf einmal wieder so KI gemacht“, „
 2. Gesprochene Sprache aufschreiben: „heißt's“, „'n“, „'ne“. Anreden ohne Komma davor („Urlaub du Exportschaden“), sonst entsteht ein Loch.
 3. Die Sprechvorlage muss selbst frei erzählt sein, nicht vorgelesen.
 4. `natuerlich.py` prüft jede Aufnahme: kein Wort mehr als 6 Halbtöne über dem Mittel, Streuung unter 4 Halbtönen, keine Pause über 0,3 s mitten im Satz. Diese Prüfung geht vor der Kernwörter-Quote, ein zu hoher Ton ist kein Treffer.
+   Vorlage ist `tools/stimmen/qwen_e.wav` (Wahl des Nutzers am 02.01.2027: „Stimme 3“), gesprochen mit `zonos.py`, `RATE=19`, acht Durchgänge des ganzen Textes, davon einer komplett genommen. Davor steht der Satz „Pass mal auf.“, der danach abgeschnitten wird.
+   Die Satzpausen sind kürzer als früher: Übergänge im Film beginnen frühestens am Wortende (`max(a(..)-.44, e(..)-.02)`), sonst verschwindet das letzte Wort vor dem Ton.
 5. Hörproben gehen zuerst an den Nutzer, erst danach wird das Video auf die neue Stimme gebaut.
 
 ## Erst verstehen

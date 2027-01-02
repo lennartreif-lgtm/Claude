@@ -12,8 +12,8 @@ from zeug import platz,form
 TL=json.load(open(EP/'timeline.json')); GES=round(TL['duration']*60)/60; Z={}
 for q in TL['words']: Z.setdefault(q['line'],[]).append((max(0,q['start']),q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
-D=dict(tuer=.72,kulisse=.92,profil=.70,kopf=.66,buch=.74,kotze=1.22,eimer=.74,spuelung=.84,loop=.64)
-T=dict(tuer=a(1,0)-.40,kulisse=a(2,0)-.40,profil=a(3,0)-.46,kopf=a(4,0)-.42,buch=a(5,0)-.44,kotze=a(6,0)-.42,eimer=a(7,0)-.46,spuelung=a(8,0)-.48,loop=GES-.64)
+D=dict(tuer=.72,kulisse=.92,profil=.70,kopf=.66,buch=.74,kotze=1.22,eimer=.66,spuelung=.84,loop=.54)
+T=dict(tuer=a(1,0)-.40,kulisse=a(2,0)-.40,profil=max(a(3,0)-.46,e(2,9)-.04),kopf=max(a(4,0)-.42,e(3,6)-.08),buch=max(a(5,0)-.44,e(4,13)-.02),kotze=a(6,0)-.42,eimer=max(a(7,0)-.46,e(6,12)+.06),spuelung=max(a(8,0)-.48,e(7,6)-.02),loop=GES-.54)
 E={k:v+D[k] for k,v in T.items()}; KOTZ=0xFFC2A54A; NA_=ur.NACHT
 # ---------- Personen ----------
 P_={}; S0=1.755
@@ -92,7 +92,7 @@ def zwei(c,t,mit=True):
 def zweitext(c,t): satz(c,t,B1,a(1,4)-.16); satz(c,t,B2,a(1,7)-.16); satz(c,t,B3,AB-.20) # ABSCHIEBEN steht danach an derselben Stelle
 def zweistempel(c,t): stempelt(c,t,AB+.02,'ABSCHIEBEN',490,372,860,-5)
 # ---------- 3 Auf Malle ----------
-FM=(566,1655,.72); MD=a(2,1); C1=[(w('MACHST DU DAS',760,150),P,a(2,0)),(w('auf Malle,',700,310,PF,230),HELL,a(2,4)-.04,1)]; C2=[(w('HEISST ES',560,240),P,a(2,5))]; C3=[(w('DU',230,165),P,a(2,8)),(w('Export',560,330,PF,250),HELL,a(2,9),1),(w('schaden.',620,520,PF,250),HR,a(2,9)+.24,1)]
+FM=(566,1655,.72); MD=a(2,1); C1=[(w('MACHST DU DAS',760,150),P,a(2,0)),(w('auf Malle,',700,310,PF,230),HELL,a(2,4)-.04,1)]; C2=[(w('HEISST’S',560,240),P,a(2,5))]; C3=[(w('DU',230,165),P,a(2,8)),(w('Export',560,330,PF,250),HELL,a(2,9),1),(w('schaden.',620,520,PF,250),HR,a(2,9)+.24,1)]
 def typ(c,t,q=1.):
     """Derselbe Mann bleibt stehen, nur die Welt wechselt. Bei "du" wird er zu dir. q 0: Stelle vor der Haustür, 1: Stelle auf Malle"""
     x,y,s=(mix(i,j,q) for i,j in zip(FIG,FM)); tx,ty=mix(318,428,q),mix(1584,1606,q); ur.pfuetze(c,mix(300,420,q),mix(1590,1612,q),mix(150*aus(seg(t,STA+.24,STA+2.6)),118,q)); ur.strahl(c,t,x-58*s,y-440*s,tx,ty,mix(150,110,q),mix(17,14,q)); d=t-MD; k=3*math.sin(t*1.7); f=weich(seg(d,-.06,.26))
@@ -225,7 +225,7 @@ def sechs(c,t,kr=True):
     if kr and t>KR: x,y,z,dr=krugort(t); platz_=platz(c,x,y,max(.01,z),dr); platz_.__enter__(); ur.krug(c); platz_.__exit__()
 # ---------- 7 Der Morgen danach ----------
 PX=772; PH=(PX,1560-913*FS); EI=(585,1588); PF_=(430,1604)
-J1=[(w('MORGENS WISCHT',780,150),K,a(6,0)),(w('eine Frau',600,300,PF,210),K,a(6,3),1)]; J2=[(w('DEINE',330,150),K,a(6,4)),(w('Kotze weg.',760,310,PF,230),R,a(6,5)+.02,1)]; J3=[(w('DER AUSLÄNDER',760,150),K,a(6,7)),(w('ohne Benehmen',760,290,PF,170),K,a(6,10)),(w('BIST DU.',560,440,IT,170),R,a(6,12)-.02,1)]
+J1=[(w('MORGENS WISCHT',780,150),K,a(6,0)),(w('eine Frau',600,300,PF,210),K,a(6,3),1)]; J2=[(w('DEINE',330,150),K,a(6,4)),(w('Kotze weg.',760,310,PF,230),R,a(6,5)+.02,1)]; J3=[(w('DER AUSLÄNDER',760,150),K,a(6,7)),(w('ohne Benehmen',760,290,PF,170),K,a(6,10)),(w('BIST DU.',560,440,IT,170),R,a(6,11)-.02,1)]
 def mopp_(t):
     """Hand mit Mopp: x, y, Größe, Neigung. Gleiche Rechnung wie in der Figur, damit Stiel und Hand zusammenbleiben"""
     hx=10
@@ -256,7 +256,7 @@ def sieben(c,t,text=True,mop=True):
 def funkel(c,x,y,r):
     if r>2: p=sk.Path(); p.moveTo(x,y-r); p.quadTo(x,y,x+r,y); p.quadTo(x,y,x,y+r); p.quadTo(x,y,x-r,y); p.quadTo(x,y,x,y-r); c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,5))
 # ---------- 8 Das Klo ----------
-KC=(490,1235,1.0); TR=a(7,3)-.02; M1=[(w('WER DAS',470,150),K,a(7,0)+.12),(w('Klo trifft,',740,305,PF,230),R,a(7,2)+.02,1)]; M2=[(w('IST NICHT',520,150),K,a(7,4)),(w('gemeint.',640,305,PF,230),K,a(7,6),1)]
+KC=(490,1235,1.0); TR=a(7,3)-.02; M1=[(w('WER DAS',470,150),K,a(7,0)+.17),(w('Klo trifft,',740,305,PF,230),R,a(7,2)+.02,1)]; M2=[(w('IST NICHT',520,150),K,a(7,4)),(w('gemeint.',640,305,PF,230),K,a(7,6),1)]
 def acht(c,t,text=True):
     c.clear(0xFFE2DACB)
     for i in range(-20,28): c.drawLine(i*180-50,-4000,i*180-50,6000,pt(0xFFCFC6B5,6))
