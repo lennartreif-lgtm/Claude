@@ -73,6 +73,8 @@ Aus der Abnahme von #22 (01.01.2027):
 
 ## Stimme
 
+0. Vorrang seit 02.01.2027 (#23, „viel zu KI gemacht“): ganzer Text am Stück, nichts geklebt, nicht beschleunigt, keine Töne nachgezogen, gesprochene Sprache („heißt's“). `video/tools/stimme_regie/natuerlich.py` prüft Tonsprünge und Löcher, erst danach zählen die Kernwörter. Hörprobe zum Nutzer, bevor das Video gebaut wird. Einzelheiten oben in `BETONUNG.md`.
+
 1. Ein einziger Erzähler spricht das ganze Video, auch die Zitate (Nutzer, 31.12.2026: "Was ich nicht groß will, ist, dass die Stimme währenddessen wechselt auf verschiedene Personen. Also das soll schon eine Erzählerstimme bleiben."). Das ersetzt die Regel, Frauen von einer Frauenstimme zitieren zu lassen.
 2. Sie soll klingen wie ein Mensch, der erzählt und einen mitnimmt. Betonte Wörter vor der Aufnahme festlegen, bei #21 das "wir".
    Betonungsplan ist Pflicht (Nutzer, 01.01.2027: "dass er den Inhalt versteht und dadurch die Betonung"): Regeln in `BETONUNG.md`, Werkzeuge in `video/tools/stimme_regie/`. Abnahme ab 90 % getroffener Kernwörter, gemessen am fertigen Zusammenschnitt. #21 lag vorher bei 18 von 31, danach bei 29 von 31.

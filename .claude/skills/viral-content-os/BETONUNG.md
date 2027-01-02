@@ -3,6 +3,16 @@
 Anlass (Nutzer, 01.01.2027): „du musst den Erzähler nochmal auf Ausbildung schicken, dass er den Inhalt versteht und dadurch die Betonung … sodass das Ganze viel menschlicher und besser rüberkommt.“
 Gilt für jede Aufnahme. Ohne fertigen Betonungsplan wird nichts aufgenommen.
 
+## Vorrang seit 02.01.2027: am Stück, unbearbeitet
+
+Der Nutzer zu #23: „Die Stimme … ist auf einmal wieder so KI gemacht“, „abschieben klingt viel zu krumm“, „Exportschaden hat zu eine lange Pause“, „manchmal hoch und tiefen“. Ursache: aus über 15 Schnipseln geklebt, 12 bis 19 % beschleunigt, Töne mit `psola.py` nachgezogen. Gemessen: Mittel 139 statt 109 Hz, „abschieben“ bis 260 Hz, fünf Wörter 7 bis 10 Halbtöne über dem Mittel, 0,46 s Pause vor „Exportschaden“.
+
+1. Den ganzen Text in einem Durchgang aufnehmen. Kein Zusammensetzen einzelner Wörter oder Sätze, kein `psola.py`, kein `tempo.py`. Das Tempo gibt das Modell vor (`speaking_rate` in `zonos.py`).
+2. Gesprochene Sprache aufschreiben: „heißt's“, „'n“, „'ne“. Anreden ohne Komma davor („Urlaub du Exportschaden“), sonst entsteht ein Loch.
+3. Die Sprechvorlage muss selbst frei erzählt sein, nicht vorgelesen.
+4. `natuerlich.py` prüft jede Aufnahme: kein Wort mehr als 6 Halbtöne über dem Mittel, Streuung unter 4 Halbtönen, keine Pause über 0,3 s mitten im Satz. Diese Prüfung geht vor der Kernwörter-Quote, ein zu hoher Ton ist kein Treffer.
+5. Hörproben gehen zuerst an den Nutzer, erst danach wird das Video auf die neue Stimme gebaut.
+
 ## Erst verstehen
 
 Vor dem Plan zu jeder Zeile drei Antworten aufschreiben, je ein halber Satz:
