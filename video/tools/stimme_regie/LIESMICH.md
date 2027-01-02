@@ -14,5 +14,6 @@ Regeln dazu: `.claude/skills/viral-content-os/BETONUNG.md`. Muster: `video/publi
 
 9. `pegelzeit.py STIMME.npy timeline.json schreiben` setzt die Wortzeiten auf den hörbaren Beginn. Die Mitschrift setzt Wörter nach einer Pause bis zu 0,45 s zu früh an, dann kommt die Schrift vor dem Ton.
 10. Pflicht: `stille.py STIMME.npy timeline.json` muss „zu lang: 0“ melden. Mitten im Satz höchstens 0,20 s Stille, zwischen Sätzen 0,55 s.
+11. Für schnelle, harte Zeilen: `druck.py 0 1 2` zeigt die druckvollsten Aufnahmen, `WAEHLE="1:regie-e-3-9" python satz.py …` legt sie fest, `tempo.py NEU.wav ZIEL.wav sprechtext.txt 1.15 1.17 …` beschleunigt je Zeile ohne höhere Stimme (vor Schritt 7).
 
 Aufnahmen, Mitschriften und Stimmspuren bleiben außerhalb des Repos.

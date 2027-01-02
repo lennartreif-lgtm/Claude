@@ -15,6 +15,8 @@ for d in sorted(glob.glob(S+'*-*-*.wav')):
         no=10*t/Kn+.8*pk/Kn-.8*f/Kn-4*fe-(2 if pa<.04 or pb<.04 else 0)-max(0,abs(12*np.log2(hz/112))-2)*.8-(1.5 if tempo>float(os.environ.get('TEMPO','4.5'))+3 else 0)-max(0,float(os.environ.get('TEMPO','4.5'))-tempo)*2.2
         if os.path.basename(d) not in SP.get(str(l),[]): K[l].append(dict(d=d,l=l,a=a,b=b,no=float(no),t=t,K=Kn,f=f,fe=fe,hz=float(hz),li=li,ws=ws,tempo=tempo,pa=pa))
         j+=len(q)
+for x in os.environ.get('WAEHLE','').split():  # WAEHLE='1:regie-e-3-9' legt die Aufnahme für Satz 1 fest, zum Beispiel nach druck.py
+    l,n=x.split(':'); K[int(l)]=[q for q in K[int(l)] if os.path.basename(q['d'])==n+'.wav']; assert K[int(l)],x
 V=[[q['no'] for q in K[0]]]; Z=[]
 for l in range(1,len(K)):
     v=[];z=[]

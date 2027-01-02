@@ -39,3 +39,5 @@ Ausgewählt wird je Satz, nicht je Zeile (seit 01.01.2027, #22): dieselben Aufna
 Der schwache Satz bekommt einen Vorlauf-Satz, der die passende Frage stellt, und wird danach abgeschnitten: „Jetzt redet er plötzlich in der Mehrzahl. Wir, schauen mal.“
 
 Was nicht hilft (gemessen am 01.01.2027): durchgehende GROSSSCHREIBUNG der Kerne (51 % gegen 47 % ohne, dafür mehr Wortfehler, „DA“ wurde buchstabiert). Nur das „WIR“ in Satz 2 kam damit besser. Auch eine neue Sprechvorlage aus eigenen Aufnahmen half nicht (41 %).
+
+Für geschmetterte Zeilen zählt Druck mehr als der Plan (02.01.2027, #22): `druck.py SATZ…` sortiert die Aufnahmen nach Tonhöhe, Helligkeit und Luft zwischen den Wörtern. Zornige Vorlaufsätze in regie.txt („Spinnst du?!“) bringen die Stimme von etwa 115 auf 130 bis 145 Hz. Danach zieht `tempo.py` jede Zeile einzeln an: 15 bis 17 % vor „Folg mir“, 5 bis 10 % danach.

@@ -92,6 +92,8 @@ Aus der Abnahme von #22 (01.01.2027):
 - Keine Deckkraft-Blende zwischen zwei Szenen. Eine Farbfläche ist von Anfang an deckend der nächste Gegenstand, die Kamera fährt nur zurück.
 - Auch der Ortswechsel mitten in einer Szene zählt als Übergang und braucht einen Gegenstand, der führt. Was einen Satz auflöst (bei #22 der Januar), steht mindestens 0,25 s frei.
 - Ein Gegenstand, der aus dem Bild fällt, kommt in der nächsten Szene sichtbar wieder herein.
+- Die Zeilen bis „Folg mir“ kommen geschmettert (Nutzer am 02.01.2027 zu #22: „das ganze muss schneller passieren“, „dass es fast um die Ohren geschmettert kommt“). Richtwerte: „Folg mir“ beginnt spätestens bei Sekunde 10, das ganze Video liegt unter 30 s, kein erklärender Satz zwischen Vorwurf und Beleidigung.
+- Jedes geschmetterte Wort steht groß und einzeln im Bild, erscheint genau mit dem Ton und bekommt einen kurzen Kameraruck (`stoss` in `video/filme/geld22.py`). Nebenwörter stehen klein oder gar nicht da.
 - Bei Filmen mit 60 Bildern je Sekunde wird jeder Übergang über seine ganze Dauer geprüft, mit mindestens 12 Bildern.
 - "Ich erwarte, dass jeder Übergang so smooth und attraktiv wie möglich durchgeschaut wird und wir es danach nicht nochmal korrigieren müssen" (Nutzer, 31.12.2026).
 

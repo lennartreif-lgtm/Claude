@@ -10,8 +10,8 @@ EP=Path(os.environ.get('EP',V/'public/ep-geld')); TL=json.load(open(EP/'timeline
 for q in TL['words']: Z.setdefault(q['line'],[]).append((max(0,q['start']),q['end']))
 a=lambda l,i:Z[l][i][0]; e=lambda l,i:Z[l][i][1]
 
-D=dict(wende=.80,linse=.72,krone=.75,teilung=.80,sammeln=.80,muenzen=.70,rotpunkt=.70,pullover=.70,handy=.85,loop=.62)
-T=dict(wende=a(1,0)-.42,linse=a(2,0)-.44,krone=a(3,0)-.50,teilung=a(4,0)-.48,sammeln=a(4,7)-.42,muenzen=a(5,0)-.40,rotpunkt=a(6,3)-.54,pullover=a(7,0)-.40,handy=a(8,0)-.46,loop=GES-.62)
+D=dict(wende=.72,linse=.72,krone=.75,teilung=.80,sammeln=.80,muenzen=.70,rotpunkt=.70,pullover=.70,handy=.85,loop=.62)
+T=dict(wende=a(1,0)-.34,linse=a(2,0)-.44,krone=a(3,0)-.50,teilung=a(4,0)-.48,sammeln=a(4,7)-.42,muenzen=a(5,0)-.40,rotpunkt=a(6,3)-.54,pullover=a(7,0)-.40,handy=a(8,0)-.46,loop=GES-.62)
 E={k:v+D[k] for k,v in T.items()}; BODEN=1500; TIEF=0xFF2C2824; HR=0xFFE4574B
 def raum(c,f):
     c.clear(f); c.drawRect(sk.Rect.MakeLTRB(-3000,BODEN,4000,5000),pt({P:0xFFE6DECF,SAND:0xFFCFC6B5,R:0xFFB52F26,TIEF:0xFF211E1A}[f])); c.drawLine(-3000,BODEN,4000,BODEN,pt(P if f in(R,TIEF) else K,6 if f in(R,TIEF) else 8))
