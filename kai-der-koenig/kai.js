@@ -14,6 +14,9 @@ const SZENEN=['Der Vorhang hat sich bewegt. Könnte Wind gewesen sein.','Der Sch
 let nr=0;
 $('schau').onclick=()=>{$('vorhang').classList.add('an');$('funk').textContent=SZENEN[nr++%SZENEN.length];setTimeout(()=>$('vorhang').classList.remove('an'),1400)};
 
+// Galerie
+for(const [id,r] of [['zurueck',-1],['weiter',1]])$(id).onclick=()=>$('reihe').scrollBy({left:r*Math.min(innerWidth*.8,760),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
 // Öffnungsstatus
 const WT=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
 const zu=d=>d.getDay()%6===0?'Wochenende':d.getMonth()===0&&d.getDate()===6?'Empfang der drei anderen Könige':'';
