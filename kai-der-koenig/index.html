@@ -3,328 +3,107 @@
 <head>
 <meta charset="utf-8">
 <title>Kai der König</title>
-<meta name="claude:search" content="Humorvolle Website für eine Katze, die als historische Sehenswürdigkeit geführt wird. Besucher halten vor einem gezeichneten Fenster Ausschau und buchen einen Besichtigungstermin nur von draußen, samt Eintrittskarte. Gelbe Hausfassade, rote Samtvorhänge, blaue Fensterläden.">
-<meta name="description" content="Historische Sehenswürdigkeit auf vier Pfoten. Besichtigung nur von draußen. Jetzt Termin buchen und einen Vorhang sehen.">
-<meta property="og:title" content="Kai der König">
-<meta property="og:description" content="Historische Sehenswürdigkeit auf vier Pfoten. Besichtigung nur von draußen.">
+<meta name="description" content="Das Katzenparadies hat einen König. Besichtigung nur von draußen. Jetzt einen Termin vor dem Vorhang aussuchen.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a5122b'/%3E%3Cpath d='M5 24V9l6 6 5-9 5 9 6-6v15z' fill='%23ffc928'/%3E%3C/svg%3E">
-<style>
-@font-face{font-family:Grenze;src:url(fonts/grenze-700.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:Alegreya;src:url(fonts/alegreya-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Alegreya;src:url(fonts/alegreya-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--gelb:#ffc928;--rot:#a5122b;--tief:#6d0a1d;--tinte:#2b0d16;--blau:#1f4fc4;--weiss:#fffdf6}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;color-scheme:light;background:var(--gelb);color:var(--tinte);font:400 18px/1.5 Alegreya,"Trebuchet MS",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(52px,9vw,92px)}
-h2{font-size:clamp(36px,5vw,52px)}
-h3{font-size:26px}
-p{margin:0;max-width:62ch}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.in{max-width:1180px;margin:auto}
-:focus-visible{outline:3px solid var(--blau);outline-offset:3px}
-
-nav{display:flex;flex-wrap:wrap;gap:0 22px;padding:10px max(5vw,16px) 0;max-width:1310px;margin:auto}
-nav a{min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none}
-nav a:hover{text-decoration:underline}
-
-.hero{position:relative;padding:0 max(5vw,16px)}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:88px;background:#b9aea4;border-top:10px solid #8e837b}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center;position:relative;z-index:1}
-.hero .txt{display:grid;gap:20px;padding:10px 0 110px}
-.hero .txt>p{font-size:21px;max-width:34ch}
-.hero svg{width:100%;display:block;overflow:visible}
-.row{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font:700 18px/1.2 Alegreya,sans-serif;min-height:50px;padding:12px 22px;border:0;border-radius:6px;background:var(--rot);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.btn:hover{background:var(--tief)}
-.btn.zwei{background:var(--tinte)}
-.btn.zwei:hover{background:#000}
-.btn:disabled{opacity:.55;cursor:default}
-#funk{min-height:3em;font-weight:700}
-#offen{font-weight:700}
-
-#schwanz{transform-origin:318px 520px;animation:pendel 3.6s ease-in-out infinite alternate}
-@keyframes pendel{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
-#vl,#vr{transition:transform .7s ease}
-#vl{transform-origin:112px 0}#vr{transform-origin:528px 0}
-#augen{opacity:0;transition:opacity .3s}
-#pfote{transform:translateX(-105px);opacity:0;transition:transform .55s ease,opacity .15s}
-#topf{transform-origin:478px 500px}
-.blick #vl{transform:scaleX(.8)}.blick #vr{transform:scaleX(.8)}.blick #augen{opacity:1;transition-delay:.45s}
-.wind #vl{animation:wind .5s ease-in-out 3}
-@keyframes wind{50%{transform:scaleX(.93) skewX(1.5deg)}}
-.tatze #pfote{transform:none;opacity:1}
-.tatze #topf{animation:sturz 1s .5s ease-in forwards}
-@keyframes sturz{30%{transform:translate(24px,0) rotate(12deg)}100%{transform:translate(64px,190px) rotate(150deg)}}
-.peitsche #schwanz{animation-duration:.28s}
-
-.fakten{background:var(--rot);color:#fff}
-.fakten .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.fakten b{display:block;font:700 clamp(44px,6vw,68px)/1 Grenze,serif;color:var(--gelb)}
-
-.buch{background:var(--weiss)}
-.buch .kopf{display:grid;gap:12px;margin-bottom:32px}
-.zwei-sp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
-form{display:grid;gap:28px}
-fieldset{border:0;margin:0;padding:0}
-legend,.lab{font-weight:700;font-size:20px;padding:0;margin-bottom:10px;display:block}
-.opt{display:grid;gap:8px}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.w{position:relative;display:block}
-.w input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.w span{display:block;min-height:48px;padding:10px 14px;border:2px solid var(--tinte);border-radius:6px;line-height:1.3}
-.w small{display:block;font-size:15px}
-.w input:checked+span{background:var(--blau);border-color:var(--blau);color:#fff}
-.w input:focus-visible+span{outline:3px solid var(--blau);outline-offset:3px}
-.w input:disabled{cursor:not-allowed}
-.w input:disabled+span{background:#eee6da;border-color:#cfc3b3;color:#66554f}
-.felder{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
-.felder input,.felder select{width:100%;min-height:50px;font:400 18px Alegreya,sans-serif;padding:8px 12px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte)}
-.ok{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;cursor:pointer}
-.ok input{width:26px;height:26px;margin:0;accent-color:var(--blau)}
-
-.karte{position:sticky;top:20px}
-.ticket{background:var(--rot);color:#fff;border-radius:10px;position:relative;box-shadow:0 8px 0 var(--tief)}
-.ticket .oben{padding:26px 26px 22px}
-.ticket .oben p{color:#ffe49a}
-.ticket h3{font-size:40px}
-.ticket dl{margin:0;padding:22px 26px 28px;border-top:3px dashed var(--weiss);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
-.ticket dl::before,.ticket dl::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--weiss);margin-top:-14px}
-.ticket dl::before{left:-13px}.ticket dl::after{right:-13px}
-.ticket dt{color:#ffe49a}.ticket dd{margin:0;font-weight:700;overflow-wrap:anywhere}
-#stempel{position:absolute;right:16px;bottom:20px;transform:rotate(-9deg);border:4px solid var(--gelb);color:var(--gelb);background:var(--rot);border-radius:8px;padding:4px 14px;font:700 28px/1.2 Grenze,serif}
-#nach{margin-top:30px;display:grid;gap:14px}
-[hidden]{display:none!important}
-
-.koenig{background:var(--blau);color:#fff}
-.koenig .zwei-sp{align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-figure{margin:0}
-figure img{width:100%;border:12px solid var(--gelb);outline:3px solid #c98f00;outline-offset:-15px}
-figcaption{margin-top:12px;font-size:16px}
-.koenig .t{display:grid;gap:16px}
-.tag{margin-top:clamp(36px,5vw,60px);display:grid;gap:10px}
-.tag h3{margin-bottom:6px}
-#tagesplan{display:grid;gap:8px}
-.z{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:center}
-.z i{display:flex;align-items:center;height:34px;font-style:normal;font-weight:700;white-space:nowrap}
-.z i::before{content:"";height:100%;width:var(--w);background:var(--gelb);margin-right:10px;border-radius:0 4px 4px 0}
-
-.regeln ol{margin:28px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 56px}
-.regeln li{counter-increment:n;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:start}
-.regeln li::before{content:"§ "counter(n);font:700 30px/1 Grenze,serif;color:var(--rot);white-space:nowrap}
-.fragen{background:var(--weiss)}
-.fragen .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:28px}
-.fragen h3{margin-bottom:6px}
-footer{background:var(--tinte);color:#fff}
-footer .in{display:grid;gap:14px}
-footer h2{color:var(--gelb)}
-footer a{font-weight:700;color:var(--gelb)}
-
-@media(max-width:800px){
-.hero .in{grid-template-columns:minmax(0,1fr);gap:18px}
-.hero .txt{padding:10px 0 0;gap:16px}
-.hero .txt>p{font-size:19px}
-.hero svg{max-width:480px;margin:auto}
-.fakten .in{grid-template-columns:repeat(2,minmax(0,1fr))}
-.zwei-sp,.koenig .zwei-sp,.regeln ol,.fragen .g{grid-template-columns:minmax(0,1fr)}
-.karte{position:static}
-.z{grid-template-columns:minmax(0,1fr);gap:2px}
-nav{gap:0 14px;font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style>
+<link rel="canonical" href="https://kai-der-koenig.netlify.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kai der König"><meta property="og:description" content="Das Katzenparadies hat einen König. Besichtigung nur von draußen. Jetzt einen Termin vor dem Vorhang aussuchen.">
+<meta property="og:url" content="https://kai-der-koenig.netlify.app/">
+<meta property="og:image" content="https://kai-der-koenig.netlify.app/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/marke.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/bilder/symbol.png">
+<link rel="stylesheet" href="/stil.css">
+<link rel="preload" as="image" href="/bilder/paradies-hoch.webp" media="(max-width:760px)"><link rel="preload" as="image" href="/bilder/paradies.webp" media="(min-width:761px)">
 </head>
 <body>
-<nav aria-label="Seite"><a href="#buchen">Besuch buchen</a><a href="#koenig">Der König</a><a href="#ordnung">Hausordnung</a><a href="#fragen">Fragen</a></nav>
+<a class="sr" href="#inhalt">Zum Inhalt springen</a>
+<nav class="nav" aria-label="Hauptmenü"><div><a href="/" aria-label="Kai der König, Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V4.500l7 6.300a14 14 0 0 1 8 0l7-6.300V27a2.500 2.500 0 0 1-2.500 2.500h-17A2.500 2.500 0 0 1 5 27z"/></svg></a><a class="desk" href="/#vorhang">Vorhang</a><a class="desk" href="/#karton">Karton</a><a class="desk" href="/#zubehoer">Zubehör</a><a class="desk" href="/#kai">Kai</a><a class="desk" href="/#buchen">Besuch</a><a class="desk" href="/#newsletter">Newsletter</a>
+<details class="mob"><summary>Menü</summary><div class="blatt"><a href="/#vorhang">Vorhang</a><a href="/#karton">Karton</a><a href="/#zubehoer">Zubehör</a><a href="/#kai">Kai</a><a href="/#buchen">Besuch</a><a href="/#newsletter">Newsletter</a></div></details></div></nav>
+<p class="band" id="offen">Audienzen Montag bis Freitag, 9 bis 18 Uhr. <a href="#buchen">Termin aussuchen</a></p>
+<main id="inhalt">
+<section class="kachel held">
+<picture><source media="(max-width:760px)" srcset="/bilder/paradies-hoch.webp"><img class="bild" src="/bilder/paradies.webp" alt="Eine getigerte Katze sitzt auf einem riesigen Kissen und blickt über eine weite Wiese mit Kratzbäumen am Horizont."></picture>
+<div class="t"><h1>Kai der König</h1><p>Willkommen im Katzenparadies.<br>Bitte draußen bleiben.</p>
+<div class="knoepfe"><a class="k" href="#buchen">Besuch buchen</a><a class="k leer" href="#kai">Wer ist Kai?</a></div></div>
+</section>
 
-<header class="hero"><div class="in">
-<div class="txt">
-<h1>Kai der König</h1>
-<p>Historische Sehenswürdigkeit auf vier Pfoten. Besichtigung nur von draußen. Meistens sieht man einen Vorhang.</p>
-<p id="offen">Audienzen Montag bis Freitag ab 9 Uhr</p>
-<div class="row"><a class="btn" href="#buchen">Besuch buchen</a><button class="btn zwei" id="schau" type="button">Ausschau halten</button></div>
-<p id="funk" role="status">Aktuell sichtbar: ein Schwanz.</p>
+<section class="kachel gross dunkel vorhang" id="vorhang">
+<img class="bild" src="/bilder/vorhang.webp" width="1680" height="1270" alt="Ein roter Samtvorhang im Scheinwerferlicht. Unten schaut ein geringelter Katzenschwanz heraus." loading="lazy">
+<div class="t"><h2>Vorhang Pro</h2><p>Jetzt noch geschlossener.</p>
+<div class="knoepfe"><button class="k" id="schau" type="button">Ausschau halten</button><a class="k leer" href="#buchen">Davor stehen</a></div>
+<p id="funk" role="status">Aktuell sichtbar: ein Schwanz.</p></div>
+</section>
+
+<section class="kachel gross" id="karton">
+<picture><source media="(max-width:760px)" srcset="/bilder/karton-hoch.webp"><img class="bild" src="/bilder/karton.webp" alt="Ein brauner Karton, aus dem oben zwei Katzenohren ragen." loading="lazy"></picture>
+<div class="t"><h2>Karton</h2><p>Der Inhalt war teuer. Er nahm die Verpackung.</p></div>
+</section>
+
+<div class="paar" id="zubehoer">
+<section class="kachel dunkel"><img class="bild" src="/bilder/napf.webp" alt="Ein leerer Edelstahlnapf. Eine weiße Pfote liegt am Rand." loading="lazy"><div class="t"><h2>Napf Air</h2><p>Unfassbar leicht. Weil seit elf Minuten leer.</p></div></section>
+<section class="kachel"><img class="bild" src="/bilder/sonne.webp" alt="Eine Katze liegt ausgestreckt in der Sonne auf einem Holzboden, der Kopf ist außerhalb des Bildes." loading="lazy"><div class="t"><h2>Sonnenfleck</h2><p>Bis zu drei Stunden Laufzeit.<sup><a href="#n1">1</a></sup><br>Dann zieht er weiter.</p></div></section>
+<section class="kachel"><img class="bild" src="/bilder/baum.webp" alt="Ein hoher Kratzbaum vor blauem Himmel, oben hängt ein Katzenschwanz herunter." loading="lazy"><div class="t"><h2>Kratzbaum Max</h2><p>Vier Etagen. Gekratzt wird am Sofa.</p></div></section>
+<section class="kachel echt" id="kai"><div class="t"><h2>Kai Uwe</h2><p>Das Original. Kater, König und laut Google eine historische Sehenswürdigkeit.</p></div>
+<figure><img src="/bilder/kai-echt.webp" width="719" height="341" alt="Zwei getigerte Katzen raufen auf einem Fliesenboden. Oben sitzt Kai Uwe." loading="lazy"><b>Der König</b><figcaption>Echtes Foto.<sup><a href="#n2">2</a></sup> Unten im Bild: die Opposition.</figcaption></figure></section>
 </div>
-<svg id="fenster" viewBox="0 0 640 760" role="img" aria-label="Ein Fenster mit zugezogenen roten Samtvorhängen. Darunter hängt ein getigerter Katzenschwanz über das Fensterbrett.">
-<defs>
-<linearGradient id="samt" x1="0" x2="1"><stop offset="0" stop-color="#c41a37"/><stop offset=".55" stop-color="#a5122b"/><stop offset="1" stop-color="#7c0c21"/></linearGradient>
-<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#ffe07a"/><stop offset="1" stop-color="#d99a06"/></linearGradient>
-<clipPath id="innen"><rect x="112" y="72" width="416" height="434"/></clipPath>
-</defs>
-<path d="M96 56h480l24 24v474H96z" fill="#e0a80f"/>
-<g id="laeden"></g>
-<rect x="88" y="48" width="464" height="472" rx="4" fill="#fffdf6"/>
-<rect x="112" y="72" width="416" height="434" fill="#1d0810"/>
-<g clip-path="url(#innen)">
-<g id="augen"><ellipse cx="320" cy="330" rx="74" ry="64" fill="#3a2a22"/><path d="M256 300l8-62 42 34zM384 300l-8-62-42 34z" fill="#3a2a22"/><g fill="#d6e24a"><ellipse cx="297" cy="324" rx="15" ry="12"/><ellipse cx="343" cy="324" rx="15" ry="12"/></g><g fill="#120609"><ellipse cx="297" cy="324" rx="4" ry="11"/><ellipse cx="343" cy="324" rx="4" ry="11"/></g><path d="M314 346h12l-6 7z" fill="#e59a94"/></g>
-<g id="vl"></g><g id="vr"></g>
-<path d="M112 72h416v50q-35 44-69 0-35 44-70 0-34 44-69 0-35 44-69 0-35 44-70 0-34 44-69 0z" fill="#7c0c21"/>
-<path d="M112 122q34 44 69 0 35 44 70 0 34 44 69 0 35 44 69 0 35 44 70 0 34 44 69 0" fill="none" stroke="url(#gold)" stroke-width="9"/>
-</g>
-<path d="M60 506h520v30H60z" fill="#efe6d8"/><path d="M60 536h520l-14 20H74z" fill="#c9bba8"/>
-<g id="krone" transform="translate(140 424)"><path d="M-22 62q0-14 16-14h92q16 0 16 14t-16 20H-6q-16-6-16-20z" fill="#1f4fc4"/><path d="M-22 64q60 16 124 0" stroke="#ffc928" stroke-width="4" fill="none"/><path d="M2 50L-6 4l24 20L40-14l22 38L86 4l-8 46z" fill="url(#gold)"/><path d="M2 50h76v-10H1z" fill="#b57c00"/><g fill="#a5122b"><circle cx="40" cy="32" r="6"/><circle cx="18" cy="34" r="4"/><circle cx="62" cy="34" r="4"/></g><g fill="#ffe07a"><circle cx="-6" cy="2" r="6"/><circle cx="40" cy="-17" r="7"/><circle cx="86" cy="2" r="6"/></g></g>
-<g id="schwanz" fill="none"><path id="sp" d="M318 500c-6 50 28 70 20 112-5 30-36 36-46 14" stroke="#7b6450" stroke-width="36"/><path d="M318 500c-6 50 28 70 20 112-5 30-36 36-46 14" stroke="#3a2a22" stroke-width="36" stroke-dasharray="13 17" stroke-dashoffset="-14"/><path d="M322 640c-14 4-25-2-30-14" stroke="#241510" stroke-width="37" stroke-linecap="round"/></g>
-<g id="topf"><path d="M478 452c-4-30-34-34-40-54 24 0 38 14 40 34 0-34 8-50 28-58 2 30-20 40-24 78z" fill="#2f8a4a"/><g fill="#fffdf6"><circle cx="472" cy="390" r="12"/><circle cx="488" cy="382" r="12"/><circle cx="494" cy="398" r="12"/><circle cx="478" cy="404" r="12"/></g><circle cx="483" cy="394" r="8" fill="#ffc928"/><path d="M444 450h70l-10 56h-50z" fill="#d2603a"/><path d="M490 450h24l-10 56h-18z" fill="#a94624"/><path d="M438 444h82v14h-82z" fill="#e27a52"/></g>
-<g id="pfote"><path d="M352 470h60v30h-60z" fill="#7b6450"/><path d="M366 470h9v30h-9zM386 470h9v30h-9z" fill="#3a2a22"/><rect x="402" y="466" width="42" height="38" rx="19" fill="#fff"/><path d="M430 476h9M432 485h10M430 494h9" stroke="#cbbfb5" stroke-width="2.5"/></g>
-<g transform="translate(320 720)"><ellipse rx="150" ry="28" fill="#fffdf6"/><text text-anchor="middle" y="10" font-family="Grenze,serif" font-weight="700" font-size="32" fill="#2b0d16">Du stehst hier</text></g>
-</svg>
-</div></header>
 
-<section class="band fakten" aria-label="Zahlen"><div class="in">
-<p><b>4,2</b>Sterne bei Google, aus 5 Rezensionen. Am fehlenden Rest arbeitet niemand.</p>
-<p><b>277</b>Kundeninteraktionen laut Google. Kai erinnert sich an keine.</p>
-<p><b>0 €</b>Eintritt. Es gibt nämlich keinen Eintritt.</p>
-<p><b>1</b>Barriere auf dem ganzen Gelände: die Haustür.</p>
-</div></section>
+<section class="ab"><div class="in">
+<h2>Technische Daten</h2><p class="vor">Alles, was man über einen König wissen muss, den man nicht zu sehen bekommt.</p>
+<div class="zahlen">
+<p><b>16 h</b><span>Schlaf am Tag. Aufgeladen wird überall, wo es warm ist.<sup><a href="#n3">3</a></sup></span></p>
+<p><b>4,2</b><span>Sterne bei Google aus fünf Rezensionen.<sup><a href="#n4">4</a></sup></span></p>
+<p><b>277</b><span>Kundeninteraktionen. Er erinnert sich an keine.<sup><a href="#n4">4</a></sup></span></p>
+<p><b>0 €</b><span>Eintritt. Es gibt nämlich keinen Eintritt.</span></p>
+</div></div></section>
 
-<section class="band buch" id="buchen"><div class="in">
-<div class="kopf"><h2>Besichtigung buchen</h2><p>Such dir einen Platz auf dem Gehweg aus. Der König weiß von nichts und wird auch nicht informiert.</p></div>
-<div class="zwei-sp">
+<section class="ab hellab" id="buchen"><div class="in">
+<h2>Such dir deinen Platz auf dem Gehweg aus.</h2><p class="vor">Die Buchung ist ein Spaß. Kai erfährt davon nichts, und die Haustür bleibt zu.</p>
+<div class="zwei">
 <form id="f" autocomplete="off">
-<fieldset><legend>Welcher Besuch?</legend><div class="opt" id="arten"></div></fieldset>
-<fieldset><legend>An welchem Tag?</legend><div class="chips" id="tage"></div></fieldset>
-<fieldset><legend>Um wie viel Uhr?</legend><div class="chips" id="zeiten"></div></fieldset>
-<div class="felder"><div><label class="lab" for="name">Dein Name</label><input id="name" maxlength="40" required placeholder="Für die Gästeliste"></div><div><label class="lab" for="anzahl">Personen</label><select id="anzahl"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
-<label class="ok" for="ok"><input type="checkbox" id="ok" required><span>Ich habe verstanden, dass ich draußen stehe, vermutlich keine Katze sehe und trotzdem zufrieden nach Hause gehe.</span></label>
-<div><button class="btn" type="submit">Audienz beantragen</button></div>
-<p><small>Die Buchung bleibt auf deinem Gerät. Niemand bekommt sie zugeschickt, auch Kai nicht.</small></p>
+<fieldset><legend>Besuch. <span>Was passt zu dir?</span></legend><div class="opt" id="arten"></div></fieldset>
+<fieldset><legend>Tag. <span>Wann hast du nichts Besseres vor?</span></legend><div class="chips" id="tage"></div></fieldset>
+<fieldset><legend>Uhrzeit. <span>Mittags schläft er.</span></legend><div class="chips" id="zeiten"></div></fieldset>
+<fieldset><legend>Gäste. <span>Wer schaut mit?</span></legend><div class="felder"><label class="feld" for="name">Dein Name<input id="name" maxlength="40" required></label><label class="feld" for="anzahl">Personen<select id="anzahl"><option>1</option><option>2</option><option>3</option><option>4</option></select></label></div></fieldset>
+<label class="ok" for="ok"><input type="checkbox" id="ok" required><span>Ich stehe draußen, sehe vermutlich keine Katze und gehe trotzdem zufrieden nach Hause. Die <a href="/besuchsregeln/">Besuchsregeln</a> kenne ich.</span></label>
+<div><button class="k" type="submit">Audienz beantragen</button><p class="klein" style="margin-top:14px">Deine Eingaben bleiben in deinem Browser und werden nicht übertragen.</p></div>
 </form>
-<div class="karte">
-<div class="ticket" id="ticket"><div class="oben"><p>Einlasskarte ohne Einlass</p><h3>Kai der König</h3></div><div id="stempel" hidden>Genehmigt</div>
-<dl><dt>Besuch</dt><dd id="t-art"></dd><dt>Termin</dt><dd id="t-zeit"></dd><dt>Gast</dt><dd id="t-gast"></dd><dt>Platz</dt><dd id="t-platz"></dd><dt>Aussicht</dt><dd id="t-sicht"></dd><dt>Nummer</dt><dd id="t-nr"></dd></dl></div>
-<div id="nach" hidden><p id="t-text" role="status"></p><div class="row"><button class="btn zwei" type="button" id="ics">In den Kalender</button><button class="btn zwei" type="button" id="kopie">Einladung kopieren</button></div></div>
-</div>
-</div>
-</div></section>
+<div class="karte"><div class="pass" id="pass"><div class="oben">Kai der König</div>
+<dl><dt>Besuch</dt><dd id="t-art"></dd><dt>Termin</dt><dd id="t-zeit"></dd><dt>Gast</dt><dd id="t-gast"></dd><dt>Platz</dt><dd id="t-platz"></dd><dt>Aussicht</dt><dd id="t-sicht"></dd><dt>Preis</dt><dd>0 €</dd></dl>
+<p class="fuss" id="t-nr" role="status"></p></div>
+<div id="nach" hidden><button class="k" type="button" id="ics">In den Kalender</button><button class="k leer" type="button" id="kopie">Einladung kopieren</button></div></div>
+</div></div></section>
 
-<section class="band koenig" id="koenig"><div class="in">
-<div class="zwei-sp">
-<figure><img src="archivfoto.jpg" width="719" height="341" alt="Zwei getigerte Katzen mit weißen Pfoten raufen auf einem Fliesenboden."><figcaption>Seltene Innenaufnahme vom Hof. Eine der beiden Katzen ist der König. Die andere sieht das anders.</figcaption></figure>
-<div class="t"><h2>Bürgerlich: Kai Uwe</h2><p>König wurde Kai Uwe durch einen Eintrag bei Google Maps. Widerspruch kam bisher von niemandem, und damit war die Krönung durch.</p><p>Seitdem gilt er als historische Sehenswürdigkeit. Historisch ist vor allem der Blick, mit dem er einen halb vollen Napf ansieht.</p></div>
+<section class="ab" id="fragen"><div class="in">
+<h2>Häufige Fragen</h2><div style="margin-top:36px">
+<details class="f" open><summary>Sehe ich den König wirklich?</summary><p>Sehr wahrscheinlich nein. Du siehst ein Haus. In dem Haus ist eine Katze. Das muss reichen.</p></details>
+<details class="f"><summary>Kann ich reinkommen?</summary><p>Nein. Auch mit Termin, Karte und guter Begründung bleibt es beim Gehweg.</p></details>
+<details class="f"><summary>Darf ich klingeln?</summary><p>Bitte nicht. Kai wohnt in einem normalen Wohnhaus mit Menschen und Nachbarn, und die Klingel weckt ihn.</p></details>
+<details class="f"><summary>Was passiert bei Regen?</summary><p>Du wirst nass. Der König liegt auf der Heizung und wünscht gute Heimreise.</p></details>
+<details class="f"><summary>Kann ich stornieren?</summary><p>Jederzeit und ohne Gebühr. Er merkt es nicht.</p></details>
+</div></div></section>
+
+<section class="ab hellab post" id="newsletter"><div class="in">
+<h2>Post vom Hof</h2><p class="vor">Der Newsletter über einen Kater, der nichts davon weiß. Erscheint, wenn etwas passiert, also selten.</p>
+<form name="newsletter" id="nl" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="nachname">
+<input type="hidden" name="form-name" value="newsletter">
+<p class="falle" aria-hidden="true"><label>Bitte leer lassen <input name="nachname" tabindex="-1" autocomplete="off"></label></p>
+<div class="zeile"><label class="feld" for="email">E-Mail-Adresse<input type="email" id="email" name="email" autocomplete="email" maxlength="120" required></label><button class="k" type="submit" id="nl-knopf">Anmelden</button></div>
+<label class="ok" for="einwilligung"><input type="checkbox" id="einwilligung" name="einwilligung" value="Ja, Newsletter per E-Mail, Textstand 02.01.2027" required><span>Ja, schickt mir den Newsletter per E-Mail. Ich kann das jederzeit widerrufen, zum Beispiel mit einer kurzen Antwort auf eine Ausgabe. Mehr dazu im <a href="/datenschutz/#newsletter">Datenschutz</a>.</span></label>
+<p class="klein">Zuerst bekommst du eine E-Mail, in der du die Anmeldung bestätigst. Ohne Bestätigung kommt keine weitere Post.</p>
+<p class="hinweis" id="nl-info" role="status" hidden></p>
+</form></div></section>
+</main>
+<footer><div class="in"><ol><li id="n1">Laufzeit abhängig von Jahreszeit, Bewölkung und der Frage, ob jemand den Rollladen anfasst.</li>
+<li id="n2">Die übrigen Katzenbilder sind mit KI erstellt (Canva). Der echte König war zu keinem Studiotermin bereit.</li>
+<li id="n3">Geschätzt. Der Hof führt keine Zeiterfassung.</li>
+<li id="n4">Laut Google-Unternehmensprofil, Stand 2. Januar 2027.</li></ol>
+<div class="sp">
+<div><h3>Entdecken</h3><a href="/#vorhang">Vorhang Pro</a><a href="/#karton">Karton</a><a href="/#zubehoer">Zubehör</a><a href="/#kai">Kai Uwe</a></div>
+<div><h3>Besuch</h3><a href="/#buchen">Termin aussuchen</a><a href="/besuchsregeln/">Besuchsregeln</a><a href="/#fragen">Häufige Fragen</a><a href="/#newsletter">Newsletter</a></div>
+<div><h3>Rechtliches</h3><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/nutzungshinweise/">Nutzungshinweise</a><a href="/barrierefreiheit/">Barrierefreiheit</a></div>
 </div>
-<div class="tag"><h3>Ein Tag bei Hofe</h3><div id="tagesplan"></div><p><small>Geschätzt. Der Hof führt keine Zeiterfassung.</small></p></div>
-</div></section>
-
-<section class="band regeln" id="ordnung"><div class="in">
-<h2>Hausordnung für draußen</h2>
-<ol>
-<li>Besucher bleiben auf dem öffentlichen Gehweg. Garten, Hof und Fensterbrett gehören zum Königreich.</li>
-<li>Bitte nicht klingeln. Die Tür öffnet ein Mensch, und der ist für die Besichtigung nicht zuständig.</li>
-<li>Der Ruf „Miez, miez“ ist bei Hofe unüblich. Er heißt Kai Uwe.</li>
-<li>Futter bleibt in der Tasche. Der König hat bereits gegessen, auch wenn er das bestreitet.</li>
-<li>Bewegt sich der Vorhang, darf leise genickt werden. Applaus weckt ihn.</li>
-<li>Fotografiert wird der Himmel, der Baum oder die eigene Enttäuschung. Fenster und Nachbarn bleiben aus dem Bild.</li>
-</ol>
-</div></section>
-
-<section class="band fragen" id="fragen"><div class="in">
-<h2>Häufige Fragen</h2>
-<div class="g">
-<div><h3>Sehe ich den König wirklich?</h3><p>Sehr wahrscheinlich nein. Du siehst ein Haus. In dem Haus ist eine Katze. Das muss reichen.</p></div>
-<div><h3>Kann ich reinkommen?</h3><p>Nein. Auch mit Termin, Karte und guter Begründung bleibt es beim Gehweg.</p></div>
-<div><h3>Was passiert bei Regen?</h3><p>Du wirst nass. Der König liegt auf der Heizung und wünscht gute Heimreise.</p></div>
-<div><h3>Kann ich stornieren?</h3><p>Jederzeit und ohne Gebühr. Er merkt es nicht.</p></div>
-</div>
-</div></section>
-
-<footer class="band"><div class="in">
-<h2>Im Ernst, kurz</h2>
-<p>Diese Seite ist ein Spaß. Kai Uwe ist eine echte Katze und wohnt in einem ganz normalen Wohnhaus mit Menschen und Nachbarn. Bitte nicht klingeln, nicht in Fenster schauen und das Grundstück nicht betreten.</p>
-<p>Private Seite, niemand verdient daran. Deine Buchung wird an niemanden geschickt. Zahlen von Google: Stand 2. Januar 2027.</p>
-<p><a href="#buchen">Doch noch einen Gehwegplatz buchen</a></p>
+<p class="ende">© 2027 Kai der König. Alle Rechte beim Kater. Private Spaßseite, ohne Verbindung zu einem Technikhersteller.</p>
 </div></footer>
-
-<script>
-{
-const $=i=>document.getElementById(i);
-// Hier anpassen: Besuchsarten, Uhrzeiten, Schließzeit
-const SCHLUSS=18;
-const ARTEN=[
- ['Gehwegblick','10 Minuten stehen und hoffen. 0 €','Gehweg, erste Reihe','Vorhang, geschlossen'],
- ['Andere Straßenseite','20 Minuten mit Abstand und Würde. 0 €','Gegenüber, Stehplatz','Vorhang, aber kleiner'],
- ['Staatsbesuch','30 Minuten mit Verbeugung in Richtung Fassade. 0 €','Gehweg, mit Knicks','Hauswand, feierlich']];
-const ZEITEN=[['09:00'],['09:30','Fellpflege'],['10:00'],['11:00'],['12:00','Mittagsschlaf'],['13:00','Mittagsschlaf'],['14:00','Mittagsschlaf'],['15:00','Nickerchen'],['16:00'],['17:00']];
-const TAG=[['Schlafen',16],['Aus dem Fenster schauen',3],['Fell pflegen',2.5],['Vor dem Napf warten',1.5],['Regieren',1]];
-
-// Fenster zeichnen
-const laden=x=>`<rect x="${x}" y="48" width="74" height="472" rx="4" fill="#1f4fc4"/><rect x="${x+9}" y="60" width="56" height="448" fill="#163b96"/>`+Array.from({length:18},(_,i)=>`<path d="M${x+9} ${62+i*25}h56v15h-56z" fill="#3a69de"/>`).join('');
-$('laeden').innerHTML=laden(8)+laden(558);
-const falten=(x,n,b)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*b} 72h${b+1}v425q${-b/2} 14 ${-b-1} 0z" fill="url(#samt)"/>`).join('');
-$('vl').innerHTML=falten(112,5,40.5);
-$('vr').innerHTML=falten(325.5,5,40.5);
-$('tagesplan').innerHTML=TAG.map(([t,h])=>`<div class="z"><span>${t}</span><i style="--w:${h/16*82}%">${String(h).replace('.',',')} h</i></div>`).join('');
-
-// Ausschau halten
-const SZENEN=[
- ['wind','Der Vorhang hat sich bewegt. Könnte Wind gewesen sein.',1900],
- ['blick','Augenkontakt! Er hat dich gesehen und war nicht beeindruckt.',3200],
- ['peitsche','Der Schwanz zuckt. Der König findet, du stehst zu nah.',2600],
- ['tatze','Der Blumentopf ist unten. Bei Hofe gilt das als Begrüßung.',3000],
- ['','Nichts. Zehn Minuten Fassade. Sehr schöne Fassade.',1200]];
-let nr=0;
-$('schau').onclick=()=>{
- const [k,t,ms]=SZENEN[nr++%SZENEN.length],f=$('fenster');
- f.setAttribute('class',k);$('funk').textContent=t;$('schau').disabled=true;
- setTimeout(()=>{f.setAttribute('class','');$('schau').disabled=false},ms);
-};
-
-// Öffnungsstatus
-const frei=d=>d.getDay()%6===0?'Wochenende':d.getMonth()===0&&d.getDate()===6?'Empfang der drei anderen Könige':'';
-const jetzt=new Date(),WT=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-{
- const h=jetzt.getHours();
- if(!frei(jetzt)&&h>=9&&h<SCHLUSS)$('offen').textContent=`Gerade geöffnet, also von außen. Bis ${SCHLUSS} Uhr`;
- else{const d=new Date(jetzt);if(frei(d)||h>=SCHLUSS)do d.setDate(d.getDate()+1);while(frei(d));
-  $('offen').textContent=d.toDateString()===jetzt.toDateString()?'Geschlossen. Öffnet heute um 9 Uhr':`Geschlossen. Öffnet ${WT[d.getDay()]} um 9 Uhr`}
-}
-
-// Buchung
-const wahl=(n,v,inh,an,aus)=>`<label class="w"><input type="radio" name="${n}" id="${n}-${v}" value="${v}"${an?' checked':''}${aus?' disabled':''}><span>${inh}</span></label>`;
-$('arten').innerHTML=ARTEN.map((a,i)=>wahl('art',i,`<b>${a[0]}</b><small>${a[1]}</small>`,!i)).join('');
-const tage=[];
-for(let d=new Date(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate()+1);tage.length<10;d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1))if(d.getDay()%6)tage.push(d);
-const erster=tage.findIndex(d=>!frei(d));
-$('tage').innerHTML=tage.map((d,i)=>wahl('tag',i,`<b>${WT[d.getDay()].slice(0,2)}, ${d.getDate()}.${d.getMonth()+1}.</b><small>${frei(d)||'frei'}</small>`,i===erster,frei(d))).join('');
-$('zeiten').innerHTML=ZEITEN.map(([z,g],i)=>wahl('zeit',i,`<b>${z}</b><small>${g||'frei'}</small>`,!i,g)).join('');
-const wert=n=>+document.querySelector(`input[name=${n}]:checked`).value;
-let nummer='';
-const stand=()=>{const a=ARTEN[wert('art')],d=tage[wert('tag')],z=ZEITEN[wert('zeit')][0],p=+$('anzahl').value,name=$('name').value.trim();
- return{a,d,z,p,name,wann:`${WT[d.getDay()]}, ${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}, ${z} Uhr`}};
-const malen=()=>{const s=stand();
- $('t-art').textContent=s.a[0];$('t-zeit').textContent=s.wann;
- $('t-gast').textContent=(s.name||'noch unbekannt')+(s.p>1?` und ${s.p-1} weitere${s.p===2?' Person':' Personen'}`:'');
- $('t-platz').textContent=s.a[2];$('t-sicht').textContent=s.a[3];
- $('t-nr').textContent=nummer||'kommt nach Genehmigung';
- $('stempel').hidden=$('nach').hidden=!nummer};
-$('f').addEventListener('input',()=>{nummer='';malen()});
-$('f').addEventListener('submit',e=>{e.preventDefault();if(!stand().name){$('name').value='';$('name').reportValidity();return}
- nummer='KU-'+String(Math.floor(1000+Math.random()*9000));malen();
- $('t-text').textContent=`Genehmigt. Bitte pünktlich um ${stand().z} Uhr draußen stehen und draußen bleiben.`;
- $('kopie').textContent='Einladung kopieren';
- $('ticket').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-$('kopie').onclick=async()=>{const s=stand();
- const t=`Ich habe eine Audienz bei Kai dem König. ${s.wann}, ${s.a[0]}, Karte ${nummer}. Sehen werden wir nichts. Kommst du mit?`+(top===self?' '+location.href.split('#')[0]:'');
- try{await navigator.clipboard.writeText(t);$('kopie').textContent='Kopiert'}catch{$('t-text').textContent=t}};
-// Kalenderdatei: nur auf der echten Website, eingebettete Vorschauen sperren Downloads
-if(top!==self)$('ics').hidden=true;
-$('ics').onclick=()=>{const s=stand(),[h,m]=s.z.split(':'),q=n=>String(n).padStart(2,'0');
- const tag=`${s.d.getFullYear()}${q(s.d.getMonth()+1)}${q(s.d.getDate())}T`,dauer=[10,20,30][wert('art')];
- const stempel=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
- const t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kai der Koenig//Audienz//DE','BEGIN:VEVENT',`UID:${nummer}-${stempel}@kai-der-koenig`,`DTSTAMP:${stempel}`,`DTSTART:${tag}${h}${m}00`,`DTEND:${tag}${h}${q(+m+dauer)}00`,'SUMMARY:Audienz bei Kai dem König (draußen)',`DESCRIPTION:Karte ${nummer}. Auf dem Gehweg bleiben\\, nicht klingeln.`,'LOCATION:Draußen','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');
- a.href=u;a.download='audienz-kai-der-koenig.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
-
-// Eingaben behalten, wenn die Seite neu veröffentlicht wird
-const hot=self.claude?.hot;
-const start=d=>{if(d?.r){for(const i of d.r){const e=$(i);if(e&&!e.disabled)e.checked=true}$('name').value=d.name;$('anzahl').value=d.p;$('ok').checked=d.ok;nummer=d.nummer||''}malen()};
-hot?.snapshot?.(()=>({r:[...document.querySelectorAll('input[type=radio]:checked')].map(e=>e.id),name:$('name').value,p:$('anzahl').value,ok:$('ok').checked,nummer}));
-malen();
-hot?.ready?hot.ready(start):start(hot?.data);
-}
-</script>
+<script src="/kai.js"></script>
 </body>
 </html>

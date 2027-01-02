@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kai-der-koenig.netlify.app/sitemap.xml
