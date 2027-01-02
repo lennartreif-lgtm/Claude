@@ -1,6 +1,6 @@
 [provokation] Halt deine Fresse mit „Bekommst du noch, Bruder.“
 [provokation] Geld leihen und mir nach vier Monaten sagen, ich soll chillen.
-[provokation] Bruder bin ich für dich nur, solange ich zahle. Charakter im Dispo, Ehre auf Raten, du Klarna-König.
+[provokation] Charakter im Dispo, Ehre auf Raten, du Klarna-König.
 [provokation] Folg mir, wenn du die Wahrheit verträgst.
 [staunen] Sieben von zehn Leuten ist Nachfragen unangenehm, weil keiner über Geld reden will.
 [provokation] Aber schulde ich dir drei Euro, kommt sofort die PayPal-Anfrage.

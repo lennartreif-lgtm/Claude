@@ -79,7 +79,7 @@ Nutzer: „cleanere Übergänge, die den Zuschauer zum Bleiben fesseln“. Alles
 |---|---|---|
 | wende | Der Schein dreht sich um und ist ein Kalenderblatt | geliehen, Zeit vergeht |
 | linse | Fahrt ins Brillenglas, das Glas wird zum Bild | so sieht er dich |
-| auszug | Aus dem Schlitz des Automaten kommt die nächste Szene als Kontoauszug | Minus |
+| auszug | Aus dem Schlitz des Automaten kommt die nächste Szene als Kontoauszug | Minus. Code in filme/geld22.py, Commit 7487166 |
 | iris | Die Szene schrumpft auf das Profilbild, ein Gegenstand fliegt in ein Feld des Profils | vor dem Folg-Satz |
 | teilung | Das Profilbild teilt sich in zehn Köpfe | Zahl |
 | sammeln | Zehn Köpfe laufen in die drei Punkte einer Sprechblase | keiner redet |

@@ -16,13 +16,10 @@ papier(.02,'Schein in der Hand',-17,.1); schlag(a(0,2),'Fresse',-9); plopp(a(0,4
 # 2 Kalender
 t=T['wende']; d=D['wende']; leise(t+.05,'beide gehen zur Seite',-13,(0.,.4)); wusch(t+.25,'Schein dreht sich',-12,(-.1,.2)); papier(t+.52*d,'wird zum Kalender',-11); plopp(t+.9*d,'hängt am Nagel',-16)
 for i,z in enumerate(f.BL): papier(z-.02,f'Blatt {i+1} fällt',-11+i*.7,(-.3,.3)[i%2])
-schlag(a(1,5)+.02,'vier',-10,48,.6); leise(f.CH,'Kalender fällt',-12,(0.,0.)); plopp(f.CH+.3,'er kommt hoch',-16); syn(a(1,10)+.08,'Brille sitzt',-9,'klatscher',raum=.08); schlag(a(1,10)+.02,'chillen',-9,44,.7)
-# 3 Automat
+schlag(a(1,0)+.02,'Geld',-9,46,.5); schlag(a(1,1)+.02,'leihen',-9,42,.6); schlag(a(1,8)+.02,'ich',-11,50,.35); schlag(a(1,9)+.02,'soll',-10,48,.35); leise(f.CH,'Kalender fällt',-12,(0.,0.)); plopp(f.CH+.3,'er kommt hoch',-16); syn(a(1,10)+.08,'Brille sitzt',-9,'klatscher',raum=.08); schlag(a(1,10)+.02,'chillen',-9,44,.7)
 t=T['linse']; wusch(t+.04,'Fahrt ins Brillenglas',-9,(0.,0.)); schlag(E['linse']-.18,'angekommen',-13,40,.6)
-for i,z in enumerate(f.NO): syn(z,f'Automat zahlt {i+1}',-16,'ticks',-.3,args={'n':6,'dt':.04}); papier(z+.5,f'Schein {i+1} in der Hand',-13,.2)
-schlag(a(2,8)+.02,'zahle',-10,46,.6); t=T['auszug']; syn(t,'Auszug wird gedruckt',-12,'ticks',-.2,args={'n':11,'dt':.04,'f':1500}); wusch(t+.34*D['auszug'],'Auszug füllt das Bild',-11,(-.3,0.)); schlag(E['auszug']-.08,'Minus',-8,38,1.)
 # 4 Dispo, Raten, König
-syn(f.DD+.03,'Zahl läuft',-17,'ticks',args={'n':9,'dt':.055}); schlag(a(2,14)+.02,'Raten',-9,46,.6); syn(a(2,14)+.12,'Bon wird gedruckt',-15,'ticks',.3,args={'n':8,'dt':.042,'f':1700}); syn(f.KO-.01,'Krone sitzt',-8,'metall',args={'f0':1900,'aus':.45},raum=.15); schlag(f.KO+.06,'König',-8,46,.7)
+syn(f.DD+.03,'Zahl läuft',-17,'ticks',args={'n':9,'dt':.055}); schlag(a(2,5)+.02,'Raten',-9,46,.6); syn(a(2,5)+.12,'Bon wird gedruckt',-15,'ticks',.3,args={'n':8,'dt':.042,'f':1700}); syn(f.KO-.01,'Krone sitzt',-8,'metall',args={'f0':1900,'aus':.45},raum=.15); schlag(f.KO+.06,'König',-8,46,.7)
 # 5 Folgen
 t=T['krone']; wusch(t+.04,'dunkle Welt schrumpft',-11,(0.,-.2)); leise(t+.2,'Krone fliegt',-14,(0.,.5)); syn(E['krone']-.10,'Krone im Feld',-15,'metall',.5,args={'f0':2300,'aus':.25}); tipp(f.TIPP,'Tippen auf Folgen'); syn(f.TIPP+.1,'gefolgt',-16,'pling',raum=.1); g(a(3,0)+.32,'Pfeil zeichnet sich',-13,probe='46629',start=.05,dur=.4,weg=.06,pan=[.1,.5])
 # 6 sieben von zehn

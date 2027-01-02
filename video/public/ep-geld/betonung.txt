@@ -1,7 +1,7 @@
 # *Wort* = Kern des Sinnschritts (genau einer), _Wort_ = zweiter Akzent, ~Wort~ = darf nicht herausstechen, | = Sinnschritt. Eine Zeile je Zeile in sprechtext.txt
 Halt deine *Fresse* ~mit~ | „_Bekommst_ ~du~ *noch,* _Bruder.“_
-*Geld* _leihen_ | ~und~ ~mir~ nach *vier* _Monaten_ ~sagen,~ | ~ich~ soll *chillen.*
-*Bruder* bin ~ich~ ~für~ ~dich~ nur, | solange ~ich~ *zahle.* | Charakter im *Dispo,* | Ehre auf *Raten,* | ~du~ *Klarna-König.*
+*Geld* _leihen_ | ~und~ ~mir~ ~nach~ vier Monaten ~sagen,~ _ich_ _soll_ *chillen.*
+Charakter im *Dispo,* | Ehre auf *Raten,* | ~du~ *Klarna-König.*
 *Folg* ~mir,~ | wenn ~du~ die *Wahrheit* verträgst.
 *Sieben* ~von~ _zehn_ Leuten | ~ist~ *Nachfragen* _unangenehm,_ | weil *keiner* ~über~ _Geld_ reden ~will.~
 Aber schulde *ich* ~dir~ _drei_ Euro, | kommt *sofort* ~die~ _PayPal-Anfrage._

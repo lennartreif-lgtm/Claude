@@ -1,9 +1,9 @@
 Halt deine Fresse mit: Bekommst du noch, Bruder!
-Geld leihen... und mir nach VIER Monaten sagen, ich soll chillen!
+GELD LEIHEN! Und mir nach vier Monaten sagen: ICH SOLL CHILLEN!
 
-Bruder bin ich für dich nur, solange ich zahle. Charakter im Dispo! Ehre auf Raten! Du Klarna-König.
+Charakter im Dispo! Ehre auf Raten! Du Klarna-König!
+Folg mir, wenn du die WAHRHEIT verträgst!
 
-Folg mir, wenn du die Wahrheit verträgst.
 Sieben von zehn Leuten ist Nachfragen unangenehm, weil keiner über Geld reden will.
 
 Aber schulde ICH dir drei Euro... kommt sofort die PayPal-Anfrage!
@@ -13,26 +13,12 @@ Und meine fünfzig? Da hoffst du, dass mir unsere Freundschaft mehr wert ist, un
 Einfach peinlich!
 Schick das der Person, der du schon lange sagen willst:
 
-> 0 > Ach komm, ehrlich. Halt deine Fresse, mit: Bekommst du noch, Bruder.
-> 0 > Ehrlich, ich kann das nicht mehr hören. Halt deine Fresse, mit: Bekommst du noch, Bruder.
-> 1 > Das muss man sich mal geben. Geld leihen, und mir nach vier Monaten sagen, ich soll: chillen!
-> 1 > Weißt du, was du machst? Geld leihen, und mir nach vier Monaten sagen, ich soll chillen.
-> 2.0 > Ich hab dich durchschaut. Bruder... bin ich für dich nur, solange ich zahle!
-> 2.0 > Sei ehrlich. Bruder bin ich für dich nur, solange ich zahle.
-> 2.1 > Ich sag dir, was du hast. Charakter im Dispo! Ehre auf Raten! Du Klarna-König!
-> 2.1 > Weißt du, was das ist? Charakter im Dispo, Ehre auf Raten, du Klarna-König.
-> 4 > Und weißt du, was das Schlimme ist? Sieben! Von zehn Leuten, ist Nachfragen unangenehm. Weil KEINER über Geld reden will.
-> 5 > Du schuldest mir fünfzig. Aber schulde ICH dir drei Euro, kommt SOFORT die PayPal-Anfrage.
-> 5 > Mir ist das unangenehm. Aber schulde ICH dir drei Euro: kommt sofort! Die PayPal-Anfrage.
-> 6 > Deine drei Euro hast du. Und MEINE fünfzig? Da hoffst du, dass mir unsere Freundschaft mehr wert ist, und du das Geld behalten kannst!
-> 6 > Deine drei Euro kriegst du. Und meine fünfzig? Da HOFFST du, dass mir unsere FREUNDSCHAFT mehr wert ist, und du das Geld behalten kannst.
-> 7 > Und das nennst du Freundschaft. Einfach peinlich.
-> 7 > Ganz ehrlich? Einfach: peinlich!
-> 8 > Und jetzt du. Schick das der Person, der du schon LANGE sagen willst:
-> 8 > Also los. Schick das der Person, der du schon lange sagen willst:
-> 1 > Und dann hör ich mir das an. Geld leihen! Und mir nach VIER Monaten sagen, ich soll chillen.
-> 1 > Das ist deine Masche. Geld leihen... und mir nach vier Monaten sagen: ich soll chillen!
-> 5 > Ich soll nicht nachfragen. Aber schulde ICH... dir drei Euro, kommt SOFORT die PayPal-Anfrage!
-> 6.0 > Deine drei Euro hast du sofort zurück. Und MEINE fünfzig?
-> 6.0 > Du kriegst deine drei Euro. Und MEINE? Und MEINE fünfzig?
-> 2.1 > So einer bist du. Charakter im Dispo! Ehre auf Raten! DU Klarna-König!
+> 0 > Mir platzt gleich der Kragen! Halt deine Fresse mit: Bekommst du noch, Bruder!
+> 0 > Jetzt reicht's mir aber! Halt deine Fresse, mit: Bekommst du noch, Bruder!
+> 1 > Was bist du eigentlich für ein Mensch?! Geld leihen! Und mir nach vier Monaten sagen, ich soll chillen!
+> 1 > Das ist so dreist! GELD LEIHEN! Und mir nach vier Monaten sagen: ICH SOLL CHILLEN!
+> 1 > Spinnst du?! Geld leihen, und MIR nach vier Monaten sagen: Ich! Soll! Chillen!
+> 2 > Weißt du, was du bist?! Charakter im Dispo! Ehre auf Raten! Du Klarna-König!
+> 2 > Schäm dich! Charakter im Dispo, Ehre auf Raten, du KLARNA-König!
+> 3 > So, und jetzt alle! Folg mir, wenn du die WAHRHEIT verträgst!
+> 3 > Ich sag's dir ins Gesicht! Folg mir, wenn du die Wahrheit verträgst!
