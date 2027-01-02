@@ -106,7 +106,7 @@ KH=(566,1655-913*.72); ZM=S0/.72
 def exp_(c,t,s):
     kp(c,'exp',t,0,0,s); c.save(); c.scale(s/S0,s/S0); c.drawPath(zg._svg('M 120 560 C 170 500 205 466 240 432 L 302 478 C 276 530 250 590 196 640 C 150 660 110 620 120 560 Z'),pt(R)); q=pt(K,11); q.setStrokeCap(sk.Paint.kRound_Cap); c.drawPath(zg._svg('M 302 478 C 282 540 252 600 196 636'),q); form(c,'M 228 440 L 250 418 L 314 466 L 296 496 Z',RT,9); c.restore()
 def drei(c,t,kleber=True,text=True):
-    v=weich(seg(t,DU-.08,DU+.42)); z=ue._loglin(1,ZM,v); hx,hy=mix(KH[0],490,v),mix(KH[1],1165,v); zb=ue._loglin(1,1.10,v); c.save(); c.translate(hx+72*v,hy); c.scale(zb,zb); c.translate(-KH[0],-KH[1]); ur.ballermann(c,t); c.restore(); c.save(); c.translate(hx,hy); c.scale(z,z); c.translate(-KH[0],-KH[1])
+    v=weich(seg(t,DU-.08,DU+.42)); z=ue._loglin(1,ZM,v); hx,hy=mix(KH[0],490,v),mix(KH[1],1165,v); zb=ue._loglin(1,1.10,v); c.save(); c.translate(hx+72*v,hy-70*v); c.scale(zb,zb); c.translate(-KH[0],-KH[1]); ur.ballermann(c,t); c.restore(); c.save(); c.translate(hx,hy); c.scale(z,z); c.translate(-KH[0],-KH[1])
     sx=math.cos(math.pi*weich(seg(t,DU,DU+.30)))
     if sx>0: 
         if v<=0: typ(c,t)
@@ -215,7 +215,7 @@ def buch(c,t):
         if v>0: ur.deckel(c,'SPANISCH','fließend',R)
         else: ur.deckel(c,' ',' ',R,True); ur.seite(c,True,lambda c:leer(c,-1,0))
         c.restore()
-    c.restore(); b=mix(ur.BB/2,ur.BB,o)*SB; [finger(c,490+s*b,BY+150*SB,s) for s in (-1,1)]
+    c.restore(); b=mix(ur.BB/2*(max(.35,abs(w_)) if f<1 else 1),ur.BB,o)*SB; [finger(c,490+s*b,BY+150*SB,s) for s in (-1,1)]
 KR=a(5,8)-.06
 def krugort(t): d=t-KR; u=aus(seg(d,0,.28)); return mix(560,668,u),mix(BY+120,BY+62,u),.80*u*(1+.07*feder(d-.14,26,8)),-5*math.sin(d*6)*math.exp(-d*3)
 def tresen(c,dy=0):
@@ -256,7 +256,7 @@ def sieben(c,t,text=True,mop=True):
 def funkel(c,x,y,r):
     if r>2: p=sk.Path(); p.moveTo(x,y-r); p.quadTo(x,y,x+r,y); p.quadTo(x,y,x,y+r); p.quadTo(x,y,x-r,y); p.quadTo(x,y,x,y-r); c.drawPath(p,pt(HELL)); c.drawPath(p,pt(K,5))
 # ---------- 8 Das Klo ----------
-KC=(490,1235,1.0); TR=a(7,3)-.02; M1=[(w('WER DAS',470,150),K,a(7,0)+.06),(w('Klo trifft,',740,305,PF,230),R,a(7,2)+.02,1)]; M2=[(w('IST NICHT',520,150),K,a(7,4)),(w('gemeint.',640,305,PF,230),K,a(7,6),1)]
+KC=(490,1235,1.0); TR=a(7,3)-.02; M1=[(w('WER DAS',470,150),K,a(7,0)+.12),(w('Klo trifft,',740,305,PF,230),R,a(7,2)+.02,1)]; M2=[(w('IST NICHT',520,150),K,a(7,4)),(w('gemeint.',640,305,PF,230),K,a(7,6),1)]
 def acht(c,t,text=True):
     c.clear(0xFFE2DACB)
     for i in range(-20,28): c.drawLine(i*180-50,-4000,i*180-50,6000,pt(0xFFCFC6B5,6))
@@ -325,17 +325,17 @@ def kopf(c,t,u):
     q=weich(u); vier(c,t,False,False); satz(c,t,FT,T['kopf']+.02); ue.folgpfeil(c,t,a(3,0)+.30,T['kopf'],start=(790,1500)); r=ue._loglin(PK[2],1420,q); v=weich(seg(u,0,1)); cx,cy=mix(PK[0],W/2,v),mix(PK[1],H/2,v); p=sk.Path(); p.addCircle(cx,cy,r); c.drawPath(p,pt(misch(0xFFDCCFB9,SAND,q))); c.save(); c.clipPath(p,doAntiAlias=True); duzip(c,t,mix(PK[0]+6,H1[0],v),mix(PK[1]+7,H1[1],v),mix(1.294,H1[2],v),seg(t,ZIP,ZIP+.60)); c.restore(); c.drawPath(p,pt(K,12)); satz(c,t,G1)
 def buch_(c,t,u):
     """Die zwei Karten sind zwei Buchseiten: Das Buch klappt zu und heißt Deutsch"""
-    bg=weich(seg(u,.1,.8)); g.raum(c,P); k=pt(SAND); k.setAlphaf(1-bg); c.drawRect(sk.Rect.MakeWH(W,H),k); v=weich(seg(u,.10,1)); x,y,s=kopfort(t); sw=aus(seg(u,.0,1)); hx,hy,hs=mix(x,L1[0],v),mix(y,L1[1],v),mix(s,L1[2],v)
+    bg=weich(seg(u,.1,.8)); g.raum(c,P); k=pt(SAND); k.setAlphaf(1-bg); c.drawRect(sk.Rect.MakeWH(W,H),k); v=weich(seg(u,.10,.76)); x,y,s=kopfort(t)
     # er taucht hinter dem Buch weg und steht dahinter wieder auf
-    kp(c,'misst' if u<.55 else 'liest',t,hx,hy+(700*math.sin(math.pi*seg(u,.1,.86)) if .1<u else 0),hs)
+    kp(c,'misst',t,x,y+900*ein(seg(u,.04,.46)),s) if u<.5 else kp(c,'liest',t,L1[0],L1[1]+1150*(1-aus(seg(u,.66,1))),L1[2])
     tresen(c,420*(1-aus(seg(u,.35,.95)))); th=weich(seg(u,.04,.70)); z=mix(1,SB,v); hw=mix(KB,ur.BB,1); hh=mix((KU-KO_),ur.BH,v); yy=mix((KO_+KU)/2,BY,v); fx=mix(490,490-ur.BB/2*SB,v); m=seg(u,0,.18)
     if m<1:
         for k_,x_ in (('l',82),('r',498)): c.save(); c.translate(0,500*ein(m)); c.saveLayerAlpha(None,round(255*(1-m))); messer(c,x_,t,k_); c.restore(); c.restore()
     c.save(); c.translate(fx,yy); c.scale(z,z*hh/(KU-KO_)); karte_(c,'r',t,4*(1-v),-(KU-KO_)/2); w_=math.cos(math.pi*th); c.save(); c.scale(max(.015,abs(w_)),1)
     if w_>0: karte_(c,'l',t,-KB-4*(1-v),-(KU-KO_)/2)
     else: c.scale(1,(KU-KO_)/ur.BH); ur.deckel(c,'DEUTSCH','Stufe A1',0xFF6B6156)
-    c.restore(); c.restore(); f=sanft(seg(u,.80,.98))
-    if f>0: [(c.save(),c.translate(s_*60*(1-f),0),c.saveLayerAlpha(None,round(255*f)),finger(c,490+s_*ur.BB/2*SB,BY+150*SB,s_),c.restore(),c.restore()) for s_ in (-1,1)]
+    c.restore(); c.restore(); f=sanft(seg(u,.78,.96))
+    if f>0: [(c.save(),c.translate(490+s_*ur.BB/2*SB,0),c.scale(max(.02,f),1),finger(c,0,BY+150*SB,s_),c.restore()) for s_ in (-1,1)] # Finger greifen um die Kante
     satz(c,t,G3,GW); satz(c,t,G4,T['buch']); satz(c,t,I1)
 MW=sk.Path(); MW.moveTo(1420,250); MW.cubicTo(700,190,300,210,-60,330); MW.cubicTo(-420,520,-300,800,60,880); MW.cubicTo(500,930,900,850,1160,960); MW.cubicTo(1500,1130,1380,1480,1020,1560); MW.cubicTo(700,1640,300,1560,-420,1640); MM=sk.PathMeasure(MW,False)
 @functools.lru_cache(1)
