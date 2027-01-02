@@ -46,3 +46,5 @@ Test 3, Ergebnis (Bindungskurve #17, 25,3 h, aus dem Screenshot abgelesen, etwa 
 01.01.2027, #21: Der Nutzer hat die Frage „Männer oder Frauen?“ als Abstimmung gestellt statt als Kommentar. Erster Einsatz. Beim Kommentarwert von #21 mitdenken: Wer abstimmt, schreibt vielleicht nichts mehr. Stimmen beim nächsten Screenshot miterfassen.
 
 | 8 | #21, #22 | Erfolgsprobe (TEXT_CHECKLISTE.md): stolzer Satz, sichtbarer Schaden bei jemand anderem, Angriff bis kurz vor Schluss | über 5.000 Aufrufe nach 48 h, Schnitt mindestens 17 s, geteilt über 17 je 1.000 | offen |
+
+02.01.2027, Test 8, #21 nach 24,0 h: 1.665 Aufrufe, 2,4 geteilt je 1.000 (4), Ziele bisher klar verfehlt (über 5.000 nach 48 h, geteilt über 17). Entscheidung am 03.01. nach 48 h. Die Erfolgsprobe allein reicht demnach wohl nicht.

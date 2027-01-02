@@ -105,3 +105,11 @@ Neue Follower: #18 802 (8,7 je 1.000), #17 173 (2,1), #15 97 (2,0), #16 19 (3,8)
 3. Vermutung, noch nicht bewiesen: Die vier großen Videos haben einen Täter, über den sich viele andere ärgern (Böllerer, übergriffige Männer, Fremdgeher, Fleischesser). Der Zuschauer schickt es gegen jemanden weiter. #9, #10 und #11 treffen vor allem den Zuschauer selbst. #21 (Freund, der in der Beziehung verschwindet) prüft das.
 4. #17 bekam am 30. und 31.12. noch einmal rund 10.000 Aufrufe am Tag, vier Tage nach dem Hochladen (aus der Kurve abgelesen). #19 und #20 hatten am 31.12. einen kleinen zweiten Anstieg (rund 340 und 430).
 5. #21 nach 0,5 h: 175 Aufrufe, 12,2 s, 12,38 % ganz, 0 Kommentare, 0 geteilt. Zu früh für ein Urteil.
+
+## Tägliche Auswertung, 02.01.2027, 13:10 Uhr
+
+Kanal 1.533 Follower (+221 in 24 h). #22 nach 0,8 h: 175 Aufrufe, 22 Likes, 3 Kommentare, 2 geteilt. #21 nach 24,0 h: 1.665 Aufrufe, je 1.000: 91 Likes, 4,2 Kommentare (7), 2,4 geteilt (4). #16 nach 72,8 h: 5.346, 4,7 Kommentare (25), 23,8 geteilt (127). #15 nach 144,7 h: 57.600, 1,3 Kommentare, 26,2 geteilt.
+
+1. #22 startet etwa wie #16 (216 nach 0,8 h) und #21 (175 nach 0,5 h), deutlich langsamer als #17 (1.246 nach 1,1 h). Für ein Urteil zu früh, drei Kommentare sind Zufall.
+2. #21 wird zehnmal seltener geteilt als #16 und #15 (4 statt rund 40 bei gleicher Quote). Das ist trotz kleiner Zahl kein Zufall. Naheliegend, nicht bewiesen: „Schick das dem Freund, der seit seiner Beziehung verschwunden ist“ ist ein Vorwurf an den Empfänger. Das passt zur Rückmeldung des Nutzers von heute zum Malle-Text (Regel 3f in NIVEAU.md).
+3. Für den nächsten Text: Teilen-Satz als Neckerei. #22 („Schick das der Person, die dir noch Geld schuldet“) ist auch ein Vorwurf und zeigt morgen, ob das allein schon bremst.
