@@ -42,7 +42,7 @@ fig('liest','du',E['buch']-.05,E['kotze'],s=1.45,miene=[[-9,'empoert'],[AUF+.1,'
 WI=a(6,4)-.10; ST=a(6,11)+.03
 AW=[{'t':-9,'a':'glas','dx':10},{'t':WI,'a':'glas','dx':-36,'d':.24},{'t':WI+.24,'a':'glas','dx':60,'d':.26},{'t':WI+.50,'a':'glas','dx':-30,'d':.26},{'t':WI+.78,'a':'glas','dx':20,'d':.4}]
 MS=.80; FS=.82
-fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,7),'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt'}],x=[[-9,-.5]],y=[[-9,.6]])
+fig('putz','putz',T['kotze'],E['eimer'],s=1.2,miene=[[-9,'muede'],[a(6,7),'genervt',.3]],l=AW,links='mopp',sl=MS,dl=[0,0,19],r=[{'t':-9,'a':'haengt','dx':34,'dy':-6}],x=[[-9,-.5]],y=[[-9,.6]])
 fig('sitz','duMalle',T['kotze'],E['eimer'],s=1.5,miene=[[-9,'zu'],[ST+.02,'ertappt',.14]],roll=[[-9,13],[ST,-3,.16],[ST+.3,2,.4]],y=[[-9,.7],[ST,-.1,.18]],x=[[-9,.2]])
 # ---------- 1 Hausregeln ----------
 DX,GX,KY=240,600,738
@@ -61,7 +61,7 @@ def armort(ks,t):
 def regeln(c,x,y,s=1.,dr=0.,sy=1.,nass=0.):
     """Zettel mit den Hausregeln, Oberkante Mitte im Ursprung, 170 x 215"""
     c.save(); c.translate(x,y); c.rotate(dr); c.scale(s,s*sy); r=sk.Rect.MakeLTRB(-85,-12,85,203); c.drawRect(r,pt(misch(HELL,ur.GOLD,nass*.7))); c.drawRect(r,pt(K,6)); c.drawPath(passt('REGELN',118,0,26).path,pt(R)); c.drawPath(passt('für Gäste',104,0,60,f=PF).path,pt(K))
-    for i in range(3): c.drawPath(wort(f'{i+1}.',20,-62,98+i*34,0).path,pt(K)); c.drawPath(wort('Benimm dich',20,-38,98+i*34,0).path,pt(K))
+    for i in range(3): c.drawPath(wort(f'{i+1}.',18,-64,98+i*34,0).path,pt(K)); c.drawPath(wort('Benimm dich',18,-42,98+i*34,0).path,pt(K))
     c.restore()
 def gastvorn(c,t): kp(c,'gast0',t,GX,KY,.9)
 def dusteht(c,t): kp(c,'du0',t,DX,KY,.9)
@@ -242,8 +242,9 @@ def sitzt(c,t):
     for s in (-1,1):
         k=x+s*88; form(c,f'M {k-50} 1470 C {k-54} 1408 {k+54} 1408 {k+50} 1470 L {k+34} 1608 L {k-34} 1608 Z',P,11); form(c,f'M {k-41} 1540 L {k-35} 1618 L {k+35} 1618 L {k+41} 1540 Z',HELL,9); c.drawLine(k-39,1562,k+39,1562,pt(R,8)); form(c,f'M {k-58} 1650 C {k-62} 1590 {k+62} 1590 {k+58} 1650 Z',HELL,10); form(c,f'M {k-62} 1630 L {k+62} 1630 L {k+62} 1656 L {k-62} 1656 Z',0xFF6B6156,9); c.drawLine(k-46,1612,k+46,1612,pt(0xFF6B6156,15))
 def wischt(t): return 1-weich(seg(t,WI+.02,WI+.80))
+NEBEL=sk.Paint(Shader=sk.GradientShader.MakeLinear([sk.Point(0,560),sk.Point(0,860)],[P,(P&0xFFFFFF)|0x86000000]))
 def sieben(c,t,text=True,mop=True):
-    v=weich(seg(t,a(6,7)-.10,a(6,7)+.55)); c.save(); z=mix(1,1.22,v); c.translate(mix(232,300,v),1560); c.scale(z,z); c.translate(-232,-1560); c.save(); c.translate(0,60); ur.ballermann(c,t,0); c.restore(); q=wischt(t); c.drawRect(sk.Rect.MakeLTRB(-900,-900,2400,1562),pt(P,Alphaf=.50))
+    v=weich(seg(t,a(6,7)-.10,a(6,7)+.55)); c.save(); z=mix(1,1.14,v); c.translate(mix(232,300,v),1560); c.scale(z,z); c.translate(-232,-1560); c.save(); c.translate(0,60); ur.ballermann(c,t,0); c.restore(); q=wischt(t); c.drawRect(sk.Rect.MakeLTRB(-900,-900,2400,1562),NEBEL)
     c.drawRect(sk.Rect.MakeLTRB(-900,1562,2400,2600),pt(0xFFE6DECF)); c.drawLine(-900,1560,2400,1560,pt(K,8)); sitzt(c,t); q>.02 and ur.pfuetze(c,PF_[0]-60*(1-q),PF_[1]+40,165*q,KOTZ,1)
     if q<.3: [zg._funkel_(c,PF_[0]+i*62-60,PF_[1]+16+(i%2)*34,24*max(0,math.sin(3.1*(t-WI-.55)-i*.7))) for i in range(3) if t>WI+.55] if hasattr(zg,'_funkel_') else [funkel(c,PF_[0]+i*62-60,PF_[1]+16+(i%2)*34,26*max(0,math.sin(3.1*(t-WI-.55)-i*.7))) for i in range(3) if t>WI+.55]
     with platz(c,*EI,.62): ur.eimer(c,w=misch(0xFFCFC6B5,KOTZ,1-q))
@@ -369,7 +370,7 @@ def kotze(c,t,u):
     satz(c,t,J1,99)
 def eimer(c,t,u):
     """Kamera taucht in den Putzeimer, und der ist ein Klo"""
-    q=weich(u); z0=1.22; ex,ey=300+(EI[0]-232)*z0,1560+(EI[1]-232*.62-1560)*z0; gr=ue._loglin(1,5.2,q); cx,cy=mix(ex,KC[0],q),mix(ey,KC[1]+35*KC[2],q); c.save(); c.translate(cx,cy); c.scale(gr,gr); c.translate(-ex,-ey); sieben(c,t); c.restore()
+    q=weich(u); z0=1.14; ex,ey=300+(EI[0]-232)*z0,1560+(EI[1]-232*.62-1560)*z0; gr=ue._loglin(1,5.2,q); cx,cy=mix(ex,KC[0],q),mix(ey,KC[1]+35*KC[2],q); c.save(); c.translate(cx,cy); c.scale(gr,gr); c.translate(-ex,-ey); sieben(c,t); c.restore()
     rx,ry=ue._loglin(130*.62*z0,1500,q),ue._loglin(32*.62*z0,1900,q); p=sk.Path(); p.addOval(sk.Rect.MakeLTRB(cx-rx,cy-ry,cx+rx,cy+ry)); sx,sy=ue._loglin(130*.62*z0/(190*KC[2]),1,q),ue._loglin(32*.62*z0/(205*KC[2]),1,q)
     def drin(c): c.save(); c.translate(cx,cy); c.scale(sx,sy); c.translate(-KC[0],-(KC[1]+35*KC[2])); acht(c,t,False); c.restore()
     ue._in(c,p,drin); c.drawPath(p,pt(K,mix(12,26,q))); satz(c,t,M1)
