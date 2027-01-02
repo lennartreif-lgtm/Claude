@@ -1,0 +1,714 @@
+{
+ "echt": true,
+ "sfx": [
+  {
+   "t": 0.05,
+   "was": "Zettel hochgehalten",
+   "ziel": -13,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": -0.1
+  },
+  {
+   "t": 0.555,
+   "was": "Fresse",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 46
+   }
+  },
+  {
+   "t": 1.01,
+   "was": "Blase",
+   "ziel": -14,
+   "synth": "plopp",
+   "pan": -0.2
+  },
+  {
+   "t": 1.43,
+   "was": "Zettel näher",
+   "ziel": -15,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.1
+  },
+  {
+   "t": 2.931,
+   "was": "Kamera zurück",
+   "ziel": -13,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.2
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 2.989,
+   "was": "Tür knallt zu",
+   "ziel": -6,
+   "synth": "holz",
+   "pan": -0.2,
+   "args": {
+    "f0": 105
+   },
+   "raum": 0.15
+  },
+  {
+   "t": 3.003,
+   "was": "Tür Schlag",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 44
+   }
+  },
+  {
+   "t": 3.105,
+   "was": "vor die Haustür",
+   "ziel": -19,
+   "synth": "plaetschern",
+   "args": {
+    "dur": 3.215,
+    "tief": 1.0
+   },
+   "pan": -0.15
+  },
+  {
+   "t": 3.111,
+   "was": "Zettel fällt",
+   "ziel": -15,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": -0.2
+  },
+  {
+   "t": 3.875,
+   "was": "Ausländer",
+   "ziel": -11,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 48
+   }
+  },
+  {
+   "t": 5.825,
+   "was": "Abschieben",
+   "ziel": -6,
+   "synth": "stempel",
+   "pan": 0.0
+  },
+  {
+   "t": 5.845,
+   "was": "Abschieben Schlag",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 6.32,
+   "was": "Kulisse kippt",
+   "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 6.634,
+   "was": "Menge am Ballermann",
+   "ziel": -20,
+   "probe": "266191",
+   "start": 0.5,
+   "dur": 3.331,
+   "auf": 0.12,
+   "weg": 0.35,
+   "breit": true
+  },
+  {
+   "t": 6.68,
+   "was": "vor die Haustür auf Malle",
+   "ziel": -22,
+   "synth": "plaetschern",
+   "args": {
+    "dur": 2.13,
+    "tief": 1.0
+   },
+   "pan": -0.15
+  },
+  {
+   "t": 6.726,
+   "was": "Kulisse schlägt auf",
+   "ziel": -6,
+   "synth": "plakette",
+   "pan": 0.0,
+   "raum": 0.15
+  },
+  {
+   "t": 6.735,
+   "was": "Boden",
+   "ziel": -7,
+   "synth": "boom",
+   "args": {
+    "dur": 0.9,
+    "f0": 38
+   }
+  },
+  {
+   "t": 7.245,
+   "was": "Hut sitzt",
+   "ziel": -13,
+   "synth": "plopp",
+   "pan": 0.1
+  },
+  {
+   "t": 8.32,
+   "was": "Urlaub",
+   "ziel": -6,
+   "synth": "stempel",
+   "pan": 0.0
+  },
+  {
+   "t": 8.34,
+   "was": "Urlaub Schlag",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 8.67,
+   "was": "dreht sich um",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.0,
+    0.1
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 9.085,
+   "was": "Aufkleber drauf",
+   "ziel": -6,
+   "synth": "klatscher",
+   "pan": 0.0,
+   "raum": 0.1
+  },
+  {
+   "t": 9.235,
+   "was": "Schaden",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 9.665,
+   "was": "Aufkleber wird Profil",
+   "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    -0.2,
+    0.1
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 10.395,
+   "was": "Pfeil zeichnet sich",
+   "ziel": -13,
+   "probe": "46629",
+   "start": 0.05,
+   "dur": 0.4,
+   "weg": 0.06,
+   "pan": [
+    0.1,
+    0.5
+   ]
+  },
+  {
+   "t": 10.66,
+   "was": "Tippen auf Folgen",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": 0.1
+  },
+  {
+   "t": 10.76,
+   "was": "gefolgt",
+   "ziel": -15,
+   "synth": "pling",
+   "pan": 0.0,
+   "raum": 0.1
+  },
+  {
+   "t": 11.81,
+   "was": "Bild geht auf",
+   "ziel": -12,
+   "probe": "402238",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 12.22,
+   "was": "Reißverschluss auf",
+   "ziel": -10,
+   "synth": "ticks",
+   "pan": 0.0,
+   "args": {
+    "n": 15,
+    "dt": 0.027,
+    "f": 1900
+   }
+  },
+  {
+   "t": 12.67,
+   "was": "Schieber fällt",
+   "ziel": -16,
+   "synth": "metall",
+   "pan": 0.1,
+   "args": {
+    "f0": 2400,
+    "aus": 0.2
+   }
+  },
+  {
+   "t": 13.265,
+   "was": "doppelt",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 44
+   }
+  },
+  {
+   "t": 13.495,
+   "was": "deine Karte",
+   "ziel": -13,
+   "probe": "402238",
+   "pan": [
+    -0.3,
+    0.0
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 13.795,
+   "was": "Schuld steigt",
+   "ziel": -17,
+   "synth": "ticks",
+   "pan": -0.2,
+   "args": {
+    "n": 9,
+    "dt": 0.05
+   }
+  },
+  {
+   "t": 14.475,
+   "was": "Alkohol, Schuld weg",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 46
+   }
+  },
+  {
+   "t": 15.01,
+   "was": "seine Karte",
+   "ziel": -13,
+   "probe": "402238",
+   "pan": [
+    0.4,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 16.055,
+   "was": "Schuld läuft voll",
+   "ziel": -14,
+   "synth": "ticks",
+   "pan": 0.3,
+   "args": {
+    "n": 9,
+    "dt": 0.04,
+    "f": 1500
+   }
+  },
+  {
+   "t": 16.115,
+   "was": "Kultur",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 16.445,
+   "was": "Seiten",
+   "ziel": -12,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.0
+  },
+  {
+   "t": 16.804,
+   "was": "Buch klappt zu",
+   "ziel": -7,
+   "synth": "plakette",
+   "pan": 0.0
+  },
+  {
+   "t": 17.73,
+   "was": "Deutsch",
+   "ziel": -10,
+   "synth": "boom",
+   "args": {
+    "dur": 0.5,
+    "f0": 46
+   }
+  },
+  {
+   "t": 18.145,
+   "was": "Buch dreht sich",
+   "ziel": -13,
+   "probe": "402238",
+   "pan": [
+    -0.2,
+    0.2
+   ],
+   "raum": 0.15
+  },
+  {
+   "t": 18.535,
+   "was": "Buch geht auf",
+   "ziel": -10,
+   "probe": "344644",
+   "start": 0.05,
+   "dur": 0.32,
+   "weg": 0.12,
+   "pan": 0.0
+  },
+  {
+   "t": 19.435,
+   "was": "Krug auf den Tisch",
+   "ziel": -7,
+   "synth": "glas",
+   "raum": 0.15
+  },
+  {
+   "t": 19.515,
+   "was": "Cerveza",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 44
+   }
+  },
+  {
+   "t": 19.99,
+   "was": "Bier schwappt hoch",
+   "ziel": -7,
+   "synth": "schwall",
+   "pan": 0.0,
+   "args": {
+    "dur": 0.5
+   }
+  },
+  {
+   "t": 20.409,
+   "was": "Mopp Zug 1",
+   "ziel": -8,
+   "synth": "wischen",
+   "pan": 0.2,
+   "args": {
+    "dur": 0.26,
+    "auf": 1,
+    "seed": 5
+   }
+  },
+  {
+   "t": 20.651,
+   "was": "Mopp Zug 2",
+   "ziel": -8,
+   "synth": "wischen",
+   "pan": -0.2,
+   "args": {
+    "dur": 0.26,
+    "auf": -1,
+    "seed": 6
+   }
+  },
+  {
+   "t": 20.893,
+   "was": "Mopp Zug 3",
+   "ziel": -8,
+   "synth": "wischen",
+   "pan": 0.1,
+   "args": {
+    "dur": 0.26,
+    "auf": 1,
+    "seed": 7
+   }
+  },
+  {
+   "t": 21.105,
+   "was": "Mopp klatscht auf",
+   "ziel": -11,
+   "synth": "klatscher",
+   "pan": -0.1,
+   "raum": 0.1
+  },
+  {
+   "t": 21.42,
+   "was": "wischt 1",
+   "ziel": -13,
+   "synth": "wischen",
+   "pan": -0.1,
+   "args": {
+    "dur": 0.24,
+    "auf": 1,
+    "seed": 8
+   }
+  },
+  {
+   "t": 21.67,
+   "was": "wischt 2",
+   "ziel": -13,
+   "synth": "wischen",
+   "pan": -0.25,
+   "args": {
+    "dur": 0.24,
+    "auf": -1,
+    "seed": 9
+   }
+  },
+  {
+   "t": 21.89,
+   "was": "Kotze",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 21.94,
+   "was": "wischt 3",
+   "ziel": -13,
+   "synth": "wischen",
+   "pan": -0.1,
+   "args": {
+    "dur": 0.24,
+    "auf": 1,
+    "seed": 10
+   }
+  },
+  {
+   "t": 22.3,
+   "was": "sauber",
+   "ziel": -16,
+   "synth": "pling",
+   "pan": -0.1,
+   "raum": 0.1
+  },
+  {
+   "t": 24.24,
+   "was": "Ausländer",
+   "ziel": -6,
+   "synth": "stempel",
+   "pan": 0.0
+  },
+  {
+   "t": 24.26,
+   "was": "Ausländer Schlag",
+   "ziel": -8,
+   "synth": "boom",
+   "args": {
+    "dur": 0.8,
+    "f0": 42
+   }
+  },
+  {
+   "t": 24.51,
+   "was": "Kamera in den Eimer",
+   "ziel": -10,
+   "probe": "389458",
+   "pan": [
+    0.1,
+    0.0
+   ],
+   "raum": 0.2
+  },
+  {
+   "t": 24.8,
+   "was": "daneben",
+   "ziel": -14,
+   "synth": "plaetschern",
+   "args": {
+    "dur": 0.57,
+    "tief": 1.2
+   },
+   "pan": 0.4
+  },
+  {
+   "t": 24.904,
+   "was": "Platsch",
+   "ziel": -11,
+   "synth": "tropfen",
+   "pan": 0.0,
+   "args": {
+    "f0": 420
+   }
+  },
+  {
+   "t": 25.31,
+   "was": "Klo",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.6,
+    "f0": 46
+   }
+  },
+  {
+   "t": 25.34,
+   "was": "auf die Brille",
+   "ziel": -15,
+   "synth": "plaetschern",
+   "args": {
+    "dur": 0.25,
+    "tief": 1.5
+   },
+   "pan": -0.3
+  },
+  {
+   "t": 25.435,
+   "was": "getroffen",
+   "ziel": -13,
+   "synth": "plaetschern",
+   "args": {
+    "dur": 0.865,
+    "tief": 0.55
+   },
+   "pan": 0.0
+  },
+  {
+   "t": 25.515,
+   "was": "Niveau plus eins",
+   "ziel": -10,
+   "synth": "pling",
+   "pan": 0.2,
+   "raum": 0.12
+  },
+  {
+   "t": 26.33,
+   "was": "Spültaste",
+   "ziel": -10,
+   "synth": "klatscher",
+   "pan": 0.0,
+   "raum": 0.05
+  },
+  {
+   "t": 26.4,
+   "was": "Spülung",
+   "ziel": -7,
+   "synth": "spuelung",
+   "pan": 0.0,
+   "args": {
+    "dur": 1.05
+   }
+  },
+  {
+   "t": 27.21,
+   "was": "Video gesendet",
+   "ziel": -9,
+   "synth": "senden",
+   "pan": 0.2,
+   "raum": 0.08
+  },
+  {
+   "t": 28.625,
+   "was": "Cerveza kommt zurück",
+   "ziel": -11,
+   "synth": "plopp",
+   "pan": -0.2
+  },
+  {
+   "t": 28.625,
+   "was": "Handy vibriert",
+   "ziel": -14,
+   "probe": "403565",
+   "start": 0.1,
+   "dur": 0.3,
+   "weg": 0.08
+  },
+  {
+   "t": 28.665,
+   "was": "Cerveza",
+   "ziel": -9,
+   "synth": "boom",
+   "args": {
+    "dur": 0.7,
+    "f0": 44
+   }
+  },
+  {
+   "t": 29.78,
+   "was": "Video angetippt",
+   "ziel": -9,
+   "treffer": 3.12,
+   "probe": "428634",
+   "start": 3.05,
+   "dur": 0.22,
+   "hp": 200,
+   "pan": 0.2
+  },
+  {
+   "t": 29.86,
+   "was": "hinein",
+   "ziel": -11,
+   "probe": "389458",
+   "pan": [
+    0.0,
+    0.0
+   ],
+   "raum": 0.2
+  }
+ ]
+}

@@ -899,6 +899,40 @@ if voice is not None:
         y = np.sin(2 * pi * np.cumsum(f0 * (1 + 0.9 * np.minimum(1, x / 0.05))) / SR) * np.exp(-x * 38) * np.minimum(1, x / 0.002)
         return y.astype(np.float32)
 
+    # ---------- Paket 40: Flüssiges (02.01.2027), eigene Klangsynthese ----------
+    def _band(n, lo, hi, seed=1):
+        # Rauschen im Frequenzband lo bis hi
+        q = np.fft.rfft(np.random.default_rng(seed).standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR)
+        q *= np.exp(-0.5 * (np.log2(np.maximum(f, 1) / np.sqrt(lo * hi)) / (0.5 * np.log2(hi / lo))) ** 2)
+        y = np.fft.irfft(q, n); return y / (np.abs(y).max() + 1e-9)
+
+    def _blasen(n, je_s, lo, hi, seed=2, dicke=0.03):
+        # viele kleine Tropfen mit steigender Tonhöhe
+        r = np.random.default_rng(seed); y = np.zeros(n + SR // 4)
+        for _ in range(int(je_s * n / SR)):
+            m = int(r.uniform(.5, 1.5) * dicke * SR); x = np.arange(m) / SR; f = np.exp(r.uniform(np.log(lo), np.log(hi))); k = int(r.uniform(0, n)); y[k:k + m] += r.uniform(.2, 1) * np.sin(2 * pi * f * (x + 6 * x * x)) * np.exp(-x * 4 / (m / SR)) * np.minimum(1, x / .001)
+        return y[:n] / (np.abs(y).max() + 1e-9)
+
+    def plaetschern(dur=1.0, tief=1.0, seed=3):
+        # Strahl auf Stein oder in Wasser: Rauschen mit dichten Tropfen
+        n = int(dur * SR); x = np.arange(n) / SR; e = np.minimum(1, x / .06) * np.minimum(1, (dur - x) / .12)
+        return ((.35 * _band(n, 900 * tief, 5200 * tief, seed) * (1 + .3 * np.sin(2 * pi * 9 * x)) + _blasen(n, 130, 500 * tief, 2600 * tief, seed + 1)) * e).astype(np.float32)
+
+    def wischen(dur=0.3, auf=1, seed=5):
+        # nasser Mopp über Fliesen: Rauschen, dessen Höhe mit dem Zug wandert, dazu leises Quatschen
+        n = int(dur * SR); x = np.arange(n) / SR; u = x / dur; h = _band(n, 1800, 7000, seed); t_ = _band(n, 400, 1600, seed + 1); v = u if auf > 0 else 1 - u
+        return ((h * v + t_ * (1 - v) + .5 * _blasen(n, 90, 300, 1100, seed + 2)) * np.sin(pi * u) ** .7).astype(np.float32)
+
+    def spuelung(dur=1.1, seed=7):
+        # Toilette: Schwall, der tiefer wird, dann gurgelt der Abfluss
+        n = int(dur * SR); x = np.arange(n) / SR; u = x / dur; y = _band(n, 700, 4500, seed) * (1 - u) ** 1.2 + _band(n, 120, 900, seed + 1) * np.sin(pi * np.minimum(1, u * 1.15)); gl = .5 + .5 * np.sin(2 * pi * np.cumsum(9 + 12 * u) / SR)
+        return ((y * (1 - .6 * u * gl) + .9 * _blasen(n, 60, 150, 600, seed + 2, .07) * u) * np.minimum(1, x / .05) * np.minimum(1, (dur - x) / .2)).astype(np.float32)
+
+    def schwall(dur=0.7, seed=9):
+        # dicke Flüssigkeit klatscht hoch, comichaft
+        n = int(dur * SR); x = np.arange(n) / SR; u = x / dur
+        return ((_band(n, 250, 1800, seed) * np.sin(pi * u) ** .6 + 1.1 * _blasen(n, 55, 110, 480, seed + 1, .09) + .6 * np.sin(2 * pi * np.cumsum(70 + 130 * u) / SR) * np.sin(pi * u)) * np.minimum(1, x / .02) * np.minimum(1, (dur - x) / .1)).astype(np.float32)
+
     def biss():
         # Zähne schnappen zu: hartes Klacken, zwei Schläge kurz nacheinander
         y = np.zeros(int(0.3 * SR), np.float32)

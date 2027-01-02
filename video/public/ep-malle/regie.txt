@@ -1,0 +1,21 @@
+Halt deine FRESSE mit: Wer hier GAST ist, soll sich BENEHMEN!
+Pinkelt dir ein AUSLÄNDER vor die Haustür, willst du ihn ABSCHIEBEN!
+
+Machst DU das auf Malle, heißt es URLAUB! Du Exportschaden!
+Folg mir, wenn du die WAHRHEIT verträgst!
+
+Warum? Dein Kopf misst doppelt: Bei dir war's der ALKOHOL, beim Ausländer die KULTUR.
+
+Ausländer sollen DEUTSCH lernen? Dein ganzes Spanisch ist: Serwesa!
+Morgens wischt eine Frau deine KOTZE weg. Der Ausländer ohne Benehmen bist DU!
+
+Wer das KLO trifft, ist nicht gemeint.
+Schick das deinem Kumpel, der fließend Serwesa spricht, und sag ihm:
+
+> 0 > Mir platzt gleich der Kragen! Halt deine Fresse, mit: Wer hier Gast ist, soll sich benehmen!
+> 1 > Jetzt pass mal auf! Pinkelt dir ein Ausländer vor die Haustür, willst du ihn ABSCHIEBEN!
+> 2 > Weißt du, was du bist?! Machst DU das auf Malle, heißt es Urlaub, du EXPORTSCHADEN!
+> 2 > Schäm dich! Machst du das auf Malle, heißt es URLAUB! Du Exportschaden!
+> 3 > So, und jetzt alle! Folg mir, wenn du die WAHRHEIT verträgst!
+> 5 > Das ist doch lächerlich! Ausländer sollen Deutsch lernen? Dein ganzes Spanisch ist: Serwesa!
+> 6 > Überleg mal! Morgens wischt eine Frau deine Kotze weg! Der Ausländer ohne Benehmen, bist DU!
